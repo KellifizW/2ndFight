@@ -33,6 +33,8 @@
 [ext_resource type="AudioStream" uid="uid://bgs6lvw2i4i6a" path="res://assets/audio/bdash.mp3" id="33_bdash1"]
 [ext_resource type="Resource" path="res://data/specials/den_fireball.tres" id="35_den_fireball"]
 
+[ext_resource type="Resource" path="res://data/specials/den_spnk.tres" id="36_spnk"]
+[ext_resource type="Resource" path="res://data/specials/den_hdk.tres" id="37_hdk"]
 [sub_resource type="Resource" id="Resource_4lg2u"]
 script = ExtResource("3_jo7nc")
 throw_damage = 10.0
@@ -6317,19 +6319,6 @@ states/wakeup/position = Vector2(-52, 185)
 transitions = ["Start", "Walk", SubResource("AnimationNodeStateMachineTransition_meopb"), "Walk", "cr_down", SubResource("AnimationNodeStateMachineTransition_8yeum"), "cr_down", "cr_idle", SubResource("AnimationNodeStateMachineTransition_2sjhs"), "Walk", "hdk", SubResource("AnimationNodeStateMachineTransition_ix25f")]
 graph_offset = Vector2(-69, 89)
 
-[sub_resource type="Resource" id="Resource_wv6ou"]
-script = ExtResource("9_808jx")
-damage = 5.0
-knockback = 70.0
-hitstun_frames = 20
-movement_duration_frames = 30
-move_distance = 200.0
-metadata/_custom_type_script = "uid://tld6w015ripa"
-
-[sub_resource type="Resource" id="Resource_pid0y"]
-script = ExtResource("9_808jx")
-metadata/_custom_type_script = "uid://tld6w015ripa"
-
 [node name="DEN" type="CharacterBody2D" unique_id=1134608601]
 collision_layer = 2
 collision_mask = 0
@@ -6406,8 +6395,8 @@ debug_color = Color(0.56078434, 0.45490196, 0.8509804, 0.05490196)
 
 [node name="MoveSet" type="Node" parent="." unique_id=1469632824]
 script = ExtResource("7_jo7nc")
-smd_spnk = SubResource("Resource_wv6ou")
-smd_hdk = SubResource("Resource_pid0y")
+smd_spnk = ExtResource("36_spnk")
+smd_hdk = ExtResource("37_hdk")
 smd_fireball = ExtResource("35_den_fireball")
 
 [node name="AIBehavior" type="Node" parent="." unique_id=1013836967]
