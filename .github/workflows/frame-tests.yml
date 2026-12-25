@@ -56,6 +56,9 @@ jobs:
       - name: Parent/child signature consistency check
         run: python ci/check_signatures.py
 
+      - name: Character JSON parity check (Stage 3)
+        run: python ci/check_character_json.py
+
   frame-tests:
     name: Frame tests (Godot 4.7.2 headless)
     runs-on: ubuntu-24.04
