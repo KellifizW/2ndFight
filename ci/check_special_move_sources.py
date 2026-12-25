@@ -30,6 +30,16 @@ SCENE_SPECS = {
 # explicit.  Add entries here as later Stage 3 slices are completed.
 REQUIRED_EXTERNAL_SOURCES = {
     ("characters/DEN.tscn", "smd_fireball"): "res://data/specials/den_fireball.tres",
+    ("characters/DAV.tscn", "smd_powerkk"): "res://data/specials/dav_powerkk.tres",
+    ("characters/DAV.tscn", "smd_super"): "res://data/specials/dav_super.tres",
+    ("characters/DAV.tscn", "smd_dp"): "res://data/specials/dav_dp.tres",
+    ("characters/DAV.tscn", "smd_100p"): "res://data/specials/dav_100p.tres",
+    ("characters/DAV.tscn", "smd_dpL"): "res://data/specials/dav_dpL.tres",
+    ("characters/DAV.tscn", "smd_dpM"): "res://data/specials/dav_dpM.tres",
+    ("characters/DAV.tscn", "smd_dpH"): "res://data/specials/dav_dpH.tres",
+    ("characters/DAV.tscn", "smd_fireballL"): "res://data/specials/dav_fireballL.tres",
+    ("characters/DAV.tscn", "smd_fireballM"): "res://data/specials/dav_fireballM.tres",
+    ("characters/DAV.tscn", "smd_fireballH"): "res://data/specials/dav_fireballH.tres",
 }
 
 EXT_RESOURCE_RE = re.compile(

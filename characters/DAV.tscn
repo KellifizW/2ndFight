@@ -33,6 +33,16 @@
 [ext_resource type="AudioStream" uid="uid://uxhsj285rci4" path="res://assets/audio/dash.mp3" id="32_dash1"]
 [ext_resource type="AudioStream" uid="uid://bgs6lvw2i4i6a" path="res://assets/audio/bdash.mp3" id="33_bdash1"]
 
+[ext_resource type="Resource" path="res://data/specials/dav_powerkk.tres" id="34_powerkk"]
+[ext_resource type="Resource" path="res://data/specials/dav_super.tres" id="35_super"]
+[ext_resource type="Resource" path="res://data/specials/dav_dp.tres" id="36_dp"]
+[ext_resource type="Resource" path="res://data/specials/dav_100p.tres" id="37_100p"]
+[ext_resource type="Resource" path="res://data/specials/dav_dpL.tres" id="38_dpl"]
+[ext_resource type="Resource" path="res://data/specials/dav_dpM.tres" id="39_dpm"]
+[ext_resource type="Resource" path="res://data/specials/dav_dpH.tres" id="40_dph"]
+[ext_resource type="Resource" path="res://data/specials/dav_fireballL.tres" id="41_fireballl"]
+[ext_resource type="Resource" path="res://data/specials/dav_fireballM.tres" id="42_fireballm"]
+[ext_resource type="Resource" path="res://data/specials/dav_fireballH.tres" id="43_fireballh"]
 [sub_resource type="Resource" id="Resource_7kano"]
 script = ExtResource("3_0wmxw")
 throw_damage = 10.0
@@ -7288,143 +7298,6 @@ states/wakeup/position = Vector2(-108, 193)
 transitions = ["Start", "Walk", SubResource("AnimationNodeStateMachineTransition_meopb"), "landing", "Dash", SubResource("AnimationNodeStateMachineTransition_lyl3y"), "landing", "Backdash", SubResource("AnimationNodeStateMachineTransition_ak627"), "cr_down", "cr_idle", SubResource("AnimationNodeStateMachineTransition_shoen"), "Walk", "cr_down", SubResource("AnimationNodeStateMachineTransition_3c2oy")]
 graph_offset = Vector2(-233, -38)
 
-[sub_resource type="Resource" id="Resource_opo8r"]
-script = ExtResource("9_0wmxw")
-move_id = "powerkk"
-knockfly_gravity = 600000.0
-knockfly_vertical_speed = -70.0
-knockfly_horizontal_speed = 2400.0
-movement_duration_frames = 20
-move_distance = 400.0
-trajectory_delay_frames = 100
-acceleration_curve = 2
-deceleration_ratio = 150.0
-metadata/_custom_type_script = "uid://tld6w015ripa"
-
-[sub_resource type="Resource" id="Resource_b3w3n"]
-script = ExtResource("9_0wmxw")
-damage = 8.0
-knockback = 100.0
-hitstun_frames = 24
-blockstun_frames = 14
-knockfly_force_enable = true
-knockfly_gravity = 6000000.0
-knockfly_vertical_speed = -1900.0
-knockfly_horizontal_speed = 1000.0
-move_distance = 20.0
-caster_jump_enabled = true
-caster_jump_delay_frames = 8
-caster_jump_vertical_speed = -1500.0
-caster_jump_gravity = 6000000.0
-sound_type = "dpCallPlayer"
-penetrable = true
-projectile_speed = 800.0
-metadata/_custom_type_script = "uid://tld6w015ripa"
-
-[sub_resource type="Resource" id="Resource_t485y"]
-script = ExtResource("9_0wmxw")
-damage = 10.0
-hitstun_frames = 39
-blockstun_frames = 23
-knockfly_force_enable = true
-knockfly_gravity = 6000000.0
-knockfly_vertical_speed = -2200.0
-knockfly_horizontal_speed = 500.0
-duration_frames = 56
-move_distance = 60.0
-caster_jump_enabled = true
-caster_jump_delay_frames = 8
-caster_jump_vertical_speed = -1800.0
-caster_jump_gravity = 6000000.0
-sound_type = "dpCallPlayer"
-metadata/_custom_type_script = "uid://tld6w015ripa"
-
-[sub_resource type="Resource" id="Resource_hshs3"]
-script = ExtResource("9_0wmxw")
-damage = 11.0
-knockfly_force_enable = true
-knockfly_gravity = 9000000.0
-knockfly_vertical_speed = -3300.0
-knockfly_horizontal_speed = 200.0
-move_distance = 120.0
-caster_jump_enabled = true
-caster_jump_delay_frames = 8
-caster_jump_vertical_speed = -2600.0
-caster_jump_gravity = 8500000.0
-sound_type = "dpCallPlayer"
-metadata/_custom_type_script = "uid://tld6w015ripa"
-
-[sub_resource type="Resource" id="Resource_smpwk"]
-script = ExtResource("9_0wmxw")
-damage = 6.0
-knockback = 30.0
-is_projectile = true
-sound_type = "FireballCallPlayer"
-metadata/_custom_type_script = "uid://tld6w015ripa"
-
-[sub_resource type="Resource" id="Resource_nf08n"]
-script = ExtResource("9_0wmxw")
-damage = 7.0
-knockback = 40.0
-sound_type = "FireballCallPlayer"
-metadata/_custom_type_script = "uid://tld6w015ripa"
-
-[sub_resource type="Resource" id="Resource_61jl7"]
-script = ExtResource("9_0wmxw")
-damage = 8.0
-knockback = 50.0
-sound_type = "FireballCallPlayer"
-metadata/_custom_type_script = "uid://tld6w015ripa"
-
-[sub_resource type="Resource" id="Resource_xvg5s"]
-script = ExtResource("10_7kano")
-frame = 10
-damage = 3.0
-hitstun = 18
-blockstun = 12
-knockback = 50.0
-metadata/_custom_type_script = "uid://um826wha4t60"
-
-[sub_resource type="Resource" id="Resource_knhnm"]
-script = ExtResource("10_7kano")
-frame = 24
-damage = 3.0
-hitstun = 18
-blockstun = 12
-knockback = 50.0
-metadata/_custom_type_script = "uid://um826wha4t60"
-
-[sub_resource type="Resource" id="Resource_ubmh5"]
-script = ExtResource("10_7kano")
-frame = 40
-damage = 3.0
-hitstun = 18
-blockstun = 12
-knockback = 50.0
-metadata/_custom_type_script = "uid://um826wha4t60"
-
-[sub_resource type="Resource" id="Resource_2tjih"]
-script = ExtResource("10_7kano")
-frame = 54
-damage = 3.0
-hitstun = 30
-blockstun = 20
-knockback = 120.0
-force_knockfly = true
-knockfly_gravity = 6000000.0
-knockfly_vertical_speed = -2000.0
-knockfly_horizontal_speed = 100.0
-metadata/_custom_type_script = "uid://um826wha4t60"
-
-[sub_resource type="Resource" id="Resource_sbsnw"]
-script = ExtResource("9_0wmxw")
-damage = 3.0
-knockback = 40.0
-move_distance = 200.0
-is_multi_hit = true
-hit_phases = Array[ExtResource("10_7kano")]([SubResource("Resource_xvg5s"), SubResource("Resource_knhnm"), SubResource("Resource_ubmh5"), SubResource("Resource_2tjih")])
-metadata/_custom_type_script = "uid://tld6w015ripa"
-
 [node name="DAV" type="CharacterBody2D" unique_id=979336923]
 collision_mask = 0
 script = ExtResource("1_vhfda")
@@ -7509,14 +7382,16 @@ speed_scale = 0.8
 
 [node name="MoveSet" type="Node" parent="." unique_id=1579431232]
 script = ExtResource("8_7kano")
-smd_powerkk = SubResource("Resource_opo8r")
-smd_dpL = SubResource("Resource_b3w3n")
-smd_dpM = SubResource("Resource_t485y")
-smd_dpH = SubResource("Resource_hshs3")
-smd_fireballL = SubResource("Resource_smpwk")
-smd_fireballM = SubResource("Resource_nf08n")
-smd_fireballH = SubResource("Resource_61jl7")
-smd_100p = SubResource("Resource_sbsnw")
+smd_powerkk = ExtResource("34_powerkk")
+smd_dpL = ExtResource("38_dpl")
+smd_dpM = ExtResource("39_dpm")
+smd_dpH = ExtResource("40_dph")
+smd_fireballL = ExtResource("41_fireballl")
+smd_fireballM = ExtResource("42_fireballm")
+smd_fireballH = ExtResource("43_fireballh")
+smd_100p = ExtResource("37_100p")
+smd_super = ExtResource("35_super")
+smd_dp = ExtResource("36_dp")
 
 [node name="AIBehavior" type="Node" parent="." unique_id=895161870]
 script = ExtResource("7_t485y")
