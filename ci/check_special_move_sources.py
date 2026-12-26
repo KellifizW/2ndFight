@@ -30,6 +30,8 @@ SCENE_SPECS = {
 # explicit.  Add entries here as later Stage 3 slices are completed.
 REQUIRED_EXTERNAL_SOURCES = {
     ("characters/DEN.tscn", "smd_fireball"): "res://data/specials/den_fireball.tres",
+    ("characters/DEN.tscn", "smd_spnk"): "res://data/specials/den_spnk.tres",
+    ("characters/DEN.tscn", "smd_hdk"): "res://data/specials/den_hdk.tres",
     ("characters/DAV.tscn", "smd_powerkk"): "res://data/specials/dav_powerkk.tres",
     ("characters/DAV.tscn", "smd_super"): "res://data/specials/dav_super.tres",
     ("characters/DAV.tscn", "smd_dp"): "res://data/specials/dav_dp.tres",

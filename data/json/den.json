@@ -17863,7 +17863,7 @@
         "source_kind": "external"
       },
       "smd_hdk": {
-        "active_source": "embedded:Resource_pid0y",
+        "active_source": "res://data/specials/den_hdk.tres",
         "data": {
           "acceleration_curve": 0,
           "acceleration_ratio": 0.0,
@@ -17896,46 +17896,11 @@
           "stationary_ratio": 0.0,
           "trajectory_delay_frames": 0
         },
-        "differs_from_fallback": true,
-        "fallback_data": {
-          "acceleration_curve": "none",
-          "acceleration_ratio": 0.0,
-          "blockstun_frames": 23,
-          "caster_jump_delay_frames": 0,
-          "caster_jump_enabled": false,
-          "caster_jump_gravity": 0.0,
-          "caster_jump_vertical_speed": 0.0,
-          "character_requirement": "DEN",
-          "damage": 3.0,
-          "deceleration_ratio": 0.0,
-          "duration_frames": 66,
-          "gravity": 0.0,
-          "hit_phases": [],
-          "hitstun_frames": 27,
-          "is_freeze": false,
-          "is_multi_hit": false,
-          "is_projectile": false,
-          "jump_delay_frames": 0,
-          "jump_speed": 0.0,
-          "knockback": 290.0,
-          "knockfly_force_enable": false,
-          "knockfly_gravity": 0.0,
-          "knockfly_horizontal_speed": 0.0,
-          "knockfly_vertical_speed": 0.0,
-          "move_distance": 200.0,
-          "move_id": "hdk",
-          "movement_duration_frames": 0,
-          "penetrable": false,
-          "projectile_speed": 0.0,
-          "sound_type": "special",
-          "stationary_ratio": 0.0,
-          "trajectory_delay_frames": 0
-        },
         "fallback_path": "res://data/specials/den_hdk.tres",
-        "source_kind": "embedded"
+        "source_kind": "external"
       },
       "smd_spnk": {
-        "active_source": "embedded:Resource_wv6ou",
+        "active_source": "res://data/specials/den_spnk.tres",
         "data": {
           "acceleration_curve": 0,
           "acceleration_ratio": 0.0,
@@ -17968,43 +17933,8 @@
           "stationary_ratio": 0.0,
           "trajectory_delay_frames": 0
         },
-        "differs_from_fallback": true,
-        "fallback_data": {
-          "acceleration_curve": "none",
-          "acceleration_ratio": 0.0,
-          "blockstun_frames": 23,
-          "caster_jump_delay_frames": 0,
-          "caster_jump_enabled": false,
-          "caster_jump_gravity": 0.0,
-          "caster_jump_vertical_speed": 0.0,
-          "character_requirement": "DEN",
-          "damage": 12.0,
-          "deceleration_ratio": 0.0,
-          "duration_frames": 72,
-          "gravity": 0.0,
-          "hit_phases": [],
-          "hitstun_frames": 27,
-          "is_freeze": false,
-          "is_multi_hit": false,
-          "is_projectile": false,
-          "jump_delay_frames": 0,
-          "jump_speed": 0.0,
-          "knockback": 280.0,
-          "knockfly_force_enable": false,
-          "knockfly_gravity": 0.0,
-          "knockfly_horizontal_speed": 0.0,
-          "knockfly_vertical_speed": 0.0,
-          "move_distance": 250.0,
-          "move_id": "spnk",
-          "movement_duration_frames": 0,
-          "penetrable": false,
-          "projectile_speed": 0.0,
-          "sound_type": "special",
-          "stationary_ratio": 0.0,
-          "trajectory_delay_frames": 0
-        },
         "fallback_path": "res://data/specials/den_spnk.tres",
-        "source_kind": "embedded"
+        "source_kind": "external"
       }
     },
     "throws": {
