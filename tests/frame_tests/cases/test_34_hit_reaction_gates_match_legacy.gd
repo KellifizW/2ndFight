@@ -67,7 +67,7 @@ func run() -> bool:
 	var recovered_p2 := func():
 		var t = p2
 		return not bool(t.is_knockfly) and not bool(t.is_layground) \
-			and not bool(t.is_hit) and t.is_on_floor()
+			and not (int(t.hitstun_frames) > 0 or bool(t.waiting_for_hit_stop_end) or int(t.air_hit_backjump_timer) > 0) and t.is_on_floor()
 	await wait_until(recovered_p2, 900)
 	await await_frames(5)
 
@@ -145,7 +145,7 @@ func _sample(fighter: Node, frame: int) -> void:
 
 	# ── 對照組 1：is_input_locked（Player.get_input 的舊提前返回鏈）──
 	var legacy_lock: bool = bool(fighter.is_knockfly) or (int(fighter.wakeup_timer) > 0) \
-			or bool(fighter.is_hit) or bool(fighter.is_layground) \
+			or (int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0) or bool(fighter.is_layground) \
 			or (is_attacking and attack_type in ["throw_enter", "throw_seq"]) \
 			or bool(fighter.is_being_thrown)
 	var new_lock: bool = FighterState.is_input_locked(fighter)
@@ -155,7 +155,7 @@ func _sample(fighter: Node, frame: int) -> void:
 		_lock_mismatch.append("frame %d %s: legacy=%s new=%s (knockfly=%s wakeup=%s hit=%s layground=%s attacking=%s atk='%s' being_thrown=%s)" % [
 			frame, fighter.name, legacy_lock, new_lock,
 			bool(fighter.is_knockfly), int(fighter.wakeup_timer) > 0,
-			bool(fighter.is_hit), bool(fighter.is_layground),
+			(int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0), bool(fighter.is_layground),
 			is_attacking, attack_type, bool(fighter.is_being_thrown)])
 
 	# ── 對照組 2：is_combo_stunned（HitResponseHandler/fireball 舊 5 條 or 鏈）──
@@ -163,12 +163,12 @@ func _sample(fighter: Node, frame: int) -> void:
 	if "hitstun_frames" in fighter:
 		legacy_combo = int(fighter.hitstun_frames) > 0 \
 				or bool(fighter.waiting_for_hit_stop_end) \
-				or bool(fighter.is_air_hit_backjump) \
+				or (int(fighter.air_hit_backjump_timer) > 0) \
 				or bool(fighter.is_knockfly)
 	else:
-		legacy_combo = bool(fighter.is_hit) \
+		legacy_combo = (int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0) \
 				or bool(fighter.waiting_for_hit_stop_end) \
-				or bool(fighter.is_air_hit_backjump) \
+				or (int(fighter.air_hit_backjump_timer) > 0) \
 				or bool(fighter.is_knockfly)
 	var new_combo: bool = FighterState.is_combo_stunned(fighter)
 	if legacy_combo:
@@ -177,8 +177,8 @@ func _sample(fighter: Node, frame: int) -> void:
 		_combo_mismatch.append("frame %d %s: legacy=%s new=%s (hitstun=%d waiting=%s air_backjump=%s knockfly=%s hit=%s)" % [
 			frame, fighter.name, legacy_combo, new_combo,
 			int(fighter.hitstun_frames), bool(fighter.waiting_for_hit_stop_end),
-			bool(fighter.is_air_hit_backjump), bool(fighter.is_knockfly),
-			bool(fighter.is_hit)])
+			(int(fighter.air_hit_backjump_timer) > 0), bool(fighter.is_knockfly),
+			(int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0)])
 
 	# ── 對照組 3：can_initiate_throw（ThrowHandler._can_initiate_throw 舊守衛
 	#    + 衝刺承諾條款：dash/backdash 視同普通攻擊，期間不得發起摔投）──
@@ -187,7 +187,7 @@ func _sample(fighter: Node, frame: int) -> void:
 		legacy_throw_init = false
 	if bool(fighter.is_dashing) or bool(fighter.is_backdashing):
 		legacy_throw_init = false
-	if bool(fighter.is_knockfly) or bool(fighter.is_hit) or bool(fighter.is_blocking):
+	if bool(fighter.is_knockfly) or (int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0) or (int(fighter.blockstun_frames) > 0):
 		legacy_throw_init = false
 	if not on_floor:
 		legacy_throw_init = false
@@ -198,7 +198,7 @@ func _sample(fighter: Node, frame: int) -> void:
 		_throw_init_mismatch.append("frame %d %s: legacy=%s new=%s (on_floor=%s attacking=%s atk='%s' knockfly=%s hit=%s blocking=%s)" % [
 			frame, fighter.name, legacy_throw_init, new_throw_init,
 			on_floor, is_attacking, attack_type,
-			bool(fighter.is_knockfly), bool(fighter.is_hit), bool(fighter.is_blocking)])
+			bool(fighter.is_knockfly), (int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0), (int(fighter.blockstun_frames) > 0)])
 
 	# ── 對照組 4：can_be_thrown（ThrowHandler 目標過濾舊式）──
 	var legacy_throw_target: bool = not (bool(fighter.is_knockfly) or bool(fighter.is_being_thrown))

@@ -168,7 +168,7 @@ func _jump_and_land() -> void:
 		scenario_error = "P1 did not leave the ground after jump"
 		return
 	var landed: bool = await _wait_record(
-		func(): return me.is_on_floor() and not me.is_jumping and not me.is_landing, 360)
+		func(): return me.is_on_floor() and not me.is_jumping and not FighterState.is_landing_active(me), 360)
 	if not landed:
 		scenario_error = "P1 did not finish jump landing"
 		return
@@ -282,13 +282,13 @@ func _p1_gets_hit() -> void:
 
 	var attacker = p1
 	var hit: bool = await _wait_record(
-		func(): return _hp(attacker) < p1_hp_before - 0.001 or attacker.is_hit, 180)
+		func(): return _hp(attacker) < p1_hp_before - 0.001 or FighterState.is_hit_active(attacker), 180)
 	if not hit:
 		scenario_error = "P2 st_lp did not hit P1"
 		return
 
 	var recovered_hit: bool = await _wait_record(
-		func(): return not attacker.is_hit and attacker.hitstun_frames == 0, 360)
+		func(): return not FighterState.is_hit_active(attacker) and attacker.hitstun_frames == 0, 360)
 	if not recovered_hit:
 		scenario_error = "P1 did not recover from hitstun"
 		return
@@ -321,7 +321,7 @@ func _p1_blocks() -> void:
 	var defender = p1
 	var blocked: bool = await _wait_record(
 		func():
-			return defender.is_blocking or defender.blockstun_frames > 0 \
+			return FighterState.is_blocking_active(defender) or defender.blockstun_frames > 0 \
 				or str(defender.get_fighter_state_name()) in ["BLOCKSTUN", "PROXIMITY_BLOCK"], 180)
 	if not blocked:
 		Input.action_release("move_left")
@@ -333,7 +333,7 @@ func _p1_blocks() -> void:
 		return
 
 	var block_done: bool = await _wait_record(
-		func(): return defender.blockstun_frames == 0 and not defender.is_blocking, 360)
+		func(): return defender.blockstun_frames == 0 and not FighterState.is_blocking_active(defender), 360)
 	Input.action_release("move_left")
 	if not block_done:
 		scenario_error = "P1 did not leave blockstun"
@@ -404,7 +404,7 @@ func _both_actionable() -> bool:
 		and not FighterState.is_input_locked(p1) \
 		and not FighterState.is_input_locked(p2) \
 		and not p1.is_attacking and not p2.is_attacking \
-		and not p1.is_blocking and not p2.is_blocking \
+		and not FighterState.is_blocking_active(p1) and not FighterState.is_blocking_active(p2) \
 		and (p1.move_set == null or not p1.move_set.is_spmove) \
 		and (p2.move_set == null or not p2.move_set.is_spmove)
 

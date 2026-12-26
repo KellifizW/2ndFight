@@ -36,7 +36,7 @@ func should_escape_corner(player: Player, world: Node) -> bool:
 		return false
 	
 	# 檢查是否在地面且沒有處於特殊狀態
-	return player.is_on_floor() and not player.is_hit and not player.is_knockfly
+	return player.is_on_floor() and not FighterState.is_hit_active(player) and not FighterState.is_knockfly_active(player)
 
 func get_escape_action(player: Player, opponent: Player, world: Node) -> String:
 	"""獲取逃離角落的最佳動作"""

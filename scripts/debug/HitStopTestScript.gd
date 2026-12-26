@@ -125,8 +125,6 @@ func _reset_player_state(player: Node) -> void:
 		return
 	
 	player.is_attacking = false
-	player.is_hit = false
-	player.is_blocking = false
 	player.hitstun_frames = 0
 	player.blockstun_frames = 0
 	player.knockback_frames = 0

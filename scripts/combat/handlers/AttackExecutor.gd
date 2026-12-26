@@ -63,7 +63,7 @@ func try_execute_ground_attack(input_data: Dictionary, is_crouching: bool) -> bo
 			parent_is_ai,
 			throw_pressed,
 			is_crouching,
-			parent_player.is_attacking if parent_player else "?",
+			FighterState.is_attacking_active(parent_player) if parent_player else "?",
 			parent_player.attack_type if parent_player else "?"
 		])
 	
@@ -182,14 +182,14 @@ func debug_air_attack_blocked(input_data: Dictionary, parent: Node) -> void:
 	
 	var blocked_reasons = []
 	if parent.is_on_floor(): blocked_reasons.append("on_floor")
-	if not parent.is_jumping: blocked_reasons.append("not_jumping")
-	if parent.is_air_attacking: blocked_reasons.append("is_air_attacking")
-	if parent.is_blocking: blocked_reasons.append("is_blocking")
-	if parent.is_knockfly: blocked_reasons.append("is_knockfly")
-	if parent.is_hit: blocked_reasons.append("is_hit")
+	if not FighterState.is_jumping_active(parent): blocked_reasons.append("not_jumping")
+	if FighterState.is_air_attacking_active(parent): blocked_reasons.append("is_air_attacking")
+	if FighterState.is_blocking_active(parent): blocked_reasons.append("is_blocking")
+	if FighterState.is_knockfly_active(parent): blocked_reasons.append("is_knockfly")
+	if FighterState.is_hit_active(parent): blocked_reasons.append("is_hit")
 	if FighterState.is_wakeup_active(parent): blocked_reasons.append("wakeup_timer>0")
-	if parent.has_air_attacked: blocked_reasons.append("has_air_attacked=TRUE")
-	if parent.is_layground: blocked_reasons.append("is_layground")
+	if FighterState.has_air_attacked_now(parent): blocked_reasons.append("has_air_attacked=TRUE")
+	if FighterState.is_layground_active(parent): blocked_reasons.append("is_layground")
 	
 	if blocked_reasons.size() > 0:
 		Debug.log("[AIR ATTACK BLOCKED] Seat: ", parent.seat, " | Reasons: ", blocked_reasons)

@@ -65,7 +65,7 @@ func run() -> bool:
 
 	var check_recovered := func():
 		var t = p2
-		return int(t.blockstun_frames) == 0 and not bool(t.is_blocking)
+		return int(t.blockstun_frames) == 0 and not (int(t.blockstun_frames) > 0)
 	var recovered: bool = await wait_until(check_recovered, 900)
 	check(recovered, "階段 1：P2 應從 blockstun 恢復")
 
@@ -142,29 +142,29 @@ func _sample(fighter: Node, frame: int) -> void:
 	var legacy_enter: bool = on_floor \
 		and not bool(fighter.is_attacking) and not bool(fighter.is_dashing) \
 		and not bool(fighter.is_backdashing) and not spmove \
-		and not (bool(fighter.is_hit) or bool(fighter.is_knockfly) \
+		and not ((int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0) or bool(fighter.is_knockfly) \
 			or bool(fighter.is_layground))
 	var new_enter: bool = FighterState.can_enter_block_stance(fighter, spmove)
 	if legacy_enter:
 		_enter_true += 1
-	if bool(fighter.is_blocking) and legacy_enter:
+	if (int(fighter.blockstun_frames) > 0) and legacy_enter:
 		_blocking_resample += 1
 	if legacy_enter != new_enter and _mismatches.size() < 8:
 		_mismatches.append("enter frame %d %s: legacy=%s new=%s (on_floor=%s spmove=%s attacking=%s dashing=%s backdashing=%s hit=%s knockfly=%s layground=%s blocking=%s)" % [
 			frame, fighter.name, legacy_enter, new_enter,
 			on_floor, spmove,
 			bool(fighter.is_attacking), bool(fighter.is_dashing), bool(fighter.is_backdashing),
-			bool(fighter.is_hit), bool(fighter.is_knockfly), bool(fighter.is_layground),
-			bool(fighter.is_blocking)])
+			(int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0), bool(fighter.is_knockfly), bool(fighter.is_layground),
+			(int(fighter.blockstun_frames) > 0)])
 
 	# ── 對照組 2：can_release_block_stance（BlockingHandler 舊 else 分支守衛）──
-	var legacy_release: bool = not (bool(fighter.is_hit) or bool(fighter.is_knockfly) \
-		or bool(fighter.is_blocking) or bool(fighter.is_layground))
+	var legacy_release: bool = not ((int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0) or bool(fighter.is_knockfly) \
+		or (int(fighter.blockstun_frames) > 0) or bool(fighter.is_layground))
 	var new_release: bool = FighterState.can_release_block_stance(fighter)
 	if legacy_release:
 		_release_true += 1
 	if legacy_release != new_release and _mismatches.size() < 8:
 		_mismatches.append("release frame %d %s: legacy=%s new=%s (hit=%s knockfly=%s blocking=%s layground=%s)" % [
 			frame, fighter.name, legacy_release, new_release,
-			bool(fighter.is_hit), bool(fighter.is_knockfly), bool(fighter.is_blocking),
+			(int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0), bool(fighter.is_knockfly), (int(fighter.blockstun_frames) > 0),
 			bool(fighter.is_layground)])

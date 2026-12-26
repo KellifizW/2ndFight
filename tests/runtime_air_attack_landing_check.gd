@@ -50,7 +50,7 @@ func _run() -> void:
 	print("[AIR_TEST_RESULT] landed_frame=%d anim=%s is_landing=%s landing_lock=%df is_jumping=%s is_air_attacking=%s has_air_attacked=%s is_attacking=%s attack_type=%s" % [
 		landed_frame,
 		anim,
-		player.is_landing,
+		FighterState.is_landing_active(player),
 		player.landing_lock_frames,
 		player.is_jumping,
 		player.is_air_attacking,
@@ -59,7 +59,7 @@ func _run() -> void:
 		player.attack_type,
 	])
 
-	var stuck = player.is_landing or anim == "landing" or player.is_air_attacking or player.is_attacking or player.attack_type != "none"
+	var stuck = FighterState.is_landing_active(player) or anim == "landing" or player.is_air_attacking or player.is_attacking or player.attack_type != "none"
 
 	Input.action_press("st_lp")
 	for i in range(3):

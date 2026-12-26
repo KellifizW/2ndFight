@@ -17,7 +17,7 @@ func set_animation_conditions(target_state: String, on_floor: bool, crouch_input
 		if c == "Walk":
 			condition_value = condition_value and on_floor and not crouch_input
 		elif c == "cr_block":
-			condition_value = condition_value and movement_node.is_crouch_blocking and crouch_input
+			condition_value = condition_value and FighterState.is_crouch_blocking_active(movement_node) and crouch_input
 		movement_node.animation_tree.set("parameters/conditions/" + c, condition_value)
 
 ## Stage 2 切片 6 之前的舊判定鏈（已刪除）。保留這段說明是因為它解釋了
@@ -50,7 +50,7 @@ func compute_target_state(_dir_x: float, crouch_input: bool, on_floor: bool, ani
 ## 「landing 真的要播」與「被 spmove 擋下」兩條在實機上不可達
 ## （Player 的頭段先回傳了），統一後才第一次真的會輸出。
 func _log_landing_diagnostics(target_state: String) -> void:
-	if not ("is_landing" in movement_node) or not movement_node.is_landing:
+	if not FighterState.is_landing_active(movement_node):
 		return
 	var seat = movement_node.seat if "seat" in movement_node else "?"
 	var lock_frames: int = int(movement_node.landing_lock_frames) if "landing_lock_frames" in movement_node else 0
@@ -88,7 +88,7 @@ func update_animation_state(dir_x: float, crouch_input: bool) -> void:
 	var target_state: String = movement_node._compute_target_state(dir_x, crouch_input, on_floor, anim_jump_dir)
 	
 	var seat_str = movement_node.seat if "seat" in movement_node else "?"
-	var is_landing = movement_node.is_landing if "is_landing" in movement_node else false
+	var is_landing = FighterState.is_landing_active(movement_node)
 	var landing_lock = movement_node.landing_lock_frames if "landing_lock_frames" in movement_node else 0
 	var move_set = movement_node.get_node_or_null("MoveSet")
 	var is_spmove = move_set.is_spmove if move_set else false
@@ -113,7 +113,7 @@ func update_animation_state(dir_x: float, crouch_input: bool) -> void:
 	var ui_root = movement_node.get_tree().get_first_node_in_group("ui")
 	var healthbar_name = "PlayerAHealthbar" if movement_node.seat == "player_a" else "PlayerBHealthbar"
 	var healthbar = ui_root.get_node_or_null(healthbar_name) if ui_root else null
-	if healthbar and healthbar.current_health <= 0 and movement_node.is_layground:
+	if healthbar and healthbar.current_health <= 0 and FighterState.is_layground_active(movement_node):
 		target_state = "layground"
 		movement_node.animation_state.travel("layground")
 		return

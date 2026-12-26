@@ -109,7 +109,6 @@ func handle_timers(_delta: float) -> void:
 		# 檢查著地是否完成
 		if movement_node.landing_lock_frames <= 0:
 			Debug.log("[%s] ✓ Landing COMPLETE, is_landing=false" % [_seat])
-			movement_node.is_landing = false
 			movement_node.is_jumping = false  # 【關鍵】著地完成時清除 is_jumping，完全解除著地狀態
 			movement_node.landing_facing_lock = false
 			movement_node._landing_checkpoint_executed = false

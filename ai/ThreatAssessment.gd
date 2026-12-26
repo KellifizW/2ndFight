@@ -71,7 +71,7 @@ func evaluate_threats(ai_player: Player, opponent: Player) -> ThreatInfo:
 	# 檢查地面攻擊（包含必殺技：is_attacking 是普通攻擊旗標，is_spmove 是必殺技旗標）
 	var opponent_move_set = opponent.get_node_or_null("MoveSet")
 	var opponent_doing_special = opponent_move_set != null and "is_spmove" in opponent_move_set and opponent_move_set.is_spmove
-	if opponent.is_attacking or opponent_doing_special:
+	if FighterState.is_attacking_active(opponent) or opponent_doing_special:
 		var attack_threat = _evaluate_attack_threat(ai_player, opponent)
 		if attack_threat.level > threat.level:
 			threat = attack_threat

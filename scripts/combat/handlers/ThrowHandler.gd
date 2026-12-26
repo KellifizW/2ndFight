@@ -223,7 +223,6 @@ func lock_opponent(opponent: Node) -> void:
 	if "is_being_thrown" in opponent:
 		opponent.is_being_thrown = true
 	opponent.is_attacking = false
-	opponent.is_blocking = false
 	if "is_crouch_blocking" in opponent:
 		opponent.is_crouch_blocking = false
 	if "is_proximity_blocking" in opponent:
@@ -525,7 +524,7 @@ func _handle_startup_phase() -> void:
 		reset_throw_state()
 		return
 	
-	var still_in_throw_enter = player_node.is_attacking and player_node.attack_type == "throw_enter"
+	var still_in_throw_enter = FighterState.is_attacking_active(player_node) and player_node.attack_type == "throw_enter"
 	if not still_in_throw_enter:
 		if debug_enabled:
 			Debug.log("[ThrowHandler] throw_enter ended without grab - resetting throw state")
@@ -582,7 +581,7 @@ func _handle_recovery_phase() -> void:
 	# 【修正】確保在 RECOVERY 階段也會重置狀態
 	if player_node:
 		# 檢查動畫是否已結束或狀態已改變
-		if player_node.attack_type != "throw_seq" or not player_node.is_attacking:
+		if player_node.attack_type != "throw_seq" or not FighterState.is_attacking_active(player_node):
 			if debug_enabled:
 				Debug.log("[ThrowHandler] RECOVERY phase complete, resetting state")
 			reset_throw_state()

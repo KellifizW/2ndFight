@@ -25,6 +25,12 @@ class_name FighterState extends RefCounted
 ## 切片 8 — 第一個「旗標摺進計時器」：
 ##   - `is_wakeup` 刪除（WAKEUP 的唯一權威改為 `wakeup_timer > 0`，
 ##     見 `is_wakeup_active()`）；`world.reset_players()` 補 `wakeup_timer = 0`
+## 純模擬核心第 2 刀 — 其餘有計時器的旗標同樣摺疊：
+##   - `is_hit` → `hitstun_frames > 0` 或 hitstop 延遲寫入或空中重置
+##   - `is_blocking` → `blockstun_frames > 0`
+##   - `is_landing` → `landing_lock_frames > 0`
+##   - `is_air_hit_backjump` → `air_hit_backjump_timer > 0`
+##     （狀態結束時必須把計時器歸零，否則落地後殘值會讓摺疊失真）
 ##
 ## ── 為什麼先做解析器，而不是直接改寫控制流 ─────────────────────────────
 ## plan_game.md §6 的遷移策略寫得很清楚：「按子系統切段，旗標與狀態並行期間
@@ -195,7 +201,7 @@ static func resolve(f: Node) -> int:
 		return State.WAKEUP
 
 	# ── 受擊/防禦族 ──
-	if _flag(f, "is_hit"):
+	if is_hit_active(f):
 		return State.HITSTUN
 
 	# ── 特殊招式（Player 鏈中排在 blocking 之前）──
@@ -203,11 +209,11 @@ static func resolve(f: Node) -> int:
 	if move_set != null and _flag(move_set, "is_spmove"):
 		return State.SPECIAL_MOVE
 
-	if _flag(f, "is_blocking"):
+	if is_blocking_active(f):
 		return State.BLOCKSTUN
 
 	# ── 著地鎖（Stage 1 不變式：狀態的權威是幀計數，不是動畫長度）──
-	if _flag(f, "is_landing") and _int(f, "landing_lock_frames") > 0:
+	if is_landing_active(f):
 		return State.LANDING
 
 	# ── 空中族 ──
@@ -262,10 +268,10 @@ static func can_start_ground_attack(f: Node) -> bool:
 		return false
 	if _flag(f, "is_dashing") or _flag(f, "is_backdashing") or _flag(f, "is_jumping"):
 		return false
-	if _flag(f, "is_blocking") or _flag(f, "is_knockfly") \
+	if is_blocking_active(f) or _flag(f, "is_knockfly") \
 			or is_wakeup_active(f) or _flag(f, "is_layground"):
 		return false
-	if _flag(f, "is_landing") and _int(f, "landing_lock_frames") > Movement.LANDING_INTERRUPT_FRAMES:
+	if is_landing_active(f) and _int(f, "landing_lock_frames") > Movement.LANDING_INTERRUPT_FRAMES:
 		return false
 	return true
 
@@ -283,7 +289,7 @@ static func can_start_air_attack(f: Node) -> bool:
 		return false
 	if not _flag(f, "is_jumping") or _flag(f, "is_air_attacking") or _flag(f, "has_air_attacked"):
 		return false
-	if _flag(f, "is_blocking") or _flag(f, "is_knockfly") or _flag(f, "is_hit") \
+	if is_blocking_active(f) or _flag(f, "is_knockfly") or is_hit_active(f) \
 			or is_wakeup_active(f) or _flag(f, "is_layground"):
 		return false
 	return true
@@ -315,7 +321,7 @@ static func can_walk(f: Node, is_special_moving: bool = false) -> bool:
 		return false
 	if _flag(f, "is_attacking") or _flag(f, "is_dashing") or _flag(f, "is_backdashing"):
 		return false
-	if _flag(f, "is_hit") or _flag(f, "is_knockfly") or _flag(f, "is_blocking") \
+	if is_hit_active(f) or _flag(f, "is_knockfly") or is_blocking_active(f) \
 			or _flag(f, "is_layground") or _flag(f, "is_crouching"):
 		return false
 	# knockback / corner push / block knockback 是幀計數器（hitstun / blockstun
@@ -345,12 +351,12 @@ static func can_dash(f: Node, is_special_moving: bool = false) -> bool:
 		return false
 	if _flag(f, "is_attacking") or _flag(f, "is_dashing") or _flag(f, "is_backdashing"):
 		return false
-	if _flag(f, "is_hit") or _flag(f, "is_knockfly") or _flag(f, "is_blocking") \
+	if is_hit_active(f) or _flag(f, "is_knockfly") or is_blocking_active(f) \
 			or _flag(f, "is_layground") or _flag(f, "is_crouching"):
 		return false
 	# 著地鎖的尾巴本來就可以被 dash 觸發（與攻擊守衛一致，見 can_start_ground_attack），
-	# 因此這裡**只**擋「正在鎖住」的幀：is_landing 為真且 lock 幀數 > 0。
-	if _flag(f, "is_landing") and _int(f, "landing_lock_frames") > 0:
+	# 因此這裡**只**擋「正在鎖住」的幀：landing_lock_frames > 0。
+	if is_landing_active(f):
 		return false
 	return true
 
@@ -379,7 +385,7 @@ static func can_jump(f: Node, jump_pressed: bool, is_special_moving: bool = fals
 	if is_special_moving:
 		return false
 	# 著地中：JumpHandler 第一個 if 直接 return，沒有任何分支允許在著地期間起跳。
-	if _flag(f, "is_landing"):
+	if is_landing_active(f):
 		return false
 	# 被摔投期間位置由 ThrowHandler 接管，禁止起跳。
 	if _flag(f, "is_being_thrown"):
@@ -387,7 +393,7 @@ static func can_jump(f: Node, jump_pressed: bool, is_special_moving: bool = fals
 	if _flag(f, "is_crouching") or _flag(f, "is_dashing") or _flag(f, "is_backdashing") \
 			or _flag(f, "is_attacking"):
 		return false
-	if _flag(f, "is_hit") or _flag(f, "is_knockfly") or _flag(f, "is_blocking") \
+	if is_hit_active(f) or _flag(f, "is_knockfly") or is_blocking_active(f) \
 			or _flag(f, "is_layground"):
 		return false
 	# 重複觸發保護：跳躍延遲計時器尚未歸零時不允許再跳。
@@ -425,6 +431,83 @@ static func can_jump(f: Node, jump_pressed: bool, is_special_moving: bool = fals
 static func is_wakeup_active(f: Node) -> bool:
 	return _int(f, "wakeup_timer") > 0
 
+## 空中重置的唯一權威是 `air_hit_backjump_timer > 0`。
+## 結束點（計時歸零或落地）必須把計時器清成 0，否則殘值會讓狀態假活。
+static func is_air_reset_active(f: Node) -> bool:
+	return _int(f, "air_hit_backjump_timer") > 0
+
+## 受擊硬直的讀點。不能只看 `hitstun_frames > 0`：
+##   - hitstop 期間 `take_hit` 可能先掛起，硬直幀尚未寫入
+##     （`waiting_for_hit_stop_end`）
+##   - 空中重置在 hitstun 歸零後仍維持受擊語意，直到重置計時結束
+static func is_hit_active(f: Node) -> bool:
+	if f == null:
+		return false
+	if _int(f, "hitstun_frames") > 0:
+		return true
+	if _flag(f, "waiting_for_hit_stop_end"):
+		return true
+	if is_air_reset_active(f):
+		return true
+	return false
+
+## 格擋硬直的唯一權威是 `blockstun_frames > 0`。
+static func is_blocking_active(f: Node) -> bool:
+	return _int(f, "blockstun_frames") > 0
+
+## 著地鎖的唯一權威是 `landing_lock_frames > 0`。
+static func is_landing_active(f: Node) -> bool:
+	return _int(f, "landing_lock_frames") > 0
+
+## 其餘狀態旗標的唯讀入口。控制流讀這裡，不直接讀成員 bool。
+## 物理快取（proximity / was_* / just_jumped / facing lock 等）不走這層。
+static func is_layground_active(f: Node) -> bool:
+	return _flag(f, "is_layground")
+
+static func is_knockfly_active(f: Node) -> bool:
+	return _flag(f, "is_knockfly")
+
+static func is_being_thrown_active(f: Node) -> bool:
+	return _flag(f, "is_being_thrown")
+
+static func is_attacking_active(f: Node) -> bool:
+	return _flag(f, "is_attacking")
+
+static func is_air_attacking_active(f: Node) -> bool:
+	return _flag(f, "is_air_attacking")
+
+static func has_air_attacked_now(f: Node) -> bool:
+	return _flag(f, "has_air_attacked")
+
+static func is_dashing_active(f: Node) -> bool:
+	return _flag(f, "is_dashing")
+
+static func is_backdashing_active(f: Node) -> bool:
+	return _flag(f, "is_backdashing")
+
+static func is_jumping_active(f: Node) -> bool:
+	return _flag(f, "is_jumping")
+
+static func is_crouching_active(f: Node) -> bool:
+	return _flag(f, "is_crouching")
+
+static func is_holding_back_active(f: Node) -> bool:
+	return _flag(f, "is_holding_back")
+
+static func is_crouch_blocking_active(f: Node) -> bool:
+	return _flag(f, "is_crouch_blocking")
+
+static func is_proximity_blocking_active(f: Node) -> bool:
+	return _flag(f, "is_proximity_blocking")
+
+static func is_special_moving_active(f: Node) -> bool:
+	if _flag(f, "is_special_moving"):
+		return true
+	if f == null:
+		return false
+	var move_set: Node = f.get_node_or_null("MoveSet")
+	return move_set != null and _flag(move_set, "is_special_moving")
+
 ## 這一幀玩家輸入是否應被**完全吞沒**（回傳中性輸入）。
 ##
 ## 對應舊版（Player.get_input() 開頭的五個提前返回）：
@@ -445,7 +528,7 @@ static func is_input_locked(f: Node) -> bool:
 	if f == null:
 		return false
 	if _flag(f, "is_knockfly") or is_wakeup_active(f) \
-			or _flag(f, "is_hit") or _flag(f, "is_layground"):
+			or is_hit_active(f) or _flag(f, "is_layground"):
 		return true
 	if is_throw_in_progress(f):
 		return true
@@ -475,12 +558,12 @@ static func is_combo_stunned(target: Node) -> bool:
 	if _has_int(target, "hitstun_frames"):
 		if _int(target, "hitstun_frames") > 0:
 			return true
-	elif _flag(target, "is_hit"):
-		# 後備：目標連 hitstun_frames 欄位都沒有時才退回旗標。
+	elif is_hit_active(target):
+		# 後備：目標連 hitstun_frames 欄位都沒有時才退回受擊讀點。
 		return true
 	if _flag(target, "waiting_for_hit_stop_end"):
 		return true
-	if _flag(target, "is_air_hit_backjump"):
+	if is_air_reset_active(target):
 		return true
 	if _flag(target, "is_knockfly"):
 		return true
@@ -509,7 +592,7 @@ static func can_initiate_throw(f: Node) -> bool:
 		return false
 	if _flag(f, "is_dashing") or _flag(f, "is_backdashing"):
 		return false
-	if _flag(f, "is_knockfly") or _flag(f, "is_hit") or _flag(f, "is_blocking"):
+	if _flag(f, "is_knockfly") or is_hit_active(f) or is_blocking_active(f):
 		return false
 	var on_floor: bool = f.is_on_floor() if f.has_method("is_on_floor") else true
 	if not on_floor:
@@ -567,7 +650,7 @@ static func can_enter_block_stance(f: Node, is_special_moving: bool = false) -> 
 		return false
 	if _flag(f, "is_attacking") or _flag(f, "is_dashing") or _flag(f, "is_backdashing"):
 		return false
-	if _flag(f, "is_hit") or _flag(f, "is_knockfly") or _flag(f, "is_layground"):
+	if is_hit_active(f) or _flag(f, "is_knockfly") or _flag(f, "is_layground"):
 		return false
 	return true
 
@@ -582,7 +665,7 @@ static func can_enter_block_stance(f: Node, is_special_moving: bool = false) -> 
 static func can_release_block_stance(f: Node) -> bool:
 	if f == null:
 		return false
-	if _flag(f, "is_hit") or _flag(f, "is_knockfly") or _flag(f, "is_blocking"):
+	if is_hit_active(f) or _flag(f, "is_knockfly") or is_blocking_active(f):
 		return false
 	if _flag(f, "is_layground"):
 		return false
@@ -607,9 +690,7 @@ static func check_invariants(f: Node) -> Array:
 
 	# Stage 1 不變式：著地狀態的唯一權威是幀計數器。
 	# is_landing 為真卻沒有剩餘鎖幀 = 殘留鎖（會凍結 _update_animation_state）。
-	if _flag(f, "is_landing") and _int(f, "landing_lock_frames") <= 0:
-		broken.append("is_landing 為真但 landing_lock_frames=%d（殘留鎖）"
-			% _int(f, "landing_lock_frames"))
+	# 著地鎖摺疊後，LANDING 就是 landing_lock_frames > 0，殘留鎖結構上不可達。
 
 	# ── Stage 2 切片 8：wakeup 不變式從「每幀檢查」升級為「結構不可能」──
 	# 切片 7 之前這裡檢查的是「`is_wakeup` 為真卻沒有在倒數的 wakeup_timer」
@@ -693,14 +774,11 @@ static func animation_for(
 		return "wakeup"
 
 	# 4. HITSTUN
-	if _flag(f, "is_hit"):
-		# 空中受擊（Air Reset / Flip-out）優先：AirReset.apply 設 is_air_hit_backjump
-		# 之後，Fighter._physics_process 會在重置全程把 is_hit 一路維持為 true
-		# （hitstun 歸零後只要 is_air_hit_backjump 仍為 true 就不清 is_hit）。
-		# 因此若不在此處、而在第 9 段尾段偵測，整段重置都會先被下面
-		# `not on_floor → Jump_B` 吃掉 —— 這就是「空中被打仍播後跳」的根源：
-		# PR #60 只改了尾段，那段在 is_hit 為真時根本到不了。
-		if _flag(f, "is_air_hit_backjump"):
+	if is_hit_active(f):
+		# 空中受擊（Air Reset / Flip-out）優先：重置期間 is_hit_active 為真
+		# （hitstun 或 air_hit_backjump_timer），必須在此處回 air_reset，
+		# 否則會被下面 `not on_floor → Jump_B` 吃掉。
+		if is_air_reset_active(f):
 			return "air_reset"
 		if not on_floor:
 			return "Jump_B"
@@ -715,11 +793,11 @@ static func animation_for(
 			return active_move_name
 
 	# 6. BLOCKSTUN
-	if _flag(f, "is_blocking"):
+	if is_blocking_active(f):
 		return "cr_block" if _flag(f, "is_crouch_blocking") and crouch_input else "block"
 
 	# 7. LANDING（Stage 1 不變式：權威是幀計數器，不是動畫長度）
-	if _flag(f, "is_landing") and _int(f, "landing_lock_frames") > 0:
+	if is_landing_active(f):
 		return "landing"
 
 	# 8. AIR_ATTACK / JUMP
@@ -731,7 +809,7 @@ static func animation_for(
 
 	# 9. 空中受擊後跳的殘留幀（後備防線：第 4 段已優先偵測，is_hit 為假的
 	#     殘餘幀才會到這裡 —— 照樣播 air_reset，不落回後跳）。
-	if _flag(f, "is_air_hit_backjump"):
+	if is_air_reset_active(f):
 		return "air_reset"
 
 	# 10. PROXIMITY_BLOCK
@@ -779,10 +857,10 @@ static func known_illegal_overlaps(f: Node) -> Array:
 		return found
 	if _int(f, "hitstun_frames") > 0 and _int(f, "blockstun_frames") > 0:
 		found.append("hitstun_frames 與 blockstun_frames 同時 > 0")
-	if _flag(f, "is_hit") and _flag(f, "is_blocking"):
-		found.append("is_hit 與 is_blocking 同時為真")
-	if _flag(f, "is_attacking") and _flag(f, "is_hit"):
-		found.append("is_attacking 與 is_hit 同時為真")
+	if is_hit_active(f) and is_blocking_active(f):
+		found.append("hitstun 與 blockstun 同時成立")
+	if _flag(f, "is_attacking") and is_hit_active(f):
+		found.append("is_attacking 與受擊同時成立")
 	# knockfly 與 layground 在正常流程中成對切換（_enter_layground 會先清 knockfly），
 	# 但摔投不檢查目標是否倒地（ThrowHandler 只擋 is_knockfly / is_being_thrown），
 	# 因此「摔一個剛倒地的對手」可造成短暫重疊。列為待辦而非硬性不變式。

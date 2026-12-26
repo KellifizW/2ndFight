@@ -110,19 +110,15 @@ func _physics_process(delta: float) -> void:
 		if knockback_frames > 0:
 			knockback_frames -= 1
 		
-		is_hit = true
 		if hitstun_frames <= 0:
-			# 如果不是在空中受擊狀態，才清除 is_hit
-			if not is_air_hit_backjump:
-				is_hit = false
+			# 空中重置期間仍維持受擊語意；其餘情況 hitstun 歸零即結束。
+			if not FighterState.is_air_reset_active(self):
 				was_hit_while_crouching = false  # 重置蹲姿受擊標記
 		# 確保 knockback 也在 hitstun 結束時停止
 		if knockback_frames <= 0:
 			knockback_frames = 0
 	else:
-		# 如果不是在空中受擊狀態，才清除 is_hit
-		if not is_air_hit_backjump:
-			is_hit = false
+		if not FighterState.is_air_reset_active(self):
 			was_hit_while_crouching = false  # 重置蹲姿受擊標記
 		knockback_frames = 0  # 確保 knockback 也被清除
 
@@ -133,15 +129,11 @@ func _physics_process(delta: float) -> void:
 		if block_knockback_frames > 0:
 			block_knockback_frames -= 1
 		
-		is_blocking = true
 		if blockstun_frames <= 0:
-			is_blocking = false
 			block_type = "none"
 			Debug.log("[FIXED-FRAME BLOCKSTUN END] %s 格擋結束！" % name)
 			block_knockback_frames = 0  # 確保 block knockback 也被清除
 	else:
-		if blockstun_frames <= 0:
-			is_blocking = false
 		block_knockback_frames = 0  # 確保 block knockback 也被清除
 
 	# ── 【Corner Push 幀數遞減】獨立系統，不與 hitstun 同步──
@@ -232,7 +224,7 @@ func take_hit(
 	var physics_blockstun = logic_frames_to_physics_frames(blockstun_duration)
 	
 	# 記錄被擊中時是否處於蹲姿（用於選擇正確的受擊動畫）
-	was_hit_while_crouching = is_crouching
+	was_hit_while_crouching = FighterState.is_crouching_active(self)
 	
 	# Clear input buffer when getting hit
 	if has_node("PlayerController"):
@@ -245,7 +237,7 @@ func take_hit(
 	
 	var input_data = get_input()
 	
-	if is_attacking:
+	if FighterState.is_attacking_active(self):
 		is_attacking = false
 		if is_spmove:
 			move_set.stop_special_move()
@@ -255,10 +247,9 @@ func take_hit(
 	# 的不可取消段。BlockingHandler 在衝刺期間本來就會清掉站姿旗標，但
 	# 「後撤步發動的那一幀」is_holding_back 仍是前一幀採樣的 true（雙擊後退
 	# 觸發後撤步必然按著後退），這裡補上 dash 守衛把那一幀的漏洞關掉。
-	if (is_holding_back or is_crouch_blocking) and is_on_floor() and not is_spmove \
-			and not is_dashing and not is_backdashing:
+	if (FighterState.is_holding_back_active(self) or FighterState.is_crouch_blocking_active(self)) and is_on_floor() and not is_spmove \
+			and not FighterState.is_dashing_active(self) and not FighterState.is_backdashing_active(self):
 		# ...（格擋部分保持原樣，不改動）
-		is_blocking = true
 		is_crouch_blocking = input_data.crouch_pressed and input_data.input_dir * get_facing_multiplier() < 0
 		blockstun_frames = physics_blockstun  # ✅ 使用轉換後的物理幀
 		block_lock_frames = physics_blockstun
@@ -289,8 +280,8 @@ func take_hit(
 		return
 	
 	# ── 離開格擋狀態 ──
-	if is_blocking:
-		is_blocking = false
+	if FighterState.is_blocking_active(self):
+		blockstun_frames = 0
 		block_type = "none"
 	
 	# 真正被打中：中斷自己正在播的普通攻擊喊聲與衝刺聲效（前衝 / 後撤步）
@@ -378,7 +369,6 @@ func take_hit(
 		
 	else:
 		# ── 普通受擊 → 空中/地面分別處理 ──
-		is_hit = true
 		var hit_frames = physics_hitstun  # ✅ 使用轉換後的物理幀
 		
 		# 🟢 檢查是否有 hit stop 正在進行
@@ -459,14 +449,14 @@ func take_knockfly() -> void:
 	var move_set = $MoveSet if has_node("MoveSet") else null
 	var is_spmove = move_set and move_set.is_spmove
 
-	if not is_hit and not is_knockfly and is_on_floor():
+	if not FighterState.is_hit_active(self) and not FighterState.is_knockfly_active(self) and is_on_floor():
 		if is_spmove:
 			move_set.stop_special_move()
 		is_knockfly = true
 		# Stage 1：秒 → 物理幀
 		start_knockfly_timer(max(default_knockfly_duration, min_hitstun_duration))
 		Debug.log("[KNOCKFLY TAKE DEBUG] default_knockfly_duration: %.3fs -> knockfly_frames: %d" % [default_knockfly_duration, knockfly_frames])
-		_update_animation_state(0, is_crouching)
+		_update_animation_state(0, FighterState.is_crouching_active(self))
 
 func get_contact_point(hit_area: Area2D, hurt_area: Area2D) -> Vector2:
 	var hit_shape_node = hit_area.get_node_or_null("HitShape") as CollisionShape2D
@@ -570,7 +560,7 @@ func _find_attacker() -> Node:
 		if p == self:
 			continue
 		# 簡單判斷：如果另一個玩家正在攻擊，假設是他
-		if "is_attacking" in p and p.is_attacking:
+		if FighterState.is_attacking_active(p):
 			return p
 	# 如果找不到，返回第一個不是自己的玩家
 	for p in all_players:

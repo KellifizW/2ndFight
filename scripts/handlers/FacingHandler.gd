@@ -19,7 +19,7 @@ func set_facing(new_facing: float) -> void:
 	movement_node.update_hitbox_position()
 
 func update_facing_direction(ignore_locks: bool = false) -> void:
-	var is_landing_state = ("is_landing" in movement_node and movement_node.is_landing and "landing_lock_frames" in movement_node and movement_node.landing_lock_frames > 0)
+	var is_landing_state = FighterState.is_landing_active(movement_node)
 	
 	# 【cross-up 不變式】正常跳躍在空中時**絕不**翻面。
 	#
@@ -35,7 +35,7 @@ func update_facing_direction(ignore_locks: bool = false) -> void:
 	if not ignore_locks and _is_airborne_normal_jump():
 		return
 	
-	if not ignore_locks and (movement_node.is_attacking or movement_node.landing_facing_lock or is_landing_state or movement_node.is_layground):
+	if not ignore_locks and (FighterState.is_attacking_active(movement_node) or movement_node.landing_facing_lock or is_landing_state or FighterState.is_layground_active(movement_node)):
 		return
 	
 	var players = movement_node.get_tree().get_nodes_in_group("players")
@@ -74,10 +74,10 @@ func update_facing_direction(ignore_locks: bool = false) -> void:
 func _is_airborne_normal_jump() -> bool:
 	if movement_node.has_method("is_on_floor") and movement_node.is_on_floor():
 		return false
-	if not _flag("is_jumping"):
+	if not FighterState.is_jumping_active(movement_node):
 		return false
-	if _flag("is_hit") or _flag("is_knockfly") or _flag("is_layground") \
-			or _flag("is_air_hit_backjump") or _flag("is_being_thrown"):
+	if FighterState.is_hit_active(movement_node) or FighterState.is_knockfly_active(movement_node) or FighterState.is_layground_active(movement_node) \
+			or FighterState.is_air_reset_active(movement_node) or FighterState.is_being_thrown_active(movement_node):
 		return false
 	var move_set: Node = movement_node.get_node_or_null("MoveSet")
 	if move_set != null and "is_spmove" in move_set and move_set.is_spmove:

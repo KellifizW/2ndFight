@@ -147,7 +147,7 @@ func handle_hitbox_collision(area: Area2D) -> void:
 		slow_mo_controller.request_hit_freeze(parent_player, target)
 	
 	# ── 播放音效 ──
-	var is_blocked: bool = target.is_blocking
+	var is_blocked: bool = FighterState.is_blocking_active(target)
 	_play_hit_sound(is_blocked, hit_params.damage)
 	
 	# ── 生成 VFX ──

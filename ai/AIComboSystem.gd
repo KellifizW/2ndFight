@@ -45,7 +45,7 @@ func can_execute_combo(combo_id: String, ai_player: Player, opponent: Player) ->
 		return false
 	
 	# 檢查對手是否在硬直或受創狀態
-	if not (opponent.is_hit or opponent.is_knockfly or opponent.is_blocking):
+	if not (FighterState.is_hit_active(opponent) or FighterState.is_knockfly_active(opponent) or FighterState.is_blocking_active(opponent)):
 		# 如果對手沒有處於可懲罰狀態，只允許在近距離執行
 		if distance > 80:
 			return false

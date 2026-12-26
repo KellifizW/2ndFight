@@ -274,7 +274,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 			var slowmo_controller = world.get_node_or_null("SlowMoController")
 			if slowmo_controller:
 				slowmo_controller.request_hit_freeze(null, target)
-		var is_blocked = target.is_blocking and target.block_type == "ordinary"
+		var is_blocked = FighterState.is_blocking_active(target) and target.block_type == "ordinary"
 		# Fireball is owned by the attacker, so emit hit_detected from the owner.
 		# This keeps hit-confirm/cancel and combo ownership identical to melee hits.
 		var signal_owner = fireball_owner if fireball_owner and fireball_owner.has_signal("hit_detected") else target
@@ -348,8 +348,8 @@ func _on_proximitybox_area_entered(area: Area2D) -> void:
 		var target = area.get_parent()
 		
 		# 【衝刺承諾】dash / backdash 途中不得觸發格擋（含火球近距離穿透格擋）。
-		if (target.is_holding_back or target.is_crouch_blocking) \
-				and not target.is_dashing and not target.is_backdashing:
+		if (FighterState.is_holding_back_active(target) or FighterState.is_crouch_blocking_active(target)) \
+				and not FighterState.is_dashing_active(target) and not FighterState.is_backdashing_active(target):
 			# 進入穿透模式
 			is_active = false
 			is_penetrating = true

@@ -41,7 +41,8 @@ var landing_handler: LandingHandler
 # 每個 _physics_process 遞減 1。舊版是 float 秒 `-= delta`，
 # 在 hitstop（Engine.time_scale = 0.02）期間 delta 會被縮放，
 # 導致著地鎖定時間隨 time_scale 漂移；改幀後與 time_scale 完全無關。
-var is_landing: bool = false
+# 純模擬核心第 2 刀：`is_landing` 已刪除，著地鎖 = `landing_lock_frames > 0`
+# （`FighterState.is_landing_active`）。
 var landing_lock_frames: int = 0  # 物理幀計數（由 TimerHandler 遞減）
 var _landing_checkpoint_executed: bool = false  # 【新增】追蹤checkpoint是否已執行，防止重複執行
 var _landing_forced_frames: int = 0  # 【新增】追蹤著地強制幀數，確保至少2幀
@@ -119,7 +120,8 @@ var just_thrown: bool = false
 var is_being_thrown: bool = false
 
 # ── 空中受擊 ──────────────────────────────
-var is_air_hit_backjump: bool = false
+# 純模擬核心第 2 刀：`is_air_hit_backjump` 已刪除，空中重置 =
+# `air_hit_backjump_timer > 0`（`FighterState.is_air_reset_active`）。
 var air_hit_backjump_timer: int = 0  # Frame-based timer
 @export var air_hit_backjump_speed: float = 400.0
 @export var air_hit_backjump_duration: float = 0.2
@@ -129,9 +131,9 @@ var air_hit_backjump_timer: int = 0  # Frame-based timer
 # knockfly 速度曲線 —— 那條「線性衰減」分支自始不可達，實際永遠走二次衰減。
 
 # ── 傷害與防禦 ────────────────────────────
-var is_hit: bool = false
+# 純模擬核心第 2 刀：`is_hit` / `is_blocking` 已刪除。
+# 受擊 = hitstun / hitstop 延遲 / 空中重置；格擋 = blockstun_frames > 0。
 var hit_lock_frames: int = 0  # 舊 hit_timer 的幀制版；與 hitstun_frames 並行，由 PushManager 遞減
-var is_blocking: bool = false
 var block_lock_frames: int = 0  # 舊 block_timer 的幀制版；與 blockstun_frames 並行
 var is_holding_back: bool = false
 var is_crouch_blocking: bool = false
@@ -419,7 +421,7 @@ func _physics_process(delta: float) -> void:
 	# 設成 false（外加 `is_crouch_held = true`）。兩個旗標都沒有任何讀取點，
 	# 整段等價於單獨更新 was_crouching_last_frame —— 而那才是真正被讀的東西
 	# （AnimationManager 用它決定要不要 travel 到 cr_down）。
-	was_crouching_last_frame = (is_on_floor() and crouch_pressed and not is_blocking)
+	was_crouching_last_frame = (is_on_floor() and crouch_pressed and not FighterState.is_blocking_active(self))
 	
 	timer_handler.handle_timers(delta)
 	
@@ -500,7 +502,7 @@ func _physics_process(delta: float) -> void:
 	global_position = world.to_scaled_vector2(fixed_position) if world else Vector2(float(fixed_position.x) / 1000.0, float(fixed_position.y) / 1000.0)
 	
 	# 【新增調試】跳躍軌跡追蹤
-	if is_jumping and Engine.get_physics_frames() % 5 == 0:
+	if FighterState.is_jumping_active(self) and Engine.get_physics_frames() % 5 == 0:
 		var seat_name = player.seat if player and "seat" in player else "?"
 		Debug.vlog("[JUMP TRAJECTORY] Frame=%d | Seat=%s | Y=%d | Vel.y=%d | jump_delay_timer=%d | on_floor=%s" % [
 			Engine.get_physics_frames(),
@@ -520,18 +522,18 @@ func _physics_process(delta: float) -> void:
 		if floor_snap_immunity_timer <= 0:
 			is_immune_to_floor_snap = false
 	
-	var is_landing_state: bool = ("is_landing" in self and self.is_landing and "landing_lock_frames" in self and self.landing_lock_frames > 0)
-	if not (is_attacking or landing_facing_lock or is_landing_state):
+	var is_landing_state: bool = FighterState.is_landing_active(self)
+	if not (FighterState.is_attacking_active(self) or landing_facing_lock or is_landing_state):
 		update_facing_direction()
-	if is_on_floor() and was_in_air and not is_landing_state and not is_special_moving and not is_jumping and not landing_facing_lock:
+	if is_on_floor() and was_in_air and not is_landing_state and not is_special_moving and not FighterState.is_jumping_active(self) and not landing_facing_lock:
 		update_facing_direction()
 	was_in_air = not is_on_floor()
-	if is_on_floor() and prev_position.x != global_position.x and not is_special_moving and not is_landing_state and not is_jumping and not landing_facing_lock:
+	if is_on_floor() and prev_position.x != global_position.x and not is_special_moving and not is_landing_state and not FighterState.is_jumping_active(self) and not landing_facing_lock:
 		update_facing_direction()
 	
 	prev_position = global_position
 	
-	if not ("landing_lock_frames" in self and self.landing_lock_frames > 0) and not is_layground:
+	if not ("landing_lock_frames" in self and self.landing_lock_frames > 0) and not FighterState.is_layground_active(self):
 		_update_animation_state(input_dir, crouch_pressed)
 	
 	post_physics_process(delta)
@@ -561,19 +563,19 @@ func get_facing_multiplier() -> float:
 	return facing_direction
 
 func get_is_dashing() -> bool:
-	return is_dashing
+	return FighterState.is_dashing_active(self)
 
 func get_is_backdashing() -> bool:
-	return is_backdashing
+	return FighterState.is_backdashing_active(self)
 
 func get_is_attacking() -> bool:
-	return is_attacking
+	return FighterState.is_attacking_active(self)
 
 func get_is_hit() -> bool:
-	return is_hit
+	return FighterState.is_hit_active(self)
 
 func get_is_knockfly() -> bool:
-	return is_knockfly
+	return FighterState.is_knockfly_active(self)
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	var player_seat = player.seat if player and "seat" in player else "?"

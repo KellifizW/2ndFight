@@ -77,8 +77,8 @@ func run() -> bool:
 			var legacy_walk: bool = on_floor and not bool(fighter.is_attacking) \
 					and not bool(fighter.is_dashing) and not bool(fighter.is_backdashing) \
 					and not spmove \
-					and not (bool(fighter.is_hit) or bool(fighter.is_knockfly) \
-						or bool(fighter.is_blocking) or bool(fighter.is_layground) \
+					and not ((int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0) or bool(fighter.is_knockfly) \
+						or (int(fighter.blockstun_frames) > 0) or bool(fighter.is_layground) \
 						or is_in_knockback or is_in_corner_push or is_in_block_knockback) \
 					and not bool(fighter.is_crouching)
 			var new_walk: bool = FighterState.can_walk(fighter, spmove)
@@ -88,21 +88,21 @@ func run() -> bool:
 				walk_mismatch.append("frame %d %s: legacy=%s new=%s (on_floor=%s spmove=%s landing=%s lock=%d is_attacking=%s is_dashing=%s is_hit=%s is_knockfly=%s is_blocking=%s is_layground=%s is_crouching=%s knockback=%d corner=%d block_kn=%d)" % [
 					frame, fighter.name, legacy_walk, new_walk,
 					on_floor, spmove,
-					bool(fighter.is_landing), int(fighter.landing_lock_frames),
+					(int(fighter.landing_lock_frames) > 0), int(fighter.landing_lock_frames),
 					bool(fighter.is_attacking), bool(fighter.is_dashing),
-					bool(fighter.is_hit), bool(fighter.is_knockfly),
-					bool(fighter.is_blocking), bool(fighter.is_layground),
+					(int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0), bool(fighter.is_knockfly),
+					(int(fighter.blockstun_frames) > 0), bool(fighter.is_layground),
 					bool(fighter.is_crouching),
 					int(fighter.knockback_frames), int(fighter.corner_push_frames),
 					int(fighter.block_knockback_frames)])
 
 			# ── 對照組 2：can_dash（DashHandler.handle_dash 的舊守衛展開）──
 			var legacy_dash: bool = on_floor \
-				and not (bool(fighter.is_landing) and int(fighter.landing_lock_frames) > 0) \
+				and not ((int(fighter.landing_lock_frames) > 0) and int(fighter.landing_lock_frames) > 0) \
 				and not bool(fighter.is_attacking) and not bool(fighter.is_dashing) \
 				and not bool(fighter.is_backdashing) and not spmove \
-				and not (bool(fighter.is_hit) or bool(fighter.is_knockfly) \
-					or bool(fighter.is_blocking) or bool(fighter.is_layground)) \
+				and not ((int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0) or bool(fighter.is_knockfly) \
+					or (int(fighter.blockstun_frames) > 0) or bool(fighter.is_layground)) \
 				and not bool(fighter.is_crouching)
 			var new_dash: bool = FighterState.can_dash(fighter, spmove)
 			if legacy_dash:
@@ -110,24 +110,24 @@ func run() -> bool:
 			if legacy_dash != new_dash and dash_mismatch.size() < 8:
 				dash_mismatch.append("frame %d %s: legacy=%s new=%s (landing=%s lock=%d is_attacking=%s is_dashing=%s is_backdashing=%s is_hit=%s is_knockfly=%s is_blocking=%s is_layground=%s is_crouching=%s)" % [
 					frame, fighter.name, legacy_dash, new_dash,
-					bool(fighter.is_landing), int(fighter.landing_lock_frames),
+					(int(fighter.landing_lock_frames) > 0), int(fighter.landing_lock_frames),
 					bool(fighter.is_attacking), bool(fighter.is_dashing),
 					bool(fighter.is_backdashing),
-					bool(fighter.is_hit), bool(fighter.is_knockfly),
-					bool(fighter.is_blocking), bool(fighter.is_layground),
+					(int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0), bool(fighter.is_knockfly),
+					(int(fighter.blockstun_frames) > 0), bool(fighter.is_layground),
 					bool(fighter.is_crouching)])
 
 			# ── 對照組 3：can_jump（JumpHandler.handle_jump 的舊守衛展開）──
 			var input_data: Dictionary = fighter.get_input()
 			var jump_pressed: bool = bool(input_data.get("jump_pressed", false))
-			var legacy_jump: bool = not bool(fighter.is_landing) \
+			var legacy_jump: bool = not (int(fighter.landing_lock_frames) > 0) \
 				and not bool(fighter.is_being_thrown) \
 				and jump_pressed and on_floor \
 				and not bool(fighter.is_crouching) \
 				and not bool(fighter.is_dashing) and not bool(fighter.is_backdashing) \
 				and not bool(fighter.is_attacking) and not spmove \
-				and not (bool(fighter.is_hit) or bool(fighter.is_knockfly) \
-					or bool(fighter.is_blocking) or bool(fighter.is_layground)) \
+				and not ((int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0) or bool(fighter.is_knockfly) \
+					or (int(fighter.blockstun_frames) > 0) or bool(fighter.is_layground)) \
 				and int(fighter.jump_delay_timer) <= 0
 			var new_jump: bool = FighterState.can_jump(fighter, jump_pressed, spmove)
 			if legacy_jump:
@@ -136,12 +136,12 @@ func run() -> bool:
 				jump_mismatch.append("frame %d %s: legacy=%s new=%s (jump_pressed=%s on_floor=%s spmove=%s is_landing=%s is_being_thrown=%s is_crouching=%s is_dashing=%s is_backdashing=%s is_attacking=%s is_hit=%s is_knockfly=%s is_blocking=%s is_layground=%s jump_delay=%d)" % [
 					frame, fighter.name, legacy_jump, new_jump,
 					jump_pressed, on_floor, spmove,
-					bool(fighter.is_landing), bool(fighter.is_being_thrown),
+					(int(fighter.landing_lock_frames) > 0), bool(fighter.is_being_thrown),
 					bool(fighter.is_crouching),
 					bool(fighter.is_dashing), bool(fighter.is_backdashing),
 					bool(fighter.is_attacking),
-					bool(fighter.is_hit), bool(fighter.is_knockfly),
-					bool(fighter.is_blocking), bool(fighter.is_layground),
+					(int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0), bool(fighter.is_knockfly),
+					(int(fighter.blockstun_frames) > 0), bool(fighter.is_layground),
 					int(fighter.jump_delay_timer)])
 
 	for action in held.keys():

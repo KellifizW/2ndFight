@@ -49,7 +49,7 @@ func _run() -> void:
 	var sprite_anim: String = str(sprite.animation) if sprite else "none"
 	# 【面向規則】著地鎖期間**維持**跳躍時的面向（+1）；翻面要等 landing 動畫
 	# 播完、landing_lock_frames 歸零後才由 TimerHandler 執行。
-	var passed: bool = dav.is_landing and dav.landing_lock_frames > 0 and (current_anim == "landing" or sprite_anim == "jumpV") and dav.facing_direction == 1.0
+	var passed: bool = FighterState.is_landing_active(dav) and dav.landing_lock_frames > 0 and (current_anim == "landing" or sprite_anim == "jumpV") and dav.facing_direction == 1.0
 	print("[LANDING_OWNERSHIP_RESULT] passed=%s touchdown=%s landing_frame=%s" % [
 		passed,
 		after_touchdown,
@@ -76,7 +76,7 @@ func _snapshot(player: Node, opponent: Node) -> String:
 		opponent.global_position.x,
 		player.is_on_floor(),
 		player.is_jumping,
-		player.is_landing,
+		FighterState.is_landing_active(player),
 		player.landing_lock_frames,
 		player.landing_facing_lock,
 		player.facing_direction,

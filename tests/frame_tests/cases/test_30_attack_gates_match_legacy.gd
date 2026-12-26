@@ -67,7 +67,7 @@ func run() -> bool:
 		if bool(p1.is_jumping) and not p1.is_on_floor():
 			airborne_seen = true
 		if airborne_seen and p1.is_on_floor() and p2.is_on_floor() \
-				and not p1.is_landing and not p2.is_landing:
+				and not (int(p1.landing_lock_frames) > 0) and not (int(p2.landing_lock_frames) > 0):
 			break
 	check(airborne_seen, "階段 0：只按跳躍鍵應讓 P1 真的離地（空中守衛樣本的來源）")
 
@@ -135,10 +135,10 @@ func _sample(fighter: Node, frame) -> void:
 	# ── 對照組 1：地面出招守衛（player.gd 舊 is_valid_ground_state）──
 	var legacy_ground: bool = fighter.is_on_floor() \
 			and not fighter.is_dashing and not fighter.is_backdashing \
-			and not fighter.is_jumping and not fighter.is_blocking \
+			and not fighter.is_jumping and not (int(fighter.blockstun_frames) > 0) \
 			and not fighter.is_knockfly and not (int(fighter.wakeup_timer) > 0) \
 			and not fighter.is_layground \
-			and not (fighter.is_landing \
+			and not ((int(fighter.landing_lock_frames) > 0) \
 				and fighter.landing_lock_frames > Movement.LANDING_INTERRUPT_FRAMES)
 	var new_ground: bool = FighterState.can_start_ground_attack(fighter)
 	if legacy_ground:
@@ -146,12 +146,12 @@ func _sample(fighter: Node, frame) -> void:
 	if legacy_ground != new_ground and _ground_mismatch.size() < 8:
 		_ground_mismatch.append("frame %s %s: legacy=%s new=%s (landing=%s lock=%d)" % [
 			frame, fighter.name, legacy_ground, new_ground,
-			fighter.is_landing, int(fighter.landing_lock_frames)])
+			(int(fighter.landing_lock_frames) > 0), int(fighter.landing_lock_frames)])
 
 	# ── 對照組 2：空中出招守衛（player.gd 舊 is_valid_air_state）──
 	var legacy_air: bool = not fighter.is_on_floor() and fighter.is_jumping \
-			and not fighter.is_air_attacking and not fighter.is_blocking \
-			and not fighter.is_knockfly and not fighter.is_hit \
+			and not fighter.is_air_attacking and not (int(fighter.blockstun_frames) > 0) \
+			and not fighter.is_knockfly and not (int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0) \
 			and not (int(fighter.wakeup_timer) > 0) and not fighter.has_air_attacked \
 			and not fighter.is_layground
 	var new_air: bool = FighterState.can_start_air_attack(fighter)

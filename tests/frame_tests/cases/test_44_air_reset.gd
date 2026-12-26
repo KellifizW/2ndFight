@@ -31,7 +31,7 @@ func run() -> bool:
 	await await_frames(1)
 	Input.action_release("st_mp")
 
-	var reset_seen: bool = await wait_until(func(): return bool(p2.is_air_hit_backjump), 240)
+	var reset_seen: bool = await wait_until(func(): return bool(FighterState.is_air_reset_active(p2)), 240)
 	check(reset_seen, "空中被輕/中攻擊命中應觸發空中重置（is_air_hit_backjump）")
 	if not reset_seen:
 		return not has_failures()
@@ -61,7 +61,7 @@ func run() -> bool:
 	# "air_reset"；此斷言直接釘住「空中被打播後跳」這個回歸。）
 	var saw_air_reset_anim: bool = false
 	for i in 20:
-		if not p2.is_air_hit_backjump:
+		if not FighterState.is_air_reset_active(p2):
 			break
 		if p2.animation_state and p2.animation_tree and p2.animation_tree.active:
 			if str(p2.animation_state.get_current_node()) == "air_reset":
@@ -70,7 +70,7 @@ func run() -> bool:
 		await await_frames(1)
 	check(saw_air_reset_anim,
 		"空中重置期間應播放 air_reset 動畫（實際未觀察到，可能仍在播 Jump_B）")
-	if p2.is_air_hit_backjump:
+	if FighterState.is_air_reset_active(p2):
 		await await_frames(1)
 
 	# ── 4. 水平速度單調收斂，且不被 knockback 覆蓋 ──
@@ -79,7 +79,7 @@ func run() -> bool:
 	var knockback_leak: bool = false
 	for i in 12:
 		await await_frames(1)
-		if not p2.is_air_hit_backjump:
+		if not FighterState.is_air_reset_active(p2):
 			break
 		if p2.knockback_frames > 0:
 			knockback_leak = true
@@ -92,7 +92,7 @@ func run() -> bool:
 
 	# ── 5. 落地後解除 ──
 	var recovered: bool = await wait_until(
-		func(): return p2.is_on_floor() and not p2.is_air_hit_backjump and not p2.is_hit, 600)
+		func(): return p2.is_on_floor() and not FighterState.is_air_reset_active(p2) and not FighterState.is_hit_active(p2), 600)
 	check(recovered, "空中重置結束後 P2 應落地並恢復可行動")
 
 	return not has_failures()

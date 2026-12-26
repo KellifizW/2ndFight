@@ -57,13 +57,13 @@ func run() -> bool:
 			flipped_in_air = true
 
 		# ② 著地鎖期間（= landing 動畫還沒播完）也不翻面
-		if me.is_landing and me.landing_lock_frames > 0:
+		if FighterState.is_landing_active(me) and me.landing_lock_frames > 0:
 			saw_landing = true
 			landing_frames += 1
 			if me.facing_direction != 1.0:
 				flipped_during_landing = true
 
-		if saw_landing and me.is_on_floor() and not me.is_landing:
+		if saw_landing and me.is_on_floor() and not FighterState.is_landing_active(me):
 			landing_finished = true
 			break
 

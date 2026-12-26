@@ -94,9 +94,9 @@ func run() -> bool:
 	if p1.is_backdashing:
 		p1.is_holding_back = true
 		p1.take_hit(18, 10, 10.0)
-		check(not p1.is_blocking, "後撤步中受擊不得觸發格擋（is_blocking 應為 false）")
+		check(not FighterState.is_blocking_active(p1), "後撤步中受擊不得觸發格擋（is_blocking 應為 false）")
 		check(int(p1.blockstun_frames) == 0, "後撤步中受擊 blockstun_frames 應為 0，實為 %d" % int(p1.blockstun_frames))
-		check(bool(p1.is_hit), "後撤步中受擊應進入 hitstun（is_hit 應為 true）")
+		check(bool(FighterState.is_hit_active(p1)), "後撤步中受擊應進入 hitstun（is_hit 應為 true）")
 		check(int(p1.hitstun_frames) > 0, "後撤步中受擊 hitstun_frames 應 > 0")
 	Input.action_release("move_left")
 

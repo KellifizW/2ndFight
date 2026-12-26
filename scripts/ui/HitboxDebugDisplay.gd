@@ -168,7 +168,7 @@ func _get_hitbox_info() -> String:
 	var info = "\n📦 Hitbox:\n"
 	
 	# 目標玩家的攻擊信息
-	if target_player.is_attacking and "attack_type" in target_player:
+	if FighterState.is_attacking_active(target_player) and "attack_type" in target_player:
 		var attack_name = target_player.attack_type
 		var hitbox = hitbox_cache.get_hitbox_data(target_player.character_id, attack_name)
 		var attack_range = hitbox_cache.get_attack_range(target_player.character_id, attack_name)
@@ -192,7 +192,7 @@ func _get_collision_status() -> String:
 	var status = "\n🎯 碰撞:\n"
 	
 	# 檢查目標玩家的攻擊是否命中對手
-	if target_player.is_attacking and "attack_type" in target_player:
+	if FighterState.is_attacking_active(target_player) and "attack_type" in target_player:
 		var attack_name = target_player.attack_type
 		var facing = target_player.get("facing_direction") if "facing_direction" in target_player else 1.0
 		var collision = hitbox_cache.check_hitbox_collision(
@@ -264,7 +264,7 @@ func _get_threat_info() -> String:
 	
 	# 如果 always_show 啟用，即使非 AI 也顯示基本攻擊狀態
 	if always_show and not target_player.has_node("AIBehavior"):
-		if opponent.get("is_attacking") if "is_attacking" in opponent else false:
+		if FighterState.is_attacking_active(opponent):
 			info += "  對手攻擊: ✅ 是\n"
 			if "attack_type" in opponent:
 				info += "  攻擊類型: %s\n" % opponent.attack_type

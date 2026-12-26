@@ -51,7 +51,7 @@ func run() -> bool:
 	# 恢復：hitstun 遞減到 0
 	var check_recovered := func():
 		var t = p2
-		return t.hitstun_frames == 0 and not t.is_hit
+		return t.hitstun_frames == 0 and not FighterState.is_hit_active(t)
 	var recovered: bool = await wait_until(check_recovered, 900)
 	check(recovered, "P2 應從 hitstun 恢復")
 

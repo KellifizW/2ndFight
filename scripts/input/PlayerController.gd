@@ -80,7 +80,7 @@ func _physics_process(_delta: float) -> void:
 	if throw_detected:
 		# 【NEW】立即中斷st_lp/st_lk動畫（1F內優先級最高）
 		var player = player_node as Player
-		if player and player.is_attacking and player.attack_type in ["st_lp", "st_lk"]:
+		if player and FighterState.is_attacking_active(player) and player.attack_type in ["st_lp", "st_lk"]:
 			Debug.log("[THROW INTERRUPT IMMEDIATE] Frame=%d | 打斷 '%s' → 執行 throw (diff <= %dF)" % [
 				current_physics_frame, player.attack_type, THROW_DETECTION_WINDOW
 			])

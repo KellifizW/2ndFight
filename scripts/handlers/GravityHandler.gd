@@ -11,13 +11,13 @@ func _init(movement: Node) -> void:
 func handle_gravity(delta: float, move_set) -> void:
 	# 【統一重力系統】應用正確的重力計算
 	# 【新增】被摔投時跳過重力（由 ThrowHandler 控制）
-	if "is_being_thrown" in movement_node and movement_node.is_being_thrown:
+	if "is_being_thrown" in movement_node and FighterState.is_being_thrown_active(movement_node):
 		return
 	
 	apply_gravity_unified(delta, move_set)
 	
 	# 🟢 【修正】地面時清除垂直速度 - 但DP等特殊招式期間不清零
-	if not movement_node.is_knockfly and movement_node.jump_delay_timer <= 0 and movement_node.is_on_floor():
+	if not FighterState.is_knockfly_active(movement_node) and movement_node.jump_delay_timer <= 0 and movement_node.is_on_floor():
 		if not movement_node.just_jumped:
 			# 檢查是否在特殊招式的跳躍階段（任何 caster-jump 招，不靠招式名白名單）
 			var in_special_jump = false
@@ -28,7 +28,7 @@ func handle_gravity(delta: float, move_set) -> void:
 					is_caster_air = active.is_caster_airborne_move()
 				else:
 					is_caster_air = ("caster_jump_enabled" in active and active.caster_jump_enabled) or ("jump_speed" in active and active.jump_speed != 0.0)
-				if is_caster_air and movement_node.is_jumping:
+				if is_caster_air and FighterState.is_jumping_active(movement_node):
 					in_special_jump = true
 					Debug.log("[GRAVITY_SKIP] %s 在%s期間跳過速度清零 | velocity.y=%d" % [movement_node.name, active.name, movement_node.fixed_velocity.y])
 			
@@ -43,7 +43,7 @@ func apply_gravity_unified(delta: float, move_set: Node = null) -> void:
 		return
 	
 	# 🟢 【防護】Layground 期間不應用重力
-	if "is_layground" in movement_node and movement_node.is_layground:
+	if "is_layground" in movement_node and FighterState.is_layground_active(movement_node):
 		return
 	
 	# ── Step 1: 檢查是否需要應用重力 ──
@@ -52,11 +52,11 @@ func apply_gravity_unified(delta: float, move_set: Node = null) -> void:
 	var gravity_source: String = "none"
 	
 	# 空中受擊回跳 (is_air_hit_backjump) - 由 KnockflyHandler 獨立處理
-	if movement_node.is_air_hit_backjump:
+	if FighterState.is_air_reset_active(movement_node):
 		return  # 這個狀態有自己的重力邏輯
 	
 	# 被擊飛狀態 (is_knockfly) - 使用 knockfly_gravity
-	if movement_node.is_knockfly:
+	if FighterState.is_knockfly_active(movement_node):
 		should_apply_gravity = true
 		gravity_to_apply = int(movement_node.knockfly_gravity)
 		gravity_source = "knockfly"

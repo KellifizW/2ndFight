@@ -28,6 +28,6 @@ func run() -> bool:
 
 	# 對面 P2 不應該受到任何影響（P2 在 500px 外）
 	check(p2.healthbar != null and p2.healthbar.current_health == 100.0, "P2 不應受傷，血量 %s" % (p2.healthbar.current_health if p2.healthbar else "N/A"))
-	check(p2.is_hit == false, "P2 不應進入 hitstun")
+	check(not FighterState.is_hit_active(p2), "P2 不應進入 hitstun")
 
 	return not has_failures()

@@ -65,7 +65,7 @@ func _run() -> void:
 		# 【面向規則】翻面時機是「著地 + landing 動畫（著地鎖）跑完」之後。
 		# 著地鎖期間（is_landing / landing_lock_frames > 0）仍維持舊面向是正確行為，
 		# 因此只在著地鎖結束後才檢查左右一致性。
-		var landing_lock_active: bool = dav.is_landing or dav.landing_lock_frames > 0
+		var landing_lock_active: bool = FighterState.is_landing_active(dav) or dav.landing_lock_frames > 0
 		if landed_frame != -1 and not landing_lock_active:
 			var logical_ok: bool = dav.facing_direction == expected_facing
 			var root_ok: bool = sign(dav.scale.x) == expected_facing
@@ -98,7 +98,7 @@ func _sprite_global_x_sign(player: Node) -> float:
 
 func _is_landing_active(player: Node, current_anim: String) -> bool:
 	var player_anim: String = player.animation_player.current_animation if player.animation_player else ""
-	return current_anim == "landing" or player_anim == "landing" or player.is_landing
+	return current_anim == "landing" or player_anim == "landing" or FighterState.is_landing_active(player)
 
 func _snapshot(player: Node, opponent: Node, expected_facing: float, anim: String) -> String:
 	var player_anim: String = player.animation_player.current_animation if player.animation_player else ""
@@ -112,7 +112,7 @@ func _snapshot(player: Node, opponent: Node, expected_facing: float, anim: Strin
 		player.facing_direction,
 		player.scale.x,
 		_sprite_global_x_sign(player),
-		player.is_landing,
+		FighterState.is_landing_active(player),
 		player.landing_lock_frames,
 		player.landing_facing_lock,
 		player.is_attacking,

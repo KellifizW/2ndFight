@@ -55,5 +55,5 @@ func run() -> bool:
 		"block_lock_frames should have exactly 32 decrement steps, got %d" % decrement_count)
 	check(p2.block_lock_frames == 0, "block_lock_frames should reach zero")
 	check(p2.blockstun_frames == 0, "blockstun_frames should reach zero")
-	check(not p2.is_blocking, "Blocking state should clear when the lock expires")
+	check(not FighterState.is_blocking_active(p2), "Blocking state should clear when the lock expires")
 	return not has_failures()
