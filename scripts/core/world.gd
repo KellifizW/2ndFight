@@ -12,6 +12,10 @@ const GRAVITY: int = 7400000
 ## Step PureSimCore alongside live play and record divergences
 ## (live-shell switch step 1). Off by default; PURE_SHADOW=1 also enables.
 @export var enable_pure_shadow: bool = false
+## Step 3 slice 1: pure core drives live position/velocity/facing/
+## health via write-back after each shadow comparison. Off by
+## default; PURE_DRIVE=1 also enables (implies shadow compare).
+@export var enable_pure_drive: bool = false
 var shadow_compare: LiveShadowCompare = null
 
 @onready var position_label = $UI/PositionLabel
@@ -205,6 +209,8 @@ func _ready() -> void:
 	_ensure_hit_combat()
 	if enable_pure_shadow or OS.get_environment("PURE_SHADOW") == "1":
 		enable_shadow_compare()
+	if enable_pure_drive or OS.get_environment("PURE_DRIVE") == "1":
+		enable_pure_drive_mode()
 	
 	# 其餘初始化（保持不變）
 	if not slowmo_controller:
@@ -285,6 +291,13 @@ func enable_shadow_compare() -> LiveShadowCompare:
 		shadow_compare.name = "LiveShadowCompare"
 		add_child(shadow_compare)
 	return shadow_compare
+
+
+## Step 3 slice 1: shadow compare plus pure-drive write-back.
+func enable_pure_drive_mode() -> LiveShadowCompare:
+	var shadow: LiveShadowCompare = enable_shadow_compare()
+	shadow.drive_live = true
+	return shadow
 
 
 func _ensure_hit_combat() -> void:
