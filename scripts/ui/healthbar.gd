@@ -4,7 +4,8 @@ extends TextureProgressBar
 
 @export var max_health: float = 100.0
 
-# 公開的血量變數，讓 Player 腳本直接設定
+# Display copy of fighter HP. Combat writes Movement.current_health;
+# this setter only updates the bar.
 var current_health: float = max_health :
 	set(value):
 		var new_value = clamp(value, 0.0, max_health)

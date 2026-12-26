@@ -385,21 +385,19 @@ func _compute_ai_input() -> Dictionary:
 	# HEALTH CHECK: STOP ALL ACTIONS IF ANY CHARACTER IS DEFEATED
 	# ============================================================
 	# When any player's health reaches 0 or below, AI stops all actions and calculations
-	if parent and "healthbar" in parent and parent.healthbar:
-		if parent.healthbar.current_health <= 0:
-			if debug_mode and current_frame % 120 == 0:
-				Debug.log("[AI] Frame=%d Seat=%s | 💀 AI SELF DEFEATED (health=%.1f) - Stopping all actions" % [
-					current_frame, seat, parent.healthbar.current_health
-				])
-			return _neutral_input()
+	if parent and parent.has_method("is_health_depleted") and parent.is_health_depleted():
+		if debug_mode and current_frame % 120 == 0:
+			Debug.log("[AI] Frame=%d Seat=%s | 💀 AI SELF DEFEATED (health=%.1f) - Stopping all actions" % [
+				current_frame, seat, parent.current_health
+			])
+		return _neutral_input()
 	
-	if opponent and "healthbar" in opponent and opponent.healthbar:
-		if opponent.healthbar.current_health <= 0:
-			if debug_mode and current_frame % 120 == 0:
-				Debug.log("[AI] Frame=%d Seat=%s | 💀 OPPONENT DEFEATED (health=%.1f) - Stopping all actions" % [
-					current_frame, seat, opponent.healthbar.current_health
-				])
-			return _neutral_input()
+	if opponent and opponent.has_method("is_health_depleted") and opponent.is_health_depleted():
+		if debug_mode and current_frame % 120 == 0:
+			Debug.log("[AI] Frame=%d Seat=%s | 💀 OPPONENT DEFEATED (health=%.1f) - Stopping all actions" % [
+				current_frame, seat, opponent.current_health
+			])
+		return _neutral_input()
 	
 	if not ai_enabled or not opponent or not parent:
 		return _neutral_input()

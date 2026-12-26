@@ -111,10 +111,9 @@ func apply_air_friction(friction_coeff: float) -> void:
 		])
 
 func _should_force_ko_layground() -> bool:
-	var player_healthbar = movement_node.healthbar
-	if not player_healthbar:
+	if movement_node == null or not movement_node.has_method("is_health_depleted"):
 		return false
-	return player_healthbar.current_health <= 0 and movement_node.is_on_floor() and not FighterState.is_layground_active(movement_node)
+	return movement_node.is_health_depleted() and movement_node.is_on_floor() and not FighterState.is_layground_active(movement_node)
 	
 func _enter_layground(reason: String = "unknown") -> void:
 	Debug.log("[LAYGROUND ENTER] %s | reason=%s" % [movement_node.name, reason])
@@ -138,9 +137,7 @@ func _enter_layground(reason: String = "unknown") -> void:
 	movement_node._update_animation_state(0, false)
 
 func reset_layground_with_health_check() -> void:
-	var player_healthbar = movement_node.healthbar
-	
-	if player_healthbar and player_healthbar.current_health <= 0:
+	if movement_node.has_method("is_health_depleted") and movement_node.is_health_depleted():
 		# Only print debug message once when health reaches zero
 		if not health_check_done:
 			Debug.log("Debug: %s 血量已歸零，保持躺地狀態，不觸發 wakeup。" % movement_node.name)

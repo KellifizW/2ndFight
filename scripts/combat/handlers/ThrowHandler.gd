@@ -607,12 +607,12 @@ func _get_throw_data() -> Dictionary:
 
 func _apply_throw_damage(opponent: Node, damage: float) -> void:
 	"""應用摔投傷害"""
-	if "healthbar" in opponent and opponent.healthbar != null:
-		opponent.healthbar.current_health -= damage
+	if opponent != null and opponent.has_method("apply_health_damage"):
+		var remaining: float = float(opponent.apply_health_damage(damage))
 		if debug_enabled:
-			Debug.log("[ThrowHandler] Applied %.1f damage | remaining health: %.1f" % [damage, opponent.healthbar.current_health])
+			Debug.log("[ThrowHandler] Applied %.1f damage | remaining health: %.1f" % [damage, remaining])
 	else:
-		push_warning("[ThrowHandler] Cannot apply damage: healthbar not found on %s" % opponent.name)
+		push_warning("[ThrowHandler] Cannot apply damage: fighter HP missing on %s" % opponent.name)
 
 
 func _apply_launch_velocity(opponent: Node, throw_data: Dictionary) -> void:

@@ -110,10 +110,7 @@ func update_animation_state(dir_x: float, crouch_input: bool) -> void:
 				Debug.log("[STATE_CHANGE] %s: '%s' → '%s' (spmove=%s is_landing=%s lock_frames=%d)" % [seat_str, curr_state, target_state, is_spmove, is_landing, landing_lock])
 				last_printed_transition = transition_key
 	
-	var ui_root = movement_node.get_tree().get_first_node_in_group("ui")
-	var healthbar_name = "PlayerAHealthbar" if movement_node.seat == "player_a" else "PlayerBHealthbar"
-	var healthbar = ui_root.get_node_or_null(healthbar_name) if ui_root else null
-	if healthbar and healthbar.current_health <= 0 and FighterState.is_layground_active(movement_node):
+	if movement_node.has_method("is_health_depleted") and movement_node.is_health_depleted() and FighterState.is_layground_active(movement_node):
 		target_state = "layground"
 		movement_node.animation_state.travel("layground")
 		return

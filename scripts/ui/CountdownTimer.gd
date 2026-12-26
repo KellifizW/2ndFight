@@ -9,6 +9,14 @@ var last_tens: int = -1           # 用來偵測十位數變化
 signal countdown_finished  # 倒數結束訊號（供其他系統使用）
 
 var remaining_time: int = total_time
+var round_sim: RoundSim = null
+
+func bind_round_sim(sim: RoundSim) -> void:
+	round_sim = sim
+	if round_sim != null:
+		total_time = round_sim.total_seconds
+		remaining_time = round_sim.remaining_seconds
+	update_display()
 
 func _ready() -> void:
 	update_display()
@@ -16,12 +24,19 @@ func _ready() -> void:
 	timer.start()
 
 func _on_timer_timeout() -> void:
-	remaining_time -= 1
-	
-	if remaining_time < 0:
-		remaining_time = 0
-		timer.stop()
-		countdown_finished.emit()  # 發送訊號給其他節點（如勝負判定）
+	# Wall-clock seconds. RoundSim owns the countdown; this node only displays it.
+	if round_sim != null:
+		var finished: bool = round_sim.tick_second()
+		remaining_time = round_sim.remaining_seconds
+		if finished:
+			timer.stop()
+			countdown_finished.emit()
+	else:
+		remaining_time -= 1
+		if remaining_time < 0:
+			remaining_time = 0
+			timer.stop()
+			countdown_finished.emit()  # 發送訊號給其他節點（如勝負判定）
 	
 	update_display()
 
