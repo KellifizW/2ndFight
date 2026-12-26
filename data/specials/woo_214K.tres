@@ -1,29 +1,42 @@
 [gd_resource type="Resource" script_class="SpecialMoveData" format=3]
 
 [ext_resource type="Script" path="res://data/SpecialMoveData.gd" id="1"]
+[ext_resource type="Script" path="res://data/HitPhaseData.gd" id="2"]
+
+[sub_resource type="Resource" id="Resource_phase1"]
+script = ExtResource("2")
+frame = 16
+damage = 10.0
+hitstun = 30
+blockstun = 20
+knockback = 40.0
+
+[sub_resource type="Resource" id="Resource_phase2"]
+script = ExtResource("2")
+frame = 34
+damage = 10.0
+hitstun = 20
+blockstun = 20
+knockback = 40.0
+
+[sub_resource type="Resource" id="Resource_phase3"]
+script = ExtResource("2")
+frame = 48
+damage = 10.0
+hitstun = 20
+blockstun = 20
+knockback = 40.0
+force_knockfly = true
+knockfly_gravity = 6000000.0
+knockfly_vertical_speed = -1000.0
+knockfly_horizontal_speed = 2800.0
 
 [resource]
 script = ExtResource("1")
-move_id = "214K"
-character_requirement = "WOO"
-damage = 8.0
-knockback = 80.0
-hitstun_frames = 20
-blockstun_frames = 12
-duration_frames = 0
-move_distance = 0.0
-jump_delay_frames = 0
-jump_speed = 0.0
-is_freeze = false
-is_projectile = false
-gravity = 0.0
-sound_type = "special"
-penetrable = false
-acceleration_curve = 0
-stationary_ratio = 0.0
-acceleration_ratio = 0.0
-deceleration_ratio = 0.0
-knockfly_gravity = 0.0
-knockfly_vertical_speed = 0.0
-knockfly_horizontal_speed = 0.0
-projectile_speed = 0.0
+damage = 10.0
+knockback = 100.0
+duration_frames = 80
+movement_duration_frames = 80
+move_distance = 300.0
+is_multi_hit = true
+hit_phases = Array[ExtResource("2")]([SubResource("Resource_phase1"), SubResource("Resource_phase2"), SubResource("Resource_phase3")])

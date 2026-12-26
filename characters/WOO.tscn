@@ -25,6 +25,8 @@
 [ext_resource type="Script" uid="uid://v0wq4gdgy5o5" path="res://scripts/combat/movesets/WOOMoveSet.gd" id="34_wooms"]
 [ext_resource type="Resource" path="res://data/specials/woo_fireball.tres" id="35_woofb"]
 
+[ext_resource type="Resource" path="res://data/specials/woo_214K.tres" id="36_214k"]
+[ext_resource type="Resource" path="res://data/specials/woo_623K.tres" id="37_623k"]
 [sub_resource type="Resource" id="Resource_0738e"]
 script = ExtResource("2_pid0y")
 metadata/_custom_type_script = "uid://biahbprhmtfti"
@@ -6244,69 +6246,6 @@ states/wakeup/position = Vector2(-108, 193)
 transitions = ["Start", "Walk", SubResource("AnimationNodeStateMachineTransition_meopb"), "landing", "Dash", SubResource("AnimationNodeStateMachineTransition_lyl3y"), "landing", "Backdash", SubResource("AnimationNodeStateMachineTransition_ak627"), "cr_down", "cr_idle", SubResource("AnimationNodeStateMachineTransition_shoen"), "Walk", "cr_down", SubResource("AnimationNodeStateMachineTransition_3c2oy")]
 graph_offset = Vector2(50, 135)
 
-[sub_resource type="Resource" id="Resource_pid0y"]
-script = ExtResource("8_6t1g5")
-frame = 16
-damage = 10.0
-hitstun = 30
-blockstun = 20
-knockback = 40.0
-metadata/_custom_type_script = "uid://um826wha4t60"
-
-[sub_resource type="Resource" id="Resource_6t1g5"]
-script = ExtResource("8_6t1g5")
-frame = 34
-damage = 10.0
-hitstun = 20
-blockstun = 20
-knockback = 40.0
-metadata/_custom_type_script = "uid://um826wha4t60"
-
-[sub_resource type="Resource" id="Resource_061tp"]
-script = ExtResource("8_6t1g5")
-frame = 48
-damage = 10.0
-hitstun = 20
-blockstun = 20
-knockback = 40.0
-force_knockfly = true
-knockfly_gravity = 6000000.0
-knockfly_vertical_speed = -1000.0
-knockfly_horizontal_speed = 2800.0
-metadata/_custom_type_script = "uid://um826wha4t60"
-
-[sub_resource type="Resource" id="Resource_ypqge"]
-script = ExtResource("9_061tp")
-damage = 10.0
-knockback = 100.0
-duration_frames = 80
-movement_duration_frames = 80
-move_distance = 300.0
-is_multi_hit = true
-hit_phases = Array[ExtResource("8_6t1g5")]([SubResource("Resource_pid0y"), SubResource("Resource_6t1g5"), SubResource("Resource_061tp")])
-metadata/_custom_type_script = "uid://tld6w015ripa"
-
-[sub_resource type="Resource" id="Resource_ymfx5"]
-script = ExtResource("9_061tp")
-damage = 30.0
-knockback = 200.0
-knockfly_force_enable = true
-knockfly_gravity = 7000000.0
-knockfly_vertical_speed = -1500.0
-knockfly_horizontal_speed = 3000.0
-duration_frames = 22
-movement_duration_frames = 22
-move_distance = 200.0
-acceleration_curve = 3
-stationary_ratio = 0.2
-acceleration_ratio = 0.01
-deceleration_ratio = 1.0
-caster_jump_enabled = true
-caster_jump_delay_frames = 10
-caster_jump_vertical_speed = -1500.0
-caster_jump_gravity = 8000000.0
-metadata/_custom_type_script = "uid://tld6w015ripa"
-
 [node name="WOO" type="CharacterBody2D" unique_id=809306713]
 collision_mask = 0
 script = ExtResource("1_k12x1")
@@ -6373,8 +6312,8 @@ debug_color = Color(0.62189, 0.533606, 0, 0.42)
 
 [node name="MoveSet" type="Node" parent="." unique_id=865844842]
 script = ExtResource("34_wooms")
-smd_214K = SubResource("Resource_ypqge")
-smd_623K = SubResource("Resource_ymfx5")
+smd_214K = ExtResource("36_214k")
+smd_623K = ExtResource("37_623k")
 smd_fireball = ExtResource("35_woofb")
 
 [node name="AIBehavior" type="Node" parent="." unique_id=914807502]
