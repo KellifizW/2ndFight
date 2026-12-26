@@ -1438,23 +1438,6 @@ tracks/19/keys = {
 "update": 1,
 "values": [true, false, true]
 }
-tracks/20/type = "method"
-tracks/20/imported = false
-tracks/20/enabled = true
-tracks/20/path = NodePath(".")
-tracks/20/interp = 1
-tracks/20/loop_wrap = true
-tracks/20/keys = {
-"times": PackedFloat32Array(0.06666667, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [["powerkk", "fireball", "dp"]],
-"method": &"_open_cancel_window"
-}, {
-"args": [],
-"method": &"_close_cancel_window"
-}]
-}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lyl3y"]
 size = Vector2(70, 270)
@@ -1989,23 +1972,6 @@ tracks/21/keys = {
 "update": 1,
 "values": [true, false, true]
 }
-tracks/22/type = "method"
-tracks/22/imported = false
-tracks/22/enabled = true
-tracks/22/path = NodePath(".")
-tracks/22/interp = 1
-tracks/22/loop_wrap = true
-tracks/22/keys = {
-"times": PackedFloat32Array(0.06666667, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [["powerkk", "fireball", "dp"]],
-"method": &"_open_cancel_window"
-}, {
-"args": [],
-"method": &"_close_cancel_window"
-}]
-}
 
 [sub_resource type="Animation" id="Animation_0wmxw"]
 resource_name = "cr_lp"
@@ -2251,30 +2217,13 @@ tracks/19/keys = {
 "update": 1,
 "values": [true, false, true]
 }
-tracks/20/type = "method"
+tracks/20/type = "value"
 tracks/20/imported = false
 tracks/20/enabled = true
-tracks/20/path = NodePath(".")
+tracks/20/path = NodePath("Hurtbox/AttackHurtShape:disabled")
 tracks/20/interp = 1
 tracks/20/loop_wrap = true
 tracks/20/keys = {
-"times": PackedFloat32Array(0.06666667, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [["powerkk", "fireball", "dp"]],
-"method": &"_open_cancel_window"
-}, {
-"args": [],
-"method": &"_close_cancel_window"
-}]
-}
-tracks/21/type = "value"
-tracks/21/imported = false
-tracks/21/enabled = true
-tracks/21/path = NodePath("Hurtbox/AttackHurtShape:disabled")
-tracks/21/interp = 1
-tracks/21/loop_wrap = true
-tracks/21/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -2525,23 +2474,6 @@ tracks/19/keys = {
 "update": 1,
 "values": [true, false, true]
 }
-tracks/20/type = "method"
-tracks/20/imported = false
-tracks/20/enabled = true
-tracks/20/path = NodePath(".")
-tracks/20/interp = 1
-tracks/20/loop_wrap = true
-tracks/20/keys = {
-"times": PackedFloat32Array(0.06666667, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [["powerkk", "fireball", "dp"]],
-"method": &"_open_cancel_window"
-}, {
-"args": [],
-"method": &"_close_cancel_window"
-}]
-}
 
 [sub_resource type="Animation" id="Animation_6flp4"]
 resource_name = "cr_mp"
@@ -2762,23 +2694,6 @@ tracks/17/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [Vector2(0.38, 0.38)]
-}
-tracks/18/type = "method"
-tracks/18/imported = false
-tracks/18/enabled = true
-tracks/18/path = NodePath(".")
-tracks/18/interp = 1
-tracks/18/loop_wrap = true
-tracks/18/keys = {
-"times": PackedFloat32Array(0.13333334, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [["powerkk", "fireball", "dp"]],
-"method": &"_open_cancel_window"
-}, {
-"args": [],
-"method": &"_close_cancel_window"
-}]
 }
 
 [sub_resource type="Animation" id="Animation_idi7q"]
@@ -3361,27 +3276,13 @@ tracks/7/keys = {
 "update": 1,
 "values": [true, false]
 }
-tracks/8/type = "method"
+tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath(".")
+tracks/8/path = NodePath("AnimatedSprite2D:scale")
 tracks/8/interp = 1
-tracks/8/loop_wrap = false
+tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.2667),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"_spawn_fireball"
-}]
-}
-tracks/9/type = "value"
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/path = NodePath("AnimatedSprite2D:scale")
-tracks/9/interp = 1
-tracks/9/loop_wrap = true
-tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -3488,27 +3389,13 @@ tracks/7/keys = {
 "update": 1,
 "values": [true, false]
 }
-tracks/8/type = "method"
+tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath(".")
+tracks/8/path = NodePath("AnimatedSprite2D:scale")
 tracks/8/interp = 1
-tracks/8/loop_wrap = false
+tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.2667),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"_spawn_fireball"
-}]
-}
-tracks/9/type = "value"
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/path = NodePath("AnimatedSprite2D:scale")
-tracks/9/interp = 1
-tracks/9/loop_wrap = true
-tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -3615,27 +3502,13 @@ tracks/7/keys = {
 "update": 1,
 "values": [true, false]
 }
-tracks/8/type = "method"
+tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath(".")
+tracks/8/path = NodePath("AnimatedSprite2D:scale")
 tracks/8/interp = 1
-tracks/8/loop_wrap = false
+tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.2667),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"_spawn_fireball"
-}]
-}
-tracks/9/type = "value"
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/path = NodePath("AnimatedSprite2D:scale")
-tracks/9/interp = 1
-tracks/9/loop_wrap = true
-tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -5687,30 +5560,13 @@ tracks/12/keys = {
 "update": 0,
 "values": [&"st_hk"]
 }
-tracks/13/type = "method"
+tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath(".")
+tracks/13/path = NodePath("Proximitybox/ProxShape:disabled")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
-"times": PackedFloat32Array(0.2, 0.26666668),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [["powerkk", "fireball", "dp"]],
-"method": &"_open_cancel_window"
-}, {
-"args": [],
-"method": &"_close_cancel_window"
-}]
-}
-tracks/14/type = "value"
-tracks/14/imported = false
-tracks/14/enabled = true
-tracks/14/path = NodePath("Proximitybox/ProxShape:disabled")
-tracks/14/interp = 1
-tracks/14/loop_wrap = true
-tracks/14/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
@@ -5856,30 +5712,13 @@ tracks/10/keys = {
 "update": 0,
 "values": [&"st_hp"]
 }
-tracks/11/type = "method"
+tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath(".")
+tracks/11/path = NodePath("Proximitybox/ProxShape:disabled")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0.06666667, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [["powerkk", "fireball", "dp"]],
-"method": &"_open_cancel_window"
-}, {
-"args": [],
-"method": &"_close_cancel_window"
-}]
-}
-tracks/12/type = "value"
-tracks/12/imported = false
-tracks/12/enabled = true
-tracks/12/path = NodePath("Proximitybox/ProxShape:disabled")
-tracks/12/interp = 1
-tracks/12/loop_wrap = true
-tracks/12/keys = {
 "times": PackedFloat32Array(0, 0.15),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
@@ -6046,23 +5885,6 @@ tracks/12/keys = {
 "update": 0,
 "values": [&"st_lk"]
 }
-tracks/13/type = "method"
-tracks/13/imported = false
-tracks/13/enabled = true
-tracks/13/path = NodePath(".")
-tracks/13/interp = 1
-tracks/13/loop_wrap = true
-tracks/13/keys = {
-"times": PackedFloat32Array(0.083333336, 0.116666675),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [["powerkk", "fireball", "dp"]],
-"method": &"_open_cancel_window"
-}, {
-"args": [],
-"method": &"_close_cancel_window"
-}]
-}
 
 [sub_resource type="Animation" id="Animation_rnech"]
 resource_name = "st_LP"
@@ -6223,23 +6045,6 @@ tracks/12/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [&"st_lp"]
-}
-tracks/13/type = "method"
-tracks/13/imported = false
-tracks/13/enabled = true
-tracks/13/path = NodePath(".")
-tracks/13/interp = 1
-tracks/13/loop_wrap = true
-tracks/13/keys = {
-"times": PackedFloat32Array(0.049999997, 0.099999994),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [["powerkk", "fireball", "dp"]],
-"method": &"_open_cancel_window"
-}, {
-"args": [],
-"method": &"_close_cancel_window"
-}]
 }
 
 [sub_resource type="Animation" id="Animation_3odsw"]
@@ -6426,42 +6231,25 @@ tracks/14/keys = {
 "update": 1,
 "values": [&"stMK"]
 }
-tracks/15/type = "method"
+tracks/15/type = "value"
 tracks/15/imported = false
 tracks/15/enabled = true
-tracks/15/path = NodePath(".")
+tracks/15/path = NodePath("Proximitybox/ProxShape:disabled")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
-"times": PackedFloat32Array(0.2, 0.26666668),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [["powerkk", "fireball", "dp"]],
-"method": &"_open_cancel_window"
-}, {
-"args": [],
-"method": &"_close_cancel_window"
-}]
-}
-tracks/16/type = "value"
-tracks/16/imported = false
-tracks/16/enabled = true
-tracks/16/path = NodePath("Proximitybox/ProxShape:disabled")
-tracks/16/interp = 1
-tracks/16/loop_wrap = true
-tracks/16/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
 }
-tracks/17/type = "value"
-tracks/17/imported = false
-tracks/17/enabled = true
-tracks/17/path = NodePath("AnimatedSprite2D:scale")
-tracks/17/interp = 1
-tracks/17/loop_wrap = true
-tracks/17/keys = {
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("AnimatedSprite2D:scale")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -6592,30 +6380,13 @@ tracks/9/keys = {
 "update": 0,
 "values": [&"stMP"]
 }
-tracks/10/type = "method"
+tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath(".")
+tracks/10/path = NodePath("AnimatedSprite2D:scale")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0.06666667, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [["powerkk", "fireball", "dp"]],
-"method": &"_open_cancel_window"
-}, {
-"args": [],
-"method": &"_close_cancel_window"
-}]
-}
-tracks/11/type = "value"
-tracks/11/imported = false
-tracks/11/enabled = true
-tracks/11/path = NodePath("AnimatedSprite2D:scale")
-tracks/11/interp = 1
-tracks/11/loop_wrap = true
-tracks/11/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -6882,27 +6653,13 @@ tracks/6/keys = {
 "update": 1,
 "values": [Vector2(0, -20)]
 }
-tracks/7/type = "method"
+tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath(".")
+tracks/7/path = NodePath("AnimatedSprite2D:scale")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0.7),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"throw_release"
-}]
-}
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("AnimatedSprite2D:scale")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
 "times": PackedFloat32Array(0, 1.1666666),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,

@@ -1119,6 +1119,28 @@ def serialize_json(data: dict[str, Any]) -> str:
     return json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
 
+def preserve_json_events(data: dict[str, Any], spec: dict[str, Any]) -> dict[str, Any]:
+    """Stage 3 priority 3b: method tracks were deleted from the scenes and
+    JSON is now the source of truth for events. Preserve existing JSON
+    events for animations whose scene no longer carries them."""
+    existing_path = ROOT / spec["output"]
+    if existing_path.is_file():
+        try:
+            existing_data = json.loads(existing_path.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            existing_data = {}
+        for anim_name, anim in data["animations"].items():
+            if not anim.get("events"):
+                old_events = (
+                    existing_data.get("animations", {})
+                    .get(anim_name, {})
+                    .get("events", [])
+                )
+                if old_events:
+                    anim["events"] = old_events
+    return data
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Extract engine-agnostic character JSON from Godot scenes.")
     parser.add_argument("--check", action="store_true", help="Verify existing JSON matches fresh extraction.")
@@ -1129,6 +1151,7 @@ def main() -> int:
 
     for spec in CHARACTER_SPECS:
         data = extract_character(spec)
+        data = preserve_json_events(data, spec)
         rendered = serialize_json(data)
         out_path = ROOT / spec["output"]
 
