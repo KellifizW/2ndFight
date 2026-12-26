@@ -21,7 +21,7 @@ var combo_database: Dictionary = {
 var current_combo: Array = []
 var combo_step: int = 0
 var combo_timer: float = 0.0
-var combo_timeout: float = 0.5  # 連段超時時間
+var combo_timeout: float = 0.5
 
 func _process(delta: float) -> void:
 	if combo_timer > 0:
@@ -29,27 +29,25 @@ func _process(delta: float) -> void:
 		if combo_timer <= 0:
 			reset_combo()
 
-func get_available_combos(ai_player: Player, opponent: Player) -> Array[String]:
+func get_available_combos(ai_player: AIFighterSnapshot, opponent: AIFighterSnapshot) -> Array[String]:
 	var available: Array[String] = []
 	for combo_id in combo_database.keys():
 		if can_execute_combo(combo_id, ai_player, opponent):
 			available.append(combo_id)
 	return available
 
-func can_execute_combo(combo_id: String, ai_player: Player, opponent: Player) -> bool:
+func can_execute_combo(combo_id: String, ai_player: AIFighterSnapshot, opponent: AIFighterSnapshot) -> bool:
 	var combo = combo_database.get(combo_id, {})
 	var conditions = combo.get("conditions", {})
 	var distance = abs(ai_player.global_position.x - opponent.global_position.x)
-	
+
 	if conditions.has("distance_max") and distance > conditions["distance_max"]:
 		return false
-	
-	# 檢查對手是否在硬直或受創狀態
-	if not (FighterState.is_hit_active(opponent) or FighterState.is_knockfly_active(opponent) or FighterState.is_blocking_active(opponent)):
-		# 如果對手沒有處於可懲罰狀態，只允許在近距離執行
+
+	if not (opponent.is_hit or opponent.is_knockfly or opponent.is_blocking):
 		if distance > 80:
 			return false
-	
+
 	return true
 
 func start_combo(combo_id: String) -> void:
@@ -63,7 +61,7 @@ func get_next_combo_move() -> String:
 		return ""
 	var move = current_combo[combo_step]
 	combo_step += 1
-	combo_timer = combo_timeout  # 重置超時計時器
+	combo_timer = combo_timeout
 	return move
 
 func is_executing_combo() -> bool:
@@ -75,6 +73,5 @@ func reset_combo() -> void:
 	combo_timer = 0.0
 
 func advance_combo() -> void:
-	"""在成功執行招式後呼叫，推進到下一步"""
 	if is_executing_combo():
 		combo_timer = combo_timeout

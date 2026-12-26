@@ -30,6 +30,8 @@ var restricted_moves: Array[String] = []
 var parent: Player
 var opponent: Player
 var world: Node
+var match_snap: AIMatchSnapshot = null
+var hitbox_cache: HitboxCache = null
 
 const SPECIAL_MOVE_ACTIONS = ["fireball", "fireballL", "fireballM", "fireballH", "spm2", "powerkk", "spnk", "hdk", "dp", "dpL", "dpM", "dpH", "100p", "super"]
 
@@ -70,11 +72,10 @@ var current_adaptive_interval: float = INTERVAL_NORMAL
 # ============================================================
 # DYNAMIC ANIMATION DURATION SYSTEM
 # ============================================================
-# 從AnimationPlayer動態加載時長，避免硬編碼不同步問題
-# 單一真理來源：.tscn 檔中的AnimationPlayer
-var animation_durations: Dictionary = {}  # Dynamically loaded from AnimationPlayer
+# Clip lengths come from character JSON, matching CombatClock.
+var animation_durations: Dictionary = {}
 
-# Fallback durations for actions not in AnimationPlayer (movement, blocks, etc.)
+# Fallback durations for actions not in character JSON (movement, blocks, etc.)
 # These are used if animation isn't found, providing conservative estimates
 const ACTION_DURATIONS_FALLBACK = {
 	# Movement - needs sustained execution to avoid twitching
@@ -145,7 +146,11 @@ func _adjust_decision_interval(threat_level: int, distance: float) -> void:
 func _ready() -> void:
 	add_to_group("ai_systems")
 	parent = get_parent()
-	world = get_tree().get_first_node_in_group("world")
+	if parent != null:
+		if "world" in parent and parent.world != null:
+			world = parent.world
+		elif parent.get_parent() != null:
+			world = parent.get_parent()
 	
 	if not parent:
 		push_warning("Warning: AIBehavior parent not found")
@@ -158,11 +163,6 @@ func _ready() -> void:
 	# toggle made get_ai_input() call null subsystems and the player stopped
 	# receiving AI input.
 	_ensure_runtime_dependencies()
-
-	# AnimationPlayer is initialized by the parent during its _ready().  Loading
-	# animation durations can safely wait one frame, but must not delay the AI
-	# itself from becoming usable.
-	await get_tree().process_frame
 	_load_animation_durations_from_player()
 	
 	opponent_search_frames = Movement.seconds_to_frames_nearest(OPPONENT_SEARCH_DELAY)
@@ -180,6 +180,7 @@ func _init_subsystems() -> void:
 		decision_layers.space_control = space_control
 		decision_layers.debug_block_trace = debug_block_trace
 		decision_layers.restricted_moves = restricted_moves
+		_bind_hitbox_cache()
 		return
 
 	threat_system = ThreatAssessment.new()
@@ -204,63 +205,73 @@ func _init_subsystems() -> void:
 	decision_layers.space_control = space_control
 	decision_layers.debug_block_trace = debug_block_trace
 	decision_layers.restricted_moves = restricted_moves
+	_bind_hitbox_cache()
 	
 	# Move restrictions initialized by CPUController
 
 func _ensure_runtime_dependencies() -> void:
 	if not parent:
 		parent = get_parent()
-	if not world:
-		world = get_tree().get_first_node_in_group("world")
+	if not world and parent != null:
+		if "world" in parent and parent.world != null:
+			world = parent.world
+		elif parent.get_parent() != null:
+			world = parent.get_parent()
 	if not threat_system or not decision_layers or not frame_data or not combo_system or not space_control:
 		_init_subsystems()
+	_bind_hitbox_cache()
 	if parent and not opponent:
 		find_opponent()
 
+func _bind_hitbox_cache() -> void:
+	if hitbox_cache == null and world != null:
+		hitbox_cache = world.get_node_or_null("HitboxCache") as HitboxCache
+	if threat_system:
+		threat_system.bind_hitbox_cache(hitbox_cache)
+	if decision_layers:
+		decision_layers.bind_hitbox_cache(hitbox_cache)
+
 func _load_animation_durations_from_player() -> void:
-	"""
-	【動態加載系統】從角色的AnimationPlayer讀取所有動畫時長
-	- 避免硬編碼導致的不同步問題
-	- 單一真理來源：.tscn 檔中的AnimationPlayer
-	- 自動化：新增動畫無需修改此代碼
-	"""
+	"""Load clip lengths from character JSON, the same source CombatClock uses."""
 	if not parent:
 		push_warning("[AI DynLoad] ❌ Parent is null!")
 		return
-	
-	if not "animation_player" in parent:
-		push_warning("[AI DynLoad] ❌ Parent has no animation_player property!")
+
+	var char_id: String = "Unknown"
+	if parent.character_data:
+		char_id = str(parent.character_data.short_id)
+	elif "character_id" in parent:
+		char_id = str(parent.character_id)
+
+	var json_data: CharacterJsonData = null
+	if parent.has_method("get_character_json"):
+		json_data = parent.get_character_json()
+	if json_data == null and char_id != "Unknown":
+		json_data = CharacterJsonData.load_for_character(char_id)
+	if json_data == null:
+		push_warning("[AI DynLoad] ❌ Character JSON cannot be loaded for %s" % char_id)
 		return
-	
-	var anim_player = parent.animation_player
-	if not anim_player:
-		push_warning("[AI DynLoad] ❌ animation_player is null, anime list cannot be loaded!")
-		return
-	
-	# 遍歷所有動畫並記錄其時長
-	var anim_list = anim_player.get_animation_list()
-	Debug.log("[AI DynLoad] ✅ AnimationPlayer found! Loading %d animations..." % anim_list.size())
-	
+
+	animation_durations.clear()
 	var loaded_count = 0
-	for anim_name in anim_list:
-		var anim = anim_player.get_animation(anim_name)
-		if anim:
-			animation_durations[anim_name] = anim.length
+	for anim_name in json_data.get_animation_names():
+		var length_seconds: float = json_data.get_animation_length_seconds(anim_name)
+		if length_seconds > 0.0:
+			animation_durations[anim_name] = length_seconds
 			loaded_count += 1
 			if debug_mode and startup_logs:
 				Debug.log("[AI DynLoad] ✓ %s: %.3fs (120fps physics timer: %d frames)" % [
-					anim_name, 
-					anim.length,
-					Movement.seconds_to_frames_nearest(anim.length)
+					anim_name,
+					length_seconds,
+					Movement.seconds_to_frames_nearest(length_seconds)
 				])
-	
-	var char_id = parent.character_data.short_id if parent.character_data else "Unknown"
-	Debug.log("[AI DynLoad] ✅ Successfully loaded %d animations from %s" % [loaded_count, char_id])
+
+	Debug.log("[AI DynLoad] ✅ Successfully loaded %d animations from %s JSON" % [loaded_count, char_id])
 
 func get_action_duration(action: String) -> float:
 	"""
 	【智能查詢】取得動作時長，優先級由高到低：
-	1. 從AnimationPlayer動態加載的實時值
+	1. 從角色 JSON 載入的時長
 	2. 備用硬編碼值（用於非動畫動作如移動/防守）
 	3. 預設 0.3 秒（最後保障）
 	"""
@@ -334,16 +345,49 @@ func set_move_restrictions(restricted: Array[String], enable: bool) -> void:
 		])
 
 func find_opponent() -> void:
-	"""尋找對手玩家"""
-	var players = get_tree().get_nodes_in_group("players")
-	for player in players:
-		if player != parent:
-			opponent = player
-			if debug_mode and startup_logs:
-				Debug.log("[AI] Found opponent: %s" % opponent.name)
-			return
+	"""Resolve the opponent from the world seats, not a scene-group scan."""
+	if world == null and parent != null:
+		if "world" in parent and parent.world != null:
+			world = parent.world
+		elif parent.get_parent() != null:
+			world = parent.get_parent()
+	if world == null:
+		if debug_mode:
+			push_warning("[AI] No world found for %s" % (parent.name if parent else "?"))
+		return
+	var player_a: Player = world.get("player_a") as Player
+	var player_b: Player = world.get("player_b") as Player
+	if parent == player_a:
+		opponent = player_b
+	elif parent == player_b:
+		opponent = player_a
+	elif player_a != null and player_a != parent:
+		opponent = player_a
+	elif player_b != null and player_b != parent:
+		opponent = player_b
+	if opponent != null:
+		if debug_mode and startup_logs:
+			Debug.log("[AI] Found opponent: %s" % opponent.name)
+		return
 	if debug_mode:
 		push_warning("[AI] No opponent found for %s" % parent.name)
+
+func capture_match_snapshot() -> AIMatchSnapshot:
+	_ensure_runtime_dependencies()
+	match_snap = AISnapshotCapture.capture(parent, opponent, world)
+	if decision_layers:
+		decision_layers.bind_match_snapshot(match_snap)
+	return match_snap
+
+func _self_view() -> AIFighterSnapshot:
+	if match_snap == null:
+		return null
+	return match_snap.self_fighter
+
+func _opp_view() -> AIFighterSnapshot:
+	if match_snap == null:
+		return null
+	return match_snap.opponent
 
 func get_ai_input() -> Dictionary:
 	var current_frame = Engine.get_physics_frames()
@@ -381,25 +425,32 @@ func _compute_ai_input() -> Dictionary:
 		if not opponent:
 			Debug.log("[AI] Frame=%d Seat=%s | 🔍 Searching for opponent..." % [current_frame, seat])
 	
+	if not ai_enabled or not opponent or not parent:
+		return _neutral_input()
+
+	capture_match_snapshot()
+	var self_view: AIFighterSnapshot = _self_view()
+	var opp_view: AIFighterSnapshot = _opp_view()
+	if self_view == null or opp_view == null:
+		return _neutral_input()
+	seat = self_view.seat
+	
 	# ============================================================
 	# HEALTH CHECK: STOP ALL ACTIONS IF ANY CHARACTER IS DEFEATED
 	# ============================================================
-	# When any player's health reaches 0 or below, AI stops all actions and calculations
-	if parent and parent.has_method("is_health_depleted") and parent.is_health_depleted():
+	# HP lives on the fighter snapshot, not the healthbar node.
+	if self_view.is_health_depleted():
 		if debug_mode and current_frame % 120 == 0:
 			Debug.log("[AI] Frame=%d Seat=%s | 💀 AI SELF DEFEATED (health=%.1f) - Stopping all actions" % [
-				current_frame, seat, parent.current_health
+				current_frame, seat, self_view.current_health
 			])
 		return _neutral_input()
 	
-	if opponent and opponent.has_method("is_health_depleted") and opponent.is_health_depleted():
+	if opp_view.is_health_depleted():
 		if debug_mode and current_frame % 120 == 0:
 			Debug.log("[AI] Frame=%d Seat=%s | 💀 OPPONENT DEFEATED (health=%.1f) - Stopping all actions" % [
-				current_frame, seat, opponent.current_health
+				current_frame, seat, opp_view.current_health
 			])
-		return _neutral_input()
-	
-	if not ai_enabled or not opponent or not parent:
 		return _neutral_input()
 	
 	# 【DEBUG】每30幀顯示一次AI完整狀態摘要（0.25秒）
@@ -411,10 +462,10 @@ func _compute_ai_input() -> Dictionary:
 			state_str = "⏳ COOLDOWN (%d frames)" % decision_cooldown_frames
 		else:
 			state_str = "🤔 EVALUATING NEW DECISION"
-		var summary_distance = abs(parent.global_position.x - opponent.global_position.x)
+		var summary_distance = abs(self_view.global_position.x - opp_view.global_position.x)
 		Debug.log("[AI SUMMARY] Frame=%d Seat=%s | %s | dist=%.0f opp=%s" % [
 			current_frame, seat, state_str, summary_distance, 
-			opponent.attack_type if FighterState.is_attacking_active(opponent) else ("blocking" if FighterState.is_blocking_active(opponent) else "idle")
+			opp_view.attack_type if opp_view.is_attacking else ("blocking" if opp_view.is_blocking else "idle")
 		])
 	
 	# ============================================================
@@ -447,7 +498,7 @@ func _compute_ai_input() -> Dictionary:
 	# current_committed_action 不是衝刺（例如測試刻意清零），會正常落到下方
 	# 決策層，不影響 LAYER 3 冷卻計時的既有測試語意。
 	if current_committed_action in ["dash_forward", "backdash"]:
-		if parent and (FighterState.is_dashing_active(parent) or FighterState.is_backdashing_active(parent)):
+		if self_view and (self_view.is_dashing or self_view.is_backdashing):
 			# 引擎正跑這次衝刺：回中立（不餵任何可執行輸入），只倒數承諾。
 			commitment_frames = max(0, commitment_frames - 1)
 			if commitment_frames <= 0:
@@ -468,17 +519,15 @@ func _compute_ai_input() -> Dictionary:
 	# ============================================================
 	# If opponent is attacking (normal OR special) and in range, ALWAYS block immediately
 	# This bypasses all decision layers and commitments
-	var opponent_move_set = opponent.get_node_or_null("MoveSet") if opponent else null
-	var opponent_doing_special = opponent_move_set != null and "is_spmove" in opponent_move_set and opponent_move_set.is_spmove
-	if opponent and (FighterState.is_attacking_active(opponent) or opponent_doing_special):
-		var attack_distance = abs(parent.global_position.x - opponent.global_position.x)
-		var attack_type = opponent.attack_type if "attack_type" in opponent else "st_mp"
+	if opp_view and (opp_view.is_attacking or opp_view.is_spmove):
+		var attack_distance = abs(self_view.global_position.x - opp_view.global_position.x)
+		var attack_type = opp_view.attack_type if opp_view.attack_type != "" else "st_mp"
 		# 火球必殺技的威脅由 projectile 系統處理，不在近身範圍觸發 emergency block
 		var is_projectile_special = attack_type in ["fireball", "spm2"]
 		if not is_projectile_special:
 			var attack_range = 150.0  # Conservative estimate
 			if threat_system and threat_system.has_method("get_attack_range_for"):
-				attack_range = threat_system.get_attack_range_for(opponent, attack_type)
+				attack_range = threat_system.get_attack_range_for(opp_view, attack_type)
 			
 			if attack_distance <= attack_range + 20.0:
 				# 不 cancel dash：若 AI 正處於衝刺狀態，上面的 DASH/BACKDASH EXECUTION
@@ -487,8 +536,8 @@ func _compute_ai_input() -> Dictionary:
 				# 狀態再格擋」的繞行 —— 那正是「衝刺動畫未結束就格擋」的漏洞來源。
 				
 				# Force block immediately
-				var relative_dir = sign(opponent.global_position.x - parent.global_position.x)
-				var input_dir = -int(relative_dir) if relative_dir != 0 else -int(parent.facing_direction)
+				var relative_dir = sign(opp_view.global_position.x - self_view.global_position.x)
+				var input_dir = -int(relative_dir) if relative_dir != 0 else -int(self_view.facing_direction)
 				var block_input = _neutral_input()
 				block_input.input_dir = input_dir
 				block_input.block_pressed = true
@@ -499,7 +548,7 @@ func _compute_ai_input() -> Dictionary:
 				
 				if debug_mode or debug_block_trace:
 					Debug.log("[AI EMERGENCY BLOCK] attack=%s dist=%.1f range=%.1f input_dir=%d facing=%.1f" % [
-						attack_type, attack_distance, attack_range, input_dir, parent.facing_direction
+						attack_type, attack_distance, attack_range, input_dir, self_view.facing_direction
 					])
 				
 				return block_input
@@ -511,20 +560,20 @@ func _compute_ai_input() -> Dictionary:
 	# This prevents jittery behavior and ensures smooth action completion
 	if commitment_frames > 0:
 		# Allow defensive override on high/critical threats or imminent contact
-		var commitment_threat = threat_system.evaluate_threats(parent, opponent) if threat_system else null
-		var imminent_contact = _is_attack_in_block_range(opponent)
+		var commitment_threat = threat_system.evaluate_threats(match_snap) if threat_system else null
+		var imminent_contact = _is_attack_in_block_range(opp_view)
 		# 火球只有進入實際反應窗口後才中斷承諾，避免遠距火球造成過早跳躍或抖動。
 		var has_fireball_threat = commitment_threat != null and commitment_threat.source == "fireball" and commitment_threat.level >= ThreatAssessment.ThreatLevel.MEDIUM
 		
 		# 🔴 【新增】 Tactical situation interrupt: If committed to approach (dash/walk) but entered throw range
 		# Re-evaluate instead of blindly continuing approach
-		var commitment_distance = abs(parent.global_position.x - opponent.global_position.x)
+		var commitment_distance = abs(self_view.global_position.x - opp_view.global_position.x)
 		var should_check_throw = current_committed_action in ["dash_forward", "walk_forward", "backdash", "walk_backward"]
 		var entered_throw_range = should_check_throw and commitment_distance < 120.0  # Throw range
 		
 		if Engine.get_physics_frames() % 60 == 0 and should_check_throw:
 			Debug.log("[AI COMMIT CHECK] Frame=%d | action='%s' | dist=%.0f | throw_range=%s | opp_attacking=%s" % [
-				Engine.get_physics_frames(), current_committed_action, commitment_distance, entered_throw_range, str(FighterState.is_attacking_active(opponent)) if opponent else "?"
+				Engine.get_physics_frames(), current_committed_action, commitment_distance, entered_throw_range, str(opp_view.is_attacking) if opp_view else "?"
 			])
 		
 		if (commitment_threat and commitment_threat.level >= ThreatAssessment.ThreatLevel.MEDIUM) or imminent_contact or has_fireball_threat:
@@ -535,7 +584,7 @@ func _compute_ai_input() -> Dictionary:
 					and current_committed_action not in ["dash_forward", "backdash"]:
 				commitment_frames = 0
 				committed_input = {}
-		elif entered_throw_range and opponent and not FighterState.is_attacking_active(opponent):
+		elif entered_throw_range and opp_view and not opp_view.is_attacking:
 			# 【DEBUG】當進入投擲範圍但對手未攻擊時，中斷承諾以重新評估
 			if Engine.get_physics_frames() % 30 == 0:
 				Debug.log("[AI INTERRUPT] Frame=%d Seat=%s | Committed to '%s' but entered throw range (dist=%.0f) → Re-evaluating" % [
@@ -549,14 +598,14 @@ func _compute_ai_input() -> Dictionary:
 			current_committed_action = ""
 		else:
 			# Release block commitment once blockstun ends to allow punish
-			if current_committed_action in ["stand_block", "crouch_block"] and parent and not FighterState.is_blocking_active(parent):
+			if current_committed_action in ["stand_block", "crouch_block"] and self_view and not self_view.is_blocking:
 				commitment_frames = 0
 				committed_input = {}
 				current_committed_action = ""
 			else:
-				if current_committed_action in ["stand_block", "crouch_block"] and parent and "blockstun_frames" in parent:
+				if current_committed_action in ["stand_block", "crouch_block"] and self_view:
 					# Stage 1：blockstun 已是物理幀，直接同域鉗制（舊版要先 ÷120 換秒）
-					commitment_frames = min(commitment_frames, parent.blockstun_frames)
+					commitment_frames = min(commitment_frames, self_view.blockstun_frames)
 				commitment_frames = max(0, commitment_frames - 1)
 				if debug_mode and Engine.get_physics_frames() % 60 == 0:
 					Debug.log("[AI] Committed: %s (%d frames remaining)" % [current_committed_action, commitment_frames])
@@ -612,12 +661,12 @@ func _compute_ai_input() -> Dictionary:
 		decision_cooldown_frames -= 1
 		# 【DEBUG】每15幀顯示一次決策冷卻狀態（0.125秒）
 		if Engine.get_physics_frames() % 15 == 0:
-			var cooldown_threat = threat_system.evaluate_threats(parent, opponent) if threat_system else null
+			var cooldown_threat = threat_system.evaluate_threats(match_snap) if threat_system else null
 			var cooldown_threat_str = "NONE"
 			if cooldown_threat:
 				var threat_levels = ["NONE", "LOW", "MEDIUM", "HIGH", "CRITICAL"]
 				cooldown_threat_str = threat_levels[min(cooldown_threat.level, 4)] if cooldown_threat.level >= 0 else "NONE"
-			var cooldown_distance = abs(parent.global_position.x - opponent.global_position.x)
+			var cooldown_distance = abs(self_view.global_position.x - opp_view.global_position.x)
 			Debug.log("[AI COOLDOWN] Frame=%d Seat=%s | ⏳ %d frames remaining | action='%s' | threat=%s | dist=%.0f" % [
 				Engine.get_physics_frames(), seat, decision_cooldown_frames, current_committed_action, cooldown_threat_str, cooldown_distance
 			])
@@ -628,7 +677,7 @@ func _compute_ai_input() -> Dictionary:
 	# ============================================================
 	# Only reached every DECISION_INTERVAL seconds
 	# 【DEBUG】新決策評估開始 - 顯示威脅評估
-	var threat = threat_system.evaluate_threats(parent, opponent) if threat_system else null
+	var threat = threat_system.evaluate_threats(match_snap) if threat_system else null
 	var threat_str = "NONE"
 	if threat:
 		var threat_levels = ["NONE", "LOW", "MEDIUM", "HIGH", "CRITICAL"]
@@ -636,39 +685,39 @@ func _compute_ai_input() -> Dictionary:
 		if threat.source != "":
 			threat_str += " (" + threat.source + ")"
 	
-	var distance = abs(parent.global_position.x - opponent.global_position.x)
+	var distance = abs(self_view.global_position.x - opp_view.global_position.x)
 	var opp_state = ""
 	if opponent:
-		if FighterState.is_attacking_active(opponent):
+		if opp_view.is_attacking:
 			opp_state = "ATTACKING"
-		elif FighterState.is_blocking_active(opponent):
+		elif opp_view.is_blocking:
 			opp_state = "BLOCKING"
-		elif FighterState.is_knockfly_active(opponent):
+		elif opp_view.is_knockfly:
 			opp_state = "KNOCKFLY"
 		else:
 			opp_state = "IDLE"
 	
 	Debug.log("[AI EVAL] Frame=%d Seat=%s | 🎯 Evaluating... | opponent=%s(%s) | dist=%.0f | threat=%s" % [
-		Engine.get_physics_frames(), seat, str(opponent.name) if opponent else "none", opp_state, distance, threat_str
+		Engine.get_physics_frames(), seat, str(opp_view.name) if opp_view else "none", opp_state, distance, threat_str
 	])
 	
-	var decision = decision_layers.get_best_decision(parent, opponent)
+	var decision = decision_layers.get_best_decision(self_view, opp_view)
 	
 	# 【DEBUG】決策結果輸出
 	Debug.log("[AI DECISION] Frame=%d Seat=%s | ✅ Selected: '%s' (priority: %.1f) | reason: %s" % [
 		Engine.get_physics_frames(), seat, decision.action, decision.priority, decision.reason
 	])
-	if debug_block_trace and opponent and FighterState.is_attacking_active(opponent):
-		var attack_frame = opponent.attack_start_frame if "attack_start_frame" in opponent else Engine.get_physics_frames()
-		var attack_type = opponent.attack_type if "attack_type" in opponent else "st_mp"
+	if debug_block_trace and opp_view and opp_view.is_attacking:
+		var attack_frame = opp_view.attack_start_frame
+		var attack_type = opp_view.attack_type if opp_view.attack_type != "" else "st_mp"
 		if decision.action in ["stand_block", "crouch_block"] and (attack_frame != _last_block_trace_attack_frame or decision.action != _last_block_trace_action):
-			var dist = abs(parent.global_position.x - opponent.global_position.x)
-			var relative_dir = sign(opponent.global_position.x - parent.global_position.x)
-			var input_dir = -int(relative_dir) if relative_dir != 0 else -int(parent.facing_direction)
-			var holding_back = input_dir * parent.facing_direction < 0
+			var dist = abs(self_view.global_position.x - opp_view.global_position.x)
+			var relative_dir = sign(opp_view.global_position.x - self_view.global_position.x)
+			var input_dir = -int(relative_dir) if relative_dir != 0 else -int(self_view.facing_direction)
+			var holding_back = input_dir * self_view.facing_direction < 0
 			Debug.log("[AI BLOCK TRACE] action=%s attack=%s dist=%.1f input_dir=%d facing=%.1f holding_back=%s dashing=%s backdash=%s attacking=%s" % [
-				decision.action, attack_type, dist, input_dir, parent.facing_direction, holding_back,
-				FighterState.is_dashing_active(parent), FighterState.is_backdashing_active(parent), FighterState.is_attacking_active(parent)
+				decision.action, attack_type, dist, input_dir, self_view.facing_direction, holding_back,
+				self_view.is_dashing, self_view.is_backdashing, self_view.is_attacking
 			])
 			_last_block_trace_attack_frame = attack_frame
 			_last_block_trace_action = decision.action
@@ -677,7 +726,7 @@ func _compute_ai_input() -> Dictionary:
 	if enable_move_restrictions and decision.action in restricted_moves:
 		if debug_mode or Engine.get_physics_frames() % 60 == 0:
 			Debug.log("[AI] Move '%s' (priority: %.1f) is restricted, finding alternative..." % [decision.action, decision.priority])
-		decision = decision_layers.get_fallback_decision(parent, opponent)
+		decision = decision_layers.get_fallback_decision(self_view, opp_view)
 		if debug_mode or Engine.get_physics_frames() % 60 == 0:
 			Debug.log("[AI] Fallback decision: '%s' (priority: %.1f)" % [decision.action, decision.priority])
 	
@@ -700,7 +749,7 @@ func _compute_ai_input() -> Dictionary:
 			active_interval = DECISION_INTERVAL
 	else:  # < 0, immediate updates
 		active_interval = 0.0
-	if frame_data and frame_data.get_punish_window_logic(parent, opponent) > 0:
+	if frame_data and frame_data.get_punish_window_logic(self_view, opp_view) > 0:
 		active_interval = min(active_interval, INTERVAL_CRITICAL)
 	# Stage 1：設計者秒數 → 物理幀種子，經唯一邊界轉換（0.033s → 4 tick ≈ 2 邏輯幀，
 	# 0.016s → 2，0.05s → 6，與註解的意圖一致；舊版依 _process 真實 delta 遞減，
@@ -714,7 +763,7 @@ func _compute_ai_input() -> Dictionary:
 		# 獲取威脅信息（重用已聲明的threat變數）
 		if threat:
 			var threat_level_str = ["NONE", "LOW", "MEDIUM", "HIGH", "CRITICAL"][threat.level]
-			Debug.log("\n[AI DECISION] %s" % parent.name)
+			Debug.log("\n[AI DECISION] %s" % self_view.name)
 			Debug.log("  動作: %s" % decision.action)
 			Debug.log("  優先級: %.1f" % decision.priority)
 			Debug.log("  理由: %s" % decision.reason)
@@ -729,7 +778,7 @@ func _compute_ai_input() -> Dictionary:
 					Debug.log("  撞擊幀數: %d" % threat.frames_until_hit)
 	elif debug_mode and verbose_decision_logs and not debug_block_trace and (Engine.get_physics_frames() % 20 == 0 or decision.action in SPECIAL_MOVE_ACTIONS):
 		# 簡化日誌（保持原有行為）
-		Debug.log("[AI] %s decision: %s (priority: %.1f) - %s" % [parent.name, decision.action, decision.priority, decision.reason])
+		Debug.log("[AI] %s decision: %s (priority: %.1f) - %s" % [self_view.name, decision.action, decision.priority, decision.reason])
 	
 	# Handle combo start
 	if decision.action.begins_with("combo_"):
@@ -777,13 +826,16 @@ func _commit_action(action: String, duration: float) -> Dictionary:
 	# 格擋與否由引擎的 can_enter_block_stance 自行判定。移除「先清衝刺狀態再擋」
 	# 的舊繞行（那是「衝刺動畫未結束就格擋」的另一個漏洞來源）。
 
-	if parent and (FighterState.is_dashing_active(parent) or FighterState.is_backdashing_active(parent)):
-		# Enforce FighterState guard restrictions during dash/backdash
+	if match_snap == null:
+		capture_match_snapshot()
+	var self_view: AIFighterSnapshot = _self_view()
+	if self_view and (self_view.is_dashing or self_view.is_backdashing):
+		# Enforce snapshot guard restrictions during dash/backdash
 		if action in ["dash_forward", "backdash"]:
-			if not FighterState.can_dash(parent, false):
+			if not self_view.can_dash:
 				return _neutral_input()
 		else:
-			if not FighterState.can_dash(parent, false) or not FighterState.can_start_ground_attack(parent) or not FighterState.can_jump(parent, false, false) or not FighterState.can_start_air_attack(parent):
+			if not self_view.can_dash or not self_view.can_start_ground_attack or not self_view.can_jump or not self_view.can_start_air_attack:
 				return _neutral_input()
 
 	current_committed_action = action
@@ -828,7 +880,7 @@ func _commit_action(action: String, duration: float) -> Dictionary:
 	
 	Debug.log("[AI COMMIT] Frame=%d Seat=%s | %s %s (%.2fs)" % [
 		Engine.get_physics_frames(),
-		parent.seat if "seat" in parent else "?",
+		_self_view().seat if _self_view() else "?",
 		action_icon,
 		action,
 		duration
@@ -839,7 +891,7 @@ func _commit_action(action: String, duration: float) -> Dictionary:
 func _get_action_duration(action: String) -> float:
 	"""
 	【智能查詢】獲取動作承諾時長：
-	1. 從AnimationPlayer動態加載的值（st_hk, st_mp 等攻擊）
+	1. 從角色 JSON 載入的值（st_hk, st_mp 等攻擊）
 	2. 備用硬編碼值（移動、防守等非動畫動作）
 	3. 預設 0.3 秒
 	
@@ -854,13 +906,17 @@ func _get_action_duration(action: String) -> float:
 func _action_to_input(action: String) -> Dictionary:
 	"""將動作轉換為輸入字典"""
 	var input = _neutral_input()
+	if match_snap == null:
+		capture_match_snapshot()
+	var self_view: AIFighterSnapshot = _self_view()
+	var opp_view: AIFighterSnapshot = _opp_view()
 	
-	if not opponent:
+	if self_view == null or opp_view == null:
 		return input
 	
-	var relative_dir = sign(opponent.global_position.x - parent.global_position.x)
+	var relative_dir = sign(opp_view.global_position.x - self_view.global_position.x)
 	if relative_dir == 0:
-		relative_dir = int(parent.facing_direction)
+		relative_dir = int(self_view.facing_direction)
 	
 	match action:
 		"stand_block":
@@ -905,7 +961,7 @@ func _action_to_input(action: String) -> Dictionary:
 			if debug_mode:
 				Debug.log("[AI._action_to_input] Frame=%d Seat=%s | Setting throw_pressed=true" % [
 					Engine.get_physics_frames(),
-					parent.seat if parent and "seat" in parent else "?"
+					self_view.seat
 				])
 		"fireball", "spm2":
 			# ⚠️ 檢查：不應該到達這裡（應該被決策層過濾）
@@ -917,7 +973,7 @@ func _action_to_input(action: String) -> Dictionary:
 			input.spm2_pressed = true
 			input["ai_special_variant"] = "fireball"  # Store variant for MoveSet
 			if debug_mode:
-				Debug.log("[AI._action_to_input] %s: Setting spm2_pressed=true for action '%s'" % [parent.name, action])
+				Debug.log("[AI._action_to_input] %s: Setting spm2_pressed=true for action '%s'" % [self_view.name, action])
 		# 🔴 【新增】Fireball 變體 (L/M/H)
 		"fireballL", "fireballM", "fireballH":
 			if enable_move_restrictions and "fireball" in restricted_moves:
@@ -925,7 +981,7 @@ func _action_to_input(action: String) -> Dictionary:
 			input.spm2_pressed = true
 			input["ai_special_variant"] = action  # Store the specific variant (fireballL, fireballM, fireballH)
 			if debug_mode:
-				Debug.log("[AI._action_to_input] %s: Setting spm2_pressed=true for variant '%s'" % [parent.name, action])
+				Debug.log("[AI._action_to_input] %s: Setting spm2_pressed=true for variant '%s'" % [self_view.name, action])
 		"powerkk", "spm1":
 			if enable_move_restrictions and "powerkk" in restricted_moves:
 				if debug_mode:
@@ -945,7 +1001,7 @@ func _action_to_input(action: String) -> Dictionary:
 			input["ai_special_variant"] = action
 		"214K":
 			# 🔴 【WOO 新招】214 + 任意腳（WOO 專屬）
-			if parent.character_id != "WOO":
+			if self_view.character_id != "WOO":
 				return _neutral_input()
 			if enable_move_restrictions and "214K" in restricted_moves:
 				return _neutral_input()
@@ -953,7 +1009,7 @@ func _action_to_input(action: String) -> Dictionary:
 			input["ai_special_variant"] = action
 		"623K":
 			# 🔴 【WOO 新招】623 + 任意腳（WOO 專屬）
-			if parent.character_id != "WOO":
+			if self_view.character_id != "WOO":
 				return _neutral_input()
 			if enable_move_restrictions and "623K" in restricted_moves:
 				return _neutral_input()
@@ -966,7 +1022,7 @@ func _action_to_input(action: String) -> Dictionary:
 			input.dp_pressed = true
 			input["ai_special_variant"] = action
 			if debug_mode:
-				Debug.log("[AI._action_to_input] %s: Setting dp_pressed=true for DP variant '%s'" % [parent.name, action])
+				Debug.log("[AI._action_to_input] %s: Setting dp_pressed=true for DP variant '%s'" % [self_view.name, action])
 		"dp":
 			if enable_move_restrictions and "dp" in restricted_moves:
 				if debug_mode:
@@ -976,11 +1032,11 @@ func _action_to_input(action: String) -> Dictionary:
 			input["ai_special_variant"] = "dp"
 		# 🔴 【新增】100p 多段必殺技
 		"100p":
-			if parent.character_id == "DAV":
+			if self_view.character_id == "DAV":
 				input.super_pressed = true  # 使用super_pressed作為100p的輸入
 				input["ai_special_variant"] = "100p"
 				if debug_mode:
-					Debug.log("[AI._action_to_input] %s: Setting super_pressed=true for 100p" % parent.name)
+					Debug.log("[AI._action_to_input] %s: Setting super_pressed=true for 100p" % self_view.name)
 			else:
 				# 非DAV角色不應該執行100p
 				return _neutral_input()
@@ -990,14 +1046,14 @@ func _action_to_input(action: String) -> Dictionary:
 			input.super_pressed = true
 			input["ai_special_variant"] = "super"
 		"dash_forward":
-			if parent and (FighterState.is_dashing_active(parent) or FighterState.is_backdashing_active(parent)):
-				if not FighterState.can_dash(parent, false) or not FighterState.can_start_ground_attack(parent) or not FighterState.can_jump(parent, false, false) or not FighterState.can_start_air_attack(parent):
+			if self_view and (self_view.is_dashing or self_view.is_backdashing):
+				if not self_view.can_dash or not self_view.can_start_ground_attack or not self_view.can_jump or not self_view.can_start_air_attack:
 					return _neutral_input()
 			input.dash_pressed = true
 			input.input_dir = int(relative_dir)
 		"backdash":
-			if parent and (FighterState.is_dashing_active(parent) or FighterState.is_backdashing_active(parent)):
-				if not FighterState.can_dash(parent, false) or not FighterState.can_start_ground_attack(parent) or not FighterState.can_jump(parent, false, false) or not FighterState.can_start_air_attack(parent):
+			if self_view and (self_view.is_dashing or self_view.is_backdashing):
+				if not self_view.can_dash or not self_view.can_start_ground_attack or not self_view.can_jump or not self_view.can_start_air_attack:
 					return _neutral_input()
 			input.backdash_pressed = true
 			input.input_dir = -int(relative_dir)
@@ -1006,11 +1062,11 @@ func _action_to_input(action: String) -> Dictionary:
 			input.input_dir = int(relative_dir)
 			if debug_mode:
 				var frame_count = Engine.get_physics_frames()
-				var dist = abs(parent.global_position.x - opponent.global_position.x) if opponent else 0
+				var dist = abs(self_view.global_position.x - opp_view.global_position.x)
 				Debug.log("[AI ACTION→INPUT] Frame=%d | jump_forward | dir=%d | dist=%.1f | opponent_y=%.1f | self_y=%.1f" % [
 					frame_count, int(relative_dir), dist, 
-					opponent.global_position.y if opponent else 0.0,
-					parent.global_position.y
+					opp_view.global_position.y,
+					self_view.global_position.y
 				])
 		"jump_backward":
 			input.jump_pressed = true
@@ -1023,11 +1079,11 @@ func _action_to_input(action: String) -> Dictionary:
 			input.input_dir = 0
 			if debug_mode:
 				var frame_count = Engine.get_physics_frames()
-				var dist = abs(parent.global_position.x - opponent.global_position.x) if opponent else 0
+				var dist = abs(self_view.global_position.x - opp_view.global_position.x)
 				Debug.log("[AI ACTION→INPUT] Frame=%d | jump_neutral | dist=%.1f | opponent_y=%.1f | self_y=%.1f" % [
 					frame_count, dist,
-					opponent.global_position.y if opponent else 0.0,
-					parent.global_position.y
+					opp_view.global_position.y,
+					self_view.global_position.y
 				])
 		"walk_forward":
 			input.input_dir = int(relative_dir)
@@ -1114,10 +1170,11 @@ func _invalidate_cached_input() -> void:
 	_cached_input_frame = -1
 	_cached_input_result = {}
 
-func _is_attack_in_block_range(target: Player) -> bool:
-	if not target or not FighterState.is_attacking_active(target) or not parent:
+func _is_attack_in_block_range(target: AIFighterSnapshot) -> bool:
+	var self_view: AIFighterSnapshot = _self_view()
+	if target == null or not target.is_attacking or self_view == null:
 		return false
-	var attack_type = target.attack_type if "attack_type" in target else "st_mp"
+	var attack_type = target.attack_type if target.attack_type != "" else "st_mp"
 	var attack_range = threat_system.get_attack_range_for(target, attack_type) if threat_system else 100.0
-	var distance = abs(parent.global_position.x - target.global_position.x)
+	var distance = abs(self_view.global_position.x - target.global_position.x)
 	return distance <= attack_range + 10.0
