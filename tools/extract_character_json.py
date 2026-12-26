@@ -1154,6 +1154,13 @@ def preserve_json_events(data: dict[str, Any], spec: dict[str, Any]) -> dict[str
                     )
                     if old_summary:
                         anim["frame_summary"] = old_summary
+            # Sprite switch: .tscn sprite tracks deleted, JSON is truth.
+            old_anim = existing_data.get("animations", {}).get(anim_name, {})
+            if not anim.get("sprite_timeline") and old_anim.get("sprite_timeline"):
+                anim["sprite_timeline"] = old_anim["sprite_timeline"]
+            sprite_tracks = anim.get("sprite_tracks") or {}
+            if not any(sprite_tracks.values()) and old_anim.get("sprite_tracks"):
+                anim["sprite_tracks"] = old_anim["sprite_tracks"]
     return data
 
 

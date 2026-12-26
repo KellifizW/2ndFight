@@ -208,6 +208,7 @@ func _poll_json_event_shadow() -> void:
 		if method_name != "" and has_method(method_name):
 			callv(method_name, ev.get("args", []))
 	_poll_box_shadow(anim_name, int(floor(logic_frame)))
+	_drive_sprite(anim_name, int(floor(logic_frame)))
 
 
 func _poll_box_shadow(anim_name: String, logic_frame: int) -> void:
@@ -250,6 +251,39 @@ func _drive_box(node: CollisionShape2D, expected: Dictionary) -> void:
 			node.shape = rect
 		if rect.size != expected_size:
 			rect.size = expected_size
+
+func _drive_sprite(anim_name: String, logic_frame: int) -> void:
+	if _character_json == null:
+		return
+	var anim: Dictionary = _character_json.get_animation(anim_name)
+	var tracks: Dictionary = anim.get("sprite_tracks", {}) as Dictionary
+	_apply_sprite_tracks(get_node_or_null("AnimatedSprite2D"), tracks.get("animated_sprite", {}), logic_frame)
+	_apply_sprite_tracks(get_node_or_null("Sprite2D"), tracks.get("sprite2d", {}), logic_frame)
+
+
+func _apply_sprite_tracks(node: Node, props: Dictionary, logic_frame: int) -> void:
+	if node == null:
+		return
+	for prop: String in props:
+		var chosen: Variant = null
+		var found: bool = false
+		for key_var: Variant in props[prop]:
+			var key: Dictionary = key_var as Dictionary
+			if int(key.get("frame", 0)) <= logic_frame:
+				chosen = key.get("value")
+				found = true
+			else:
+				break
+		if not found:
+			continue
+		if chosen is Array and (chosen as Array).size() == 2:
+			var arr: Array = chosen as Array
+			if prop == "frame_coords":
+				node.set(prop, Vector2i(int(arr[0]), int(arr[1])))
+			else:
+				node.set(prop, Vector2(float(arr[0]), float(arr[1])))
+		else:
+			node.set(prop, chosen)
 
 func _record_box_mismatch(anim_name: String, logic_frame: int, box_name: String, field: String, expected: Variant, live: Variant) -> void:
 	if box_shadow_mismatches.size() < 50:
