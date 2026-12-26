@@ -1,16 +1,16 @@
-class_name TimerHandler extends Node
+class_name TimerHandler extends RefCounted
 
 # Handles all timer management
-var movement_node: Node
+var movement_node: Object
 
-func _init(movement: Node) -> void:
+func _init(movement: Object) -> void:
 	movement_node = movement
 
 ## 著地完整動畫的物理幀數（由 landing_duration 秒換算，唯一轉換點）
 func _full_landing_frames() -> int:
 	var landing_duration: float = movement_node.landing_duration \
 			if "landing_duration" in movement_node else 0.2
-	return Movement.seconds_to_lock_frames(landing_duration)
+	return TimeFrames.seconds_to_lock_frames(landing_duration)
 
 # 【Stage 1】handle_timers 現在完全是幀制，不再需要 delta。
 # 保留參數是為了不動 Movement._physics_process 的呼叫端簽章。
@@ -73,13 +73,13 @@ func handle_timers(_delta: float) -> void:
 			# 【關鍵】著地2幀強制鎖定期間，檢查任何輸入（包括跳躍、攻擊、特殊、衝刺、摔投）
 			# 鍵名清單統一在 Movement.ACTIONABLE_INPUT_KEYS，避免三處著地路徑各抄一份而漏鍵。
 			var input_data: Dictionary = movement_node.get_input() if movement_node.has_method("get_input") else {}
-			var has_input: bool = Movement.has_actionable_input(input_data)
+			var has_input: bool = TimeFrames.has_actionable_input(input_data)
 			
 			# 【重點】標記checkpoint已執行，防止重複執行
 			movement_node._landing_checkpoint_executed = true
 			
 			var seat = movement_node.get_meta("player_seat") if movement_node.has_meta("player_seat") else "unknown"
-			var timer_desc = "%df (interrupted)" % Movement.LANDING_INTERRUPT_FRAMES if has_input \
+			var timer_desc = "%df (interrupted)" % TimeFrames.LANDING_INTERRUPT_FRAMES if has_input \
 					else "%df (full animation)" % _full_landing_frames()
 			Debug.log("[LANDING_CHECKPOINT] %s: input_detected=%s, landing_frames will be: %s" % [
 				seat, has_input, timer_desc
@@ -96,7 +96,7 @@ func handle_timers(_delta: float) -> void:
 			if has_input:
 				# 【關鍵】留 1 幀而非立即歸零
 				# 這樣下一幀才會將 is_landing=false，JumpHandler 才會在下一幀處理跳躍延遲
-				movement_node.landing_lock_frames = Movement.LANDING_INTERRUPT_FRAMES
+				movement_node.landing_lock_frames = TimeFrames.LANDING_INTERRUPT_FRAMES
 			else:
 				movement_node.landing_lock_frames = _full_landing_frames()
 		

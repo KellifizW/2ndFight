@@ -149,7 +149,7 @@ static func is_attack_id(id: String) -> bool:
 ## 語意 = 舊的 `is_attacking and attack_type in ["throw_enter", "throw_seq"]`。
 ## 這個組合代表「輸入被吃掉、位置由 ThrowHandler 接管」，
 ## 與 resolve() 的 THROWING 是同一件事的兩種寫法。
-static func is_throw_in_progress(f: Node) -> bool:
+static func is_throw_in_progress(f: Object) -> bool:
 	return _flag(f, "is_attacking") and is_throw_attack_id(_string(f, "attack_type"))
 
 ## State → 可讀名稱（測試輸出與除錯用；不參與遊戲邏輯）。
@@ -179,7 +179,7 @@ static func state_name(state: int) -> String:
 ## 由現行旗標推導單一活動狀態。**純函數：不寫入 fighter 的任何欄位。**
 ##
 ## 順序即優先序，逐條對應上面記錄的兩條動畫判定鏈。
-static func resolve(f: Node) -> int:
+static func resolve(f: Object) -> int:
 	if f == null:
 		return State.IDLE
 
@@ -205,7 +205,7 @@ static func resolve(f: Node) -> int:
 		return State.HITSTUN
 
 	# ── 特殊招式（Player 鏈中排在 blocking 之前）──
-	var move_set: Node = f.get_node_or_null("MoveSet")
+	var move_set: Object = f.get("move_set") if "move_set" in f and f.get("move_set") != null else f.get_node_or_null("MoveSet")
 	if move_set != null and _flag(move_set, "is_spmove"):
 		return State.SPECIAL_MOVE
 
@@ -260,7 +260,7 @@ static func resolve(f: Node) -> int:
 ##
 ## 注意 landing 那一項刻意放行最後 `LANDING_INTERRUPT_FRAMES` 幀：
 ## 著地鎖的尾巴本來就要能被攻擊取消，這是既有行為，不是新規則。
-static func can_start_ground_attack(f: Node) -> bool:
+static func can_start_ground_attack(f: Object) -> bool:
 	if f == null:
 		return false
 	var on_floor: bool = f.is_on_floor() if f.has_method("is_on_floor") else true
@@ -271,7 +271,7 @@ static func can_start_ground_attack(f: Node) -> bool:
 	if is_blocking_active(f) or _flag(f, "is_knockfly") \
 			or is_wakeup_active(f) or _flag(f, "is_layground"):
 		return false
-	if is_landing_active(f) and _int(f, "landing_lock_frames") > Movement.LANDING_INTERRUPT_FRAMES:
+	if is_landing_active(f) and _int(f, "landing_lock_frames") > TimeFrames.LANDING_INTERRUPT_FRAMES:
 		return false
 	return true
 
@@ -281,7 +281,7 @@ static func can_start_ground_attack(f: Node) -> bool:
 ## 這裡刻意保留 `is_hit` 一項 —— 地面版沒有它，因為地面受擊時
 ## `get_input()` 已經回傳空輸入；空中受擊（air_hit_backjump）則不然，
 ## 這一項是空中版唯一的輸入防線，不能跟著地面版一起拿掉。
-static func can_start_air_attack(f: Node) -> bool:
+static func can_start_air_attack(f: Object) -> bool:
 	if f == null:
 		return false
 	var on_floor: bool = f.is_on_floor() if f.has_method("is_on_floor") else true
@@ -311,7 +311,7 @@ static func can_start_air_attack(f: Node) -> bool:
 ##     and not (is_hit or is_knockfly or is_blocking or is_layground
 ##              or is_in_knockback or is_in_corner_push or is_in_block_knockback)
 ##     and not is_crouching
-static func can_walk(f: Node, is_special_moving: bool = false) -> bool:
+static func can_walk(f: Object, is_special_moving: bool = false) -> bool:
 	if f == null:
 		return false
 	var on_floor: bool = f.is_on_floor() if f.has_method("is_on_floor") else true
@@ -341,7 +341,7 @@ static func can_walk(f: Node, is_special_moving: bool = false) -> bool:
 ##     and not (is_hit or is_knockfly or is_blocking or is_layground)
 ##     and not is_crouching
 ## is_landing_locked = is_landing and landing_lock_frames > 0
-static func can_dash(f: Node, is_special_moving: bool = false) -> bool:
+static func can_dash(f: Object, is_special_moving: bool = false) -> bool:
 	if f == null:
 		return false
 	var on_floor: bool = f.is_on_floor() if f.has_method("is_on_floor") else true
@@ -376,7 +376,7 @@ static func can_dash(f: Node, is_special_moving: bool = false) -> bool:
 ##
 ## jump_pressed / is_special_moving 同 can_walk 的設計理由 —— 不在狀態機列舉內，
 ## 保留為參數。
-static func can_jump(f: Node, jump_pressed: bool, is_special_moving: bool = false) -> bool:
+static func can_jump(f: Object, jump_pressed: bool, is_special_moving: bool = false) -> bool:
 	if f == null or not jump_pressed:
 		return false
 	var on_floor: bool = f.is_on_floor() if f.has_method("is_on_floor") else true
@@ -428,19 +428,19 @@ static func can_jump(f: Node, jump_pressed: bool, is_special_moving: bool = fals
 ## 摺疊後，「wakeup 鎖定卻沒有在倒數的計時器」這種狀態**結構上不可達**
 ## （它曾經是 `check_invariants()` 裡的一條不變式，現在是型別的結果）。
 ## 所有讀點一律走這個函式，讓「起身狀態從哪裡判斷」只有一份定義。
-static func is_wakeup_active(f: Node) -> bool:
+static func is_wakeup_active(f: Object) -> bool:
 	return _int(f, "wakeup_timer") > 0
 
 ## 空中重置的唯一權威是 `air_hit_backjump_timer > 0`。
 ## 結束點（計時歸零或落地）必須把計時器清成 0，否則殘值會讓狀態假活。
-static func is_air_reset_active(f: Node) -> bool:
+static func is_air_reset_active(f: Object) -> bool:
 	return _int(f, "air_hit_backjump_timer") > 0
 
 ## 受擊硬直的讀點。不能只看 `hitstun_frames > 0`：
 ##   - hitstop 期間 `take_hit` 可能先掛起，硬直幀尚未寫入
 ##     （`waiting_for_hit_stop_end`）
 ##   - 空中重置在 hitstun 歸零後仍維持受擊語意，直到重置計時結束
-static func is_hit_active(f: Node) -> bool:
+static func is_hit_active(f: Object) -> bool:
 	if f == null:
 		return false
 	if _int(f, "hitstun_frames") > 0:
@@ -452,60 +452,60 @@ static func is_hit_active(f: Node) -> bool:
 	return false
 
 ## 格擋硬直的唯一權威是 `blockstun_frames > 0`。
-static func is_blocking_active(f: Node) -> bool:
+static func is_blocking_active(f: Object) -> bool:
 	return _int(f, "blockstun_frames") > 0
 
 ## 著地鎖的唯一權威是 `landing_lock_frames > 0`。
-static func is_landing_active(f: Node) -> bool:
+static func is_landing_active(f: Object) -> bool:
 	return _int(f, "landing_lock_frames") > 0
 
 ## 其餘狀態旗標的唯讀入口。控制流讀這裡，不直接讀成員 bool。
 ## 物理快取（proximity / was_* / just_jumped / facing lock 等）不走這層。
-static func is_layground_active(f: Node) -> bool:
+static func is_layground_active(f: Object) -> bool:
 	return _flag(f, "is_layground")
 
-static func is_knockfly_active(f: Node) -> bool:
+static func is_knockfly_active(f: Object) -> bool:
 	return _flag(f, "is_knockfly")
 
-static func is_being_thrown_active(f: Node) -> bool:
+static func is_being_thrown_active(f: Object) -> bool:
 	return _flag(f, "is_being_thrown")
 
-static func is_attacking_active(f: Node) -> bool:
+static func is_attacking_active(f: Object) -> bool:
 	return _flag(f, "is_attacking")
 
-static func is_air_attacking_active(f: Node) -> bool:
+static func is_air_attacking_active(f: Object) -> bool:
 	return _flag(f, "is_air_attacking")
 
-static func has_air_attacked_now(f: Node) -> bool:
+static func has_air_attacked_now(f: Object) -> bool:
 	return _flag(f, "has_air_attacked")
 
-static func is_dashing_active(f: Node) -> bool:
+static func is_dashing_active(f: Object) -> bool:
 	return _flag(f, "is_dashing")
 
-static func is_backdashing_active(f: Node) -> bool:
+static func is_backdashing_active(f: Object) -> bool:
 	return _flag(f, "is_backdashing")
 
-static func is_jumping_active(f: Node) -> bool:
+static func is_jumping_active(f: Object) -> bool:
 	return _flag(f, "is_jumping")
 
-static func is_crouching_active(f: Node) -> bool:
+static func is_crouching_active(f: Object) -> bool:
 	return _flag(f, "is_crouching")
 
-static func is_holding_back_active(f: Node) -> bool:
+static func is_holding_back_active(f: Object) -> bool:
 	return _flag(f, "is_holding_back")
 
-static func is_crouch_blocking_active(f: Node) -> bool:
+static func is_crouch_blocking_active(f: Object) -> bool:
 	return _flag(f, "is_crouch_blocking")
 
-static func is_proximity_blocking_active(f: Node) -> bool:
+static func is_proximity_blocking_active(f: Object) -> bool:
 	return _flag(f, "is_proximity_blocking")
 
-static func is_special_moving_active(f: Node) -> bool:
+static func is_special_moving_active(f: Object) -> bool:
 	if _flag(f, "is_special_moving"):
 		return true
 	if f == null:
 		return false
-	var move_set: Node = f.get_node_or_null("MoveSet")
+	var move_set: Object = f.get("move_set") if "move_set" in f and f.get("move_set") != null else f.get_node_or_null("MoveSet")
 	return move_set != null and _flag(move_set, "is_special_moving")
 
 ## 這一幀玩家輸入是否應被**完全吞沒**（回傳中性輸入）。
@@ -524,7 +524,7 @@ static func is_special_moving_active(f: Node) -> bool:
 ##      `is_layground + 血量歸零`），is_layground 已涵蓋。
 ##   3. `is_wakeup`（起身後搖）有收 —— 醒來那幾幀
 ##      輸入是被吃掉的，與動畫鏈的 wakeup 優先序一致。
-static func is_input_locked(f: Node) -> bool:
+static func is_input_locked(f: Object) -> bool:
 	if f == null:
 		return false
 	if _flag(f, "is_knockfly") or is_wakeup_active(f) \
@@ -552,7 +552,7 @@ static func is_input_locked(f: Node) -> bool:
 ##   4. is_knockfly —— 擊飛 / 彈牆 juggle。
 ##   5. 沒有 hitstun_frames 欄位時退回 is_hit（非 Fighter 目標的後備，
 ##      實際遊戲中所有玩家都有 hitstun_frames，此分支為防禦性保留）。
-static func is_combo_stunned(target: Node) -> bool:
+static func is_combo_stunned(target: Object) -> bool:
 	if target == null:
 		return false
 	if _has_int(target, "hitstun_frames"):
@@ -585,7 +585,7 @@ static func is_combo_stunned(target: Node) -> bool:
 ## 【衝刺承諾（dash commitment）】dash / backdash 視同普通攻擊：發動後必須
 ## 跑完全程，期間不得發起摔投（與 can_start_ground_attack 的 dash 條款對齊，
 ## test_34 對照組已同步收錄此條款）。
-static func can_initiate_throw(f: Node) -> bool:
+static func can_initiate_throw(f: Object) -> bool:
 	if f == null:
 		return false
 	if _flag(f, "is_attacking") and _string(f, "attack_type") != "throw_enter":
@@ -605,7 +605,7 @@ static func can_initiate_throw(f: Node) -> bool:
 ##   potential_target.is_knockfly or potential_target.is_being_thrown → 略過
 ## 擊飛中不能抓、已經被抓的不能重複抓。其餘狀態（blockstun / hitstun /
 ## layground）舊版都允許抓取，這裡照舊，不無故加嚴。
-static func can_be_thrown(target: Node) -> bool:
+static func can_be_thrown(target: Object) -> bool:
 	if target == null:
 		return false
 	if _flag(target, "is_knockfly") or _flag(target, "is_being_thrown"):
@@ -640,7 +640,7 @@ static func can_be_thrown(target: Node) -> bool:
 ##      is_crouching and is_holding_back，由進入分支內部寫入）。
 ##   3. is_special_moving 是 MoveSet 持有的非狀態機旗標（同 can_walk /
 ##      can_dash 的設計），保留為參數。
-static func can_enter_block_stance(f: Node, is_special_moving: bool = false) -> bool:
+static func can_enter_block_stance(f: Object, is_special_moving: bool = false) -> bool:
 	if f == null:
 		return false
 	var on_floor: bool = f.is_on_floor() if f.has_method("is_on_floor") else true
@@ -662,7 +662,7 @@ static func can_enter_block_stance(f: Node, is_special_moving: bool = false) -> 
 ## 受擊 / 擊飛 / blockstun / 倒地期間回 false —— 站姿旗標在硬直期間
 ## 保留不釋放（進入分支同時也在跑，負責重取樣方向），硬直結束後
 ## 由這裡統一清空。
-static func can_release_block_stance(f: Node) -> bool:
+static func can_release_block_stance(f: Object) -> bool:
 	if f == null:
 		return false
 	if is_hit_active(f) or _flag(f, "is_knockfly") or is_blocking_active(f):
@@ -678,7 +678,7 @@ static func can_release_block_stance(f: Node) -> bool:
 ## （刻意**不**收 is_hit + is_blocking：那組合現在確實可達 ——
 ##   在 blockstun 期間被打會讓 blockstun_frames 與 hitstun_frames 同時 > 0。
 ##   這是 Stage 2 要消滅的目標之一，記錄在 README/plan，不在此處當作綠燈條件。）
-static func check_invariants(f: Node) -> Array:
+static func check_invariants(f: Object) -> Array:
 	var broken: Array = []
 	if f == null:
 		return broken
@@ -759,11 +759,11 @@ static func check_invariants(f: Node) -> Array:
 ## （舊抄本 2 在 crouch 分支裡順手做了一次 `travel("cr_down")` 的副作用，
 ##   那個副作用留在 AnimationManager —— 它屬於「播放」而不是「決定播什麼」。）
 static func animation_for(
-	f: Node, crouch_input: bool, on_floor: bool, anim_jump_dir: float
+	f: Object, crouch_input: bool, on_floor: bool, anim_jump_dir: float
 ) -> String:
 	if f == null:
 		return "Walk"
-	var move_set: Node = f.get_node_or_null("MoveSet")
+	var move_set: Object = f.get("move_set") if "move_set" in f and f.get("move_set") != null else f.get_node_or_null("MoveSet")
 
 	# 1/2/3. KNOCKDOWN·KO / KNOCKFLY / WAKEUP —— 吞掉一切的倒地擊飛族。
 	if _flag(f, "is_layground"):
@@ -851,7 +851,7 @@ static func jump_animation(anim_jump_dir: float) -> String:
 
 ## 已知**可達但不應存在**的旗標重疊（Stage 2 的待辦清單，非失敗條件）。
 ## 提供給測試印出來，讓「還沒修完」這件事有數據而不是感覺。
-static func known_illegal_overlaps(f: Node) -> Array:
+static func known_illegal_overlaps(f: Object) -> Array:
 	var found: Array = []
 	if f == null:
 		return found
@@ -870,25 +870,25 @@ static func known_illegal_overlaps(f: Node) -> Array:
 
 # ── 內部：容錯讀取（fighter 可能是 Movement / Fighter / Player 任一層）──
 
-static func _flag(n: Node, prop: String) -> bool:
+static func _flag(n: Object, prop: String) -> bool:
 	if n == null or not (prop in n):
 		return false
 	return bool(n.get(prop))
 
-static func _int(n: Node, prop: String) -> int:
+static func _int(n: Object, prop: String) -> int:
 	if n == null or not (prop in n):
 		return 0
 	return int(n.get(prop))
 
-static func _has_int(n: Node, prop: String) -> bool:
+static func _has_int(n: Object, prop: String) -> bool:
 	return n != null and prop in n
 
-static func _string(n: Node, prop: String) -> String:
+static func _string(n: Object, prop: String) -> String:
 	if n == null or not (prop in n):
 		return ""
 	return str(n.get(prop))
 
-static func _is_knocked_out(f: Node) -> bool:
+static func _is_knocked_out(f: Object) -> bool:
 	if f == null or not ("current_health" in f):
 		return false
 	return RoundSim.is_defeated(float(f.current_health))

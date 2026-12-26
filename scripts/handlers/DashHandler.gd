@@ -1,11 +1,11 @@
-class_name DashHandler extends Node
+class_name DashHandler extends RefCounted
 
 @export var debug_dash: bool = false
 
 # Handles dash and backdash logic
-var movement_node: Node
+var movement_node: Object
 
-func _init(movement: Node) -> void:
+func _init(movement: Object) -> void:
 	movement_node = movement
 
 func handle_dash(input_dir: int, scale_factor: float, is_special_moving: bool) -> void:

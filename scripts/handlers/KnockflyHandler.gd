@@ -1,11 +1,11 @@
-class_name KnockflyHandler extends Node
+class_name KnockflyHandler extends RefCounted
 
 # Handles knockfly and layground mechanics (FRAME-BASED)
 # All timers now decrement by 1 per frame
-var movement_node: Node
+var movement_node: Object
 var health_check_done: bool = false  # Track if health check already failed
 
-func _init(movement: Node) -> void:
+func _init(movement: Object) -> void:
 	movement_node = movement
 
 func handle_knockfly_layground(_delta: float, _floor_y: int) -> void:
@@ -130,8 +130,8 @@ func _enter_layground(reason: String = "unknown") -> void:
 	Debug.log("[LAYGROUND POSITION_RESET] fixed_position.y set to floor_y: %d" % floor_y)
 	
 	movement_node.is_layground = true
-	# 轉換 layground_duration（秒）為物理幀（唯一秒→幀邊界 Movement.seconds_to_frames_nearest）
-	var layground_frames = Movement.seconds_to_frames_nearest(movement_node.layground_duration) if "layground_duration" in movement_node else 24
+	# 轉換 layground_duration（秒）為物理幀（唯一秒→幀邊界 TimeFrames.seconds_to_frames_nearest）
+	var layground_frames = TimeFrames.seconds_to_frames_nearest(movement_node.layground_duration) if "layground_duration" in movement_node else 24
 	movement_node.layground_timer = layground_frames
 	Debug.log("[LAYGROUND INIT] duration: %.3fs → timer: %d frames" % [movement_node.layground_duration, layground_frames])
 	movement_node._update_animation_state(0, false)
@@ -167,7 +167,7 @@ func reset_layground_with_health_check() -> void:
 		if movement_node.has_method("json_clip_length_seconds"):
 			wakeup_duration = float(movement_node.json_clip_length_seconds("wakeup"))
 		if wakeup_duration > 0.0:
-			movement_node.wakeup_timer = Movement.seconds_to_frames_nearest(wakeup_duration)
+			movement_node.wakeup_timer = TimeFrames.seconds_to_frames_nearest(wakeup_duration)
 			Debug.log("[WAKEUP TIMER] wakeup_duration: %.3fs -> wakeup_timer: %d frames @120 FPS physics" % [wakeup_duration, movement_node.wakeup_timer])
 		else:
 			# Fallback: 1.0 second = 120 frames @120 FPS physics
@@ -175,7 +175,8 @@ func reset_layground_with_health_check() -> void:
 			Debug.log("[WAKEUP TIMER] Using fallback: wakeup_timer = 120 frames")
 		
 		Debug.log("[WAKEUP TRIGGERED] wakeup_timer: %d" % movement_node.wakeup_timer)
-		movement_node.animation_state.travel("wakeup")
+		if movement_node.animation_state:
+			movement_node.animation_state.travel("wakeup")
 		Debug.log("[WAKEUP ANIM] animation_state.travel('wakeup') called")
 	else:
 		Debug.log("[WAKEUP FAILED] movement_node: %s, has_wakeup_timer: %s" % [

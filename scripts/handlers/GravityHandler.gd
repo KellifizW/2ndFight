@@ -1,11 +1,11 @@
-class_name GravityHandler extends Node
+class_name GravityHandler extends RefCounted
 
 ## Unified gravity shell. Scene-tree reads (World, MoveSet) happen here;
 ## MovementSim.apply_gravity does the numeric step.
 
-var movement_node: Node
+var movement_node: Object
 
-func _init(movement: Node) -> void:
+func _init(movement: Object) -> void:
 	movement_node = movement
 
 func handle_gravity(delta: float, move_set) -> void:
@@ -24,7 +24,7 @@ func handle_gravity(delta: float, move_set) -> void:
 	)
 
 ## Gravity-only entry (no floor snap), matching the old split.
-func apply_gravity_unified(delta: float, move_set: Node = null) -> void:
+func apply_gravity_unified(delta: float, move_set: Object = null) -> void:
 	var params: Dictionary = _gather_gravity_params(move_set)
 	MovementSim.apply_gravity_unified(
 		movement_node,

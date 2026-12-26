@@ -100,7 +100,7 @@ static func apply(f: Node, hitstun_physics_frames: int, facing_mult: float) -> v
 	f.jump_dir = -f.facing_direction   # Jump_B（向後翻）當幀就對
 	f.jump_delay_timer = 0
 	f.is_immune_to_floor_snap = true
-	f.floor_snap_immunity_timer = Movement.seconds_to_frames_nearest(
+	f.floor_snap_immunity_timer = TimeFrames.seconds_to_frames_nearest(
 		f.floor_snap_immunity_duration)
 
 	Debug.log("[AIR RESET] %s 空中重置 → vel=(%d, %d), frames=%d (hitstun=%d)" % [
