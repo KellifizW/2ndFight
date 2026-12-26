@@ -12,26 +12,6 @@
 [ext_resource type="Script" uid="uid://tld6w015ripa" path="res://data/SpecialMoveData.gd" id="9_0wmxw"]
 [ext_resource type="Script" uid="uid://cdns34piysikv" path="res://scripts/input/InputManager.gd" id="9_sbsnw"]
 [ext_resource type="Script" uid="uid://um826wha4t60" path="res://data/HitPhaseData.gd" id="10_7kano"]
-[ext_resource type="AudioStream" uid="uid://cms7r6jjuki35" path="res://assets/audio/heavy_hit_sound.wav" id="10_xvg5s"]
-[ext_resource type="AudioStream" uid="uid://belsj61findou" path="res://assets/audio/block_sound.wav" id="11_knhnm"]
-[ext_resource type="AudioStream" uid="uid://b1h32xlp7um3u" path="res://assets/audio/powerkk_call.mp3" id="13_2tjih"]
-[ext_resource type="AudioStream" uid="uid://ddjd8jwl7ai7c" path="res://assets/audio/loud3.mp3" id="14_7kano"]
-[ext_resource type="AudioStream" uid="uid://bhgx3a8oi1nxg" path="res://assets/audio/fireball_call_p1.wav" id="14_smpwk"]
-[ext_resource type="AudioStream" uid="uid://chhkw2i6yrqqj" path="res://assets/audio/hurt_grunt_p1.wav" id="17_t485y"]
-[ext_resource type="AudioStream" uid="uid://crbeajuebewov" path="res://assets/audio/heavyblock.mp3" id="20_hshs3"]
-[ext_resource type="AudioStream" uid="uid://dyb7uascyla1g" path="res://assets/audio/dp.mp3" id="21_hshs3"]
-[ext_resource type="AudioStream" uid="uid://cjyux3vr0gxi7" path="res://assets/audio/lp_hit.mp3" id="22_2tjih"]
-[ext_resource type="AudioStream" uid="uid://bj0mp3vy56n32" path="res://assets/audio/mp_hit.mp3" id="23_smpwk"]
-[ext_resource type="AudioStream" uid="uid://da7yrtnr4c1av" path="res://assets/audio/lk_hit.mp3" id="24_nf08n"]
-[ext_resource type="AudioStream" uid="uid://c2o348aurqrai" path="res://assets/audio/mk_hit.mp3" id="25_61jl7"]
-[ext_resource type="AudioStream" uid="uid://bfpiw2smfeyu2" path="res://assets/audio/hk_hit.mp3" id="26_opo8r"]
-[ext_resource type="AudioStream" uid="uid://bjne6dtrx2f7l" path="res://assets/audio/lwhoosh.mp3" id="27_nf08n"]
-[ext_resource type="AudioStream" uid="uid://duhprpw6tcr5j" path="res://assets/audio/mwhoosh.mp3" id="28_61jl7"]
-[ext_resource type="AudioStream" uid="uid://bda4q71lraibx" path="res://assets/audio/dav_grunt_l1.mp3" id="29_hceyg"]
-[ext_resource type="AudioStream" uid="uid://26gb03uswmxt" path="res://assets/audio/dav_grunt_m1.mp3" id="30_detw2"]
-[ext_resource type="AudioStream" uid="uid://jlk80016koke" path="res://assets/audio/dav_grunt_h1.mp3" id="31_7j3j6"]
-[ext_resource type="AudioStream" uid="uid://uxhsj285rci4" path="res://assets/audio/dash.mp3" id="32_dash1"]
-[ext_resource type="AudioStream" uid="uid://bgs6lvw2i4i6a" path="res://assets/audio/bdash.mp3" id="33_bdash1"]
 
 [ext_resource type="Resource" path="res://data/specials/dav_powerkk.tres" id="34_powerkk"]
 [ext_resource type="Resource" path="res://data/specials/dav_super.tres" id="35_super"]
@@ -77,78 +57,6 @@ size = Vector2(100, 290)
 
 [sub_resource type="Animation" id="Animation_3ch2m"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("spawnfire/tail:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("spawnfire/ball:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("spawnfire/ball:one_shot")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("spawnfire/ball:emitting")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("spawnfire/tail:one_shot")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("spawnfire/tail:emitting")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
 
 [sub_resource type="Animation" id="Animation_7j3j6"]
 resource_name = "air_reset"
@@ -252,232 +160,16 @@ step = 0.0167
 resource_name = "fireballH"
 length = 0.78333503
 step = 0.016666668
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("spawnfire/ball:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.16666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [Vector2(-30, 0), Vector2(110, -40)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("spawnfire/tail:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.16666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [Vector2(0, 0), Vector2(110, -40)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("spawnfire/ball:one_shot")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("spawnfire/ball:emitting")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.46666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("spawnfire/tail:one_shot")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("spawnfire/tail:emitting")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.7),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
 
 [sub_resource type="Animation" id="Animation_aar5g"]
 resource_name = "fireballL"
 length = 0.78333503
 step = 0.016666668
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("spawnfire/ball:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.16666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [Vector2(-30, 0), Vector2(110, -40)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("spawnfire/tail:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.16666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [Vector2(0, 0), Vector2(110, -40)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("spawnfire/ball:one_shot")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("spawnfire/ball:emitting")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.46666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("spawnfire/tail:one_shot")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("spawnfire/tail:emitting")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.7),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
 
 [sub_resource type="Animation" id="Animation_detw2"]
 resource_name = "fireballM"
 length = 0.78333503
 step = 0.016666668
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("spawnfire/ball:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [Vector2(-30, 0), Vector2(-30, -100), Vector2(110, -40)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("spawnfire/tail:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.28333333),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 1,
-"values": [Vector2(0, 0), Vector2(-30, -100), Vector2(110, -40)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("spawnfire/ball:one_shot")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0.06666667),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("spawnfire/ball:emitting")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0.06666667, 0.46666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("spawnfire/tail:one_shot")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0.06666667),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("spawnfire/tail:emitting")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0.06666667, 0.7),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
 
 [sub_resource type="Animation" id="Animation_5b203"]
 resource_name = "hit"
@@ -1064,95 +756,52 @@ script = ExtResource("8_hshs3")
 script = ExtResource("9_sbsnw")
 
 [node name="HeavyHitSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=602693454]
-stream = ExtResource("14_7kano")
-volume_db = 0.085
-pitch_scale = 1.07
 
 [node name="HitSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1749128527]
-stream = ExtResource("10_xvg5s")
-pitch_scale = 0.73
 
 [node name="BlockSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=170463874]
-stream = ExtResource("11_knhnm")
-pitch_scale = 1.1
 
 [node name="HurtGruntPlayer" type="AudioStreamPlayer" parent="." unique_id=1611600211]
-stream = ExtResource("17_t485y")
-volume_db = -4.7
-pitch_scale = 1.16
 
 [node name="SpecialCallPlayer" type="AudioStreamPlayer" parent="." unique_id=390522001]
-stream = ExtResource("13_2tjih")
-volume_db = -5.0
 
 [node name="FireballCallPlayer" type="AudioStreamPlayer" parent="." unique_id=940213604]
-stream = ExtResource("14_smpwk")
-pitch_scale = 1.02
 
 [node name="HeavyBlockSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1135779137]
-stream = ExtResource("20_hshs3")
 
 [node name="HeavyHurtGruntPlayer" type="AudioStreamPlayer" parent="." unique_id=1585149842]
-stream = ExtResource("17_t485y")
-volume_db = 2.938
-pitch_scale = 1.11
 
 [node name="dpCallPlayer" type="AudioStreamPlayer" parent="." unique_id=233624374]
-stream = ExtResource("21_hshs3")
-volume_db = -5.0
 
 [node name="LPSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1315114117]
-stream = ExtResource("22_2tjih")
-pitch_scale = 1.2
 
 [node name="MPSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=2121678359]
-stream = ExtResource("23_smpwk")
-pitch_scale = 1.2
 
 [node name="HPSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1067238421]
-stream = ExtResource("10_xvg5s")
-pitch_scale = 0.84
 
 [node name="LKSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=835384224]
-stream = ExtResource("24_nf08n")
-pitch_scale = 1.4
 
 [node name="MKSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1156935913]
-stream = ExtResource("25_61jl7")
 
 [node name="HKSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=549654001]
-stream = ExtResource("26_opo8r")
-pitch_scale = 0.83
 
 [node name="LWhooshSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1422729277]
-stream = ExtResource("27_nf08n")
 
 [node name="MWhooshSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=217376597]
-stream = ExtResource("28_61jl7")
-pitch_scale = 1.15
 
 [node name="HWhooshSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1047141288]
-stream = ExtResource("28_61jl7")
-pitch_scale = 0.7
 
 [node name="AttackGrunt_l1" type="AudioStreamPlayer" parent="." unique_id=556314223]
-stream = ExtResource("29_hceyg")
-pitch_scale = 1.04
 
 [node name="AttackGrunt_m1" type="AudioStreamPlayer" parent="." unique_id=595382248]
-stream = ExtResource("30_detw2")
-pitch_scale = 1.17
 
 [node name="AttackGrunt_h1" type="AudioStreamPlayer" parent="." unique_id=1907864956]
-stream = ExtResource("31_7j3j6")
 
 [node name="DashSmokePoint" type="Marker2D" parent="." unique_id=538950479]
 position = Vector2(0, 70)
 
 [node name="DashSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=969152823]
-stream = ExtResource("32_dash1")
 
 [node name="BackdashSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1214111006]
-stream = ExtResource("33_bdash1")
 
 [editable path="spawnfire"]

@@ -52,11 +52,12 @@ Each `<char>.json` file is completely self-contained (includes GDScript
 
 ## Notes for Stage 3 Migration
 
-- Currently these JSON files are **generated artifacts** and parity-checked
-  against the live `.tscn`/`.tres` files (zero gameplay behavior change).
+- JSON is the runtime source for boxes, sprites, events, sounds, and DAV
+  spawnfire VFX. Extractor parity still holds because deleted scene tracks
+  and stripped audio stream bindings are preserved from the committed JSON.
 - [`scripts/core/CharacterJsonData.gd`](../../scripts/core/CharacterJsonData.gd)
-  provides a read-only GDScript loader ready for the next Stage 3 slice (wiring
-  runtime playback/hitboxes to JSON behind Godot 4.7.2 CI verification).
+  is the read-only loader used by those runtime drives. AnimationTree still
+  owns the combat clock.
 - Notice all 12 embedded `SpecialMoveData` subresources currently report
   `differs_from_fallback: true`, preserving the exact runtime values alongside
   `fallback_data` for future reconciliation.

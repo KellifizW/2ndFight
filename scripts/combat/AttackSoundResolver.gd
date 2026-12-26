@@ -138,16 +138,66 @@ static func get_block_sound_player_name(damage: float) -> String:
 	return HEAVY_BLOCK_SOUND_PLAYER if damage >= HEAVY_HIT_DAMAGE_THRESHOLD else BLOCK_SOUND_PLAYER
 
 
+static func json_for_owner(owner_node: Node) -> CharacterJsonData:
+	if owner_node == null:
+		return null
+	if owner_node.has_method("get_character_json"):
+		var cached: Variant = owner_node.call("get_character_json")
+		if cached is CharacterJsonData:
+			return cached as CharacterJsonData
+	if "character_id" in owner_node:
+		return CharacterJsonData.load_for_character(str(owner_node.character_id))
+	return null
+
+
+static func apply_json_sounds(owner_node: Node) -> void:
+	"""Create or refresh AudioStreamPlayer nodes from character JSON."""
+	var json_data: CharacterJsonData = json_for_owner(owner_node)
+	if owner_node == null or json_data == null:
+		return
+	var sounds: Dictionary = json_data.get_sounds()
+	for sound_name_var: Variant in sounds.keys():
+		_ensure_json_player(owner_node, str(sound_name_var), json_data)
+
+
+static func _ensure_json_player(owner_node: Node, player_name: String, json_data: CharacterJsonData) -> AudioStreamPlayer:
+	if owner_node == null or player_name.is_empty() or json_data == null:
+		return null
+	var cfg: Dictionary = json_data.get_sound_config(player_name)
+	if cfg.is_empty():
+		return owner_node.get_node_or_null(player_name) as AudioStreamPlayer
+	var sound_player: AudioStreamPlayer = owner_node.get_node_or_null(player_name) as AudioStreamPlayer
+	if sound_player == null:
+		sound_player = AudioStreamPlayer.new()
+		sound_player.name = player_name
+		owner_node.add_child(sound_player)
+	var stream_path: String = json_data.get_sound_stream_path(player_name)
+	if stream_path != "":
+		var current_path: String = ""
+		if sound_player.stream != null:
+			current_path = sound_player.stream.resource_path
+		if current_path != stream_path:
+			sound_player.stream = load(stream_path) as AudioStream
+	sound_player.volume_db = float(cfg.get("volume_db", 0.0))
+	sound_player.pitch_scale = float(cfg.get("pitch_scale", 1.0))
+	return sound_player
+
+
 static func play(owner_node: Node, player_name: String) -> bool:
 	"""
-	播放 owner_node 底下名為 player_name 的音效節點。
+	播放 JSON 指定的音效。場景節點只負責出聲；stream / volume / pitch 以 JSON 為準。
 
-	回傳 true 表示成功播放；節點不存在或名稱為空則回傳 false（不報錯，方便回退）。
+	回傳 true 表示成功播放；JSON 與節點都不存在則回傳 false（不報錯，方便回退）。
 	"""
 	if owner_node == null or player_name.is_empty():
 		return false
-	var sound_player: Node = owner_node.get_node_or_null(player_name)
-	if sound_player == null or not sound_player.has_method("play"):
+	var json_data: CharacterJsonData = json_for_owner(owner_node)
+	var sound_player: AudioStreamPlayer = null
+	if json_data != null and not json_data.get_sound_config(player_name).is_empty():
+		sound_player = _ensure_json_player(owner_node, player_name, json_data)
+	else:
+		sound_player = owner_node.get_node_or_null(player_name) as AudioStreamPlayer
+	if sound_player == null or sound_player.stream == null:
 		return false
 	sound_player.play()
 	return true

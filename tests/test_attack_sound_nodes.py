@@ -139,21 +139,27 @@ def run_all_tests():
         assert node_name == "AttackGrunt_%s1" % strength, (strength, node_name)
     print("✅ 1. 映射表命名正確（6 擊中節點 + 3 揮空節點 + 3 喊聲節點）")
 
-    # 2. 角色場景真的有這些節點，而且有指定 stream
+    # 2. 角色場景保留播放節點；stream 以 JSON 為準
     expected_nodes = sorted(
         set(hit_players.values()) | set(whoosh_players.values()) | set(grunt_players.values())
     )
+    import json
     for scene_path in CHARACTER_SCENES:
         players = scene_audio_players(read(scene_path))
         name = os.path.basename(scene_path)
+        json_path = os.path.join(ROOT, "data", "json", name.replace(".tscn", "").lower() + ".json")
+        sounds = json.loads(read(json_path)).get("sounds", {})
         for node_name in expected_nodes:
             assert node_name in players, "%s 缺少音效節點 %s" % (name, node_name)
-            assert players[node_name], "%s 的 %s 沒有指定 stream" % (name, node_name)
+            assert node_name in sounds and sounds[node_name].get("stream"), \
+                "%s JSON 缺少 %s stream" % (name, node_name)
         # 回退用的舊節點仍需保留（特殊招式 / 火球擊中時使用）
         for legacy in ("HitSoundPlayer", "HeavyHitSoundPlayer",
                        "BlockSoundPlayer", "HeavyBlockSoundPlayer"):
             assert legacy in players, "%s 缺少回退音效節點 %s" % (name, legacy)
-        print("✅ 2. %s 具備全部 %d 個新音效節點與回退節點" % (name, len(expected_nodes)))
+            assert legacy in sounds and sounds[legacy].get("stream"), \
+                "%s JSON 缺少回退音效 %s stream" % (name, legacy)
+        print("✅ 2. %s 具備全部 %d 個新音效節點與回退節點，stream 來自 JSON" % (name, len(expected_nodes)))
 
     # 3. 18 個普通攻擊全部可解析
     attack_names = parse_attack_names(player_src, read(FIGHTER_STATE_GD))
@@ -195,16 +201,21 @@ def run_all_tests():
     assert "GRUNT_PLAY_CHANCE" not in resolver_src  # 寫死的 const 已移除
     print("✅ 6. 攻擊喊聲機率改為 @export（預設 50%）、出招播放、被打中中斷均已接線")
 
-    # 7. 衝刺聲效（全局）：三個角色場景都要有 Dash / Backdash 節點與音檔
+    # 7. 衝刺聲效（全局）：三個角色場景都要有 Dash / Backdash 節點，音檔在 JSON
+    import json
     for scene_path in ALL_CHARACTER_SCENES:
         players = scene_audio_players(read(scene_path))
         name = os.path.basename(scene_path)
+        json_path = os.path.join(ROOT, "data", "json", name.replace(".tscn", "").lower() + ".json")
+        sounds = json.loads(read(json_path)).get("sounds", {})
         for node_name in ("DashSoundPlayer", "BackdashSoundPlayer"):
             assert node_name in players, "%s 缺少衝刺音效節點 %s（全局特效要求每個角色都有）" % (name, node_name)
-            assert players[node_name], "%s 的 %s 沒有指定 stream" % (name, node_name)
-        scene_src = read(scene_path)
-        assert 'path="res://assets/audio/dash.mp3"' in scene_src, "%s 的 DashSoundPlayer 應指向 dash.mp3" % name
-        assert 'path="res://assets/audio/bdash.mp3"' in scene_src, "%s 的 BackdashSoundPlayer 應指向 bdash.mp3" % name
+            assert node_name in sounds and sounds[node_name].get("stream"), \
+                "%s JSON 缺少 %s stream" % (name, node_name)
+        assert sounds["DashSoundPlayer"]["stream"] == "res://assets/audio/dash.mp3", \
+            "%s JSON DashSoundPlayer 應指向 dash.mp3" % name
+        assert sounds["BackdashSoundPlayer"]["stream"] == "res://assets/audio/bdash.mp3", \
+            "%s JSON BackdashSoundPlayer 應指向 bdash.mp3" % name
     # 常數與解析函數
     assert 'const DASH_SOUND_PLAYER: String = "DashSoundPlayer"' in resolver_src
     assert 'const BACKDASH_SOUND_PLAYER: String = "BackdashSoundPlayer"' in resolver_src
