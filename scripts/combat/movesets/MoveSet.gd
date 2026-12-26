@@ -287,15 +287,15 @@ func _start_special(move_name: String) -> void:
 		return
 	
 	# State check
-	if parent.is_attacking or is_spmove:
+	if FighterState.is_attacking_active(parent) or is_spmove:
 		Debug.log("[MoveSet] %s cannot use %s: already attacking or in special move" % [parent.name, move_name])
 		return
 
 	# 【衝刺承諾】dash / backdash 期間不得開任何特殊招式。
 	# 這裡是所有 start_*() 入口（含 TouchControls 直呼）最終都會經過的
 	# 唯一收口，確保「衝刺必須跑完全程」對特殊招式一體生效。
-	if ("is_dashing" in parent and parent.is_dashing) \
-			or ("is_backdashing" in parent and parent.is_backdashing):
+	if ("is_dashing" in parent and FighterState.is_dashing_active(parent)) \
+			or ("is_backdashing" in parent and FighterState.is_backdashing_active(parent)):
 		Debug.log("[MoveSet] %s cannot use %s: dash/backdash in progress (dash commitment)" % [parent.name, move_name])
 		return
 	
@@ -485,12 +485,12 @@ func start_fireball() -> void:
 	
 	# 【DEBUG】記錄進入 start_fireball 時的狀態
 	Debug.log("[start_fireball ENTRY] Frame=%d Seat=%s | is_attacking=%s is_spmove=%s" % [
-		_frame, _seat, parent.is_attacking, is_spmove
+		_frame, _seat, FighterState.is_attacking_active(parent), is_spmove
 	])
 	
-	if parent.is_attacking or is_spmove:
+	if FighterState.is_attacking_active(parent) or is_spmove:
 		Debug.log("[start_fireball BLOCKED] Frame=%d Seat=%s | Cannot start - is_attacking=%s is_spmove=%s" % [
-			_frame, _seat, parent.is_attacking, is_spmove
+			_frame, _seat, FighterState.is_attacking_active(parent), is_spmove
 		])
 		return
 	if parent.active_fireball != null and is_instance_valid(parent.active_fireball):
@@ -522,7 +522,7 @@ func start_fireball() -> void:
 	_start_special(chosen)
 
 func start_fireball_variant(variant: String) -> void:
-	if parent.is_attacking or is_spmove: return
+	if FighterState.is_attacking_active(parent) or is_spmove: return
 	if parent.active_fireball != null and is_instance_valid(parent.active_fireball):
 		Debug.log("[MoveSet] %s: Cannot start %s - active_fireball already exists" % [parent.name, variant])
 		return
@@ -531,7 +531,7 @@ func start_fireball_variant(variant: String) -> void:
 func start_100p() -> void:
 	# 🔴 【新增】100p 多段連打 (DAV only)
 	Debug.log("[MoveSet.start_100p] ✓ 開始執行 100p 招式 | 座位: %s | character_id: %s" % [parent.seat, parent.character_id])
-	if parent.is_attacking or is_spmove:
+	if FighterState.is_attacking_active(parent) or is_spmove:
 		Debug.log("[MoveSet.start_100p] ❌ Cannot start 100p - already attacking or in special move")
 		return
 	_start_special("100p")
@@ -593,7 +593,7 @@ func stop_special_move() -> void:
 	var is_on_ground = parent.fixed_position.y >= (world.FLOOR_Y if world else 200000)
 	
 	Debug.log("[STOP_MOVE_DEBUG] %s: has_jumped=%s, vel_before=%d, is_on_ground=%s, knockfly=%s" % [
-		seat_for_log, has_jumped, vel_before, is_on_ground, parent.is_knockfly
+		seat_for_log, has_jumped, vel_before, is_on_ground, FighterState.is_knockfly_active(parent)
 	])
 	
 	# 【業界標準】DP動畫包含著地幀（extended animation）
@@ -616,7 +616,7 @@ func stop_special_move() -> void:
 		parent.landing_facing_lock = false
 	else:
 		# 沒有jump過的特殊招式（如火球），清零速度
-		if not parent.is_knockfly:
+		if not FighterState.is_knockfly_active(parent):
 			parent.fixed_velocity = Vector2i.ZERO
 			Debug.log("[STOP_MOVE_DEBUG] %s: CLEARED velocity (no jump executed)" % seat_for_log)
 		else:
@@ -649,7 +649,7 @@ func process_move(delta: float, input_data: Dictionary, is_valid_state: bool) ->
 		_process_jump(delta, world, current_move_state.active_move)
 	
 	# 如果被擊中或被擊飛，停止其他處理
-	if parent.is_hit or parent.is_knockfly:
+	if FighterState.is_hit_active(parent) or FighterState.is_knockfly_active(parent):
 		if is_spmove: stop_special_move()
 		return false
 	
@@ -669,7 +669,7 @@ func process_move(delta: float, input_data: Dictionary, is_valid_state: bool) ->
 	# 全程，期間不得經由這條「特殊招式繞過 landing lock」的旁路出招。
 	# is_valid_state（= can_start_ground_attack）本來就擋 dash，但這條旁路
 	# 沒有 —— 導致衝刺途中可以直接取消成火球 / DP / 超必殺。
-	var is_dash_committed: bool = bool(parent.is_dashing) or bool(parent.is_backdashing)
+	var is_dash_committed: bool = FighterState.is_dashing_active(parent) or FighterState.is_backdashing_active(parent)
 	var can_process_special_input = has_special_move_input and parent.is_on_floor() \
 			and not is_dash_committed
 	
@@ -776,7 +776,7 @@ func _handle_input(input_data: Dictionary, _world: Node) -> bool:
 	if ai_variant != "":
 		if ai_variant.begins_with("fireball"):
 			# AI requesting specific fireball variant (L/M/H)
-			if not parent.is_attacking and not is_spmove:
+			if not FighterState.is_attacking_active(parent) and not is_spmove:
 				if controller:
 					controller.consume_button_input("fireball")
 					controller.consume_button_input("st_mp")
@@ -784,7 +784,7 @@ func _handle_input(input_data: Dictionary, _world: Node) -> bool:
 				return true
 		elif ai_variant.begins_with("dp"):
 			# AI requesting specific DP variant (L/M/H)
-			if not parent.is_attacking and not is_spmove:
+			if not FighterState.is_attacking_active(parent) and not is_spmove:
 				if controller:
 					for dp_key in ["dp", "dpL", "dpM", "dpH"]:
 						controller.consume_button_input(dp_key)
@@ -794,28 +794,28 @@ func _handle_input(input_data: Dictionary, _world: Node) -> bool:
 				start_dp_variant(ai_variant)
 				return true
 		elif ai_variant == "powerkk":
-			if not parent.is_attacking and not is_spmove:
+			if not FighterState.is_attacking_active(parent) and not is_spmove:
 				if controller:
 					controller.consume_button_input("powerkk")
 					controller.consume_button_input("st_mp")
 				start_powerkk()
 				return true
 		elif ai_variant == "100p":
-			if parent.character_id == "DAV" and not parent.is_attacking and not is_spmove:
+			if parent.character_id == "DAV" and not FighterState.is_attacking_active(parent) and not is_spmove:
 				if controller:
 					controller.consume_button_input("100p")
 					controller.consume_button_input("st_mk")
 				start_100p()
 				return true
 		elif ai_variant == "spnk":
-			if not parent.is_attacking and not is_spmove:
+			if not FighterState.is_attacking_active(parent) and not is_spmove:
 				if controller:
 					controller.consume_button_input("spnk")
 					controller.consume_button_input("st_mk")
 				start_spnk()
 				return true
 		elif ai_variant == "hdk":
-			if not parent.is_attacking and not is_spmove:
+			if not FighterState.is_attacking_active(parent) and not is_spmove:
 				if controller:
 					controller.consume_button_input("hdk")
 					controller.consume_button_input("st_mk")
@@ -823,7 +823,7 @@ func _handle_input(input_data: Dictionary, _world: Node) -> bool:
 				return true
 		elif ai_variant == "214K" or ai_variant == "623K":
 			# 🔴 【WOO 新招】AI 直接請求 214K / 623K（不需手動輸入方向）
-			if not parent.is_attacking and not is_spmove:
+			if not FighterState.is_attacking_active(parent) and not is_spmove:
 				if controller:
 					controller.consume_button_input(ai_variant)
 					# 消耗觸發用的腳按鈕（任意輕/中/重腳皆可觸發）
@@ -836,14 +836,14 @@ func _handle_input(input_data: Dictionary, _world: Node) -> bool:
 					start_623K()
 				return true
 	
-	if input_data.get("super_pressed", false) and not parent.is_attacking and not is_spmove:
+	if input_data.get("super_pressed", false) and not FighterState.is_attacking_active(parent) and not is_spmove:
 		# Consume the buffered input
 		if controller and controller.has_method("consume_button_input"):
 			controller.consume_button_input("super")
 		start_super()
 		return true
 	
-	if input_data.get("dp_pressed", false) and not parent.is_attacking and not is_spmove:
+	if input_data.get("dp_pressed", false) and not FighterState.is_attacking_active(parent) and not is_spmove:
 		# Consume buffered DP — input may have been recorded as dpM/dpH/dpL/dp
 		if controller and controller.has_method("consume_button_input"):
 			for dp_key in ["dp", "dpL", "dpM", "dpH"]:
@@ -855,7 +855,7 @@ func _handle_input(input_data: Dictionary, _world: Node) -> bool:
 		return true
 	
 	# 🔴 【WOO 新招】623K（623 + 任意輕/中/重腳）— WOO 專屬
-	if input_data.get("sp623k_pressed", false) and not parent.is_attacking and not is_spmove:
+	if input_data.get("sp623k_pressed", false) and not FighterState.is_attacking_active(parent) and not is_spmove:
 		if controller and controller.has_method("consume_button_input"):
 			controller.consume_button_input("623K")  # 消耗招式緩衝
 			# 同時消耗觸發按鈕（任意腳），避免又觸發普通踢擊
@@ -866,7 +866,7 @@ func _handle_input(input_data: Dictionary, _world: Node) -> bool:
 		return true
 	
 	# 🔴 【WOO 新招】214K（214 + 任意輕/中/重腳）— WOO 專屬
-	if input_data.get("sp214k_pressed", false) and not parent.is_attacking and not is_spmove:
+	if input_data.get("sp214k_pressed", false) and not FighterState.is_attacking_active(parent) and not is_spmove:
 		if controller and controller.has_method("consume_button_input"):
 			controller.consume_button_input("214K")  # 消耗招式緩衝
 			controller.consume_button_input("st_lk")
@@ -875,7 +875,7 @@ func _handle_input(input_data: Dictionary, _world: Node) -> bool:
 		start_214K()
 		return true
 	
-	if input_data.get("spm2_pressed", false) and not parent.is_attacking and not is_spmove:
+	if input_data.get("spm2_pressed", false) and not FighterState.is_attacking_active(parent) and not is_spmove:
 		# 【DEBUG】詳細追蹤 spm2 執行
 		Debug.log("[MoveSet._handle_input] Frame=%d | %s spm2_pressed=true → start_fireball()" % [
 			Engine.get_physics_frames(), parent.name
@@ -889,7 +889,7 @@ func _handle_input(input_data: Dictionary, _world: Node) -> bool:
 
 	var _fireball_btns := {"L": "st_lp", "M": "st_mp", "H": "st_hp"}
 	for v in ["L", "M", "H"]:
-		if input_data.get("fireball%s_pressed" % v, false) and not parent.is_attacking and not is_spmove:
+		if input_data.get("fireball%s_pressed" % v, false) and not FighterState.is_attacking_active(parent) and not is_spmove:
 			if controller and controller.has_method("consume_button_input"):
 				controller.consume_button_input("fireball" + v)
 				controller.consume_button_input(_fireball_btns[v])
@@ -897,7 +897,7 @@ func _handle_input(input_data: Dictionary, _world: Node) -> bool:
 			return true
 	
 	# 🔴 【新增 100p 處理】Multi-hit punch (DAV only)
-	if input_data.get("100p_pressed", false) and parent.character_id == "DAV" and not parent.is_attacking and not is_spmove:
+	if input_data.get("100p_pressed", false) and parent.character_id == "DAV" and not FighterState.is_attacking_active(parent) and not is_spmove:
 		Debug.log("[MoveSet._handle_input] ✓ 100p_pressed detected! Calling start_100p() | Seat: %s" % parent.seat)
 		if controller and controller.has_method("consume_button_input"):
 			controller.consume_button_input("100p")  # Consume the special move buffer
@@ -905,7 +905,7 @@ func _handle_input(input_data: Dictionary, _world: Node) -> bool:
 		start_100p()
 		return true
 	
-	if input_data.get("spm1_pressed", false) and not parent.is_attacking and not is_spmove:
+	if input_data.get("spm1_pressed", false) and not FighterState.is_attacking_active(parent) and not is_spmove:
 		# Consume appropriate buffered special move
 		if controller and controller.has_method("consume_button_input"):
 			if parent.character_id == "DAV":
@@ -929,7 +929,7 @@ func _handle_input(input_data: Dictionary, _world: Node) -> bool:
 			start_214K()
 		return true
 	
-	if input_data.get("spm3_pressed", false) and parent.character_id in ["DEN", "WOO"] and not parent.is_attacking and not is_spmove:
+	if input_data.get("spm3_pressed", false) and parent.character_id in ["DEN", "WOO"] and not FighterState.is_attacking_active(parent) and not is_spmove:
 		if controller and controller.has_method("consume_button_input"):
 			if parent.character_id == "DEN":
 				# Consume buffered HDK

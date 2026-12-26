@@ -28,7 +28,7 @@ func _ready() -> void:
 func can_execute(input_data: Dictionary, current_state: String) -> bool:
 	# 子類可覆寫此函數來定義更複雜的輸入條件
 	# 預設只檢查是否正在執行其他攻擊
-	return not is_executing and not parent_player.is_attacking
+	return not is_executing and not FighterState.is_attacking_active(parent_player)
 
 # ── 開始執行攻擊（由 AttackController 呼叫） ───────────────────────────────────────
 func execute() -> void:

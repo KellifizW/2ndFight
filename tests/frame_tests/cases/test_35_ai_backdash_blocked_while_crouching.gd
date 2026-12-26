@@ -66,10 +66,10 @@ func run() -> bool:
 	var _diag0: String = (
 		"is_ai=%s on_floor=%s crouch=%s holding_back=%s blocking=%s prox=%s | "
 		% [p1.is_ai_controlled, p1.is_on_floor(), p1.is_crouching, p1.is_holding_back,
-			p1.is_blocking, p1.is_proximity_blocking])
+			FighterState.is_blocking_active(p1), p1.is_proximity_blocking])
 	_diag0 += "flags dashing=%s bdashing=%s attacking=%s hit=%s landing=%s special=%s | " % [
-		p1.is_dashing, p1.is_backdashing, p1.is_attacking, p1.is_hit,
-		p1.is_landing, (p1.move_set.is_spmove if p1.move_set else "no_move_set")]
+		p1.is_dashing, p1.is_backdashing, p1.is_attacking, FighterState.is_hit_active(p1),
+		FighterState.is_landing_active(p1), (p1.move_set.is_spmove if p1.move_set else "no_move_set")]
 	_diag0 += "can_dash=%s keys=%s | bd_in=%s dash_in=%s dir=%d | stub_valid=%s real_ai=%s" % [
 		FighterState.can_dash(p1, false), str(_probe.keys()),
 		_probe.get("backdash_pressed", "MISSING"), _probe.get("dash_pressed", "MISSING"),

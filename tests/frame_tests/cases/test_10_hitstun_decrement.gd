@@ -37,5 +37,5 @@ func run() -> bool:
 	check(decrement_count == 48,
 		"Hitstun should have exactly 48 decrement steps, got %d" % decrement_count)
 	check(p2.hitstun_frames == 0, "Hitstun should reach zero")
-	check(not p2.is_hit, "Hit state should clear when hitstun reaches zero")
+	check(not FighterState.is_hit_active(p2), "Hit state should clear when hitstun reaches zero")
 	return not has_failures()

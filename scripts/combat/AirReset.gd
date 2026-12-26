@@ -94,7 +94,6 @@ static func apply(f: Node, hitstun_physics_frames: int, facing_mult: float) -> v
 	f.fixed_position.y -= 2
 
 	# ── 狀態旗標 ────────────────────────────────────────────────────────
-	f.is_air_hit_backjump = true
 	f.air_hit_backjump_timer = resolve_frames(hitstun_physics_frames)
 	f.is_jumping = true          # 讓空中族的動畫/落地判定成立
 	f.just_jumped = true         # 擋掉 GravityHandler 的「地面清速度」

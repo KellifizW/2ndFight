@@ -44,7 +44,7 @@ func run() -> bool:
 		return not has_failures()
 
 	var landed: bool = await wait_until(
-		func(): return me.is_on_floor() and me.is_landing, 360)
+		func(): return me.is_on_floor() and FighterState.is_landing_active(me), 360)
 	check(landed, "P1 should enter landing state")
 	if not landed:
 		return not has_failures()
@@ -53,7 +53,7 @@ func run() -> bool:
 	var previous: int = p1.landing_lock_frames
 	var steps: int = 0
 	var bad_step: int = -999
-	while p1.is_landing and steps < 120:
+	while FighterState.is_landing_active(p1) and steps < 120:
 		await await_frames(1)
 		steps += 1
 		var current: int = p1.landing_lock_frames
@@ -70,6 +70,6 @@ func run() -> bool:
 			% bad_step)
 	check(p1.landing_lock_frames == 0,
 		"landing_lock_frames should settle at 0, got %d" % p1.landing_lock_frames)
-	check(not p1.is_landing, "Landing state should clear once the lock expires")
+	check(not FighterState.is_landing_active(p1), "Landing state should clear once the lock expires")
 
 	return not has_failures()

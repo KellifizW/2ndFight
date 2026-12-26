@@ -150,9 +150,9 @@ func _sample(fighter: Node, frame: int) -> void:
 	if legacy != unified and _mismatches.size() < 8:
 		_mismatches.append("frame %d %s: legacy=%s new=%s (floor=%s crouch=%s hit=%s blocking=%s attacking=%s type=%s landing=%s/%d jumping=%s air_atk=%s)" % [
 			frame, fighter.name, legacy, unified,
-			on_floor, crouch_input, bool(fighter.is_hit), bool(fighter.is_blocking),
+			on_floor, crouch_input, (int(fighter.hitstun_frames) > 0 or bool(fighter.waiting_for_hit_stop_end) or int(fighter.air_hit_backjump_timer) > 0), (int(fighter.blockstun_frames) > 0),
 			bool(fighter.is_attacking), str(fighter.attack_type),
-			bool(fighter.is_landing), int(fighter.landing_lock_frames),
+			(int(fighter.landing_lock_frames) > 0), int(fighter.landing_lock_frames),
 			bool(fighter.is_jumping), bool(fighter.is_air_attacking)])
 
 ## 對照組：Player._compute_target_state()（頭段）+ AnimationManager
@@ -172,12 +172,12 @@ func _legacy_chain(f: Node, crouch_input: bool, on_floor: bool, anim_jump_dir: f
 	# 改為 `wakeup_timer > 0`（同一語意，仍直接讀欄位、不呼叫 FighterState）。
 	if int(f.wakeup_timer) > 0:
 		return "wakeup"
-	if f.is_hit:
+	if (int(f.hitstun_frames) > 0 or bool(f.waiting_for_hit_stop_end) or int(f.air_hit_backjump_timer) > 0):
 		# 【AIR RESET 修正】空中重置期間 is_air_hit_backjump 與 is_hit 同時為真，
 		# 必須優先回 air_reset（否則被下方 Jump_B 吃掉 → 空中被打播後跳）。
 		# 這是刻意偏離舊鏈的行為修正（PR #60 尾段改動無效，因 is_hit 遮蔽），
 		# FighterState.animation_for 與本對照組同步收錄此規則。
-		if bool(f.is_air_hit_backjump):
+		if (int(f.air_hit_backjump_timer) > 0):
 			return "air_reset"
 		if on_floor:
 			return "cr_hit" if f.was_hit_while_crouching else "hit"
@@ -186,9 +186,9 @@ func _legacy_chain(f: Node, crouch_input: bool, on_floor: bool, anim_jump_dir: f
 		var head_move_name: String = str(move_set.get_active_move_name())
 		if head_move_name != "":
 			return head_move_name
-	if f.is_blocking:
+	if (int(f.blockstun_frames) > 0):
 		return "cr_block" if f.is_crouch_blocking and crouch_input else "block"
-	if f.is_landing and int(f.landing_lock_frames) > 0:
+	if (int(f.landing_lock_frames) > 0) and int(f.landing_lock_frames) > 0:
 		return "landing"
 	if not on_floor and (f.is_jumping or f.is_air_attacking):
 		if f.is_air_attacking and str(f.attack_type) in AIR_ATTACK_ANIMS:
@@ -201,7 +201,7 @@ func _legacy_chain(f: Node, crouch_input: bool, on_floor: bool, anim_jump_dir: f
 			return "Jump_V"
 
 	# ── AnimationManager 尾段（舊 super；與頭段重複的段落略過，見檔頭）──
-	if bool(f.is_air_hit_backjump):
+	if (int(f.air_hit_backjump_timer) > 0):
 		return "air_reset"
 	if f.is_proximity_blocking:
 		return "cr_block" if f.is_crouching else "block"
@@ -217,6 +217,6 @@ func _legacy_chain(f: Node, crouch_input: bool, on_floor: bool, anim_jump_dir: f
 		return "Dash"
 	if f.is_backdashing:
 		return "Backdash"
-	if crouch_input and on_floor and not f.is_blocking:
+	if crouch_input and on_floor and not (int(f.blockstun_frames) > 0):
 		return "cr_idle"
 	return "Walk"

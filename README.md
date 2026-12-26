@@ -21,7 +21,7 @@ structural problems that make every new feature more expensive than the last:
 | Problem | Symptom |
 |---|---|
 | Four coexisting time domains | Seconds, 60 FPS logical frames, 120 FPS physics frames, and a `FrameCounter` all mixed together, with dozens of scattered `*2` / `*120` / `/2.0` conversions |
-| ~34 boolean state flags | `is_hit`, `is_knockfly`, `is_blocking`, `is_attacking`, `is_dashing`… combinations are unenforceable, so illegal states are reachable. Stage 2 slice 1 added a state layer that makes the remainder testable and deleted 6 dead flags; slice 2 ported the attack subsystem onto it and deleted one more; slice 3 ported the movement subsystem onto it (no further deletions, 32 held); slice 7 deleted the first *duplicate* flag (`is_wakeup_locked` ≡ `is_wakeup`, 31 held); slice 8 folded the first flag *into its own timer* (`is_wakeup` ≡ `wakeup_timer > 0`, 30 held). Reproducible count (member-level `var x: bool` in `Movement`/`fighter`/`player`, excluding `@export` config and locals): **33 → 30** |
+| ~34 boolean state flags | `is_hit`, `is_knockfly`, `is_blocking`, `is_attacking`, `is_dashing`… combinations are unenforceable, so illegal states are reachable. Stage 2 slice 1 added a state layer that makes the remainder testable and deleted 6 dead flags; slice 2 ported the attack subsystem onto it and deleted one more; slice 3 ported the movement subsystem onto it (no further deletions, 32 held); slice 7 deleted the first *duplicate* flag (`is_wakeup_locked` ≡ `is_wakeup`, 31 held); slice 8 folded the first flag *into its own timer* (`is_wakeup` ≡ `wakeup_timer > 0`, 30 held); simulation-core slice 2 folded four more timer-backed flags (`is_hit`, `is_blocking`, `is_landing`, `is_air_hit_backjump`) and routed remaining combat reads through `FighterState`. Reproducible count (member-level `var x: bool` in `Movement`/`fighter`/`player`, excluding `@export` config and locals): **33 → 26** |
 | Frame data spread across sources | The same numbers live in scripts, scenes, and tables, so they drift apart |
 | Two overlapping input paths | `InputManager` and `PlayerController` both interpret input, with different buffering rules |
 
@@ -684,15 +684,15 @@ Run it with `python3 ci/verify_wakeup_fold.py`.
 
 **Next slices**: the tail of Stage 2 is still *deleting* the duplicate flags and
 *folding* each family into a state field (plan DoD: flag count < 10 across the
-three core scripts). The surviving 30 flags, grouped by how they should die:
+three core scripts). The surviving flags, grouped by how they should die:
 
 | Family | Flags (member-level `var x: bool`) | Fold target |
 |---|---|---|
 | Block stance | `is_holding_back`, `is_crouch_blocking`, `is_proximity_blocking` | a `block_stance` sub-field / `PROXIMITY_BLOCK` state |
-| Air-hit backjump | `is_air_hit_backjump` | `air_hit_backjump_timer > 0` (one set site, one clear site) |
-| Landing | `is_landing` | `landing_lock_frames > 0` (one direction already pinned by `test_25`) |
+| ~~Air-hit backjump~~ | ~~`is_air_hit_backjump`~~ | ✅ **simulation-core slice 2** — `air_hit_backjump_timer > 0`; the timer is zeroed when the reset ends |
+| ~~Landing~~ | ~~`is_landing`~~ | ✅ **simulation-core slice 2** — `landing_lock_frames > 0` |
 | ~~Wakeup~~ | ~~`is_wakeup`~~ | ✅ **done in slice 8** — `wakeup_timer > 0` via `FighterState.is_wakeup_active()`, with `reset_players()` zeroing the timer |
-| Hit / block reaction | `is_hit`, `is_blocking` | `hitstun_frames > 0` / `blockstun_frames > 0` |
+| ~~Hit / block reaction~~ | ~~`is_hit`, `is_blocking`~~ | ✅ **simulation-core slice 2** — hitstun / hitstop-wait / air-reset, and `blockstun_frames > 0` |
 | Knockdown / knockfly | `is_layground`, `is_knockfly` | stored `State` (`KNOCKDOWN`/`KO`, `KNOCKFLY`) |
 | Movement | `is_dashing`, `is_backdashing`, `is_jumping`, `is_crouching` | stored `State` (`DASH`/`BACKDASH`/`JUMP`/`CROUCH`) |
 | Attack | `is_attacking`, `is_air_attacking`, `is_special_moving`, `has_air_attacked` | stored `State` (`ATTACK`/`AIR_ATTACK`/`SPECIAL_MOVE`) + a `has_air_attacked` field |

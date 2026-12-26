@@ -261,7 +261,7 @@ func _evaluate_survival_layer(ai_player: Player, opponent: Player) -> Decision:
 	
 	# React to any threat level (including LOW for fireballs)
 	if threat.level == ThreatAssessment.ThreatLevel.NONE:
-		if opponent and opponent.is_attacking:
+		if opponent and FighterState.is_attacking_active(opponent):
 			var attack_type = opponent.attack_type if "attack_type" in opponent else "st_mp"
 			var distance = abs(ai_player.global_position.x - opponent.global_position.x)
 			var attack_range = threat_system.get_attack_range_for(opponent, attack_type) if threat_system else 100.0
@@ -338,7 +338,7 @@ func _evaluate_survival_layer(ai_player: Player, opponent: Player) -> Decision:
 func _evaluate_punish_layer(ai_player: Player, opponent: Player) -> Decision:
 	# 檢查對手是否處於可懲罰狀態
 	var punish_window = 0
-	if opponent.is_hit or opponent.is_knockfly:
+	if FighterState.is_hit_active(opponent) or FighterState.is_knockfly_active(opponent):
 		punish_window = max(punish_window, frame_data.get_hitstun_frames_remaining_logic(opponent))
 	if frame_data.is_in_recovery(opponent):
 		punish_window = max(punish_window, frame_data.get_punish_window_logic(ai_player, opponent))
@@ -413,14 +413,14 @@ func _can_use_special(ai_player: Player, opponent: Player) -> bool:
 			Debug.log("[_can_use_special] cooldown_timer=%.2f > 0 → BLOCK SPECIAL" % special_cooldown_timer)
 		return false
 	# 懲罰窗口：永遠允許
-	if opponent.is_hit or opponent.is_knockfly:
+	if FighterState.is_hit_active(opponent) or FighterState.is_knockfly_active(opponent):
 		return true
 	if frame_data and frame_data.is_in_recovery(opponent):
 		return true
 	# 中立狀態下允許：只要 AI 玩家自己不在攻擊/受傷/被擊飛/空中的狀態
-	var is_attacking = ai_player.is_attacking
-	var is_hit = ai_player.is_hit
-	var is_knockfly = ai_player.is_knockfly
+	var is_attacking = FighterState.is_attacking_active(ai_player)
+	var is_hit = FighterState.is_hit_active(ai_player)
+	var is_knockfly = FighterState.is_knockfly_active(ai_player)
 	var is_on_floor = ai_player.is_on_floor()
 	var can_use = not is_attacking and not is_hit and not is_knockfly and is_on_floor
 	
@@ -433,7 +433,7 @@ func _can_use_special(ai_player: Player, opponent: Player) -> bool:
 
 func _is_punish_opportunity(opponent: Player) -> bool:
 	"""對手是否處於可懲罰狀態（被擊中、被擊飛、或在恢復動作）"""
-	return opponent.is_hit or opponent.is_knockfly or frame_data.is_in_recovery(opponent)
+	return FighterState.is_hit_active(opponent) or FighterState.is_knockfly_active(opponent) or frame_data.is_in_recovery(opponent)
 
 # 【新增】輔助函數：檢查攻擊是否在有效範圍內（使用 HitboxCache）
 func _is_attack_in_range(ai_player: Player, opponent: Player, attack_name: String) -> bool:
@@ -823,7 +823,7 @@ func _evaluate_tactical_layer(ai_player: Player, opponent: Player) -> Array[Deci
 			# 後備：使用硬編碼距離 (100 像素)
 			throw_hitbox_collision = distance < 100
 		
-		var throw_eligible = throw_hitbox_collision and not ai_player.is_attacking and not ai_player.is_hit and not ai_player.is_knockfly
+		var throw_eligible = throw_hitbox_collision and not FighterState.is_attacking_active(ai_player) and not FighterState.is_hit_active(ai_player) and not FighterState.is_knockfly_active(ai_player)
 		if throw_eligible:
 			var throw_dec = Decision.new()
 			throw_dec.layer = DecisionLayer.TACTICAL
@@ -950,7 +950,7 @@ func _evaluate_tactical_layer(ai_player: Player, opponent: Player) -> Array[Deci
 			var throw_dec = Decision.new()
 			throw_dec.layer = DecisionLayer.TACTICAL
 			throw_dec.action = "throw"
-			if opponent.is_blocking:
+			if FighterState.is_blocking_active(opponent):
 				# 對手正在格擋時摔投優先級大幅提升（摔投無視格擋）
 				throw_dec.priority = 79.0 + randf_range(-1.0, 1.0)
 				throw_dec.reason = "Close range: throw beats block (real hitbox)"

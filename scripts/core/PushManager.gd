@@ -187,7 +187,7 @@ func _physics_process(delta: float) -> void:
 		# 空中重置狀態下的 X 軸推力是「一組固定向量 + 空氣阻力」，
 		# 不能再被 knockback / block knockback / corner push 每幀改寫，
 		# 否則重置向量會在下一個物理幀就被覆蓋（舊版就是這樣壞掉的）。
-		if "is_air_hit_backjump" in player and player.is_air_hit_backjump:
+		if FighterState.is_air_reset_active(player):
 			player.knockback_frames = 0
 			player.hit_push_velocity = 0.0
 			player.block_knockback_frames = 0
@@ -283,11 +283,10 @@ func _physics_process(delta: float) -> void:
 		# 舊的 `-= delta` 會被 Engine.time_scale=0.02 拉長最多 50×；
 		# 改幀後每物理幀 -1，並在 hitstop 期間凍結，與 hitstun_frames 對齊。
 		# ────────────────────────────────────────────────────────────────────────
-		if player.is_hit:
+		if FighterState.is_hit_active(player):
 			if player.hit_lock_frames > 0 and not in_hitstop:
 				player.hit_lock_frames -= 1
 				if player.hit_lock_frames <= 0:
-					player.is_hit = false
 					player.hit_lock_frames = 0
 		if player.block_lock_frames > 0:
 			if not in_hitstop:
@@ -296,7 +295,6 @@ func _physics_process(delta: float) -> void:
 				if player.block_push_frames > 0:
 					player.block_push_frames -= 1
 			if player.block_lock_frames <= 0:
-				player.is_blocking = false
 				player.is_crouch_blocking = false
 				player.block_type = "none"
 				player.block_push_frames = 0
@@ -317,7 +315,7 @@ func _physics_process(delta: float) -> void:
 			if player.knockfly_accumulated_distance >= player.knockfly_max_distance:
 				player.fixed_velocity.x = 0
 				player.knockfly_velocity_x = 0.0
-			if player.knockfly_frames <= 0 and player.is_knockfly:
+			if player.knockfly_frames <= 0 and FighterState.is_knockfly_active(player):
 				var healthbar = get_tree().get_first_node_in_group("ui").get_node("%sHealthbar" % player.name) if get_tree().get_first_node_in_group("ui") else null
 				if healthbar and healthbar.current_health <= 0:
 					pass
@@ -346,10 +344,10 @@ func _physics_process(delta: float) -> void:
 		
 		# 🟢 【THROW SYSTEM FIX】Skip pushbox during throw
 		var parent_in_throw = false
-		if "is_being_thrown" in parent and parent.is_being_thrown and not parent.is_knockfly:
+		if "is_being_thrown" in parent and FighterState.is_being_thrown_active(parent) and not FighterState.is_knockfly_active(parent):
 			parent_in_throw = true  # Victim: being thrown (skip only when not knocked fly)
 		# Stage 2 切片 2：摔投 id 的字面值對收攏到 FighterState.is_throw_attack_id。
-		if "attack_type" in parent and FighterState.is_throw_attack_id(parent.attack_type) and not parent.is_knockfly:
+		if "attack_type" in parent and FighterState.is_throw_attack_id(parent.attack_type) and not FighterState.is_knockfly_active(parent):
 			parent_in_throw = true  # Attacker: executing throw (skip only when not knocked fly)
 		
 		if is_penetrable or parent.skip_pushbox or parent_in_throw:
@@ -365,9 +363,9 @@ func _physics_process(delta: float) -> void:
 			
 			# 🟢 【THROW SYSTEM FIX】Skip pushbox during throw
 			var other_in_throw = false
-			if "is_being_thrown" in other and other.is_being_thrown and not other.is_knockfly:
+			if "is_being_thrown" in other and FighterState.is_being_thrown_active(other) and not FighterState.is_knockfly_active(other):
 				other_in_throw = true  # Victim: being thrown (skip only when not knocked fly)
-			if "attack_type" in other and FighterState.is_throw_attack_id(other.attack_type) and not other.is_knockfly:
+			if "attack_type" in other and FighterState.is_throw_attack_id(other.attack_type) and not FighterState.is_knockfly_active(other):
 				other_in_throw = true  # Attacker: executing throw (skip only when not knocked fly)
 			
 			if other_is_penetrable or other.skip_pushbox or other_in_throw:
@@ -455,7 +453,7 @@ func _physics_process(delta: float) -> void:
 				if parent.just_jumped or other.just_jumped:
 					push_vec_self = int(float(push_vec_self) * jump_push_multiplier)
 					push_vec_other = int(float(push_vec_other) * jump_push_multiplier)
-				elif parent.is_landing or other.is_landing:
+				elif FighterState.is_landing_active(parent) or FighterState.is_landing_active(other):
 					# 著陸時保持正常推開
 					pass
 				
@@ -471,14 +469,14 @@ func _physics_process(delta: float) -> void:
 						var other_needs_snap = not other.is_immune_to_floor_snap and abs(other.fixed_position.y - world.FLOOR_Y) < round(collision_epsilon * SIMULATION_SCALE)
 						
 						# 🟢 【调试】记录速度清零操作
-						if parent_needs_snap and not parent.is_jumping:
+						if parent_needs_snap and not FighterState.is_jumping_active(parent):
 							if parent.fixed_velocity.y != 0:
 								Debug.vlog("[PUSH_SNAP] %s 地面吸附清零速度: velocity.y=%d → 0 | pos.y=%d | FLOOR_Y=%d" % [
 									parent.name, parent.fixed_velocity.y, parent.fixed_position.y, world.FLOOR_Y
 								])
 							parent.fixed_position.y = world.FLOOR_Y
 							parent.fixed_velocity.y = 0
-						elif parent_needs_snap and parent.is_jumping:
+						elif parent_needs_snap and FighterState.is_jumping_active(parent):
 							# 【修復】DP特殊招式跳躍：跳過Y位置重置，防止hitstop期間角色被釘在地面
 							# 只針對has_jumped=true的特殊招式，不影響普通跳躍的地面吸附
 							var parent_in_spmove_jump = move_set != null and \
@@ -493,18 +491,18 @@ func _physics_process(delta: float) -> void:
 							else:
 								# 普通跳躍：只修正位置，保留速度（原有行為）
 								Debug.vlog("[PUSH_SNAP_SKIP] %s 正在跳躍，跳過速度清零 | velocity.y=%d | is_jumping=%s" % [
-									parent.name, parent.fixed_velocity.y, parent.is_jumping
+									parent.name, parent.fixed_velocity.y, FighterState.is_jumping_active(parent)
 								])
 								parent.fixed_position.y = world.FLOOR_Y
 						
-						if other_needs_snap and not other.is_jumping:
+						if other_needs_snap and not FighterState.is_jumping_active(other):
 							if other.fixed_velocity.y != 0:
 								Debug.vlog("[PUSH_SNAP] %s 地面吸附清零速度: velocity.y=%d → 0 | pos.y=%d | FLOOR_Y=%d" % [
 									other.name, other.fixed_velocity.y, other.fixed_position.y, world.FLOOR_Y
 								])
 							other.fixed_position.y = world.FLOOR_Y
 							other.fixed_velocity.y = 0
-						elif other_needs_snap and other.is_jumping:
+						elif other_needs_snap and FighterState.is_jumping_active(other):
 							# 【修復】DP特殊招式跳躍：跳過Y位置重置
 							var other_in_spmove_jump = other_move_set != null and \
 								other_move_set.is_spmove and \
@@ -518,7 +516,7 @@ func _physics_process(delta: float) -> void:
 							else:
 								# 普通跳躍：只修正位置，保留速度
 								Debug.vlog("[PUSH_SNAP_SKIP] %s 正在跳躍，跳過速度清零 | velocity.y=%d | is_jumping=%s" % [
-									other.name, other.fixed_velocity.y, other.is_jumping
+									other.name, other.fixed_velocity.y, FighterState.is_jumping_active(other)
 								])
 								other.fixed_position.y = world.FLOOR_Y
 				else:

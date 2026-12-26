@@ -16,16 +16,15 @@ func handle_knockfly_layground(_delta: float, _floor_y: int) -> void:
 		_enter_layground("ko_force")
 		return
 	
-	if movement_node.is_air_hit_backjump:
+	if FighterState.is_air_reset_active(movement_node):
 		# ── 空中重置（Air Reset）的每幀物理 ──
 		# 計時器、重力（GRAVITY_SCALE 滯空）、空氣阻力全部由 AirReset.step()
 		# 一處負責；此狀態刻意獨立於 GravityHandler（後者直接 return）。
 		# 【重要】air_hit_backjump_timer 由這裡管理，避免 TimerHandler 重複遞減。
 		var finished: bool = AirReset.step(movement_node)
 		if finished:
-			movement_node.is_air_hit_backjump = false
+			movement_node.air_hit_backjump_timer = 0
 			# 空中被打回到地面後不播放 hit 動畫，清除受擊狀態
-			movement_node.is_hit = false
 			movement_node.hitstun_frames = 0
 			# PushManager 在空中重置期間跳過了這個角色的計時器段，
 			# 這裡補清舊 hit lock，避免殘留幀讓下一幀又被判成受擊。
@@ -39,7 +38,7 @@ func handle_knockfly_layground(_delta: float, _floor_y: int) -> void:
 				movement_node.jump_dir = -movement_node.facing_direction
 		return
 
-	if movement_node.is_knockfly:
+	if FighterState.is_knockfly_active(movement_node):
 		# 【重要】knockfly_frames 由 PushManager._physics_process() 管理（每物理幀 -1，hitstop 凍結）
 		# 不在此處遞減以避免重複遞減
 		# 【重要】重力現在由 GravityHandler 統一管理，在 Movement._handle_gravity() 中應用
@@ -79,7 +78,7 @@ func handle_knockfly_layground(_delta: float, _floor_y: int) -> void:
 			movement_node.fixed_velocity.x = 0
 			return
 
-	if movement_node.is_layground:
+	if FighterState.is_layground_active(movement_node):
 		# 【重要】layground 期間維持位置和速度為零
 		movement_node.layground_timer = max(0, movement_node.layground_timer - 1)
 		movement_node.fixed_velocity = Vector2i.ZERO  # 🟢 每幀強制清除速度
@@ -115,7 +114,7 @@ func _should_force_ko_layground() -> bool:
 	var player_healthbar = movement_node.healthbar
 	if not player_healthbar:
 		return false
-	return player_healthbar.current_health <= 0 and movement_node.is_on_floor() and not movement_node.is_layground
+	return player_healthbar.current_health <= 0 and movement_node.is_on_floor() and not FighterState.is_layground_active(movement_node)
 	
 func _enter_layground(reason: String = "unknown") -> void:
 	Debug.log("[LAYGROUND ENTER] %s | reason=%s" % [movement_node.name, reason])

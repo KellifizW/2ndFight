@@ -111,14 +111,14 @@ func run() -> bool:
 
 	# ── 6. 著地：LANDING，且與 Stage 1 的幀鎖不變式一致 ────────────
 	var landing: bool = await wait_until(
-		func(): return me.is_on_floor() and me.is_landing, 360)
+		func(): return me.is_on_floor() and FighterState.is_landing_active(me), 360)
 	check(landing, "應進入著地狀態")
 	if landing:
 		check(p1.get_fighter_state_name() == "LANDING",
 			"著地期間應為 LANDING，實為 %s" % p1.get_fighter_state_name())
 		check(p1.landing_lock_frames > 0,
 			"LANDING 狀態必須伴隨 landing_lock_frames > 0（Stage 1 不變式）")
-	await wait_until(func(): return not me.is_landing, 240)
+	await wait_until(func(): return not FighterState.is_landing_active(me), 240)
 	await await_frames(5)
 
 	# ── 7. 全程比對：狀態層 vs 動畫層不得分岔 ──────────────────────

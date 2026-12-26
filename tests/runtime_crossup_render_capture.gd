@@ -102,7 +102,7 @@ func _snapshot(player: Node, opponent: Node, anim: String) -> String:
 		player.facing_direction,
 		player.scale.x,
 		_sprite_global_x_sign(player),
-		player.is_landing,
+		FighterState.is_landing_active(player),
 		player.landing_lock_frames,
 	]
 
@@ -114,4 +114,4 @@ func _sprite_global_x_sign(player: Node) -> float:
 
 func _is_landing_active(player: Node, current_anim: String) -> bool:
 	var player_anim: String = player.animation_player.current_animation if player.animation_player else ""
-	return current_anim == "landing" or player_anim == "landing" or player.is_landing
+	return current_anim == "landing" or player_anim == "landing" or FighterState.is_landing_active(player)

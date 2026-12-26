@@ -24,14 +24,14 @@ func run() -> bool:
 
 	# 落地：最多 3 秒
 	var landed: bool = await wait_until(
-		func(): return me.is_on_floor() and me.is_landing, 360)
+		func(): return me.is_on_floor() and FighterState.is_landing_active(me), 360)
 	check(landed, "P1 應進入 landing 狀態")
 	if not landed:
 		return not has_failures()
 
 	# landing 狀態應在 ~1 秒內自動完成
 	var completed: bool = await wait_until(
-		func(): return me.is_on_floor() and not me.is_landing, 240)
+		func(): return me.is_on_floor() and not FighterState.is_landing_active(me), 240)
 	check(completed, "landing 狀態應自動完成")
 	check(p1.is_jumping == false, "著地後 is_jumping 應為 false")
 	check(p1.fixed_velocity.y == 0, "著地後垂直速度應為 0，實為 %s" % p1.fixed_velocity.y)

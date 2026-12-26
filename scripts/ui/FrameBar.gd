@@ -328,11 +328,11 @@ func _process_tracked(anim_name: String, pos: float, flags: Dictionary, timer_dr
 # ── 輔助函式 ─────────────────────
 func _get_player_flags() -> Dictionary:
 	return {
-		blocking = "is_blocking" in target_player and target_player.is_blocking,
-		hit = ("is_hit" in target_player and target_player.is_hit) or \
+		blocking = FighterState.is_blocking_active(target_player),
+		hit = FighterState.is_hit_active(target_player) or \
 			  (target_player.has_method("is_in_hitstun") and target_player.is_in_hitstun()),
-		knockfly = "is_knockfly" in target_player and target_player.is_knockfly,
-		layground = "is_layground" in target_player and target_player.is_layground,
+		knockfly = "is_knockfly" in target_player and FighterState.is_knockfly_active(target_player),
+		layground = "is_layground" in target_player and FighterState.is_layground_active(target_player),
 		# Stage 2 切片 8：起身狀態的唯一權威是 `wakeup_timer > 0`
 		# （`FighterState.is_wakeup_active`，對缺少該屬性的節點回傳 false）。
 		wakeup = FighterState.is_wakeup_active(target_player)

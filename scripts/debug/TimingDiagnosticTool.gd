@@ -113,7 +113,7 @@ func _diagnose_animation_speed() -> void:
 func _diagnose_special_move_speed() -> void:
 	var players = get_tree().get_nodes_in_group("player")
 	for player in players:
-		if player and "is_special_moving" in player and player.is_special_moving:
+		if player and "is_special_moving" in player and FighterState.is_special_moving_active(player):
 			if "current_move_state" in player:
 				var move_state = player.current_move_state
 				if move_state:

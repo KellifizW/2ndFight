@@ -416,7 +416,7 @@ func _compute_ai_input() -> Dictionary:
 		var summary_distance = abs(parent.global_position.x - opponent.global_position.x)
 		Debug.log("[AI SUMMARY] Frame=%d Seat=%s | %s | dist=%.0f opp=%s" % [
 			current_frame, seat, state_str, summary_distance, 
-			opponent.attack_type if opponent.is_attacking else ("blocking" if opponent.is_blocking else "idle")
+			opponent.attack_type if FighterState.is_attacking_active(opponent) else ("blocking" if FighterState.is_blocking_active(opponent) else "idle")
 		])
 	
 	# ============================================================
@@ -449,7 +449,7 @@ func _compute_ai_input() -> Dictionary:
 	# current_committed_action 不是衝刺（例如測試刻意清零），會正常落到下方
 	# 決策層，不影響 LAYER 3 冷卻計時的既有測試語意。
 	if current_committed_action in ["dash_forward", "backdash"]:
-		if parent and (parent.is_dashing or parent.is_backdashing):
+		if parent and (FighterState.is_dashing_active(parent) or FighterState.is_backdashing_active(parent)):
 			# 引擎正跑這次衝刺：回中立（不餵任何可執行輸入），只倒數承諾。
 			commitment_frames = max(0, commitment_frames - 1)
 			if commitment_frames <= 0:
@@ -472,7 +472,7 @@ func _compute_ai_input() -> Dictionary:
 	# This bypasses all decision layers and commitments
 	var opponent_move_set = opponent.get_node_or_null("MoveSet") if opponent else null
 	var opponent_doing_special = opponent_move_set != null and "is_spmove" in opponent_move_set and opponent_move_set.is_spmove
-	if opponent and (opponent.is_attacking or opponent_doing_special):
+	if opponent and (FighterState.is_attacking_active(opponent) or opponent_doing_special):
 		var attack_distance = abs(parent.global_position.x - opponent.global_position.x)
 		var attack_type = opponent.attack_type if "attack_type" in opponent else "st_mp"
 		# 火球必殺技的威脅由 projectile 系統處理，不在近身範圍觸發 emergency block
@@ -526,7 +526,7 @@ func _compute_ai_input() -> Dictionary:
 		
 		if Engine.get_physics_frames() % 60 == 0 and should_check_throw:
 			Debug.log("[AI COMMIT CHECK] Frame=%d | action='%s' | dist=%.0f | throw_range=%s | opp_attacking=%s" % [
-				Engine.get_physics_frames(), current_committed_action, commitment_distance, entered_throw_range, str(opponent.is_attacking) if opponent else "?"
+				Engine.get_physics_frames(), current_committed_action, commitment_distance, entered_throw_range, str(FighterState.is_attacking_active(opponent)) if opponent else "?"
 			])
 		
 		if (commitment_threat and commitment_threat.level >= ThreatAssessment.ThreatLevel.MEDIUM) or imminent_contact or has_fireball_threat:
@@ -537,7 +537,7 @@ func _compute_ai_input() -> Dictionary:
 					and current_committed_action not in ["dash_forward", "backdash"]:
 				commitment_frames = 0
 				committed_input = {}
-		elif entered_throw_range and opponent and not opponent.is_attacking:
+		elif entered_throw_range and opponent and not FighterState.is_attacking_active(opponent):
 			# 【DEBUG】當進入投擲範圍但對手未攻擊時，中斷承諾以重新評估
 			if Engine.get_physics_frames() % 30 == 0:
 				Debug.log("[AI INTERRUPT] Frame=%d Seat=%s | Committed to '%s' but entered throw range (dist=%.0f) → Re-evaluating" % [
@@ -551,7 +551,7 @@ func _compute_ai_input() -> Dictionary:
 			current_committed_action = ""
 		else:
 			# Release block commitment once blockstun ends to allow punish
-			if current_committed_action in ["stand_block", "crouch_block"] and parent and not parent.is_blocking:
+			if current_committed_action in ["stand_block", "crouch_block"] and parent and not FighterState.is_blocking_active(parent):
 				commitment_frames = 0
 				committed_input = {}
 				current_committed_action = ""
@@ -641,11 +641,11 @@ func _compute_ai_input() -> Dictionary:
 	var distance = abs(parent.global_position.x - opponent.global_position.x)
 	var opp_state = ""
 	if opponent:
-		if opponent.is_attacking:
+		if FighterState.is_attacking_active(opponent):
 			opp_state = "ATTACKING"
-		elif opponent.is_blocking:
+		elif FighterState.is_blocking_active(opponent):
 			opp_state = "BLOCKING"
-		elif opponent.is_knockfly:
+		elif FighterState.is_knockfly_active(opponent):
 			opp_state = "KNOCKFLY"
 		else:
 			opp_state = "IDLE"
@@ -660,7 +660,7 @@ func _compute_ai_input() -> Dictionary:
 	Debug.log("[AI DECISION] Frame=%d Seat=%s | ✅ Selected: '%s' (priority: %.1f) | reason: %s" % [
 		Engine.get_physics_frames(), seat, decision.action, decision.priority, decision.reason
 	])
-	if debug_block_trace and opponent and opponent.is_attacking:
+	if debug_block_trace and opponent and FighterState.is_attacking_active(opponent):
 		var attack_frame = opponent.attack_start_frame if "attack_start_frame" in opponent else Engine.get_physics_frames()
 		var attack_type = opponent.attack_type if "attack_type" in opponent else "st_mp"
 		if decision.action in ["stand_block", "crouch_block"] and (attack_frame != _last_block_trace_attack_frame or decision.action != _last_block_trace_action):
@@ -670,7 +670,7 @@ func _compute_ai_input() -> Dictionary:
 			var holding_back = input_dir * parent.facing_direction < 0
 			Debug.log("[AI BLOCK TRACE] action=%s attack=%s dist=%.1f input_dir=%d facing=%.1f holding_back=%s dashing=%s backdash=%s attacking=%s" % [
 				decision.action, attack_type, dist, input_dir, parent.facing_direction, holding_back,
-				parent.is_dashing, parent.is_backdashing, parent.is_attacking
+				FighterState.is_dashing_active(parent), FighterState.is_backdashing_active(parent), FighterState.is_attacking_active(parent)
 			])
 			_last_block_trace_attack_frame = attack_frame
 			_last_block_trace_action = decision.action
@@ -779,7 +779,7 @@ func _commit_action(action: String, duration: float) -> Dictionary:
 	# 格擋與否由引擎的 can_enter_block_stance 自行判定。移除「先清衝刺狀態再擋」
 	# 的舊繞行（那是「衝刺動畫未結束就格擋」的另一個漏洞來源）。
 
-	if parent and (parent.is_dashing or parent.is_backdashing):
+	if parent and (FighterState.is_dashing_active(parent) or FighterState.is_backdashing_active(parent)):
 		# Enforce FighterState guard restrictions during dash/backdash
 		if action in ["dash_forward", "backdash"]:
 			if not FighterState.can_dash(parent, false):
@@ -992,13 +992,13 @@ func _action_to_input(action: String) -> Dictionary:
 			input.super_pressed = true
 			input["ai_special_variant"] = "super"
 		"dash_forward":
-			if parent and (parent.is_dashing or parent.is_backdashing):
+			if parent and (FighterState.is_dashing_active(parent) or FighterState.is_backdashing_active(parent)):
 				if not FighterState.can_dash(parent, false) or not FighterState.can_start_ground_attack(parent) or not FighterState.can_jump(parent, false, false) or not FighterState.can_start_air_attack(parent):
 					return _neutral_input()
 			input.dash_pressed = true
 			input.input_dir = int(relative_dir)
 		"backdash":
-			if parent and (parent.is_dashing or parent.is_backdashing):
+			if parent and (FighterState.is_dashing_active(parent) or FighterState.is_backdashing_active(parent)):
 				if not FighterState.can_dash(parent, false) or not FighterState.can_start_ground_attack(parent) or not FighterState.can_jump(parent, false, false) or not FighterState.can_start_air_attack(parent):
 					return _neutral_input()
 			input.backdash_pressed = true
@@ -1117,7 +1117,7 @@ func _invalidate_cached_input() -> void:
 	_cached_input_result = {}
 
 func _is_attack_in_block_range(target: Player) -> bool:
-	if not target or not target.is_attacking or not parent:
+	if not target or not FighterState.is_attacking_active(target) or not parent:
 		return false
 	var attack_type = target.attack_type if "attack_type" in target else "st_mp"
 	var attack_range = threat_system.get_attack_range_for(target, attack_type) if threat_system else 100.0

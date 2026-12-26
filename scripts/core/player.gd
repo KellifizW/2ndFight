@@ -131,7 +131,6 @@ func reset_landing_state() -> void:
 	if self._landing_forced_frames < 2:
 		return
 	
-	self.is_landing = false
 	self.landing_lock_frames = 0
 	self.landing_facing_lock = false
 	self.update_facing_direction()
@@ -141,7 +140,7 @@ func reset_landing_state() -> void:
 
 func reset_air_state() -> void:
 	# 【重點】如果正在著地期間，不要修改landing狀態
-	if self.is_landing and self.landing_lock_frames > 0:
+	if FighterState.is_landing_active(self) and self.landing_lock_frames > 0:
 		return
 	
 	if not self.is_on_floor():
@@ -573,7 +572,7 @@ func _physics_process(delta: float) -> void:
 
 	# Handle air attack landing
 	# 【重點】檢查是否已經由 LandingHandler 處理
-	if is_air_attacking and is_on_floor() and not is_landing:
+	if FighterState.is_air_attacking_active(self) and is_on_floor() and not FighterState.is_landing_active(self):
 		is_air_attacking = false
 		has_air_attacked = false
 		is_jumping = false
@@ -612,7 +611,7 @@ func _physics_process(delta: float) -> void:
 		input_data.st_hk_pressed = false
 
 	# 取消判定：必須在清空按鈕輸入之前檢查！
-	if is_attacking and cancel_window_handler:
+	if FighterState.is_attacking_active(self) and cancel_window_handler:
 		var input_move = input_data.get("attack_type", "none")
 		if cancel_window_handler.check_cancel(input_move, attack_type):
 			stop_attack()
@@ -620,7 +619,7 @@ func _physics_process(delta: float) -> void:
 	# 在取消判定之後才清空按鈕輸入，避免影響特殊招檢測
 	# 【DEBUG ATTACK LOCK】追蹤攻擊輸入清除的原因
 	var _has_any_atk_input_pre_block = _has_attack_input(input_data)
-	if is_attacking and animation_state.get_current_node() in FighterState.GROUND_ATTACK_IDS:
+	if FighterState.is_attacking_active(self) and animation_state.get_current_node() in FighterState.GROUND_ATTACK_IDS:
 		if _has_any_atk_input_pre_block and not is_ai_controlled:
 			var frames_held = Engine.get_physics_frames() - last_executed_attack_frame
 			Debug.log("[LOCK_TRACE:IS_ATTACKING] F=%d Seat=%s | is_attacking=true anim_node='%s' attack_type='%s' | Input cleared (lock_frame=%d, held=%d physF=%.1f logicF)" % [
@@ -688,7 +687,7 @@ func _physics_process(delta: float) -> void:
 		var frames_held = Engine.get_physics_frames() - last_executed_attack_frame
 		Debug.log("[LOCK_TRACE:REACHED_EXEC] F=%d Seat=%s | st_lp=%s is_valid=%s is_attacking=%s anim='%s' | since_last: %d physF=%.1f logicF" % [
 			Engine.get_physics_frames(), seat,
-			input_data.get("st_lp_pressed", false), is_valid_ground_state, is_attacking,
+			input_data.get("st_lp_pressed", false), is_valid_ground_state, FighterState.is_attacking_active(self),
 			animation_state.get_current_node() if animation_state else "N/A",
 			frames_held, frames_held / 2.0
 		])
@@ -697,13 +696,12 @@ func _physics_process(delta: float) -> void:
 		var land_lock_val = landing_lock_frames if "landing_lock_frames" in self else -1
 		Debug.log("[LOCK_TRACE:INVALID_STATE] F=%d Seat=%s | Input blocked by is_valid_ground_state=false | is_attacking=%s is_dashing=%s is_landing=%s land_lock=%df | since_last: %d physF=%.1f logicF" % [
 			Engine.get_physics_frames(), seat,
-			is_attacking, is_dashing, is_landing, land_lock_val,
+			FighterState.is_attacking_active(self), FighterState.is_dashing_active(self), FighterState.is_landing_active(self), land_lock_val,
 			frames_held2, frames_held2 / 2.0
 		])
 
 	# 【著地攻擊取消】著地動畫可被攻擊指令取消（強制2幀後）
-	if has_ground_attack_input and is_landing and _landing_forced_frames >= 2:
-		is_landing = false
+	if has_ground_attack_input and FighterState.is_landing_active(self) and _landing_forced_frames >= 2:
 		landing_lock_frames = 0
 		landing_facing_lock = false
 		has_air_attacked = false
@@ -715,7 +713,7 @@ func _physics_process(delta: float) -> void:
 
 	if has_ground_attack_input and is_valid_ground_state:
 		force_update_facing_direction()
-		if attack_executor and attack_executor.try_execute_ground_attack(input_data, is_crouching):
+		if attack_executor and attack_executor.try_execute_ground_attack(input_data, FighterState.is_crouching_active(self)):
 			# 攻擊已執行，只有在沒有攻擊移動激活時才清零速度
 			var has_active_movement = attack_movement_handler and attack_movement_handler.is_active()
 			if not has_active_movement:
@@ -725,14 +723,14 @@ func _physics_process(delta: float) -> void:
 	# 【衝刺承諾】dash / backdash 是不可取消的整段動作（視同普通攻擊），
 	# 期間不得經由這條「摔投打斷」旁路發起摔投 —— 守衛與
 	# FighterState.can_initiate_throw 的 dash 條款一致。
-	elif input_data.get("throw_pressed", false) and not is_crouching \
-			and not is_dashing and not is_backdashing \
+	elif input_data.get("throw_pressed", false) and not FighterState.is_crouching_active(self) \
+			and not FighterState.is_dashing_active(self) and not FighterState.is_backdashing_active(self) \
 			and not FighterState.is_throw_in_progress(self):
 		Debug.log("[THROW INTERRUPT EXECUTION] Frame=%d Seat=%s | Interrupting '%s' with throw" % [
 			Engine.get_physics_frames(), seat, attack_type
 		])
 		if attack_executor:
-			attack_executor.try_execute_ground_attack(input_data, is_crouching)
+			attack_executor.try_execute_ground_attack(input_data, FighterState.is_crouching_active(self))
 
 	# ── 空中攻擊執行（使用 AttackExecutor Handler）──
 	var is_valid_air_state: bool = FighterState.can_start_air_attack(self)
@@ -770,12 +768,12 @@ func _physics_process(delta: float) -> void:
 	if wakeup_timer > 0:
 		wakeup_timer -= 1
 		if wakeup_timer <= 0:
-			is_landing = false
+			landing_lock_frames = 0
 			attack_duration_timer = 0
 			update_facing_direction()
 
 	# Countdown attack duration timer (FRAME-BASED, only when actually attacking)
-	if is_attacking and attack_duration_timer > 0:
+	if FighterState.is_attacking_active(self) and attack_duration_timer > 0:
 		attack_duration_timer -= 1
 		if attack_duration_timer <= 0:
 			reset_attack_state()
@@ -815,7 +813,7 @@ func _update_animation_state(dir_x: float, crouch_input: bool) -> void:
 	super._update_animation_state(dir_x, crouch_input)
 
 func _on_animation_tree_finished(anim_name: StringName) -> void:
-	if anim_name == "layground" and is_layground:
+	if anim_name == "layground" and FighterState.is_layground_active(self):
 		if healthbar and healthbar.current_health <= 0:
 			return
 		is_layground = false
@@ -838,7 +836,7 @@ func _on_animation_player_finished(anim_name: String) -> void:
 	var seat_str = seat if seat else "?"
 	var is_special_move = move_set and move_set.has_move_id(move_set.get_active_move_name()) if move_set else false
 	var frames_since_last = Engine.get_physics_frames() - last_executed_attack_frame
-	Debug.log("[✓ ANIM_FINISHED] '%s' | Seat: %s | F=%d | is_spmove=%s | is_attacking=%s | since_last=%d physF(%.1f logicF)" % [anim_name, seat_str, Engine.get_physics_frames(), is_special_move, is_attacking, frames_since_last, frames_since_last / 2.0])
+	Debug.log("[✓ ANIM_FINISHED] '%s' | Seat: %s | F=%d | is_spmove=%s | is_attacking=%s | since_last=%d physF(%.1f logicF)" % [anim_name, seat_str, Engine.get_physics_frames(), is_special_move, FighterState.is_attacking_active(self), frames_since_last, frames_since_last / 2.0])
 	
 	# 地面攻擊重置
 	if anim_name in FighterState.GROUND_ATTACK_IDS:
@@ -880,7 +878,7 @@ func _on_animation_player_finished(anim_name: String) -> void:
 func _reset_jump_state() -> void:
 	"""跳躍動畫結束重置"""
 	# 【重點】如果正在著地期間，不要修改landing狀態
-	if is_landing and landing_lock_frames > 0:
+	if FighterState.is_landing_active(self) and landing_lock_frames > 0:
 		return
 	
 	if is_on_floor():
@@ -900,11 +898,10 @@ func _reset_landing_anim() -> void:
 	# _update_animation_state（它只看 lock>0），也讓著地時長取決於動畫
 	# wall-clock 而非物理幀。動畫先播完時停在最後一幀，等 TimerHandler
 	# 遞減到 0 時統一收尾（與輸入中斷著地的收尾路徑完全相同）。
-	if is_landing and landing_lock_frames > 0:
+	if FighterState.is_landing_active(self) and landing_lock_frames > 0:
 		Debug.log("[LANDING_ANIM_EARLY_FINISH] lock=%df remains; TimerHandler will finish landing" % landing_lock_frames)
 		return
 
-	is_landing = false
 	# 【重點】landing_lock_frames 由 TimerHandler 統一管理，不在這裡重置
 	has_air_attacked = false
 	var input_data = get_input()
@@ -990,7 +987,6 @@ func _enter_landing_state(debug_tag: String) -> void:
 
 	if has_immediate_input:
 		Debug.log("[%s] input detected at landing — skipping landing state entirely (no stun)" % debug_tag)
-		is_landing = false
 		landing_lock_frames = 0
 		landing_facing_lock = false
 		_landing_checkpoint_executed = false
@@ -1009,7 +1005,6 @@ func _enter_landing_state(debug_tag: String) -> void:
 		_update_animation_state(int(input_data.get("input_dir", 0)), bool(input_data.get("crouch_pressed", false)))
 		return
 
-	is_landing = true
 	landing_lock_frames = LANDING_FORCED_LOCK_FRAMES
 	landing_facing_lock = false
 	_landing_checkpoint_executed = false
@@ -1019,7 +1014,7 @@ func _enter_landing_state(debug_tag: String) -> void:
 	# landing_lock_frames 歸零（著地動畫播完）那一刻執行。
 	# 這裡原本的 force_update_facing_direction() 會繞過所有鎖，
 	# 造成「還沒完成著地就轉身」。
-	Debug.log("[%s] is_landing set | forced lock: %df" % [debug_tag, landing_lock_frames])
+	Debug.log("[%s] landing lock set | forced lock: %df" % [debug_tag, landing_lock_frames])
 	_update_animation_state(input_data.input_dir, input_data.crouch_pressed)
 
 ## 這一刻是否正處於 hitstop（擊中定格）。
@@ -1056,7 +1051,7 @@ func _execute_attack(attack_name: String) -> void:
 	# 【FIX】同一招尚未結束前不得再次觸發自己。
 	# 正常的連段取消會先呼叫 stop_attack()（is_attacking → false）再執行下一招，
 	# 所以這條守衛只擋「同一次揮拳被重複觸發」，不影響 gatling / hit-confirm cancel。
-	if is_attacking and attack_type == attack_name:
+	if FighterState.is_attacking_active(self) and attack_type == attack_name:
 		Debug.log("[LOCK_TRACE:IN_PROGRESS] F=%d Seat=%s | Rejecting '%s' - 同一招仍在進行中" % [
 			Engine.get_physics_frames(), seat, attack_name
 		])

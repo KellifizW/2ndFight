@@ -405,7 +405,7 @@ func _calculate_hit_advantage() -> void:
 			# ✅ 最精確方式：attack_start_frame + 完整動畫時長（不受 hit stop 影響）
 			attacker_recover_frame = attack_start_frame + attack_duration_frames
 
-		elif "is_attacking" in attacker and not attacker.is_attacking:
+		elif "is_attacking" in attacker and not FighterState.is_attacking_active(attacker):
 			# 備用：攻擊已結束，記錄當前幀
 			attacker_recover_frame = frame_counter.get_current_frame()
 
@@ -433,7 +433,7 @@ func _calculate_block_advantage() -> void:
 	var valid = is_instance_valid(block_attacker) and is_instance_valid(blocker)
 	if not valid: return
 	
-	if block_attack_recover_frame == -1 and not block_attacker.is_attacking and frame_counter:
+	if block_attack_recover_frame == -1 and not FighterState.is_attacking_active(block_attacker) and frame_counter:
 		var move_set = block_attacker.get_node_or_null("MoveSet")
 		var recovered = true
 		if move_set:
@@ -662,18 +662,18 @@ func reset_players() -> void:
 			Debug.log("Debug: %s health reset to 100.0 at %s ms" % [player.name, Time.get_ticks_msec()])
 	
 	for player in [player_a, player_b]:
-		player.is_hit = false
 		player.is_knockfly = false
-		player.is_blocking = false
 		player.is_attacking = false
 		player.is_dashing = false
 		player.is_backdashing = false
 		player.is_jumping = false
 		player.is_crouching = false
-		player.is_landing = false
-		# 【同上】is_landing 被清除時 landing_lock_frames 必須一起歸零，
-		# 否則殘留鎖會凍結 _update_animation_state 最多 25 幀
+		# 摺疊後的狀態權威是計時器：reset 必須連計時器一起歸零，
+		# 否則下一幀會被重新判成受擊 / 格擋 / 著地 / 空中重置。
 		player.landing_lock_frames = 0
+		player.hitstun_frames = 0
+		player.blockstun_frames = 0
+		player.air_hit_backjump_timer = 0
 		# Stage 2 切片 8：`is_wakeup` 已刪除，起身狀態 = `wakeup_timer > 0`。
 		# 這裡過去只清旗標、留下過期計時器（那段倒數是純空操作：它的副作用
 		# 受 `and is_wakeup` 保護，而 reset 後該旗標必為 false）。現在計時器

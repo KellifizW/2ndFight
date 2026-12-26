@@ -13,10 +13,10 @@ func handle_dash(input_dir: int, scale_factor: float, is_special_moving: bool) -
 	if debug_dash and Engine.get_physics_frames() % 30 == 0 and input_dir != 0:  # 每 30 幀輸出一次（0.25秒）
 		Debug.log("[DASH DEBUG] %s | input_dir=%d | neutral_timer=%.1f | pending_dir=%d | last_input=%d | conditions: on_floor=%s, attacking=%s, dashing=%s" % [
 			seat, input_dir, movement_node.neutral_timer, movement_node.pending_dash_dir,
-			movement_node.last_input_dir, movement_node.is_on_floor(), movement_node.is_attacking, movement_node.is_dashing
+			movement_node.last_input_dir, movement_node.is_on_floor(), FighterState.is_attacking_active(movement_node), FighterState.is_dashing_active(movement_node)
 		])
 	
-	var is_landing_locked = "is_landing" in movement_node and movement_node.is_landing and "landing_lock_frames" in movement_node and movement_node.landing_lock_frames > 0
+	var is_landing_locked = FighterState.is_landing_active(movement_node)
 	# Stage 2 切片 3：衝刺守衛收攏到 FighterState.can_dash（值等價，見 test_31）。
 	# is_landing_locked 保留給除錯輸出（can_dash 內部已經包含此項）。
 	if FighterState.can_dash(movement_node, is_special_moving):
@@ -44,7 +44,7 @@ func handle_dash(input_dir: int, scale_factor: float, is_special_moving: bool) -
 				movement_node.spawn_dash_smoke()
 				# 前衝聲效（全局；受擊時由 take_hit 中斷）。
 				movement_node.play_dash_sound(false)
-			elif not (movement_node.is_blocking and movement_node.is_opponent_proximity and movement_node.block_type == "proximity"):
+			elif not (FighterState.is_blocking_active(movement_node) and movement_node.is_opponent_proximity and movement_node.block_type == "proximity"):
 				movement_node.is_backdashing = true
 				# 🔴 【關鍵修復】轉換秒數為幀計數（在 120 FPS 物理上下文中遞減）
 				movement_node.dash_timer = Movement.seconds_to_frames_nearest(movement_node.backdash_time)

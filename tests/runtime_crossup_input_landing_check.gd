@@ -67,7 +67,7 @@ func _run() -> void:
 	Input.action_release("move_right")
 
 	var anim = dav.animation_state.get_current_node() if dav.animation_state else "none"
-	var passed = crossed and saw_landing and dav.facing_direction == -1.0 and not dav.landing_facing_lock and not dav.is_landing and anim != "landing"
+	var passed = crossed and saw_landing and dav.facing_direction == -1.0 and not dav.landing_facing_lock and not FighterState.is_landing_active(dav) and anim != "landing"
 	print("[CROSSUP_INPUT_RESULT] landed_frame=%d crossed=%s saw_landing=%s anim=%s dav_x=%.1f opp_x=%.1f facing=%.1f lock=%s is_landing=%s passed=%s" % [
 		landed_frame,
 		crossed,
@@ -77,7 +77,7 @@ func _run() -> void:
 		opponent.global_position.x,
 		dav.facing_direction,
 		dav.landing_facing_lock,
-		dav.is_landing,
+		FighterState.is_landing_active(dav),
 		passed,
 	])
 
@@ -85,4 +85,4 @@ func _run() -> void:
 
 func _is_landing_active(player: Node, current_anim: String) -> bool:
 	var player_anim: String = player.animation_player.current_animation if player.animation_player else ""
-	return current_anim == "landing" or player_anim == "landing" or player.is_landing
+	return current_anim == "landing" or player_anim == "landing" or FighterState.is_landing_active(player)
