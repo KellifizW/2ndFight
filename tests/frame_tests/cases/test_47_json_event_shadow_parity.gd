@@ -24,6 +24,7 @@ func run() -> bool:
 	for ev: Dictionary in p1.actual_method_events:
 		if ev.get("anim", "") == "st_lp":
 			actual_methods.append(ev.get("method", ""))
+	print("      shadow debug: polls=%d last_anim=%s last_frame=%.2f shadow_all=%s actual_all=%s" % [p1.shadow_debug_polls, p1.shadow_debug_last_anim, p1.shadow_debug_last_frame, str(p1.shadow_json_events), str(p1.actual_method_events)])
 	check(shadow_methods == ["_open_cancel_window", "_close_cancel_window"],
 		"影子調度 st_lp 事件應為 open/close，實為 %s" % str(shadow_methods))
 	check(actual_methods == shadow_methods,

@@ -40,6 +40,9 @@ var seat: String = "player_a"  # "player_a" 或 "player_b"
 var _json_event_dispatcher: JsonEventDispatcher = null
 var shadow_json_events: Array = []
 var actual_method_events: Array = []
+var shadow_debug_last_anim: String = ""
+var shadow_debug_last_frame: float = -1.0
+var shadow_debug_polls: int = 0
 
 # 角色唯一 ID（例如 "DAV" 或 "DEN"），用來判斷特殊招式
 var character_id: String:
@@ -172,12 +175,17 @@ func _poll_json_event_shadow() -> void:
 		if json_data == null:
 			return
 		_json_event_dispatcher = JsonEventDispatcher.new(json_data)
-	if animation_player == null:
+	if animation_state == null:
 		return
-	var anim_name: String = animation_player.current_animation
+	# AnimationTree 驅動時 AnimationPlayer.current_animation 係空，
+	# 要用 state machine 嘅當前節點名同播放位置。
+	var anim_name: String = str(animation_state.get_current_node())
 	if anim_name == "":
 		return
-	var logic_frame: float = animation_player.current_animation_position * 60.0
+	var logic_frame: float = animation_state.get_current_play_position() * 60.0
+	shadow_debug_last_anim = anim_name
+	shadow_debug_last_frame = logic_frame
+	shadow_debug_polls += 1
 	for ev: Dictionary in _json_event_dispatcher.poll(anim_name, logic_frame):
 		ev["physics_frame"] = Engine.get_physics_frames()
 		shadow_json_events.append(ev)
@@ -186,7 +194,7 @@ func _poll_json_event_shadow() -> void:
 func _record_actual_method_event(method_name: String) -> void:
 	actual_method_events.append({
 		"method": method_name,
-		"anim": animation_player.current_animation if animation_player else "",
+		"anim": str(animation_state.get_current_node()) if animation_state else "",
 		"physics_frame": Engine.get_physics_frames(),
 	})
 
