@@ -10,7 +10,7 @@
 # 需要 Godot 4.7.x CLI（在 PATH 或用 GODOT_BIN 指定）
 bash tests/frame_tests/run_frame_tests.sh
 # 等同:
-godot --headless --path . -s res://tests/frame_tests/run_tests.gd
+godot --headless --fixed-fps 120 --path . -s res://tests/frame_tests/run_tests.gd
 ```
 
 退出碼: `0` = 全部通過，`1` = 有失敗，`2` = 載入/環境錯誤。
@@ -63,6 +63,7 @@ godot --headless --path . -s res://tests/frame_tests/run_tests.gd
 | test_43_woo_fireball | WOO 火球端到端（一鍵 SPM2 路徑）：資源、move library、Call Method 生成投射物與收招 |
 | test_44_air_reset | 全局空中重置（Air Reset / Flip-out）五條規則：非擊倒空中受擊進 backjump、清除原動量、取消出招、水平速度單調收斂、落地解除 |
 | test_45_wakeup_folded_into_timer | Stage 2 切片 8：`is_wakeup` 已刪除，WAKEUP 的唯一權威是 `wakeup_timer > 0`（含 reset 歸零補償） |
+| test_48_golden_trace | DAV vs DEN 固定輸入逐物理幀 golden trace；比對容差只到浮點誤差 |
 
 ## 設計規則（寫新用例時請遵守）
 
@@ -90,6 +91,14 @@ godot --headless --path . -s res://tests/frame_tests/run_tests.gd
 1. 在 `cases/` 建 `test_NN_描述.gd`，明確 `extends "res://tests/frame_tests/frame_test_case.gd"`，實作 `run() -> bool`。
 2. 把路徑加進 `run_tests.gd` 的 `CASES` 陣列（維持編號順序）。
 3. 跑 `bash tests/frame_tests/run_frame_tests.sh` 確認全綠。
+
+重新產生 golden trace（會先跑兩次並要求逐幀一致）：
+
+```bash
+godot --headless --path . --import
+godot --headless --fixed-fps 120 --path . -s res://tests/frame_tests/generate_golden_trace.gd
+```
+
 
 ## 已知限制
 

@@ -63,6 +63,7 @@ const CASES: Array = [
 	"res://tests/frame_tests/cases/test_45_wakeup_folded_into_timer.gd",
 	"res://tests/frame_tests/cases/test_46_character_json_runtime_parity.gd",
 	"res://tests/frame_tests/cases/test_47_json_event_shadow_parity.gd",
+	"res://tests/frame_tests/cases/test_48_golden_trace.gd",
 ]
 
 var _passed: int = 0

@@ -15,4 +15,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 GODOT="${GODOT_BIN:-godot}"
-exec "$GODOT" --headless --path . -s res://tests/frame_tests/run_tests.gd
+# Fixed 120 FPS keeps animation-driven hitboxes and the golden trace
+# on the same physics clock. Without it, headless delta jitter can
+# move a hit by one frame and make the snapshot baseline flake.
+exec "$GODOT" --headless --fixed-fps 120 --path . -s res://tests/frame_tests/run_tests.gd
