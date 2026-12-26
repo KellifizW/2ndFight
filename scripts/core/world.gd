@@ -830,11 +830,12 @@ func _on_hit_detected(target: String, stun_duration: float, is_blocked: bool, wa
 			# 🟢 【修復】記錄攻擊的完整持續時間（物理幀）
 			# 用於在 _calculate_hit_advantage() 中準確計算恢復時間
 			attack_duration_frames = 0
-			if "animation_player" in attacker and "attack_type" in attacker:
-				var anim_player = attacker.animation_player
+			if "attack_type" in attacker:
 				var attack_type = attacker.attack_type
-				if anim_player and anim_player.has_animation(attack_type):
-					var anim_length = anim_player.get_animation(attack_type).length
+				var anim_length: float = 0.0
+				if attacker.has_method("json_clip_length_seconds"):
+					anim_length = float(attacker.json_clip_length_seconds(str(attack_type)))
+				if anim_length > 0.0:
 					attack_duration_frames = Movement.seconds_to_frames_nearest(anim_length)
 
 		

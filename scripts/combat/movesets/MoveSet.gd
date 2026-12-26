@@ -312,9 +312,12 @@ func _start_special(move_name: String) -> void:
 	# Stage 1：邏輯幀→物理幀統一經唯一邊界 Movement.logic_frames_to_physics_frames（×2）
 	# ★ 若為 0，自動使用動畫長度（對應 duration_frames=0 設計）
 	var duration_physics_frames := Movement.logic_frames_to_physics_frames(move_data.duration)
-	if duration_physics_frames == 0 and animation_player and animation_player.has_animation(move_name):
-		var _anim_for_dur = animation_player.get_animation(move_name)
-		duration_physics_frames = Movement.seconds_to_frames_nearest(_anim_for_dur.length)
+	if duration_physics_frames == 0:
+		var json_length: float = 0.0
+		if parent != null and parent.has_method("json_clip_length_seconds"):
+			json_length = float(parent.json_clip_length_seconds(move_name))
+		if json_length > 0.0:
+			duration_physics_frames = Movement.seconds_to_frames_nearest(json_length)
 	current_move_state.timer = duration_physics_frames
 	# jump_delay 也是邏輯幀數 → 同一轉換邊界
 	var jump_delay_physics_frames = Movement.logic_frames_to_physics_frames(move_data.jump_delay)
@@ -369,11 +372,13 @@ func _start_special(move_name: String) -> void:
 	
 	# Play animation via AnimationTree state machine (same as normal attacks)
 	var seat_str = parent.seat if "seat" in parent else "?"
-	if animation_player and animation_player.has_animation(move_name):
-		var anim = animation_player.get_animation(move_name)
+	var json_length: float = 0.0
+	if parent != null and parent.has_method("json_clip_length_seconds"):
+		json_length = float(parent.json_clip_length_seconds(move_name))
+	if json_length > 0.0:
 		# ℹ️ 【重要】timer 已在前面設定（基於 move_data.duration），不再覆蓋
 		# 如果需要使用動畫長度，應該在 move_data 中設定 duration 與動畫長度相符
-		Debug.log("[MoveSet DEBUG] Animation '%s' loaded | Duration: %.3fs | Timer: %d frames @%d FPS (physics)" % [move_name, anim.length, current_move_state.timer, 120])
+		Debug.log("[MoveSet DEBUG] Animation '%s' loaded | Duration: %.3fs | Timer: %d frames @%d FPS (physics)" % [move_name, json_length, current_move_state.timer, 120])
 		
 		# 🟢 【詳細除錯】移動參數分析
 		if move_data.move_distance > 0:

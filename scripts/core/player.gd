@@ -51,6 +51,11 @@ var box_shadow_checks: int = 0
 ## snapshot so it matches the CollisionShape2D state Area2D used to flush.
 var json_box_anim: String = ""
 var json_box_logic_frame: int = 0
+## JSON combat clock. Events, boxes, sprites, and VFX read this instead of
+## the AnimationTree playhead. AnimationTree remains a display shell.
+var combat_clock: CombatClock = CombatClock.new()
+var landing_clock: CombatClock = CombatClock.new()
+var _combat_clock_started: bool = false
 # Scene rest pose for JSON sprite drive. Clips such as air_reset write
 # rotation / flip_h; later clips often omit those tracks, so the drive
 # must restore the rest pose before applying the current clip.
@@ -201,26 +206,26 @@ func _poll_json_event_shadow() -> void:
 			return
 		_character_json = json_data
 		_json_event_dispatcher = JsonEventDispatcher.new(json_data)
-	if animation_state == null:
-		return
-	# AnimationTree 驅動時 AnimationPlayer.current_animation 係空，
-	# 要用 state machine 嘅當前節點名同播放位置。
-	var anim_name: String = str(animation_state.get_current_node())
-	if anim_name == "":
-		return
-	var logic_frame: float = animation_state.get_current_play_position() * 60.0
-	shadow_debug_last_anim = anim_name
-	shadow_debug_last_frame = logic_frame
-	shadow_debug_polls += 1
-	_drive_vfx_for_current_pose()
-	for ev: Dictionary in _json_event_dispatcher.poll(anim_name, logic_frame):
-		ev["physics_frame"] = Engine.get_physics_frames()
-		shadow_json_events.append(ev)
-		# Stage 3 優先 3b：JSON 事件正式 dispatch，method tracks 已刪除。
-		var method_name: String = str(ev.get("method", ""))
-		if method_name != "" and has_method(method_name):
-			callv(method_name, ev.get("args", []))
-	_drive_sprite_for_current_pose()
+	# Match the old playhead sample: apply clip changes first, poll events
+	# on the current logic frame, then advance for the next sample.
+	sync_combat_clock(false)
+	var pose: Dictionary = combat_clock.pose()
+	var anim_name: String = str(pose.get("anim", ""))
+	if anim_name != "":
+		var logic_frame: float = float(pose.get("logic_frame", 0.0))
+		shadow_debug_last_anim = anim_name
+		shadow_debug_last_frame = logic_frame
+		shadow_debug_polls += 1
+		_drive_vfx_for_current_pose()
+		for ev: Dictionary in _json_event_dispatcher.poll(anim_name, logic_frame):
+			ev["physics_frame"] = Engine.get_physics_frames()
+			shadow_json_events.append(ev)
+			# Stage 3 優先 3b：JSON 事件正式 dispatch，method tracks 已刪除。
+			var method_name: String = str(ev.get("method", ""))
+			if method_name != "" and has_method(method_name):
+				callv(method_name, ev.get("args", []))
+		_drive_sprite_for_current_pose()
+	sync_combat_clock(true)
 
 
 ## Boxes follow the AnimationTree pose. The tree uses IDLE callback mode, so
@@ -234,12 +239,14 @@ func get_character_json() -> CharacterJsonData:
 func drive_json_boxes_from_animation_state() -> void:
 	if _character_json == null:
 		_character_json = CharacterJsonData.load_for_character(character_id)
-	if _character_json == null or animation_state == null:
+	if _character_json == null:
 		return
-	var anim_name: String = str(animation_state.get_current_node())
+	sync_combat_clock(false)
+	var pose: Dictionary = combat_clock.pose()
+	var anim_name: String = str(pose.get("anim", ""))
 	if anim_name == "":
 		return
-	var logic_frame: int = int(floor(animation_state.get_current_play_position() * 60.0))
+	var logic_frame: int = int(pose.get("frame", 0))
 	json_box_anim = anim_name
 	json_box_logic_frame = logic_frame
 	_poll_box_shadow(anim_name, logic_frame)
@@ -295,14 +302,15 @@ func _drive_box(node: CollisionShape2D, expected: Dictionary) -> void:
 		# enabled, but drop any leftover attack rectangle.
 		node.shape = null
 
-## Apply the JSON sprite for the current AnimationTree node and playhead.
+## Apply the JSON sprite for the current combat-clock pose.
 ## Hitstop calls this after advance(0) so the flushed hit pose is visible
 ## on the same frame the tree freezes.
 func sync_json_sprite_from_animation_state() -> void:
 	if _character_json == null:
 		_character_json = CharacterJsonData.load_for_character(character_id)
-	if _character_json == null or animation_state == null:
+	if _character_json == null:
 		return
+	sync_combat_clock(false)
 	_drive_sprite_for_current_pose()
 	_drive_vfx_for_current_pose()
 
@@ -324,6 +332,7 @@ class _JsonBoxDriver extends Node:
 		# AnimationTree uses IDLE callback mode, so the pose used by the
 		# golden-trace snapshot is the one written on the idle frame.
 		if player != null:
+			player.sync_combat_clock(false)
 			player.drive_json_boxes_from_animation_state()
 
 
@@ -336,25 +345,66 @@ func _drive_sprite_for_current_pose() -> void:
 
 
 ## Landing turns AnimationTree off and plays AnimationPlayer directly.
-## Sprite drive must follow that player clip; the inactive tree still
+## Sprite drive must follow the landing clip clock; the inactive tree still
 ## reports the previous node (often Walk), which would show idle instead
 ## of the landing pose.
 func _sprite_playback_pose() -> Dictionary:
-	if animation_tree != null and not animation_tree.active \
-			and animation_player != null and str(animation_player.current_animation) != "":
-		return {
-			"anim": str(animation_player.current_animation),
-			"frame": int(floor(animation_player.current_animation_position * 60.0)),
-		}
+	var pose: Dictionary = landing_clock.pose() if _landing_display_active() else combat_clock.pose()
+	if str(pose.get("anim", "")) == "":
+		return {}
+	return pose
+
+
+func _landing_display_active() -> bool:
+	return animation_tree != null and not animation_tree.active \
+		and animation_player != null and str(animation_player.current_animation) != ""
+
+
+## Clip identity still comes from the display shell. Timing does not.
+func _combat_display_clip() -> String:
 	if animation_state == null:
-		return {}
-	var anim_name: String = str(animation_state.get_current_node())
-	if anim_name == "":
-		return {}
-	return {
-		"anim": anim_name,
-		"frame": int(floor(animation_state.get_current_play_position() * 60.0)),
-	}
+		return combat_clock.clip
+	return str(animation_state.get_current_node())
+
+
+func json_clip_length_seconds(clip_name: String) -> float:
+	var json_data: CharacterJsonData = get_character_json()
+	if json_data == null or clip_name == "":
+		return 0.0
+	return json_data.get_animation_length_seconds(clip_name)
+
+
+func sync_combat_clock(advance: bool) -> void:
+	if _character_json == null:
+		_character_json = CharacterJsonData.load_for_character(character_id)
+	var clip_name: String = _combat_display_clip()
+	if clip_name != "":
+		if not _combat_clock_started or clip_name != combat_clock.clip:
+			var length_clip: String = _json_clip_for_tree_node(clip_name)
+			combat_clock.start(clip_name, _character_json, length_clip)
+			_combat_clock_started = true
+		elif advance and not _is_in_hitstop():
+			var ticks: float = float(Engine.physics_ticks_per_second)
+			if ticks <= 0.0:
+				ticks = 120.0
+			combat_clock.advance(60.0 / ticks)
+	_sync_landing_clock(advance)
+
+
+func _sync_landing_clock(advance: bool) -> void:
+	if not _landing_display_active():
+		if landing_clock.clip != "":
+			landing_clock.clip = ""
+			landing_clock.logic_frame = 0.0
+		return
+	var clip_name: String = str(animation_player.current_animation)
+	if clip_name != landing_clock.clip:
+		landing_clock.start(clip_name, _character_json, clip_name)
+	elif advance and not _is_in_hitstop():
+		var ticks: float = float(Engine.physics_ticks_per_second)
+		if ticks <= 0.0:
+			ticks = 120.0
+		landing_clock.advance(60.0 / ticks)
 
 
 func _capture_sprite_rest_pose() -> void:
@@ -974,9 +1024,9 @@ func _on_animation_tree_finished(anim_name: StringName) -> void:
 		# Stage 2 切片 8：不再寫 `is_wakeup` —— 下面種入的 `wakeup_timer`
 		# 就是起身狀態本身（`FighterState.is_wakeup_active`）。
 		fixed_velocity = Vector2i.ZERO
-		# Set wakeup timer based on animation length (seconds → physics frames via Movement)
-		if animation_player and animation_player.has_animation("wakeup"):
-			var wakeup_duration = animation_player.get_animation("wakeup").length
+		# Set wakeup timer from JSON clip length (seconds → physics frames via Movement)
+		var wakeup_duration: float = json_clip_length_seconds("wakeup")
+		if wakeup_duration > 0.0:
 			# Stage 1：秒→幀統一經唯一邊界 Movement.seconds_to_frames_nearest
 			wakeup_timer = Movement.seconds_to_frames_nearest(wakeup_duration)
 			Debug.log("[WAKEUP DEBUG] wakeup_duration: %.3fs -> wakeup_timer: %d frames @120 FPS physics" % [wakeup_duration, wakeup_timer])
@@ -1246,9 +1296,9 @@ func _execute_attack(attack_name: String) -> void:
 	else:
 		attack_start_frame = -1
 	
-	# Get animation duration and set timer (convert to frames @120 FPS PHYSICS - multiply by 2 since 120/60=2)
-	if animation_player and animation_player.has_animation(attack_name):
-		var anim_length = animation_player.get_animation(attack_name).length
+	# Get JSON clip duration and set timer (convert to frames @120 FPS PHYSICS - multiply by 2 since 120/60=2)
+	var anim_length: float = json_clip_length_seconds(attack_name)
+	if anim_length > 0.0:
 		# 🔴 【關鍵修復】attack_duration_timer 應按 120 FPS 物理幀計算
 		# 邏輯：動畫時長（秒）× 60 FPS（邏輯幀）× 2（物理幀轉換係數）= 對應的物理幀數
 		attack_duration_timer = int(round(anim_length * 60 * 2))
@@ -1256,7 +1306,7 @@ func _execute_attack(attack_name: String) -> void:
 	else:
 		# Default: 0.5 seconds @ 60 FPS = 30 frames → × 2 = 60 frames @ 120 FPS
 		attack_duration_timer = 60
-		Debug.log("[EXECUTE_ATTACK] Animation not found, using default timer=60 frames (@120 FPS physics)")
+		Debug.log("[EXECUTE_ATTACK] JSON clip length missing, using default timer=60 frames (@120 FPS physics)")
 	
 	Debug.log("[EXECUTE_ATTACK] Set is_attacking=true, attack_type=", attack_name)
 	

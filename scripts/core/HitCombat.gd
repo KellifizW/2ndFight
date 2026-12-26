@@ -84,9 +84,10 @@ func fighter_world_box(fighter: Node, box_name: String) -> Dictionary:
 		return {}
 	var anim_name: String = str(fighter.get("json_box_anim")) if "json_box_anim" in fighter else ""
 	var logic_frame: int = int(fighter.get("json_box_logic_frame")) if "json_box_logic_frame" in fighter else 0
-	if anim_name == "" and fighter.get("animation_state") != null:
-		anim_name = str(fighter.animation_state.get_current_node())
-		logic_frame = int(floor(float(fighter.animation_state.get_current_play_position()) * 60.0))
+	if anim_name == "" and fighter.has_method("drive_json_boxes_from_animation_state"):
+		fighter.drive_json_boxes_from_animation_state()
+		anim_name = str(fighter.get("json_box_anim")) if "json_box_anim" in fighter else ""
+		logic_frame = int(fighter.get("json_box_logic_frame")) if "json_box_logic_frame" in fighter else 0
 	if anim_name == "":
 		return {}
 	var raw: Dictionary = json_data.get_box_at_frame(anim_name, box_name, logic_frame)

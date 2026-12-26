@@ -281,12 +281,15 @@ func lock_opponent(opponent: Node) -> void:
 		player_node.is_attacking = true
 		player_node.attack_type = "throw_seq"
 		if "attack_duration_timer" in player_node:
-			if player_node.animation_player and player_node.animation_player.has_animation("throw_seq"):
-				var anim_length = player_node.animation_player.get_animation("throw_seq").length
+			var anim_length: float = 0.0
+			if player_node.has_method("json_clip_length_seconds"):
+				anim_length = float(player_node.json_clip_length_seconds("throw_seq"))
+			if anim_length > 0.0:
 				player_node.attack_duration_timer = int(round(anim_length * 60 * 2))
 				if debug_enabled:
 					Debug.log("[ThrowHandler] Switched to throw_seq | timer=%d frames" % player_node.attack_duration_timer)
 				else:
+					# Preserve the previous non-debug path, which seeded 60 physics frames.
 					player_node.attack_duration_timer = 60
 			else:
 				player_node.attack_duration_timer = 60

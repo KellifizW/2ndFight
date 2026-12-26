@@ -5,8 +5,8 @@ class_name CharacterJsonData extends RefCounted
 ## All frame queries operate on integer 60 FPS logical frames so gameplay logic
 ## never touches floating-point seconds or AnimationPlayer tracks directly.
 ##
-## Runtime boxes, sprites, events, sounds, and DAV spawnfire VFX read this
-## loader. AnimationTree still owns the combat clock.
+## Runtime boxes, sprites, events, sounds, DAV spawnfire VFX, and the
+## combat clock read this loader. AnimationTree may remain as a display shell.
 
 const JSON_DIR: String = "res://data/json/"
 const EXPECTED_SCHEMA_VERSION: int = 1
@@ -71,7 +71,27 @@ func get_animation_length_logic_frames(anim_name: String) -> int:
 	var anim: Dictionary = get_animation(anim_name)
 	if anim.is_empty():
 		return 0
-	return int(anim.get("length_logic_frames", 0))
+	var frames: int = int(anim.get("length_logic_frames", 0))
+	if frames > 0:
+		return frames
+	var seconds: float = float(anim.get("length_seconds", 0.0))
+	if seconds > 0.0:
+		return int(round(seconds * 60.0))
+	# Extractor wrote 0.0 when the scene omitted length; Godot defaults to 1.0s.
+	if anim.has("length_seconds") and seconds <= 0.0:
+		return 60
+	return 0
+
+
+func get_animation_length_seconds(anim_name: String) -> float:
+	var frames: int = get_animation_length_logic_frames(anim_name)
+	if frames <= 0:
+		return 0.0
+	var anim: Dictionary = get_animation(anim_name)
+	var seconds: float = float(anim.get("length_seconds", 0.0))
+	if seconds > 0.0:
+		return seconds
+	return float(frames) / 60.0
 
 
 ## Returns resolved box state at a 60 FPS logical frame:

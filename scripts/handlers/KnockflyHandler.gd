@@ -166,8 +166,10 @@ func reset_layground_with_health_check() -> void:
 	# （`FighterState.is_wakeup_active`），所以這裡只種計時器、不再寫旗標。
 	if "wakeup_timer" in movement_node:
 		# 【關鍵】Initialize wakeup_timer based on animation duration (120 FPS physics frames)
-		if "animation_player" in movement_node and movement_node.animation_player and movement_node.animation_player.has_animation("wakeup"):
-			var wakeup_duration = movement_node.animation_player.get_animation("wakeup").length
+		var wakeup_duration: float = 0.0
+		if movement_node.has_method("json_clip_length_seconds"):
+			wakeup_duration = float(movement_node.json_clip_length_seconds("wakeup"))
+		if wakeup_duration > 0.0:
 			movement_node.wakeup_timer = Movement.seconds_to_frames_nearest(wakeup_duration)
 			Debug.log("[WAKEUP TIMER] wakeup_duration: %.3fs -> wakeup_timer: %d frames @120 FPS physics" % [wakeup_duration, movement_node.wakeup_timer])
 		else:
