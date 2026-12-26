@@ -32,6 +32,15 @@ enum DecelMode {
 @export var knockback_minimum_velocity_ratio: float = 0.05  # 最小速度比例 (0.0-0.5)，防止完全停止
 
 var players: Array = []
+var _frame_start_x: Dictionary = {}
+
+
+class PushResolveLate extends Node:
+	var manager: PushManager
+
+	func _physics_process(_delta: float) -> void:
+		if manager:
+			manager.resolve_pushboxes_after_move()
 
 # Collider math lives in PushSim so overlap tests stay scene-tree free.
 const Collider = PushSim.Collider
@@ -139,11 +148,23 @@ func _get_decel_mode_name() -> String:
 func _ready() -> void:
 	players = get_tree().get_nodes_in_group("players")
 	add_to_group("push_manager")
+	# Players are spawned later and keep default priority 0. This pass runs
+	# after their movement so a same-frame air tunnel can be undone.
+	var late := PushResolveLate.new()
+	late.name = "PushResolveLate"
+	late.manager = self
+	# Higher physics priority runs later in this Godot 4 build, so 100
+	# lands after the fighters' default-priority movement.
+	late.process_physics_priority = 100
+	add_child(late)
 
 func _physics_process(delta: float) -> void:
 	players = get_tree().get_nodes_in_group("players")
 	if players.size() < 2:
 		return
+	_frame_start_x.clear()
+	for player in players:
+		_frame_start_x[player] = int(player.fixed_position.x)
 
 	# 處理計時器
 	var in_hitstop: bool = _is_hitstop_active()
@@ -374,6 +395,83 @@ func _physics_process(delta: float) -> void:
 	# 邊界限制
 	for player in players:
 		PushSim.clamp_to_arena(player, arena_left, arena_right, SIMULATION_SCALE)
+
+func resolve_pushboxes_after_move() -> void:
+	players = get_tree().get_nodes_in_group("players")
+	if players.size() < 2:
+		return
+	if _is_hitstop_active():
+		return
+
+	for i in range(players.size()):
+		var parent = players[i]
+		var move_set = parent.get_node_or_null("MoveSet")
+		var is_penetrable = false
+		if move_set:
+			is_penetrable = move_set.is_spmove and move_set.current_move_state.active_move and move_set.current_move_state.active_move.penetrable
+		var parent_in_throw = false
+		if "is_being_thrown" in parent and FighterState.is_being_thrown_active(parent) and not FighterState.is_knockfly_active(parent):
+			parent_in_throw = true
+		if "attack_type" in parent and FighterState.is_throw_attack_id(parent.attack_type) and not FighterState.is_knockfly_active(parent):
+			parent_in_throw = true
+		if is_penetrable or parent.skip_pushbox or parent_in_throw:
+			continue
+
+		for j in range(i + 1, players.size()):
+			var other = players[j]
+			var other_move_set = other.get_node_or_null("MoveSet")
+			var other_is_penetrable = false
+			if other_move_set:
+				other_is_penetrable = other_move_set.is_spmove and other_move_set.current_move_state.active_move and other_move_set.current_move_state.active_move.penetrable
+			var other_in_throw = false
+			if "is_being_thrown" in other and FighterState.is_being_thrown_active(other) and not FighterState.is_knockfly_active(other):
+				other_in_throw = true
+			if "attack_type" in other and FighterState.is_throw_attack_id(other.attack_type) and not FighterState.is_knockfly_active(other):
+				other_in_throw = true
+			if other_is_penetrable or other.skip_pushbox or other_in_throw:
+				continue
+			if not _frame_start_x.has(parent) or not _frame_start_x.has(other):
+				continue
+
+			var pushbox_offset_a = parent.get_node("Pushbox").position if parent.has_node("Pushbox") else Vector2.ZERO
+			var pushbox_offset_b = other.get_node("Pushbox").position if other.has_node("Pushbox") else Vector2.ZERO
+			var parent_in_spmove_jump = move_set != null and \
+				move_set.is_spmove and \
+				move_set.current_move_state != null and \
+				move_set.current_move_state.has_jumped
+			var other_in_spmove_jump = other_move_set != null and \
+				other_move_set.is_spmove and \
+				other_move_set.current_move_state != null and \
+				other_move_set.current_move_state.has_jumped
+			var world = get_tree().get_first_node_in_group("world")
+			var has_world: bool = world != null
+			var floor_y: int = world.FLOOR_Y if has_world else 200000
+			PushSim.restore_if_tunneled(
+				parent,
+				other,
+				int(_frame_start_x[parent]),
+				int(_frame_start_x[other]),
+				pushbox_offset_a,
+				pushbox_offset_b,
+				parent_in_spmove_jump,
+				other_in_spmove_jump,
+				floor_y,
+				has_world,
+				collision_epsilon,
+				arena_left,
+				arena_right,
+				ground_push_multiplier,
+				jump_push_multiplier,
+				SIMULATION_SCALE
+			)
+
+	for player in players:
+		var arena_left_fixed = round(arena_left * SIMULATION_SCALE)
+		var arena_right_fixed = round(arena_right * SIMULATION_SCALE)
+		var half_fixed = round(player.colbox_half_width * SIMULATION_SCALE)
+		player.fixed_position.x = clampi(player.fixed_position.x, arena_left_fixed + half_fixed, arena_right_fixed - half_fixed)
+		player.global_position.x = player.fixed_position.x / SIMULATION_SCALE
+
 
 func _is_hitstop_active() -> bool:
 	var world_node = get_tree().get_first_node_in_group("world")

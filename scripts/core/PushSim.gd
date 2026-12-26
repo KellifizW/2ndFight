@@ -69,6 +69,83 @@ static func is_at_corner(
 	return diff_left < epsilon_fixed or diff_right < epsilon_fixed
 
 
+static func pushboxes_overlap_y(
+		parent: Node,
+		other: Node,
+		pushbox_offset_a: Vector2,
+		pushbox_offset_b: Vector2,
+		simulation_scale: float = SIMULATION_SCALE
+	) -> bool:
+	if parent == null or other == null:
+		return false
+	var collider_a := _collider_for(parent, pushbox_offset_a, simulation_scale)
+	var collider_b := _collider_for(other, pushbox_offset_b, simulation_scale)
+	# X is ignored here: a legal jump-over can share X while the boxes miss on Y.
+	return collider_a.is_overlapping(collider_b, 100000000, 0)
+
+
+static func restore_if_tunneled(
+		parent: Node,
+		other: Node,
+		prev_parent_x: int,
+		prev_other_x: int,
+		pushbox_offset_a: Vector2,
+		pushbox_offset_b: Vector2,
+		parent_in_spmove_jump: bool,
+		other_in_spmove_jump: bool,
+		floor_y: int,
+		has_world: bool,
+		collision_epsilon: float,
+		arena_left: float,
+		arena_right: float,
+		ground_push_multiplier: float,
+		jump_push_multiplier: float,
+		simulation_scale: float = SIMULATION_SCALE
+	) -> bool:
+	if parent == null or other == null:
+		return false
+	var prev_parent_left: bool = prev_parent_x <= prev_other_x
+	var now_parent_left: bool = parent.fixed_position.x <= other.fixed_position.x
+	if prev_parent_left == now_parent_left:
+		return false
+	if not pushboxes_overlap_y(parent, other, pushbox_offset_a, pushbox_offset_b, simulation_scale):
+		return false
+	# They crossed while the pushboxes still overlapped on Y. Put the
+	# previous left/right order back, then separate with the normal resolve.
+	var parent_x: int = parent.fixed_position.x
+	var other_x: int = other.fixed_position.x
+	parent.fixed_position.x = other_x
+	other.fixed_position.x = parent_x
+	parent.global_position.x = float(parent.fixed_position.x) / simulation_scale
+	other.global_position.x = float(other.fixed_position.x) / simulation_scale
+	resolve_pair(
+		parent,
+		other,
+		pushbox_offset_a,
+		pushbox_offset_b,
+		parent_in_spmove_jump,
+		other_in_spmove_jump,
+		floor_y,
+		has_world,
+		collision_epsilon,
+		arena_left,
+		arena_right,
+		ground_push_multiplier,
+		jump_push_multiplier,
+		simulation_scale
+	)
+	return true
+
+
+static func _collider_for(fighter: Node, pushbox_offset: Vector2, simulation_scale: float) -> Collider:
+	var fixed_position = Vector2i(round(fighter.global_position.x * simulation_scale), round(fighter.global_position.y * simulation_scale))
+	var fixed_offset = Vector2i(round(pushbox_offset.x * simulation_scale), round(pushbox_offset.y * simulation_scale))
+	var side = Vector2i(int(fighter.facing_direction), 1)
+	var center = fixed_position + fixed_offset * side
+	var size = Vector2i(round(fighter.colbox_half_width * 2 * simulation_scale), round(fighter.colbox_half_height * 2 * simulation_scale))
+	return Collider.new(center, size)
+
+
 static func resolve_pair(
 		parent: Node,
 		other: Node,

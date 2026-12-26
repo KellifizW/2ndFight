@@ -67,6 +67,7 @@ const CASES: Array = [
 	"res://tests/frame_tests/cases/test_49_boxes_shadow_parity.gd",
 	"res://tests/frame_tests/cases/test_50_json_sprite_locomotion.gd",
 	"res://tests/frame_tests/cases/test_51_air_reset_landing_sprite.gd",
+	"res://tests/frame_tests/cases/test_52_pushbox_air_tunnel.gd",
 ]
 
 var _passed: int = 0
