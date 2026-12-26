@@ -11,6 +11,9 @@ class_name Movement extends Node2D
 
 var healthbar: Node = null
 var world: Node
+## Combat HP. The healthbar node only displays this value.
+var max_health: float = RoundSim.DEFAULT_MAX_HEALTH
+var current_health: float = RoundSim.DEFAULT_MAX_HEALTH
 
 @onready var animation_tree = $AnimationTree
 @onready var animation_state = animation_tree.get("parameters/playback") if animation_tree else null
@@ -563,3 +566,23 @@ func _update_animation_state(dir_x: float, crouch_input: bool) -> void:
 
 func _reset_layground_with_health_check() -> void:
 	knockfly_handler.reset_layground_with_health_check()
+
+
+func apply_health_damage(damage: float) -> float:
+	current_health = RoundSim.apply_damage(current_health, damage, max_health)
+	sync_healthbar_display()
+	return current_health
+
+
+func reset_health() -> void:
+	current_health = max_health
+	sync_healthbar_display()
+
+
+func is_health_depleted() -> bool:
+	return RoundSim.is_defeated(current_health)
+
+
+func sync_healthbar_display() -> void:
+	if healthbar != null and "current_health" in healthbar:
+		healthbar.current_health = current_health

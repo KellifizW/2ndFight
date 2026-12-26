@@ -297,15 +297,12 @@ func take_hit(
 	if not is_on_floor():
 		update_facing_direction()
 	
-	# ── 扣血（不變）──
-	if healthbar != null:
-		healthbar.current_health -= damage
-		Debug.log("Debug: %s 受到 %.1f 傷害，剩餘血量 %.1f" % [name, damage, healthbar.current_health])
-	else:
-		Debug.log("Warning: healthbar 未設定，無法扣血（%s）" % name)
+	# ── 扣血：寫入 fighter HP，healthbar 只顯示 ──
+	apply_health_damage(damage)
+	Debug.log("Debug: %s 受到 %.1f 傷害，剩餘血量 %.1f" % [name, damage, current_health])
 	
 	var facing_mult = get_facing_multiplier()
-	var should_knockfly: bool = force_knockfly or damage > 10.0 or (healthbar != null and healthbar.current_health <= 0)
+	var should_knockfly: bool = force_knockfly or damage > 10.0 or is_health_depleted()
 
 	# ── 【全局機制】空中重置（Air Reset / Flip-out）判定 ──────────────────
 	# 非擊倒性攻擊（無 Launch / Hard Knockdown、未達 knockfly 門檻）打中

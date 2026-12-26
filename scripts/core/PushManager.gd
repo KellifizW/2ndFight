@@ -302,8 +302,7 @@ func _physics_process(delta: float) -> void:
 				player.fixed_velocity.x = 0
 				player.knockfly_velocity_x = 0.0
 			if player.knockfly_frames <= 0 and FighterState.is_knockfly_active(player):
-				var healthbar = get_tree().get_first_node_in_group("ui").get_node("%sHealthbar" % player.name) if get_tree().get_first_node_in_group("ui") else null
-				if healthbar and healthbar.current_health <= 0:
+				if player.has_method("is_health_depleted") and player.is_health_depleted():
 					pass
 				else:
 					player.fixed_velocity.x = 0

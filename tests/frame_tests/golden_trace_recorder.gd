@@ -419,6 +419,8 @@ func _restore_facing() -> void:
 
 
 func _hp(player: Node) -> float:
+	if player != null and "current_health" in player:
+		return float(player.current_health)
 	if player.healthbar == null:
 		return -1.0
 	return float(player.healthbar.current_health)

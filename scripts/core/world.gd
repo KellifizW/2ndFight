@@ -88,6 +88,8 @@ var frame_counter: FrameCounter = null
 var is_fading_out: bool = false
 var is_bgm_enabled: bool = true
 var _bgm_started: bool = false
+## Round timer and HP helpers. Timer units stay wall-clock seconds.
+var round_sim: RoundSim = RoundSim.new()
 
 func _ready() -> void:
 	add_to_group("world")
@@ -251,7 +253,10 @@ func _ready() -> void:
 		Debug.log("Warning: PositionLabel not found in UI")
 
 	_focus_web_canvas()
-	
+
+	round_sim.reset()
+	if $UI/CountdownTimer.has_method("bind_round_sim"):
+		$UI/CountdownTimer.bind_round_sim(round_sim)
 	$UI/CountdownTimer.countdown_finished.connect(_on_countdown_finished)
 	
 func _spawn_player(char_data: CharacterData, pos: Vector2, seat: String) -> Player:
@@ -351,10 +356,9 @@ func _process(delta: float) -> void:
 		var b_anim = player_b.animation_state.get_current_node() if player_b.animation_state else "none"
 		animation_label.text = "Player A: %s, Player B: %s" % [a_anim, b_anim]
 	
-	# 修正：安全檢查 healthbar 是否存在，並在 player 生成後才可能有值
 	if not slowmo_triggered and not is_fading_out and is_bgm_enabled and player_a and player_b:
-		var a_defeated: bool = player_a.healthbar != null and player_a.healthbar.current_health <= 0
-		var b_defeated: bool = player_b.healthbar != null and player_b.healthbar.current_health <= 0
+		var a_defeated: bool = player_a.is_health_depleted()
+		var b_defeated: bool = player_b.is_health_depleted()
 		if a_defeated or b_defeated:
 			slowmo_triggered = true
 			if bgm_player:
@@ -666,9 +670,8 @@ func reset_players() -> void:
 	player_b.global_position = to_scaled_vector2(player_b.fixed_position)
 	
 	for player in [player_a, player_b]:
-		if player.healthbar != null:
-			player.healthbar.current_health = 100.0
-			Debug.log("Debug: %s health reset to 100.0 at %s ms" % [player.name, Time.get_ticks_msec()])
+		player.reset_health()
+		Debug.log("Debug: %s health reset to 100.0 at %s ms" % [player.name, Time.get_ticks_msec()])
 	
 	for player in [player_a, player_b]:
 		player.is_knockfly = false

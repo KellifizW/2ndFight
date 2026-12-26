@@ -889,7 +889,6 @@ static func _string(n: Node, prop: String) -> String:
 	return str(n.get(prop))
 
 static func _is_knocked_out(f: Node) -> bool:
-	var healthbar = f.get("healthbar") if "healthbar" in f else null
-	if healthbar == null or not ("current_health" in healthbar):
+	if f == null or not ("current_health" in f):
 		return false
-	return float(healthbar.current_health) <= 0.0
+	return RoundSim.is_defeated(float(f.current_health))

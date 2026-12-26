@@ -654,6 +654,7 @@ func _ready() -> void:
 	var ui_root = get_tree().get_first_node_in_group("ui")
 	if ui_root:
 		healthbar = ui_root.get_node("PlayerAHealthbar" if seat == "player_a" else "PlayerBHealthbar")
+		sync_healthbar_display()
 		
 func set_input_data(data: Dictionary) -> void:
 	special_input_data = data
@@ -1018,7 +1019,7 @@ func _update_animation_state(dir_x: float, crouch_input: bool) -> void:
 
 func _on_animation_tree_finished(anim_name: StringName) -> void:
 	if anim_name == "layground" and FighterState.is_layground_active(self):
-		if healthbar and healthbar.current_health <= 0:
+		if is_health_depleted():
 			return
 		is_layground = false
 		# Stage 2 切片 8：不再寫 `is_wakeup` —— 下面種入的 `wakeup_timer`
