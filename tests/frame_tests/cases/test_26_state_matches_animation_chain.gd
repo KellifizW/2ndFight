@@ -127,12 +127,11 @@ func run() -> bool:
 	var mismatches: Array = []
 	var compared: int = 0
 	var skipped_known: int = 0
-	# 【3 幀容差】AnimationTree.travel() 是延遲生效的：狀態旗標在第 N 幀改變，
-	# animation_state.get_current_node() 要到第 N+1 幀才反映；CI/低速環境下
-	# 偶爾落後 2-3 幀（test_26 間歇失敗即源於此）。因此比對時只要最近 3 幀
-	# 狀態其一符合該動畫即算通過。
-	# 這不會放過真正的分岔 —— 持續超過 3 幀的不一致仍然會失敗。
-	var state_history: Dictionary = {}
+	# 【1 幀容差】AnimationTree.travel() 是延遲生效的：狀態旗標在第 N 幀改變，
+	# animation_state.get_current_node() 要到第 N+1 幀才反映。因此比對時
+	# 只要「當前狀態」或「上一幀狀態」其一符合該動畫即算通過。
+	# 這不會放過真正的分岔 —— 持續超過 1 幀的不一致仍然會失敗。
+	var prev_state: Dictionary = {}
 	Input.action_press("move_right")
 	for frame in 240:
 		if frame == 40:
@@ -149,12 +148,8 @@ func run() -> bool:
 
 		for fighter in [p1, p2]:
 			var actual: String = fighter.get_fighter_state_name()
-			var history: Array = state_history.get(fighter.name, [])
-			history.append(actual)
-			while history.size() > 3:
-				history.pop_front()
-			state_history[fighter.name] = history
-			var previous: String = str(history[history.size() - 2]) if history.size() > 1 else actual
+			var previous: String = str(prev_state.get(fighter.name, actual))
+			prev_state[fighter.name] = actual
 
 			var anim: String = _current_anim(fighter)
 			if not ANIM_TO_STATES.has(anim):
@@ -164,13 +159,8 @@ func run() -> bool:
 				continue
 			compared += 1
 			var expected: Array = ANIM_TO_STATES[anim]
-			# 容許動畫落後狀態最多 3 幀（travel 延遲），見上方說明。
-			var matched: bool = false
-			for past_state in history:
-				if past_state in expected:
-					matched = true
-					break
-			if matched:
+			# 容許動畫落後狀態 1 幀（travel 延遲），見上方說明。
+			if (actual in expected) or (previous in expected):
 				continue
 			if mismatches.size() < 6:
 				mismatches.append("frame %d %s: 動畫 '%s' 期望 %s，狀態層給 %s（前一幀 %s）" % [

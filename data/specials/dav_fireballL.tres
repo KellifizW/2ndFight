@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1")
+move_id = "fireballL"
 damage = 6.0
 knockback = 30.0
 is_projectile = true

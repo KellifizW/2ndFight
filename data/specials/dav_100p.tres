@@ -41,6 +41,7 @@ knockfly_horizontal_speed = 100.0
 
 [resource]
 script = ExtResource("1")
+move_id = "100p"
 damage = 3.0
 knockback = 40.0
 move_distance = 200.0

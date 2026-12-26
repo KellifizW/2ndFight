@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1")
+move_id = "fireballH"
 damage = 8.0
 knockback = 50.0
 sound_type = "FireballCallPlayer"
