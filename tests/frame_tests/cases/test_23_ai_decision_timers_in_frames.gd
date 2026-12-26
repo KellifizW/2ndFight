@@ -52,10 +52,21 @@ func run() -> bool:
 	ai._compute_ai_input()
 	check(ai.decision_cooldown_frames == 0, "冷卻歸零時不得變負數，實為 %d" % ai.decision_cooldown_frames)
 
-	# 冷卻結束那一幀落入 LAYER 4 新決策：重新承諾 + 依 override 重種 6 幀
-	ai._compute_ai_input()
-	check(ai.commitment_frames >= 1, "新決策應建立 >=1 幀的承諾，實為 %d" % ai.commitment_frames)
-	check(ai.decision_cooldown_frames == 6,
-		"override 0.05s 應種子 6 物理幀（round(0.05×120)），實為 %d" % ai.decision_cooldown_frames)
+	# 冷卻結束那一幀落入 LAYER 4 新決策：依 override 重種 6 幀。
+	# 決策層可以合法揀 idle（承諾 0 幀），單次斷言 commitment>=1
+	# 必然間歇失敗（CI 多次 test_23 flaky）。改為重跑決策週期：
+	# 每週期都驗冷卻重種，直到出現非 idle 承諾為止。
+	var saw_commitment: bool = false
+	for _cycle in 30:
+		ai._compute_ai_input()
+		check(ai.decision_cooldown_frames == 6,
+			"override 0.05s 應種子 6 物理幀（round(0.05×120)），實為 %d" % ai.decision_cooldown_frames)
+		if ai.commitment_frames >= 1:
+			saw_commitment = true
+			break
+		ai.decision_cooldown_frames = 0
+		ai.current_committed_action = ""
+		ai.committed_input = {}
+	check(saw_commitment, "新決策應建立 >=1 幀的承諾（30 個決策週期內）")
 	ai.decision_interval_override = 0.0
 	return not has_failures()
