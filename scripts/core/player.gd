@@ -208,6 +208,7 @@ func _poll_json_event_shadow() -> void:
 	shadow_debug_last_anim = anim_name
 	shadow_debug_last_frame = logic_frame
 	shadow_debug_polls += 1
+	_drive_vfx_for_current_pose()
 	for ev: Dictionary in _json_event_dispatcher.poll(anim_name, logic_frame):
 		ev["physics_frame"] = Engine.get_physics_frames()
 		shadow_json_events.append(ev)
@@ -220,6 +221,12 @@ func _poll_json_event_shadow() -> void:
 
 ## Boxes follow the AnimationTree pose. The tree uses IDLE callback mode, so
 ## this runs from JsonBoxDriver._process after the tree has updated.
+func get_character_json() -> CharacterJsonData:
+	if _character_json == null:
+		_character_json = CharacterJsonData.load_for_character(character_id)
+	return _character_json
+
+
 func drive_json_boxes_from_animation_state() -> void:
 	if _character_json == null:
 		_character_json = CharacterJsonData.load_for_character(character_id)
@@ -291,6 +298,7 @@ func sync_json_sprite_from_animation_state() -> void:
 	if _character_json == null or animation_state == null:
 		return
 	_drive_sprite_for_current_pose()
+	_drive_vfx_for_current_pose()
 
 
 func _ensure_json_box_driver() -> void:
@@ -318,6 +326,7 @@ func _drive_sprite_for_current_pose() -> void:
 	if pose.is_empty():
 		return
 	_drive_sprite(str(pose.get("anim", "")), int(pose.get("frame", 0)))
+	_drive_vfx(str(pose.get("anim", "")), int(pose.get("frame", 0)))
 
 
 ## Landing turns AnimationTree off and plays AnimationPlayer directly.
@@ -394,6 +403,42 @@ func _drive_sprite(anim_name: String, logic_frame: int) -> void:
 	var tracks: Dictionary = anim.get("sprite_tracks", {}) as Dictionary
 	_apply_sprite_tracks(get_node_or_null("AnimatedSprite2D"), tracks.get("animated_sprite", {}), logic_frame)
 	_apply_sprite_tracks(get_node_or_null("Sprite2D"), tracks.get("sprite2d", {}), logic_frame)
+
+
+func _drive_vfx_for_current_pose() -> void:
+	var pose: Dictionary = _sprite_playback_pose()
+	if pose.is_empty():
+		return
+	_drive_vfx(str(pose.get("anim", "")), int(pose.get("frame", 0)))
+
+
+func _drive_vfx(anim_name: String, logic_frame: int) -> void:
+	if _character_json == null:
+		_character_json = CharacterJsonData.load_for_character(character_id)
+	if _character_json == null:
+		return
+	if get_node_or_null("spawnfire") == null:
+		return
+	var clip_name: String = _json_clip_for_tree_node(anim_name)
+	_apply_vfx_node("spawnfire/ball", clip_name, logic_frame)
+	_apply_vfx_node("spawnfire/tail", clip_name, logic_frame)
+
+
+func _apply_vfx_node(node_path: String, clip_name: String, logic_frame: int) -> void:
+	var node: Node = get_node_or_null(node_path)
+	if node == null or _character_json == null:
+		return
+	var props: Dictionary = _character_json.get_vfx_props_at_frame(clip_name, node_path, logic_frame)
+	if props.has("position"):
+		var pos_raw: Variant = props["position"]
+		if typeof(pos_raw) == TYPE_ARRAY:
+			var pos_arr: Array = pos_raw as Array
+			if pos_arr.size() >= 2:
+				node.set("position", Vector2(float(pos_arr[0]), float(pos_arr[1])))
+	if props.has("one_shot"):
+		node.set("one_shot", bool(props["one_shot"]))
+	if props.has("emitting"):
+		node.set("emitting", bool(props["emitting"]))
 
 
 ## Map an AnimationTree state-machine node onto the character JSON clip
@@ -526,6 +571,7 @@ func _ready() -> void:
 		animation_state.travel("Walk")
 		_ensure_json_box_driver()
 	_capture_sprite_rest_pose()
+	AttackSoundResolver.apply_json_sounds(self)
 	
 	# Reconnect animation_player to use Player's override
 	if animation_player:

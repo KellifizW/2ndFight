@@ -1,14 +1,10 @@
 extends "res://tests/frame_tests/frame_test_case.gd"
 ## Stage 3 priority 1: CharacterJsonData read-only runtime parity.
 ##
-## The extracted character JSON (data/json/*.json) is not yet driving
-## gameplay; live .tscn/.tres scenes remain authoritative.  This case is the
-## safety net for the later runtime switch: it loads every character through
-## CharacterJsonData inside Godot, checks integer-frame queries
-## (frame_summary / active_windows / get_box_at_frame / events / sounds)
-## against known values, and cross-checks the spawned DAV/DEN fighters'
-## live AnimationPlayer length and audio stream paths against the JSON.
-## Zero gameplay behaviour change: nothing here mutates the world.
+## Loads every character through CharacterJsonData, checks integer-frame
+## queries (frame_summary / active_windows / get_box_at_frame / events /
+## sounds) against known values, and cross-checks spawned DAV/DEN fighters'
+## live AnimationPlayer length and JSON-applied audio stream paths.
 
 const EXPECTED: Dictionary = {
 	"DAV": {

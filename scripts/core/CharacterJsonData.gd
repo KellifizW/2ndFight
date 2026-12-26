@@ -5,8 +5,8 @@ class_name CharacterJsonData extends RefCounted
 ## All frame queries operate on integer 60 FPS logical frames so gameplay logic
 ## never touches floating-point seconds or AnimationPlayer tracks directly.
 ##
-## Note: In this slice, live scenes remain authoritative until runtime wiring
-## is verified under Godot 4.7.2 CI frame tests.
+## Runtime boxes, sprites, events, sounds, and DAV spawnfire VFX read this
+## loader. AnimationTree still owns the combat clock.
 
 const JSON_DIR: String = "res://data/json/"
 const EXPECTED_SCHEMA_VERSION: int = 1
@@ -177,8 +177,12 @@ func get_events_at_frame(anim_name: String, logic_frame: int) -> Array[Dictionar
 	return matched
 
 
+func get_sounds() -> Dictionary:
+	return data.get("sounds", {}) as Dictionary
+
+
 func get_sound_config(sound_player_name: String) -> Dictionary:
-	var sounds: Dictionary = data.get("sounds", {}) as Dictionary
+	var sounds: Dictionary = get_sounds()
 	if not sounds.has(sound_player_name):
 		return {}
 	return sounds[sound_player_name] as Dictionary
@@ -198,6 +202,52 @@ func get_normal_moves() -> Dictionary:
 func get_throw_data() -> Dictionary:
 	var moves: Dictionary = data.get("moves", {}) as Dictionary
 	return moves.get("throws", {}) as Dictionary
+
+
+## Discrete spawnfire sample. Missing clip tracks fall back to RESET, matching
+## AnimationTree rest-pose behaviour after the .tscn VFX tracks were removed.
+func get_vfx_props_at_frame(anim_name: String, node_path: String, logic_frame: int) -> Dictionary:
+	var reset_tracks: Dictionary = _vfx_node_tracks("RESET", node_path)
+	var clip_tracks: Dictionary = _vfx_node_tracks(anim_name, node_path)
+	var props: Dictionary = {}
+	var prop_names: Dictionary = {}
+	for prop: Variant in reset_tracks.keys():
+		prop_names[str(prop)] = true
+	for prop: Variant in clip_tracks.keys():
+		prop_names[str(prop)] = true
+	for prop_name: String in prop_names:
+		var sampled: Variant = _sample_vfx_keys(clip_tracks.get(prop_name, []), logic_frame)
+		if sampled == null:
+			sampled = _sample_vfx_keys(reset_tracks.get(prop_name, []), logic_frame)
+		if sampled != null:
+			props[prop_name] = sampled
+	return props
+
+
+func _vfx_node_tracks(anim_name: String, node_path: String) -> Dictionary:
+	var anim: Dictionary = get_animation(anim_name)
+	var vfx: Dictionary = anim.get("vfx_tracks", {}) as Dictionary
+	if not vfx.has(node_path):
+		return {}
+	return vfx[node_path] as Dictionary
+
+
+func _sample_vfx_keys(keys_var: Variant, logic_frame: int) -> Variant:
+	if typeof(keys_var) != TYPE_ARRAY:
+		return null
+	var keys: Array = keys_var as Array
+	if keys.is_empty():
+		return null
+	var chosen: Variant = null
+	var found: bool = false
+	for key_var: Variant in keys:
+		var key: Dictionary = key_var as Dictionary
+		if int(key.get("frame", 0)) <= logic_frame:
+			chosen = key.get("value", null)
+			found = true
+		else:
+			break
+	return chosen if found else null
 
 
 func get_special_move(export_name: String) -> Dictionary:

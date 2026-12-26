@@ -1161,6 +1161,17 @@ def preserve_json_events(data: dict[str, Any], spec: dict[str, Any]) -> dict[str
             sprite_tracks = anim.get("sprite_tracks") or {}
             if not any(sprite_tracks.values()) and old_anim.get("sprite_tracks"):
                 anim["sprite_tracks"] = old_anim["sprite_tracks"]
+            # VFX switch: DAV spawnfire tracks deleted, JSON vfx_tracks are truth.
+            if not anim.get("vfx_tracks") and old_anim.get("vfx_tracks"):
+                anim["vfx_tracks"] = old_anim["vfx_tracks"]
+        # Sound switch: scene players no longer carry stream/volume/pitch.
+        old_sounds = existing_data.get("sounds", {})
+        extracted_sounds = data.get("sounds") or {}
+        extracted_missing_stream = (not extracted_sounds) or any(
+            not (entry or {}).get("stream") for entry in extracted_sounds.values()
+        )
+        if old_sounds and extracted_missing_stream:
+            data["sounds"] = old_sounds
     return data
 
 

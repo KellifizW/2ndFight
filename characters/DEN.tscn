@@ -11,26 +11,6 @@
 [ext_resource type="Script" uid="uid://um826wha4t60" path="res://data/HitPhaseData.gd" id="8_wv6ou"]
 [ext_resource type="Script" uid="uid://tld6w015ripa" path="res://data/SpecialMoveData.gd" id="9_808jx"]
 [ext_resource type="Script" uid="uid://cdns34piysikv" path="res://scripts/input/InputManager.gd" id="9_mhb1e"]
-[ext_resource type="AudioStream" uid="uid://cms7r6jjuki35" path="res://assets/audio/heavy_hit_sound.wav" id="10_bi6lw"]
-[ext_resource type="AudioStream" uid="uid://belsj61findou" path="res://assets/audio/block_sound.wav" id="11_ysvx1"]
-[ext_resource type="AudioStream" uid="uid://tvuhpp3xdv6f" path="res://assets/audio/hurt_grunt_p2.wav" id="12_ydrny"]
-[ext_resource type="AudioStream" uid="uid://cll5h0p83t516" path="res://assets/audio/spnk_call.mp3" id="13_m8rlt"]
-[ext_resource type="AudioStream" uid="uid://byrh2qgg16h31" path="res://assets/audio/fireball_call_p2.wav" id="14_qpqbf"]
-[ext_resource type="AudioStream" uid="uid://ddjd8jwl7ai7c" path="res://assets/audio/loud3.mp3" id="16_x0tr5"]
-[ext_resource type="AudioStream" uid="uid://crbeajuebewov" path="res://assets/audio/heavyblock.mp3" id="17_vym3m"]
-[ext_resource type="AudioStream" uid="uid://bd2f1ha4u0e6f" path="res://assets/audio/hurt_grunt3_p1.wav" id="18_wv6ou"]
-[ext_resource type="AudioStream" uid="uid://cjyux3vr0gxi7" path="res://assets/audio/lp_hit.mp3" id="20_ydrny"]
-[ext_resource type="AudioStream" uid="uid://bj0mp3vy56n32" path="res://assets/audio/mp_hit.mp3" id="21_m8rlt"]
-[ext_resource type="AudioStream" uid="uid://da7yrtnr4c1av" path="res://assets/audio/lk_hit.mp3" id="23_qpqbf"]
-[ext_resource type="AudioStream" uid="uid://c2o348aurqrai" path="res://assets/audio/mk_hit.mp3" id="24_c623c"]
-[ext_resource type="AudioStream" uid="uid://bfpiw2smfeyu2" path="res://assets/audio/hk_hit.mp3" id="25_vhewk"]
-[ext_resource type="AudioStream" uid="uid://bjne6dtrx2f7l" path="res://assets/audio/lwhoosh.mp3" id="26_qpqbf"]
-[ext_resource type="AudioStream" uid="uid://duhprpw6tcr5j" path="res://assets/audio/mwhoosh.mp3" id="27_c623c"]
-[ext_resource type="AudioStream" uid="uid://ducpgeflcy1gy" path="res://assets/audio/den_grunt_l.mp3" id="28_sckc3"]
-[ext_resource type="AudioStream" uid="uid://dhjowa8cwcodt" path="res://assets/audio/den_grunt_m.mp3" id="29_ifeu2"]
-[ext_resource type="AudioStream" uid="uid://c0bjul7hfpktq" path="res://assets/audio/den_grunt_h2.mp3" id="30_muuk7"]
-[ext_resource type="AudioStream" uid="uid://uxhsj285rci4" path="res://assets/audio/dash.mp3" id="32_dash1"]
-[ext_resource type="AudioStream" uid="uid://bgs6lvw2i4i6a" path="res://assets/audio/bdash.mp3" id="33_bdash1"]
 [ext_resource type="Resource" path="res://data/specials/den_fireball.tres" id="35_den_fireball"]
 
 [ext_resource type="Resource" path="res://data/specials/den_spnk.tres" id="36_spnk"]
@@ -683,98 +663,48 @@ script = ExtResource("8_808jx")
 script = ExtResource("9_mhb1e")
 
 [node name="BlockSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=618506389]
-stream = ExtResource("11_ysvx1")
-pitch_scale = 1.1
 
 [node name="HurtGruntPlayer" type="AudioStreamPlayer" parent="." unique_id=4190634]
-stream = ExtResource("12_ydrny")
-pitch_scale = 1.07
 
 [node name="SpecialCallPlayer" type="AudioStreamPlayer" parent="." unique_id=1582124257]
-stream = ExtResource("13_m8rlt")
-volume_db = -5.0
-pitch_scale = 0.95
 
 [node name="FireballCallPlayer" type="AudioStreamPlayer" parent="." unique_id=344132058]
-stream = ExtResource("14_qpqbf")
 
 [node name="HeavyHitSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=401270843]
-stream = ExtResource("16_x0tr5")
-volume_db = -10.0
-pitch_scale = 1.07
 
 [node name="HeavyBlockSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=291408183]
-stream = ExtResource("17_vym3m")
 
 [node name="HeavyHurtGruntPlayer" type="AudioStreamPlayer" parent="." unique_id=1204396113]
-stream = ExtResource("18_wv6ou")
-volume_db = 1.763
-pitch_scale = 1.19
 
 [node name="LPSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=265701766]
-stream = ExtResource("20_ydrny")
-volume_db = -10.0
-pitch_scale = 1.2
 
 [node name="MPSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=298531381]
-stream = ExtResource("21_m8rlt")
-volume_db = -10.0
-pitch_scale = 1.2
 
 [node name="HPSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=2042969070]
-stream = ExtResource("10_bi6lw")
-volume_db = -10.0
-pitch_scale = 0.73
 
 [node name="LKSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1520425974]
-stream = ExtResource("23_qpqbf")
-volume_db = -10.0
-pitch_scale = 1.4
 
 [node name="MKSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1392199174]
-stream = ExtResource("24_c623c")
-volume_db = -10.0
 
 [node name="HKSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1932176227]
-stream = ExtResource("25_vhewk")
-volume_db = -10.0
-pitch_scale = 0.8
 
 [node name="HitSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1940861008]
-stream = ExtResource("10_bi6lw")
-volume_db = -10.0
-pitch_scale = 0.73
 
 [node name="LWhooshSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=2037532026]
-stream = ExtResource("26_qpqbf")
-volume_db = -10.0
 
 [node name="MWhooshSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=604141119]
-stream = ExtResource("27_c623c")
-volume_db = -10.0
-pitch_scale = 1.15
 
 [node name="HWhooshSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=386761792]
-stream = ExtResource("27_c623c")
-volume_db = -10.0
-pitch_scale = 0.7
 
 [node name="AttackGrunt_l1" type="AudioStreamPlayer" parent="." unique_id=1261581827]
-stream = ExtResource("28_sckc3")
 
 [node name="AttackGrunt_m1" type="AudioStreamPlayer" parent="." unique_id=1732209105]
-stream = ExtResource("29_ifeu2")
 
 [node name="AttackGrunt_h1" type="AudioStreamPlayer" parent="." unique_id=2004736949]
-stream = ExtResource("30_muuk7")
 
 [node name="DashSmokePoint" type="Marker2D" parent="." unique_id=68793577]
 position = Vector2(0, 70)
 
 [node name="DashSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=212095260]
-stream = ExtResource("32_dash1")
-volume_db = -10.0
 
 [node name="BackdashSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1703930965]
-stream = ExtResource("33_bdash1")
-volume_db = -10.0
