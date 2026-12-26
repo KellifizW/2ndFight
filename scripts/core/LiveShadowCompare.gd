@@ -1,0 +1,170 @@
+class_name LiveShadowCompare extends Node
+## Live shadow comparison (live-shell switch, step 1).
+##
+## Steps PureSimCore alongside the live game every physics frame and
+## compares the pure snapshot against live state (x/y/state/hp/
+## hitbox/hurtbox, tolerance 0.0001), recording divergences with
+## frame, field, live value, pure value, live state and the inputs
+## fed that frame. Read-only: the shadow never writes live state.
+##
+## Off by default. Enable via world export `enable_pure_shadow`,
+## environment variable PURE_SHADOW=1, or world.enable_shadow_compare()
+## (frame tests). Divergence storage is capped; counts keep accruing
+## after the cap so long sessions stay bounded.
+
+const EPS: float = 0.0001
+const MAX_RECORDED: int = 200
+const NUMERIC_FIELDS: Array = ["x", "y", "hp", "hitbox_x", "hitbox_y",
+	"hurtbox_x", "hurtbox_y"]
+const BOOL_FIELDS: Array = ["hitbox_active", "hurtbox_active"]
+
+var sim: PureSimCore = null
+var divergences: Array = []
+var divergence_count: int = 0
+var frames_compared: int = 0
+var segment: String = "live"
+
+var _world: Node = null
+var _started: bool = false
+var _prev_pure: Dictionary = {}
+
+
+func _init(world: Node = null) -> void:
+	_world = world
+	# Run after players, HitCombat (100) and PushManager late (100).
+	process_physics_priority = 1000
+
+
+func _ready() -> void:
+	if _world == null:
+		_world = get_parent()
+
+
+## (Re)initialise the pure sim from current live state. Call at an
+## actionable moment; mid-action state is not reconstructed.
+func resync() -> void:
+	var a: Node = _world.player_a
+	var b: Node = _world.player_b
+	sim = PureSimCore.new(a.character_id, b.character_id)
+	for i in 2:
+		var live: Node = a if i == 0 else b
+		var snap: PureFighterSnapshot = sim.fighters[i].snap
+		snap.fixed_position = live.fixed_position
+		snap.facing_direction = live.facing_direction
+		snap.scale.x = live.facing_direction
+		snap.current_health = live.current_health
+		snap.sync_global_position()
+		snap.prev_position = snap.global_position
+	_started = true
+	_prev_pure.clear()
+
+
+func clear_divergences() -> void:
+	divergences.clear()
+	divergence_count = 0
+	frames_compared = 0
+
+
+func _physics_process(_delta: float) -> void:
+	if _world == null or _world.player_a == null or _world.player_b == null:
+		return
+	if not _started:
+		resync()
+		return
+	var inputs: Array = [_world.player_a.last_shadow_input.duplicate(),
+		_world.player_b.last_shadow_input.duplicate()]
+	sim.step(inputs)
+	frames_compared += 1
+	var pure: Dictionary = sim.snapshot_row()
+	_normalize_active(pure)
+	# Live boxes are driven at the start of the next player physics
+	# frame, so box fields compare against the previous pure row;
+	# state/position/hp/box centres compare against the current row.
+	if not _prev_pure.is_empty():
+		for seat in ["p1", "p2"]:
+			for field in ["hitbox_active", "hurtbox_active"]:
+				pure[seat][field] = _prev_pure[seat][field]
+	_compare_seat("p1", _live_row(_world.player_a), pure.p1, inputs)
+	_compare_seat("p2", _live_row(_world.player_b), pure.p2, inputs)
+	_prev_pure = sim.snapshot_row()
+	_normalize_active(_prev_pure)
+
+
+## Pure rows report JSON active; live boxes also require a shape
+## (the JSON box driver disables shapeless boxes). Normalize pure
+## active to the live definition without changing snapshot_row(),
+## whose golden-trace semantics stay untouched.
+func _normalize_active(row: Dictionary) -> void:
+	for i in 2:
+		var rt: PureSimCore.FighterRuntime = sim.fighters[i]
+		var seat: String = "p1" if i == 0 else "p2"
+		for box_name in ["hitbox", "hurtbox"]:
+			var raw: Dictionary = rt.json.get_box_at_frame(rt.anim, box_name,
+				int(floor(rt.clock.logic_frame)))
+			row[seat][box_name + "_active"] = bool(raw.get("active", false)) \
+				and raw.get("size", Vector2.ZERO) != Vector2.ZERO
+
+
+func _live_row(player: Node) -> Dictionary:
+	var hit: CollisionShape2D = player.get_node_or_null("Hitbox/HitShape")
+	var hurt: CollisionShape2D = player.get_node_or_null("Hurtbox/HurtShape")
+	return {
+		"x": float(player.fixed_position.x) / 1000.0,
+		"y": float(player.fixed_position.y) / 1000.0,
+		"state": FighterState.state_name(FighterState.resolve(player)),
+		"hp": player.current_health,
+		"hitbox_active": hit != null and hit.shape != null and not hit.disabled,
+		"hitbox_x": hit.global_position.x if hit else 0.0,
+		"hitbox_y": hit.global_position.y if hit else 0.0,
+		"hurtbox_active": hurt != null and hurt.shape != null and not hurt.disabled,
+		"hurtbox_x": hurt.global_position.x if hurt else 0.0,
+		"hurtbox_y": hurt.global_position.y if hurt else 0.0,
+	}
+
+
+func _compare_seat(seat: String, live: Dictionary, pure: Dictionary,
+		inputs: Array) -> void:
+	if str(live.state) != str(pure.state):
+		_record(seat, "state", live, pure, inputs)
+	for field in BOOL_FIELDS:
+		if bool(live[field]) != bool(pure[field]):
+			_record(seat, field, live, pure, inputs)
+	for field in NUMERIC_FIELDS:
+		if absf(float(live[field]) - float(pure[field])) > EPS:
+			_record(seat, field, live, pure, inputs)
+
+
+func _record(seat: String, field: String, live: Dictionary,
+		pure: Dictionary, inputs: Array) -> void:
+	divergence_count += 1
+	if divergences.size() >= MAX_RECORDED:
+		return
+	divergences.append({
+		"segment": segment,
+		"frame": Engine.get_physics_frames(),
+		"seat": seat,
+		"field": field,
+		"live": live[field],
+		"pure": pure[field],
+		"live_state": live.state,
+		"pure_state": pure.state,
+		"input": inputs[0] if seat == "p1" else inputs[1],
+	})
+
+
+## Compact per-segment summary for tests / PR reports.
+func summary() -> Dictionary:
+	var by_field: Dictionary = {}
+	var first: Dictionary = {}
+	for d in divergences:
+		var key: String = "%s.%s" % [d.seat, d.field]
+		by_field[key] = int(by_field.get(key, 0)) + 1
+		if not first.has(d.segment):
+			first[d.segment] = d
+	return {
+		"frames_compared": frames_compared,
+		"divergence_count": divergence_count,
+		"recorded": divergences.size(),
+		"by_field": by_field,
+		"first_by_segment": first,
+	}

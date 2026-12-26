@@ -9,6 +9,10 @@ const GRAVITY: int = 7400000
 @export var arena_left: float = 0.0      # 舞台左邊界（像素）
 @export var arena_right: float = 1600.0  # 舞台右邊界（像素）
 @export var startup_logs: bool = false
+## Step PureSimCore alongside live play and record divergences
+## (live-shell switch step 1). Off by default; PURE_SHADOW=1 also enables.
+@export var enable_pure_shadow: bool = false
+var shadow_compare: LiveShadowCompare = null
 
 @onready var position_label = $UI/PositionLabel
 # BGM 最大音量（dB）。實際值取自 BGMPlayer 節點在編輯器設定的 volume_db，
@@ -199,6 +203,8 @@ func _ready() -> void:
 	player_b.hit_detected.connect(_on_hit_detected)
 	player_b.block_detected.connect(_on_block_detected)
 	_ensure_hit_combat()
+	if enable_pure_shadow or OS.get_environment("PURE_SHADOW") == "1":
+		enable_shadow_compare()
 	
 	# 其餘初始化（保持不變）
 	if not slowmo_controller:
@@ -271,6 +277,14 @@ func _spawn_player(char_data: CharacterData, pos: Vector2, seat: String) -> Play
 	instance.character_data = char_data   # ← 這一行！關鍵！
 	add_child(instance)
 	return instance
+
+
+func enable_shadow_compare() -> LiveShadowCompare:
+	if shadow_compare == null:
+		shadow_compare = LiveShadowCompare.new(self)
+		shadow_compare.name = "LiveShadowCompare"
+		add_child(shadow_compare)
+	return shadow_compare
 
 
 func _ensure_hit_combat() -> void:

@@ -75,6 +75,7 @@ const CASES: Array = [
 	"res://tests/frame_tests/cases/test_57_hp_lives_on_fighter.gd",
 	"res://tests/frame_tests/cases/test_58_ai_snapshot_without_healthbar_or_animation_player.gd",
 	"res://tests/frame_tests/cases/test_59_pure_core_golden_trace.gd",
+	"res://tests/frame_tests/cases/test_60_live_shadow_compare.gd",
 ]
 
 var _passed: int = 0
@@ -92,7 +93,13 @@ func _run_all() -> void:
 	print(" physics ticks: %d/s" % Engine.physics_ticks_per_second)
 	print("======================================================================")
 
+	var filter: String = ""
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--case="):
+			filter = arg.trim_prefix("--case=")
 	for path in CASES:
+		if filter != "" and not path.contains(filter):
+			continue
 		var script: Script = load(path)
 		if script == null:
 			_failed += 1
