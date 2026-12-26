@@ -10,8 +10,8 @@ class_name PureSimCore extends RefCounted
 ## Scope: the systems the golden trace exercises (walk, jump, landing,
 ## ground normals, cancel into projectile special, throw, hit/block
 ## stun, knockfly/layground/wakeup, proximity block, pushbox), plus
-## dash and crouching normals (live-shell switch step 2).
-## Air attacks/super are not modelled yet.
+## dash, crouching normals and air attacks (live-shell switch step 2).
+## Super is not modelled yet.
 
 const FLOOR_Y: int = 550000
 const GRAVITY: int = 7400000
@@ -224,6 +224,22 @@ func _step_fighter(rt: FighterRuntime, opp: FighterRuntime, input: Dictionary) -
 	snap.was_in_air = not snap.is_on_floor()
 	snap.prev_position = snap.global_position
 
+	# Player air-attack landing branch (after super._physics_process):
+	# an air attack still flagged on the floor outside the landing
+	# lock clears the air flags and re-enters the landing state.
+	if FighterState.is_air_attacking_active(snap) and snap.is_on_floor() \
+			and not FighterState.is_landing_active(snap):
+		snap.is_air_attacking = false
+		snap.has_air_attacked = false
+		snap.is_jumping = false
+		snap.just_jumped = false
+		snap.is_attacking = false
+		snap.attack_type = "none"
+		snap.fixed_position.y = FLOOR_Y
+		snap.sync_global_position()
+		snap.fixed_velocity.y = 0
+		_enter_landing_state(rt, inp)
+
 	# Player._physics_process tail: cancel, special, ground attack.
 	_cancel_check(rt, inp)
 	_spmove_step(rt)
@@ -238,6 +254,22 @@ func _step_fighter(rt: FighterRuntime, opp: FighterRuntime, input: Dictionary) -
 		snap.attack_duration_timer -= 1
 		if snap.attack_duration_timer <= 0:
 			_reset_attack(rt)
+
+
+## Player._enter_landing_state, minus display hooks: actionable input
+## at touchdown skips the landing lock entirely, otherwise the forced
+## lock runs and TimerHandler finishes it.
+func _enter_landing_state(rt: FighterRuntime, inp: Dictionary) -> void:
+	var snap: PureFighterSnapshot = rt.snap
+	snap.landing_facing_lock = false
+	snap._landing_checkpoint_executed = false
+	snap._landing_forced_frames = 0
+	if TimeFrames.has_actionable_input(inp):
+		snap.landing_lock_frames = 0
+		snap.is_air_attacking = false
+		snap.has_air_attacked = false
+	else:
+		snap.landing_lock_frames = TimeFrames.LANDING_FORCED_LOCK_FRAMES
 
 
 func _effective_input(rt: FighterRuntime, input: Dictionary) -> Dictionary:
@@ -352,16 +384,35 @@ func _attack_step(rt: FighterRuntime, opp: FighterRuntime, inp: Dictionary) -> v
 			snap.fixed_velocity.x = 0
 			rt.throw_phase = "startup"
 			return
-	# AttackExecutor.BUTTON_PRIORITY (heavy > medium > light), with the
-	# stance prefix from crouch state: cr_lp while crouching, else st_lp.
-	var pressed: String = ""
+	# AttackExecutor.BUTTON_PRIORITY (heavy > medium > light). The
+	# prefix comes from stance: jump_mp in the air, cr_lp while
+	# crouching, else st_lp. Ground and air guards are mutually
+	# exclusive (on floor vs not), so order between them is moot.
+	var suffix: String = ""
 	for button in ["st_hp", "st_hk", "st_mp", "st_mk", "st_lp", "st_lk"]:
 		if bool(inp.get(button + "_pressed", false)):
-			pressed = ("cr_" if snap.is_crouching else "st_") \
-				+ button.trim_prefix("st_")
+			suffix = button.trim_prefix("st_")
 			break
-	if pressed == "" or FighterState.is_attacking_active(snap):
+	if suffix == "" or FighterState.is_attacking_active(snap):
 		return
+	if FighterState.can_start_air_attack(snap):
+		# AttackExecutor.try_execute_air_attack + Player._execute_attack:
+		# one air attack per jump, horizontal velocity is kept (the
+		# ground path's vel.x = 0 does not apply in the air).
+		var air_move: String = "jump_" + suffix
+		snap.is_air_attacking = true
+		snap.has_air_attacked = true
+		snap.is_attacking = true
+		snap.attack_type = air_move
+		snap.attack_instance_id += 1
+		snap.attack_duration_timer = _clip_physics_frames(rt, air_move)
+		var air_normals: Dictionary = rt.json.get_normal_moves()
+		var air_movement: Variant = air_normals.get(air_move + "_movement", null)
+		rt.attack_movement = air_movement if air_movement is Dictionary else {}
+		rt.attack_movement_elapsed = 0
+		rt.melee_hit_applied = false
+		return
+	var pressed: String = ("cr_" if snap.is_crouching else "st_") + suffix
 	var landing_cancel: bool = FighterState.is_landing_active(snap) and snap._landing_forced_frames >= 2
 	if landing_cancel:
 		snap.landing_lock_frames = 0
