@@ -71,7 +71,7 @@ def check_character(spec: dict[str, str]) -> tuple[list[str], set[str]]:
         )
 
     # Fresh extraction parity check
-    fresh = extractor.extract_character(spec)
+    fresh = extractor.preserve_json_events(extractor.extract_character(spec), spec)
     fresh_text = extractor.serialize_json(fresh)
     if raw_text != fresh_text:
         errors.append(

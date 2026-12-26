@@ -34,7 +34,7 @@ var ATTACK_TABLE: Dictionary = {}
 # 新增：由 world.gd 動態生成時設定，決定這個角色是左邊還是右邊玩家
 var seat: String = "player_a"  # "player_a" 或 "player_b"
 
-# Stage 3 優先 3a：JSON 事件影子調度（只記錄、唔驅動行為）。
+# Stage 3 優先 3b：JSON 事件正式 dispatch（method tracks 已刪除）。
 # shadow_json_events 係 JSON 話應該觸發嘅事件，actual_method_events
 # 係 AnimationPlayer method track 真正觸發嘅事件，frame test 比對兩者。
 var _json_event_dispatcher: JsonEventDispatcher = null
@@ -189,6 +189,10 @@ func _poll_json_event_shadow() -> void:
 	for ev: Dictionary in _json_event_dispatcher.poll(anim_name, logic_frame):
 		ev["physics_frame"] = Engine.get_physics_frames()
 		shadow_json_events.append(ev)
+		# Stage 3 優先 3b：JSON 事件正式 dispatch，method tracks 已刪除。
+		var method_name: String = str(ev.get("method", ""))
+		if method_name != "" and has_method(method_name):
+			callv(method_name, ev.get("args", []))
 
 
 func _record_actual_method_event(method_name: String) -> void:

@@ -53,6 +53,31 @@ func run() -> bool:
 	check(ai.decision_cooldown_frames == 0, "冷卻歸零時不得變負數，實為 %d" % ai.decision_cooldown_frames)
 
 	# 冷卻結束那一幀落入 LAYER 4 新決策：依 override 重種 6 幀。
+	# 決策層可以合法揀 idle（承諾 0 幀），甚至連續多次都係 idle，
+	# 所以承諾建立唔可以靠真決策斷言（CI 多次 test_23 flaky）。
+	# 冷卻重種用真決策驗，承諾幀數改直呼 _commit_action 驗換算。
+	ai._compute_ai_input()
+	check(ai.decision_cooldown_frames == 6,
+		"override 0.05s 應種子 6 物理幀（round(0.05×120)），實為 %d" % ai.decision_cooldown_frames)
+	ai._commit_action("walk_forward", 0.3)
+	check(ai.commitment_frames == 36,
+		"承諾 0.3s 應換算 36 物理幀（round(0.3×120)），實為 %d" % ai.commitment_frames)
+	ai.decision_interval_override = 0.05
+
+	# 進入「只有冷卻、無承諾」的狀態，直呼 4 次 _compute：3→2→1→0→重新決策重種 6
+	ai.commitment_frames = 0
+	ai.current_committed_action = ""
+	ai.committed_input = {}
+	ai.decision_cooldown_frames = 3
+
+	ai._compute_ai_input()
+	check(ai.decision_cooldown_frames == 2, "冷卻每呼一次應恰 -1（3→2），實為 %d" % ai.decision_cooldown_frames)
+	ai._compute_ai_input()
+	check(ai.decision_cooldown_frames == 1, "冷卻應繼續 -1（2→1），實為 %d" % ai.decision_cooldown_frames)
+	ai._compute_ai_input()
+	check(ai.decision_cooldown_frames == 0, "冷卻歸零時不得變負數，實為 %d" % ai.decision_cooldown_frames)
+
+	# 冷卻結束那一幀落入 LAYER 4 新決策：依 override 重種 6 幀。
 	# 決策層可以合法揀 idle（承諾 0 幀），單次斷言 commitment>=1
 	# 必然間歇失敗（CI 多次 test_23 flaky）。改為重跑決策週期：
 	# 每週期都驗冷卻重種，直到出現非 idle 承諾為止。
