@@ -11,6 +11,15 @@ class_name LiveShadowCompare extends Node
 ## environment variable PURE_SHADOW=1, or world.enable_shadow_compare()
 ## (frame tests). Divergence storage is capped; counts keep accruing
 ## after the cap so long sessions stay bounded.
+##
+## Step 3 slice 1 (pure-drive write-back seam): with `drive_live`
+## on, each frame still compares live against pure first (so
+## divergences are measured before any correction), then writes the
+## pure snapshot's position/velocity/facing/health back onto the
+## live players. Pure becomes authoritative for those fields and
+## drift cannot accumulate, while live logic keeps running as the
+## display/adapter shell. Off by default; enable via world export
+## `enable_pure_drive` or PURE_DRIVE=1.
 
 const EPS: float = 0.0001
 const MAX_RECORDED: int = 200
@@ -19,6 +28,10 @@ const NUMERIC_FIELDS: Array = ["x", "y", "hp", "hitbox_x", "hitbox_y",
 const BOOL_FIELDS: Array = ["hitbox_active", "hurtbox_active"]
 
 var sim: PureSimCore = null
+## Step 3: write pure position/velocity/facing/health back to live
+## after comparing. Default off (pure shadow, read-only).
+var drive_live: bool = false
+var frames_written_back: int = 0
 var divergences: Array = []
 var divergence_count: int = 0
 var frames_compared: int = 0
@@ -86,6 +99,8 @@ func _physics_process(_delta: float) -> void:
 				pure[seat][field] = _prev_pure[seat][field]
 	_compare_seat("p1", _live_row(_world.player_a), pure.p1, inputs)
 	_compare_seat("p2", _live_row(_world.player_b), pure.p2, inputs)
+	if drive_live:
+		_write_back()
 	_prev_pure = sim.snapshot_row()
 	_normalize_active(_prev_pure)
 
@@ -103,6 +118,24 @@ func _normalize_active(row: Dictionary) -> void:
 				int(floor(rt.clock.logic_frame)))
 			row[seat][box_name + "_active"] = bool(raw.get("active", false)) \
 				and raw.get("size", Vector2.ZERO) != Vector2.ZERO
+
+
+## Step 3 write-back: pure snapshot wins for the fields the shadow
+## comparison already proves equal (position, facing, health) plus
+## velocity, so the next live frame starts from pure state. State
+## flags/animation stay live-driven until later slices move them.
+func _write_back() -> void:
+	for i in 2:
+		var live: Node = _world.player_a if i == 0 else _world.player_b
+		var snap: PureFighterSnapshot = sim.fighters[i].snap
+		live.fixed_position = snap.fixed_position
+		live.fixed_velocity = snap.fixed_velocity
+		live.facing_direction = snap.facing_direction
+		live.current_health = snap.current_health
+		live.global_position = Vector2(
+			float(snap.fixed_position.x) / 1000.0,
+			float(snap.fixed_position.y) / 1000.0)
+	frames_written_back += 1
 
 
 func _live_row(player: Node) -> Dictionary:
