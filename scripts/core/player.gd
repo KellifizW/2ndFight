@@ -34,6 +34,13 @@ var ATTACK_TABLE: Dictionary = {}
 # 新增：由 world.gd 動態生成時設定，決定這個角色是左邊還是右邊玩家
 var seat: String = "player_a"  # "player_a" 或 "player_b"
 
+# Stage 3 優先 3a：JSON 事件影子調度（只記錄、唔驅動行為）。
+# shadow_json_events 係 JSON 話應該觸發嘅事件，actual_method_events
+# 係 AnimationPlayer method track 真正觸發嘅事件，frame test 比對兩者。
+var _json_event_dispatcher: JsonEventDispatcher = null
+var shadow_json_events: Array = []
+var actual_method_events: Array = []
+
 # 角色唯一 ID（例如 "DAV" 或 "DEN"），用來判斷特殊招式
 var character_id: String:
 	get: return character_data.short_id if character_data else "UNKNOWN"
@@ -158,8 +165,35 @@ func reset_special_state() -> void:
 	var input_data = get_input()
 	_update_animation_state(0, input_data.crouch_pressed)
 
+# ── Stage 3 優先 3a：JSON 事件影子調度 ──
+func _poll_json_event_shadow() -> void:
+	if _json_event_dispatcher == null:
+		var json_data: CharacterJsonData = CharacterJsonData.load_for_character(character_id)
+		if json_data == null:
+			return
+		_json_event_dispatcher = JsonEventDispatcher.new(json_data)
+	if animation_player == null:
+		return
+	var anim_name: String = animation_player.current_animation
+	if anim_name == "":
+		return
+	var logic_frame: float = animation_player.current_animation_position * 60.0
+	for ev: Dictionary in _json_event_dispatcher.poll(anim_name, logic_frame):
+		ev["physics_frame"] = Engine.get_physics_frames()
+		shadow_json_events.append(ev)
+
+
+func _record_actual_method_event(method_name: String) -> void:
+	actual_method_events.append({
+		"method": method_name,
+		"anim": animation_player.current_animation if animation_player else "",
+		"physics_frame": Engine.get_physics_frames(),
+	})
+
+
 # ── Fireball 生成方法（由動畫 Call Method 調用）──
 func _spawn_fireball() -> void:
+	_record_actual_method_event("_spawn_fireball")
 	# 🟢 【強化除錯】Call Method 觸發時加入詳細信息
 	var debug_seat = seat if seat else "unknown"
 	var anim_player = get_node_or_null("AnimationPlayer")
@@ -331,6 +365,7 @@ func take_hit(
 	super.take_hit(hitstun_duration, blockstun_duration, damage, skip_push, force_knockfly, knockfly_params, knockback_distance)
 
 func _physics_process(delta: float) -> void:
+	_poll_json_event_shadow()
 	if has_node("InputManager"):
 		$InputManager.update_input()
 
@@ -723,12 +758,14 @@ func _on_hit_detected(_target: String, _stun_duration: float, _is_blocked: bool,
 # 準備取消窗口（由動畫軌道調用，等待擊中確認）
 # allowed_moves: 允許取消成的招式陣列，例如 ["powerkk", "fireball"]
 func _open_cancel_window(allowed_moves: Array = []) -> void:
+	_record_actual_method_event("_open_cancel_window")
 	# 由動畫軌道調用，委派給 CancelWindowHandler
 	if cancel_window_handler:
 		cancel_window_handler.open_window(allowed_moves)
 
 # 關閉取消窗口（由動畫軌道調用）
 func _close_cancel_window() -> void:
+	_record_actual_method_event("_close_cancel_window")
 	# 由動畫軌道調用，委派給 CancelWindowHandler
 	if cancel_window_handler:
 		cancel_window_handler.close_window()
