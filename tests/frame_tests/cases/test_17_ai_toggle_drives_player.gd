@@ -24,9 +24,17 @@ func run() -> bool:
 		return false
 	check(ai_behavior.ai_enabled, "AIBehavior should be enabled after CPUController toggle")
 
-	var sample_input: Dictionary = ai_behavior.get_ai_input()
 	check(ai_behavior.opponent == p2, "AIBehavior should resolve P2 as opponent")
-	check(_has_active_ai_input(sample_input), "AI should produce non-neutral input at round-start distance")
+	# AI 決策層可以合法揀 idle（中性輸入），單次取樣必然間歇失敗
+	# （CI 多次 test_17 flaky 即源於此）。改為限時內輪詢：只要 AI
+	# 在 120 物理幀內產生過非中性輸入，就證明 toggle 真正驅動到輸入。
+	var saw_active_input: bool = false
+	for _i in 120:
+		if _has_active_ai_input(ai_behavior.get_ai_input()):
+			saw_active_input = true
+			break
+		await await_frames(1)
+	check(saw_active_input, "AI should produce non-neutral input at round-start distance")
 
 	var x0: float = px(p1)
 	await await_frames(48)
