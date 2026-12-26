@@ -32,47 +32,21 @@ enum DecelMode {
 @export var knockback_minimum_velocity_ratio: float = 0.05  # 最小速度比例 (0.0-0.5)，防止完全停止
 
 var players: Array = []
+var _frame_start_x: Dictionary = {}
 
-class Collider:
-	var center: Vector2i
-	var size: Vector2i
-	
-	func _init(c: Vector2i, s: Vector2i):
-		center = c
-		size = s
-	
-	func is_overlapping(other: Collider, x_trigger: int, y_trigger: int) -> bool:
-		@warning_ignore("integer_division")
-		var left_a = center.x - (size.x / 2)
-		@warning_ignore("integer_division")
-		var right_a = center.x + (size.x / 2)
-		@warning_ignore("integer_division")
-		var left_b = other.center.x - (other.size.x / 2)
-		@warning_ignore("integer_division")
-		var right_b = other.center.x + (other.size.x / 2)
-		var has_x_overlap = left_a <= right_b + x_trigger and right_a >= left_b - x_trigger
-		
-		@warning_ignore("integer_division")
-		var up_a = center.y - (size.y / 2)
-		@warning_ignore("integer_division")
-		var down_a = center.y + (size.y / 2)
-		@warning_ignore("integer_division")
-		var up_b = other.center.y - (other.size.y / 2)
-		@warning_ignore("integer_division")
-		var down_b = other.center.y + (other.size.y / 2)
-		var has_y_overlap = up_a <= down_b + y_trigger and down_a >= up_b - y_trigger
-		
-		return has_x_overlap and has_y_overlap
 
-func get_depth(a: Collider, b: Collider) -> Vector2i:
-	var length = a.center - b.center
-	@warning_ignore("integer_division")
-	var depth = (a.size + b.size) / 2
-	depth.x -= abs(length.x)
-	depth.y -= abs(length.y)
-	depth.x = max(0, depth.x)
-	depth.y = max(0, depth.y)
-	return depth
+class PushResolveLate extends Node:
+	var manager: PushManager
+
+	func _physics_process(_delta: float) -> void:
+		if manager:
+			manager.resolve_pushboxes_after_move()
+
+# Collider math lives in PushSim so overlap tests stay scene-tree free.
+const Collider = PushSim.Collider
+
+func get_depth(a: PushSim.Collider, b: PushSim.Collider) -> Vector2i:
+	return PushSim.get_depth(a, b)
 
 # 🟢 計算 Knockback 減速倍數 - 支援多種曲線模式
 func calculate_knockback_speed_multiplier(remaining_ratio: float) -> float:
@@ -174,11 +148,23 @@ func _get_decel_mode_name() -> String:
 func _ready() -> void:
 	players = get_tree().get_nodes_in_group("players")
 	add_to_group("push_manager")
+	# Players are spawned later and keep default priority 0. This pass runs
+	# after their movement so a same-frame air tunnel can be undone.
+	var late := PushResolveLate.new()
+	late.name = "PushResolveLate"
+	late.manager = self
+	# Higher physics priority runs later in this Godot 4 build, so 100
+	# lands after the fighters' default-priority movement.
+	late.process_physics_priority = 100
+	add_child(late)
 
 func _physics_process(delta: float) -> void:
 	players = get_tree().get_nodes_in_group("players")
 	if players.size() < 2:
 		return
+	_frame_start_x.clear()
+	for player in players:
+		_frame_start_x[player] = int(player.fixed_position.x)
 
 	# 處理計時器
 	var in_hitstop: bool = _is_hitstop_active()
@@ -372,191 +358,120 @@ func _physics_process(delta: float) -> void:
 				continue
 
 
-			var fixed_position_a = Vector2i(round(parent.global_position.x * SIMULATION_SCALE), round(parent.global_position.y * SIMULATION_SCALE))
-			var fixed_position_b = Vector2i(round(other.global_position.x * SIMULATION_SCALE), round(other.global_position.y * SIMULATION_SCALE))
-			
 			var pushbox_offset_a = parent.get_node("Pushbox").position if parent.has_node("Pushbox") else Vector2.ZERO
-			var fixed_offset_a = Vector2i(round(pushbox_offset_a.x * SIMULATION_SCALE), round(pushbox_offset_a.y * SIMULATION_SCALE))
 			var pushbox_offset_b = other.get_node("Pushbox").position if other.has_node("Pushbox") else Vector2.ZERO
-			var fixed_offset_b = Vector2i(round(pushbox_offset_b.x * SIMULATION_SCALE), round(pushbox_offset_b.y * SIMULATION_SCALE))
-			
-			var side_a = Vector2i(int(parent.facing_direction), 1)
-			var side_b = Vector2i(int(other.facing_direction), 1)
-			
-			var center_a = fixed_position_a + fixed_offset_a * side_a
-			var size_a = Vector2i(round(parent.colbox_half_width * 2 * SIMULATION_SCALE), round(parent.colbox_half_height * 2 * SIMULATION_SCALE))
-			var collider_a = Collider.new(center_a, size_a)
-			
-			var center_b = fixed_position_b + fixed_offset_b * side_b
-			var size_b = Vector2i(round(other.colbox_half_width * 2 * SIMULATION_SCALE), round(other.colbox_half_height * 2 * SIMULATION_SCALE))
-			var collider_b = Collider.new(center_b, size_b)
-			
-			var has_overlap = collider_a.is_overlapping(collider_b, 0, 0)
-			
-			if has_overlap:
-				var depth = get_depth(collider_a, collider_b)
-				var overlap_fixed_x = depth.x
-				var overlap_fixed_y = depth.y
-				
-				if overlap_fixed_x <= 0:
-					continue
-				
-				var push_distance_fixed = overlap_fixed_x
-				var normal_x: int
-				if fixed_position_a.x > fixed_position_b.x:
-					normal_x = -1
-				elif fixed_position_a.x < fixed_position_b.x:
-					normal_x = 1
-				else:
-					normal_x = 1 if is_at_corner(parent) else -1
-				
-				var epsilon_fixed = round(collision_epsilon * SIMULATION_SCALE)
-				var arena_left_fixed = round(arena_left * SIMULATION_SCALE)
-				var arena_right_fixed = round(arena_right * SIMULATION_SCALE)
-				
-				var half_a_fixed = size_a.x / 2
-				var half_b_fixed = size_b.x / 2
-				
-				var self_at_left = abs(fixed_position_a.x - (arena_left_fixed + half_a_fixed)) < epsilon_fixed
-				var self_at_right = abs(fixed_position_a.x - (arena_right_fixed - half_a_fixed)) < epsilon_fixed
-				var other_at_left = abs(fixed_position_b.x - (arena_left_fixed + half_b_fixed)) < epsilon_fixed
-				var other_at_right = abs(fixed_position_b.x - (arena_right_fixed - half_b_fixed)) < epsilon_fixed
-				
-				var unpush_self = (self_at_left and fixed_position_a.x >= fixed_position_b.x) or \
-								  (self_at_right and fixed_position_a.x <= fixed_position_b.x)
-				var unpush_other = (other_at_left and fixed_position_b.x >= fixed_position_a.x) or \
-								   (other_at_right and fixed_position_b.x <= fixed_position_a.x)
-				
-				var push_vec_self = 0
-				var push_vec_other = 0
-				
-				if unpush_self and overlap_fixed_y > 0:
-					push_vec_self = 0
-					var push_amount = push_distance_fixed * 1.2 + 1
-					if self_at_left:
-						push_vec_other = -push_amount
-					elif self_at_right:
-						push_vec_other = push_amount
-				elif unpush_other and overlap_fixed_y > 0:
-					push_vec_other = 0
-					var push_amount = push_distance_fixed * 1.2 + 1
-					if other_at_left:
-						push_vec_self = -push_amount
-					elif other_at_right:
-						push_vec_self = push_amount
-				else:
-					var push_amount = push_distance_fixed * ground_push_multiplier + 1
-					push_vec_self = normal_x * push_amount
-					push_vec_other = -normal_x * push_amount
-				
-				# 跳躍時應用不同的推開倍數
-				if parent.just_jumped or other.just_jumped:
-					push_vec_self = int(float(push_vec_self) * jump_push_multiplier)
-					push_vec_other = int(float(push_vec_other) * jump_push_multiplier)
-				elif FighterState.is_landing_active(parent) or FighterState.is_landing_active(other):
-					# 著陸時保持正常推開
-					pass
-				
-				var new_self_fixed_x = fixed_position_a.x - push_vec_self
-				var new_other_fixed_x = fixed_position_b.x - push_vec_other
-				
-				if overlap_fixed_y > 0:
-					var world = get_tree().get_first_node_in_group("world")
-					if world:
-						# 🟢 【关键修正】只在两个角色都在地面时才进行地面吸附
-						# 如果任一角色正在跳跃（is_jumping=true），则跳过速度清零
-						var parent_needs_snap = not parent.is_immune_to_floor_snap and abs(parent.fixed_position.y - world.FLOOR_Y) < round(collision_epsilon * SIMULATION_SCALE)
-						var other_needs_snap = not other.is_immune_to_floor_snap and abs(other.fixed_position.y - world.FLOOR_Y) < round(collision_epsilon * SIMULATION_SCALE)
-						
-						# 🟢 【调试】记录速度清零操作
-						if parent_needs_snap and not FighterState.is_jumping_active(parent):
-							if parent.fixed_velocity.y != 0:
-								Debug.vlog("[PUSH_SNAP] %s 地面吸附清零速度: velocity.y=%d → 0 | pos.y=%d | FLOOR_Y=%d" % [
-									parent.name, parent.fixed_velocity.y, parent.fixed_position.y, world.FLOOR_Y
-								])
-							parent.fixed_position.y = world.FLOOR_Y
-							parent.fixed_velocity.y = 0
-						elif parent_needs_snap and FighterState.is_jumping_active(parent):
-							# 【修復】DP特殊招式跳躍：跳過Y位置重置，防止hitstop期間角色被釘在地面
-							# 只針對has_jumped=true的特殊招式，不影響普通跳躍的地面吸附
-							var parent_in_spmove_jump = move_set != null and \
-								move_set.is_spmove and \
-								move_set.current_move_state != null and \
-								move_set.current_move_state.has_jumped
-							if parent_in_spmove_jump:
-								# DP跳躍上升中：完全跳過Y位置和速度修正
-								Debug.vlog("[PUSH_SNAP_SPMOVE_SKIP] %s DP/特殊招式跳躍，跳過Y吸附 | vel.y=%d | pos.y=%d" % [
-									parent.name, parent.fixed_velocity.y, parent.fixed_position.y
-								])
-							else:
-								# 普通跳躍：只修正位置，保留速度（原有行為）
-								Debug.vlog("[PUSH_SNAP_SKIP] %s 正在跳躍，跳過速度清零 | velocity.y=%d | is_jumping=%s" % [
-									parent.name, parent.fixed_velocity.y, FighterState.is_jumping_active(parent)
-								])
-								parent.fixed_position.y = world.FLOOR_Y
-						
-						if other_needs_snap and not FighterState.is_jumping_active(other):
-							if other.fixed_velocity.y != 0:
-								Debug.vlog("[PUSH_SNAP] %s 地面吸附清零速度: velocity.y=%d → 0 | pos.y=%d | FLOOR_Y=%d" % [
-									other.name, other.fixed_velocity.y, other.fixed_position.y, world.FLOOR_Y
-								])
-							other.fixed_position.y = world.FLOOR_Y
-							other.fixed_velocity.y = 0
-						elif other_needs_snap and FighterState.is_jumping_active(other):
-							# 【修復】DP特殊招式跳躍：跳過Y位置重置
-							var other_in_spmove_jump = other_move_set != null and \
-								other_move_set.is_spmove and \
-								other_move_set.current_move_state != null and \
-								other_move_set.current_move_state.has_jumped
-							if other_in_spmove_jump:
-								# DP跳躍上升中：完全跳過Y位置和速度修正
-								Debug.vlog("[PUSH_SNAP_SPMOVE_SKIP] %s DP/特殊招式跳躍，跳過Y吸附 | vel.y=%d | pos.y=%d" % [
-									other.name, other.fixed_velocity.y, other.fixed_position.y
-								])
-							else:
-								# 普通跳躍：只修正位置，保留速度
-								Debug.vlog("[PUSH_SNAP_SKIP] %s 正在跳躍，跳過速度清零 | velocity.y=%d | is_jumping=%s" % [
-									other.name, other.fixed_velocity.y, FighterState.is_jumping_active(other)
-								])
-								other.fixed_position.y = world.FLOOR_Y
-				else:
-					# Y軸重疊失敗
-					pass
-				
-				parent.fixed_position.x = new_self_fixed_x
-				other.fixed_position.x = new_other_fixed_x
-				parent.global_position.x = new_self_fixed_x / SIMULATION_SCALE
-				other.global_position.x = new_other_fixed_x / SIMULATION_SCALE
-				# Stage 2：原本這裡會寫 parent/other 的 `is_being_pushed`，
-				# 但該旗標沒有任何讀取點（Fighter 宣告後從未被查詢），已刪除。
+			var parent_in_spmove_jump = move_set != null and \
+				move_set.is_spmove and \
+				move_set.current_move_state != null and \
+				move_set.current_move_state.has_jumped
+			var other_in_spmove_jump = other_move_set != null and \
+				other_move_set.is_spmove and \
+				other_move_set.current_move_state != null and \
+				other_move_set.current_move_state.has_jumped
+			var world = get_tree().get_first_node_in_group("world")
+			var has_world: bool = world != null
+			var floor_y: int = world.FLOOR_Y if has_world else 200000
+			PushSim.resolve_pair(
+				parent,
+				other,
+				pushbox_offset_a,
+				pushbox_offset_b,
+				parent_in_spmove_jump,
+				other_in_spmove_jump,
+				floor_y,
+				has_world,
+				collision_epsilon,
+				arena_left,
+				arena_right,
+				ground_push_multiplier,
+				jump_push_multiplier,
+				SIMULATION_SCALE
+			)
 		if players.size() == 2:
 			var left_player = players[0] if players[0].fixed_position.x < players[1].fixed_position.x else players[1]
 			var right_player = players[1] if players[0].fixed_position.x < players[1].fixed_position.x else players[0]
-			
-			var dist_pixels = abs(left_player.global_position.x - right_player.global_position.x)
-			if dist_pixels > 1000.0 + collision_epsilon:  # 加 epsilon 防抖動
-				var target_dist_fixed = round(1000.0 * SIMULATION_SCALE)
-				
-				# right_player 後退 = velocity.x > 0 → 鎖 velocity + 拉 position
-				if right_player.fixed_velocity.x > 0:
-					right_player.fixed_velocity.x = 0
-					right_player.fixed_position.x = left_player.fixed_position.x + target_dist_fixed
-					right_player.global_position.x = right_player.fixed_position.x / SIMULATION_SCALE
-				
-				# left_player 後退 = velocity.x < 0 → 鎖 velocity + 拉 position
-				if left_player.fixed_velocity.x < 0:
-					left_player.fixed_velocity.x = 0
-					left_player.fixed_position.x = right_player.fixed_position.x - target_dist_fixed
-					left_player.global_position.x = left_player.fixed_position.x / SIMULATION_SCALE
+			PushSim.enforce_max_distance(left_player, right_player, collision_epsilon, SIMULATION_SCALE)
 
 	# 邊界限制
+	for player in players:
+		PushSim.clamp_to_arena(player, arena_left, arena_right, SIMULATION_SCALE)
+
+func resolve_pushboxes_after_move() -> void:
+	players = get_tree().get_nodes_in_group("players")
+	if players.size() < 2:
+		return
+	if _is_hitstop_active():
+		return
+
+	for i in range(players.size()):
+		var parent = players[i]
+		var move_set = parent.get_node_or_null("MoveSet")
+		var is_penetrable = false
+		if move_set:
+			is_penetrable = move_set.is_spmove and move_set.current_move_state.active_move and move_set.current_move_state.active_move.penetrable
+		var parent_in_throw = false
+		if "is_being_thrown" in parent and FighterState.is_being_thrown_active(parent) and not FighterState.is_knockfly_active(parent):
+			parent_in_throw = true
+		if "attack_type" in parent and FighterState.is_throw_attack_id(parent.attack_type) and not FighterState.is_knockfly_active(parent):
+			parent_in_throw = true
+		if is_penetrable or parent.skip_pushbox or parent_in_throw:
+			continue
+
+		for j in range(i + 1, players.size()):
+			var other = players[j]
+			var other_move_set = other.get_node_or_null("MoveSet")
+			var other_is_penetrable = false
+			if other_move_set:
+				other_is_penetrable = other_move_set.is_spmove and other_move_set.current_move_state.active_move and other_move_set.current_move_state.active_move.penetrable
+			var other_in_throw = false
+			if "is_being_thrown" in other and FighterState.is_being_thrown_active(other) and not FighterState.is_knockfly_active(other):
+				other_in_throw = true
+			if "attack_type" in other and FighterState.is_throw_attack_id(other.attack_type) and not FighterState.is_knockfly_active(other):
+				other_in_throw = true
+			if other_is_penetrable or other.skip_pushbox or other_in_throw:
+				continue
+			if not _frame_start_x.has(parent) or not _frame_start_x.has(other):
+				continue
+
+			var pushbox_offset_a = parent.get_node("Pushbox").position if parent.has_node("Pushbox") else Vector2.ZERO
+			var pushbox_offset_b = other.get_node("Pushbox").position if other.has_node("Pushbox") else Vector2.ZERO
+			var parent_in_spmove_jump = move_set != null and \
+				move_set.is_spmove and \
+				move_set.current_move_state != null and \
+				move_set.current_move_state.has_jumped
+			var other_in_spmove_jump = other_move_set != null and \
+				other_move_set.is_spmove and \
+				other_move_set.current_move_state != null and \
+				other_move_set.current_move_state.has_jumped
+			var world = get_tree().get_first_node_in_group("world")
+			var has_world: bool = world != null
+			var floor_y: int = world.FLOOR_Y if has_world else 200000
+			PushSim.restore_if_tunneled(
+				parent,
+				other,
+				int(_frame_start_x[parent]),
+				int(_frame_start_x[other]),
+				pushbox_offset_a,
+				pushbox_offset_b,
+				parent_in_spmove_jump,
+				other_in_spmove_jump,
+				floor_y,
+				has_world,
+				collision_epsilon,
+				arena_left,
+				arena_right,
+				ground_push_multiplier,
+				jump_push_multiplier,
+				SIMULATION_SCALE
+			)
+
 	for player in players:
 		var arena_left_fixed = round(arena_left * SIMULATION_SCALE)
 		var arena_right_fixed = round(arena_right * SIMULATION_SCALE)
 		var half_fixed = round(player.colbox_half_width * SIMULATION_SCALE)
 		player.fixed_position.x = clampi(player.fixed_position.x, arena_left_fixed + half_fixed, arena_right_fixed - half_fixed)
 		player.global_position.x = player.fixed_position.x / SIMULATION_SCALE
-		player.skip_pushbox = false
+
 
 func _is_hitstop_active() -> bool:
 	var world_node = get_tree().get_first_node_in_group("world")
@@ -566,15 +481,11 @@ func _is_hitstop_active() -> bool:
 	return slowmo != null and bool(slowmo.get("is_hit_slowmo"))
 
 func is_at_corner(player: Node) -> bool:
-	var epsilon_fixed = round(collision_epsilon * SIMULATION_SCALE)
-	var fixed_pos_x = player.fixed_position.x
-	var half_fixed = round(player.colbox_half_width * SIMULATION_SCALE)
-	var arena_left_fixed = round(arena_left * SIMULATION_SCALE)
-	var arena_right_fixed = round(arena_right * SIMULATION_SCALE)
-	var left_target = arena_left_fixed + half_fixed
-	var right_target = arena_right_fixed - half_fixed
-	var diff_left = abs(fixed_pos_x - left_target)
-	var diff_right = abs(fixed_pos_x - right_target)
-	var self_at_left = diff_left < epsilon_fixed
-	var self_at_right = diff_right < epsilon_fixed
-	return self_at_left or self_at_right
+	return PushSim.is_at_corner(
+		player.fixed_position.x,
+		player.colbox_half_width,
+		collision_epsilon,
+		arena_left,
+		arena_right,
+		SIMULATION_SCALE
+	)
