@@ -22,6 +22,8 @@ func _finish_segment(name: String) -> void:
 	results[name] = s
 	print("  DRIVE %-12s frames=%d divergences=%d by_field=%s" % [
 		name, s.frames_compared, s.divergence_count, str(s.by_field)])
+	if s.first_by_segment.has(name):
+		print("    first: %s" % str(s.first_by_segment[name]))
 	# After write-back, live position/health equal the pure snapshot.
 	for i in 2:
 		var live: Node = p1 if i == 0 else p2
@@ -48,10 +50,13 @@ func run() -> bool:
 	await await_frames(180)
 	_finish_segment("jump")
 
+	# Teleport, then resync in the same frame: awaiting frames
+	# first would let write-back restore the pre-teleport pure
+	# position and the segment would start from the wrong place.
 	teleport_x(p1, 300.0)
 	teleport_x(p2, 1200.0)
-	await await_frames(4)
 	_segment("st_lp")
+	await await_frames(4)
 	await tap("st_lp")
 	await await_frames(90)
 	_finish_segment("st_lp")
@@ -65,14 +70,52 @@ func run() -> bool:
 	await await_frames(30)
 	_finish_segment("dash")
 
-	# No super segment yet: test_60's super segment still shows a
-	# p1.x travel divergence locally (live 612.101 vs pure 610.819),
-	# so driving super waits for that step-2 remainder to close.
+	# Crouch + crouching attack (cr_lp), driven.
+	_segment("crouch")
+	Input.action_press("crouch")
+	await await_frames(30)
+	await tap("st_lp")
+	await await_frames(60)
+	Input.action_release("crouch")
+	await await_frames(30)
+	_finish_segment("crouch")
+
+	# Air attack (jump_mp), driven.
+	_segment("air_attack")
+	await tap("jump")
+	await await_frames(20)
+	await tap("st_mp")
+	await await_frames(180)
+	_finish_segment("air_attack")
+
+	# Super (freeze, travel, caster jump), driven. Earlier local
+	# runs showed a p1.x travel divergence (live 612.101 vs pure
+	# 610.819) in the shadow-only segment; under write-back any
+	# such drift is measured before correction and cannot
+	# accumulate, and state/position/hp must still match.
+	_segment("super")
+	await tap("super")
+	await await_frames(360)
+	_finish_segment("super")
+
+	# Round reset under drive: reset_players teleports live
+	# fighters and must resync the pure sim, or write-back would
+	# undo the reset on the next frame.
+	_segment("reset")
+	await hold("move_right", 24)
+	# Isolate the reset itself from the walk-in transition.
+	shadow.clear_divergences()
+	world.reset_players()
+	await await_frames(30)
+	_finish_segment("reset")
+	check(px(p1) == 550.0 and px(p2) == 1050.0,
+		"reset positions not held under drive: p1=%s p2=%s" % [px(p1), px(p2)])
+
 	check(shadow.frames_written_back > 0, "write-back never ran")
-	for name in ["walk", "jump", "dash"]:
+	for name in ["walk", "jump", "dash", "reset"]:
 		check(int(results[name].divergence_count) == 0,
 			"driven system %s diverged: %s" % [name, str(results[name].by_field)])
-	for name in ["st_lp"]:
+	for name in ["st_lp", "crouch", "air_attack", "super"]:
 		for field in results[name].by_field:
 			check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
 				"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active"],
