@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1")
 move_id = "powerkk"
+character_requirement = "*"
 knockfly_gravity = 600000.0
 knockfly_vertical_speed = -70.0
 knockfly_horizontal_speed = 2400.0

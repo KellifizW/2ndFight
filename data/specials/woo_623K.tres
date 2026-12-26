@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1")
+move_id = "623K"
 damage = 30.0
 knockback = 200.0
 knockfly_force_enable = true

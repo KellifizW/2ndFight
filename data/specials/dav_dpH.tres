@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1")
+move_id = "dpH"
 damage = 11.0
 knockfly_force_enable = true
 knockfly_gravity = 9000000.0
