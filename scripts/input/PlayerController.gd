@@ -35,15 +35,16 @@ func _physics_process(_delta: float) -> void:
 	if player_node and player_node is Player and player_node.is_ai_controlled:
 		return
 	
-	# Record button presses into buffer
-	var suffix = "_p2" if player_seat == "player_b" else ""
+	# Record button presses into buffer. Device state comes from InputSampler
+	# so keyboard, touch, and test action_press share one mapping.
+	var sample: Dictionary = InputSampler.sample_device(player_seat)
 	current_physics_frame = Engine.get_physics_frames()
 	
 	# 【重要】LP+LK 同時/近似 → throw，否則逐個記錄
 	var _atk_btns := ["st_lp", "st_mp", "st_hp", "st_lk", "st_mk", "st_hk"]
 	var _just := {}
 	for btn in _atk_btns:
-		_just[btn] = Input.is_action_just_pressed(btn + suffix)
+		_just[btn] = InputSampler.just_flag(sample, btn)
 	
 	# 【NEW】Track LP/LK presses for throw window detection
 	var lp_just = _just["st_lp"]
@@ -104,16 +105,15 @@ func _physics_process(_delta: float) -> void:
 		throw_lp_frame = -1
 	if throw_lk_frame >= 0 and current_physics_frame - throw_lk_frame > 10:
 		throw_lk_frame = -1
-	if Input.is_action_just_pressed("jump" + suffix):
+	if InputSampler.just_flag(sample, "jump"):
 		input_buffer.record_input("jump")
-	if Input.is_action_just_pressed("spmove1" + suffix):
+	if InputSampler.just_flag(sample, "spmove1"):
 		input_buffer.record_input("spmove1")
-	if Input.is_action_just_pressed("spmove2" + suffix):
+	if InputSampler.just_flag(sample, "spmove2"):
 		input_buffer.record_input("spmove2")
-	if Input.is_action_just_pressed("spmove3" + suffix):
+	if InputSampler.just_flag(sample, "spmove3"):
 		input_buffer.record_input("spmove3")
-	var super_action = "super" + suffix
-	if InputMap.has_action(super_action) and Input.is_action_just_pressed(super_action):
+	if InputSampler.just_flag(sample, "super"):
 		input_buffer.record_input("super")
 	
 	# Check for special move inputs via InputManager
@@ -139,20 +139,20 @@ func get_input_data() -> Dictionary:
 	# 建議你在 Project Settings → Input Map 中建立兩組動作：
 	#   move_right, move_left, jump, crouch, st_mp, st_mk, spmove1, spmove2, spmove3, super
 	#   move_right_p2, move_left_p2, jump_p2, crouch_p2, ...（第二玩家用）
-	var suffix = "_p2" if player_seat == "player_b" else ""
+	var sample: Dictionary = InputSampler.sample_device(player_seat)
 	
 	# 基本移動輸入
-	var move_right = Input.is_action_pressed("move_right" + suffix)
-	var move_left  = Input.is_action_pressed("move_left" + suffix)
+	var move_right = InputSampler.held_flag(sample, "move_right")
+	var move_left  = InputSampler.held_flag(sample, "move_left")
 	
 	# 跳躍改為持續按住即可觸發（落地後會立刻再跳）
-	var jump_action = Input.is_action_pressed("jump" + suffix)
+	var jump_action = InputSampler.held_flag(sample, "jump")
 	
 	# Also check buffered jump input
 	var jump_buffered = input_buffer.is_input_buffered("jump")
 	
 	# 蹲下保持 pressed
-	var crouch_action = Input.is_action_pressed("crouch" + suffix)
+	var crouch_action = InputSampler.held_flag(sample, "crouch")
 	
 	var dir_x: int = 0
 	if move_right and not move_left:  
@@ -313,7 +313,7 @@ func get_input_data() -> Dictionary:
 	
 
 	
-	return {
+	var frame := InputFrame.from_dict({
 		"input_dir": input_dir,
 		"crouch_pressed": crouch_pressed,
 		"jump_pressed": jump_pressed,
@@ -342,7 +342,8 @@ func get_input_data() -> Dictionary:
 		"dash_pressed": dash_pressed,
 		"backdash_pressed": backdash_pressed,
 		"100p_pressed": move_100p_buffered  # 🔴 【新增】 Return 100p flag to MoveSet
-	}
+	})
+	return frame.to_dict()
 
 # Helper method for player to consume inputs
 func consume_button_input(button_name: String) -> bool:

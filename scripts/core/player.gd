@@ -501,12 +501,13 @@ func get_input() -> Dictionary:
 			# 邏輯與人類路徑共用同一份優先級表（17 行鏈）。
 			ai_input["character_id"] = character_id
 			ai_input["attack_type"] = PlayerController.resolve_attack_type(ai_input)
-			return ai_input
+			return InputFrame.from_dict(ai_input).to_dict()
 		push_warning("[Player] %s is AI-controlled but AIBehavior input provider is unavailable" % seat)
 		return default_input.duplicate()
 	if player_controller:
 		var data = player_controller.get_input_data()
-		data.super_pressed = Input.is_key_pressed(KEY_P)
+		var sample: Dictionary = InputSampler.sample_device(seat)
+		data.super_pressed = bool(sample.get("super_key_held", false))
 		data.merge(special_input_data, true)
 
 		# 【NEW】Check for throw interrupt: if throw buffered while attacking regular move, cancel it
@@ -517,7 +518,7 @@ func get_input() -> Dictionary:
 			])
 			# Don't return yet - let Player decide in attack logic
 
-		return data
+		return InputFrame.from_dict(data).to_dict()
 	return default_input.duplicate()
 
 # Override take_hit to clear attack timer when getting hit
