@@ -1,11 +1,13 @@
 extends "res://tests/frame_tests/frame_test_case.gd"
 ## Live-shell switch step 1: PureSimCore shadow-steps alongside the
 ## live game and divergences are measured per system. Known systems
-## (walk/jump/ground normal) must stay at zero divergence; unmodelled
-## systems (dash/crouch/air attack/super) are recorded, not failed,
-## and locked in EXPECTED_DIVERGENT_SEGMENTS until modelling lands.
+## (walk/jump/dash) must stay at zero divergence; ground/crouch
+## normals may only diverge on box centre/active timing (live boxes
+## are idle-driven, so those counts vary run to run); unmodelled
+## systems (air attack/super) are recorded, not failed, and locked
+## in EXPECTED_DIVERGENT_SEGMENTS until modelling lands.
 
-const EXPECTED_DIVERGENT_SEGMENTS: Array = ["crouch", "air_attack", "super"]
+const EXPECTED_DIVERGENT_SEGMENTS: Array = ["air_attack", "super"]
 
 var shadow: Node = null
 var results: Dictionary = {}
@@ -56,7 +58,7 @@ func run() -> bool:
 	await _settle(90)
 	_finish_segment("st_lp")
 
-	# Unmodelled: dash (double-tap forward).
+	# Dash (double-tap forward).
 	_segment("dash")
 	await tap("move_right")
 	await await_frames(1)
@@ -66,7 +68,7 @@ func run() -> bool:
 	await _settle(30)
 	_finish_segment("dash")
 
-	# Unmodelled: crouch + crouching attack.
+	# Crouch + crouching attack (cr_lp).
 	_segment("crouch")
 	Input.action_press("crouch")
 	await await_frames(30)
@@ -98,6 +100,12 @@ func run() -> bool:
 	for field in results.st_lp.by_field:
 		check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active"],
 			"st_lp unexpected divergence field %s" % field)
+	# crouch (cr_lp modelled): same, plus hurtbox centre lag on the
+	# crouch/idle transitions. State/position/hp must match.
+	for field in results.crouch.by_field:
+		check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
+			"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active"],
+			"crouch unexpected divergence field %s" % field)
 	for name in EXPECTED_DIVERGENT_SEGMENTS:
 		check(results.has(name), "segment %s was not measured" % name)
 		check(int(results[name].frames_compared) > 0,
