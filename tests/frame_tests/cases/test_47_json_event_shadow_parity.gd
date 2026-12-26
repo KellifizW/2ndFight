@@ -13,6 +13,7 @@ func run() -> bool:
 
 	# DAV st_lp: cancel window opens at logic frame 3, closes at 6.
 	await tap("st_lp")
+	await wait_until(func(): return p1.is_attacking, 60)
 	await wait_until(func(): return not p1.is_attacking, 180)
 	await await_frames(10)
 
