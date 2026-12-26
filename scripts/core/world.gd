@@ -813,6 +813,13 @@ func reset_players() -> void:
 	if frame_bar_p2:
 		frame_bar_p2.reset_frame_bar()
 	
+	# Pure core (shadow / drive): reset teleports live fighters, so
+	# resync the pure sim from the reset state. Without this the
+	# next comparison measures the teleport as divergence and, in
+	# drive mode, write-back would undo the reset position.
+	if shadow_compare != null:
+		shadow_compare.resync()
+
 	Debug.log("[WORLD] ✓ 玩家重置完成 - 位置、血量、動畫、幀條、優勢已恢復 | FrameCounter 重置至 0")
 
 func _on_hit_detected(target: String, stun_duration: float, is_blocked: bool, was_in_stun: bool) -> void:
