@@ -2,12 +2,10 @@ extends "res://tests/frame_tests/frame_test_case.gd"
 ## Live-shell switch step 1: PureSimCore shadow-steps alongside the
 ## live game and divergences are measured per system. Known systems
 ## (walk/jump/dash) must stay at zero divergence; ground/crouch
-## normals and air attacks may only diverge on box centre/active
-## timing (live boxes are idle-driven, so those counts vary run to
-## run); the unmodelled system (super) is recorded, not failed, and locked
-## in EXPECTED_DIVERGENT_SEGMENTS until modelling lands.
-
-const EXPECTED_DIVERGENT_SEGMENTS: Array = ["super"]
+## normals, air attacks and super may only diverge on box
+## centre/active timing (live boxes are idle-driven, so those counts
+## vary run to run). Super modelling (step 2) includes its opening
+## freeze profile, so state/position/hp must match frame for frame.
 
 var shadow: Node = null
 var results: Dictionary = {}
@@ -86,7 +84,7 @@ func run() -> bool:
 	await _settle(180)
 	_finish_segment("air_attack")
 
-	# Unmodelled: super.
+	# Super (freeze, travel, caster jump, airborne-extended end).
 	_segment("super")
 	await tap("super")
 	await _settle(360)
@@ -112,8 +110,12 @@ func run() -> bool:
 		check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
 			"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active"],
 			"air_attack unexpected divergence field %s" % field)
-	for name in EXPECTED_DIVERGENT_SEGMENTS:
-		check(results.has(name), "segment %s was not measured" % name)
-		check(int(results[name].frames_compared) > 0,
-			"segment %s compared no frames" % name)
+	# super (modelled incl. freeze): state/position/hp must match;
+	# only box centre/active timing may diverge, as with st_lp.
+	check(int(results.super.frames_compared) > 0,
+		"super segment compared no frames")
+	for field in results.super.by_field:
+		check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
+			"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active"],
+			"super unexpected divergence field %s" % field)
 	return not has_failures()
