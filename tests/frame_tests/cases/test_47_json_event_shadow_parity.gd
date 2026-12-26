@@ -26,7 +26,7 @@ func run() -> bool:
 			actual_methods.append(ev.get("method", ""))
 	print("      shadow debug: polls=%d last_anim=%s last_frame=%.2f shadow_all=%s actual_all=%s" % [p1.shadow_debug_polls, p1.shadow_debug_last_anim, p1.shadow_debug_last_frame, str(p1.shadow_json_events), str(p1.actual_method_events)])
 	check(shadow_methods == ["_open_cancel_window", "_close_cancel_window"],
-		"影子調度 st_lp 事件應為 open/close，實為 %s" % str(shadow_methods))
+		"影子調度 st_lp 事件應為 open/close，實為 %s debug polls=%d last=%s/%.2f shadow=%s actual=%s" % [str(shadow_methods), p1.shadow_debug_polls, p1.shadow_debug_last_anim, p1.shadow_debug_last_frame, str(p1.shadow_json_events), str(p1.actual_method_events)])
 	check(actual_methods == shadow_methods,
 		"實際 method track 事件應與影子一致，實際 %s 影子 %s" % [str(actual_methods), str(shadow_methods)])
 
