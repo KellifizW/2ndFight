@@ -47,6 +47,15 @@ var shadow_debug_polls: int = 0
 var _character_json: CharacterJsonData = null
 var box_shadow_mismatches: Array = []
 var box_shadow_checks: int = 0
+# Scene rest pose for JSON sprite drive. Clips such as air_reset write
+# rotation / flip_h; later clips often omit those tracks, so the drive
+# must restore the rest pose before applying the current clip.
+var _sprite_rest_captured: bool = false
+var _anim_sprite_rest_scale: Vector2 = Vector2.ONE
+var _anim_sprite_rest_offset: Vector2 = Vector2.ZERO
+var _sprite2d_rest_scale: Vector2 = Vector2.ONE
+var _sprite2d_rest_offset: Vector2 = Vector2.ZERO
+var _last_sprite_clip: String = ""
 const BOX_NODE_PATHS: Dictionary = {
 	"hitbox": "Hitbox/HitShape",
 	"hurtbox": "Hurtbox/HurtShape",
@@ -206,7 +215,7 @@ func _poll_json_event_shadow() -> void:
 		var method_name: String = str(ev.get("method", ""))
 		if method_name != "" and has_method(method_name):
 			callv(method_name, ev.get("args", []))
-	_drive_sprite(anim_name, int(floor(logic_frame)))
+	_drive_sprite_for_current_pose()
 
 
 ## Boxes follow the AnimationTree pose. The tree uses IDLE callback mode, so
@@ -281,11 +290,7 @@ func sync_json_sprite_from_animation_state() -> void:
 		_character_json = CharacterJsonData.load_for_character(character_id)
 	if _character_json == null or animation_state == null:
 		return
-	var anim_name: String = str(animation_state.get_current_node())
-	if anim_name == "":
-		return
-	var logic_frame: int = int(floor(animation_state.get_current_play_position() * 60.0))
-	_drive_sprite(anim_name, logic_frame)
+	_drive_sprite_for_current_pose()
 
 
 func _ensure_json_box_driver() -> void:
@@ -308,6 +313,67 @@ class _JsonBoxDriver extends Node:
 			player.drive_json_boxes_from_animation_state()
 
 
+func _drive_sprite_for_current_pose() -> void:
+	var pose: Dictionary = _sprite_playback_pose()
+	if pose.is_empty():
+		return
+	_drive_sprite(str(pose.get("anim", "")), int(pose.get("frame", 0)))
+
+
+## Landing turns AnimationTree off and plays AnimationPlayer directly.
+## Sprite drive must follow that player clip; the inactive tree still
+## reports the previous node (often Walk), which would show idle instead
+## of the landing pose.
+func _sprite_playback_pose() -> Dictionary:
+	if animation_tree != null and not animation_tree.active \
+			and animation_player != null and str(animation_player.current_animation) != "":
+		return {
+			"anim": str(animation_player.current_animation),
+			"frame": int(floor(animation_player.current_animation_position * 60.0)),
+		}
+	if animation_state == null:
+		return {}
+	var anim_name: String = str(animation_state.get_current_node())
+	if anim_name == "":
+		return {}
+	return {
+		"anim": anim_name,
+		"frame": int(floor(animation_state.get_current_play_position() * 60.0)),
+	}
+
+
+func _capture_sprite_rest_pose() -> void:
+	if _sprite_rest_captured:
+		return
+	var anim_sprite: Node = get_node_or_null("AnimatedSprite2D")
+	if anim_sprite:
+		_anim_sprite_rest_scale = anim_sprite.scale
+		_anim_sprite_rest_offset = anim_sprite.offset
+	var sprite_2d: Node = get_node_or_null("Sprite2D")
+	if sprite_2d:
+		_sprite2d_rest_scale = sprite_2d.scale
+		_sprite2d_rest_offset = sprite_2d.offset
+	_sprite_rest_captured = true
+
+
+func _reset_sprite_pose_for_clip() -> void:
+	_capture_sprite_rest_pose()
+	var anim_sprite: Node = get_node_or_null("AnimatedSprite2D")
+	if anim_sprite:
+		anim_sprite.rotation = 0.0
+		anim_sprite.flip_h = false
+		anim_sprite.flip_v = false
+		anim_sprite.scale = _anim_sprite_rest_scale
+		anim_sprite.offset = _anim_sprite_rest_offset
+	var sprite_2d: Node = get_node_or_null("Sprite2D")
+	if sprite_2d:
+		sprite_2d.rotation = 0.0
+		sprite_2d.flip_h = false
+		sprite_2d.flip_v = false
+		sprite_2d.scale = _sprite2d_rest_scale
+		sprite_2d.offset = _sprite2d_rest_offset
+
+
 func _drive_sprite(anim_name: String, logic_frame: int) -> void:
 	if _character_json == null:
 		return
@@ -319,6 +385,11 @@ func _drive_sprite(anim_name: String, logic_frame: int) -> void:
 	# by case. Looking up the raw node name leaves idle, walk, dash, and
 	# jump sprites frozen on the scene default or the previous attack pose.
 	var clip_name: String = _json_clip_for_tree_node(anim_name)
+	# Reset only when the clip changes. Hitstop jitter writes sprite
+	# offset every frame; wiping it on every drive would cancel the shake.
+	if clip_name != _last_sprite_clip:
+		_reset_sprite_pose_for_clip()
+		_last_sprite_clip = clip_name
 	var anim: Dictionary = _character_json.get_animation(clip_name)
 	var tracks: Dictionary = anim.get("sprite_tracks", {}) as Dictionary
 	_apply_sprite_tracks(get_node_or_null("AnimatedSprite2D"), tracks.get("animated_sprite", {}), logic_frame)
@@ -454,6 +525,7 @@ func _ready() -> void:
 		animation_tree.active = true
 		animation_state.travel("Walk")
 		_ensure_json_box_driver()
+	_capture_sprite_rest_pose()
 	
 	# Reconnect animation_player to use Player's override
 	if animation_player:
