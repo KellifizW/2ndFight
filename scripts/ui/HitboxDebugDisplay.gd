@@ -278,10 +278,15 @@ func _get_threat_info() -> String:
 	
 	var ai_behavior = target_player.get_node("AIBehavior")
 	
-	if not ai_behavior.ai_enabled or not ai_behavior.threat_system:
+	if not ("ai_enabled" in ai_behavior) or not ai_behavior.ai_enabled or not ai_behavior.threat_system:
 		return info + "  (AI 未啟用)\n"
-	
-	var threat = ai_behavior.threat_system.evaluate_threats(target_player, opponent)
+
+	var match_snap: AIMatchSnapshot = null
+	if ai_behavior.has_method("capture_match_snapshot"):
+		match_snap = ai_behavior.capture_match_snapshot()
+	if match_snap == null:
+		return info + "  (無快照)\n"
+	var threat = ai_behavior.threat_system.evaluate_threats(match_snap)
 	
 	var threat_level_str = ["NONE", "LOW", "MEDIUM", "HIGH", "CRITICAL"][threat.level]
 	info += "  等級: %s\n" % threat_level_str

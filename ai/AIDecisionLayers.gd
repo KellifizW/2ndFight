@@ -69,6 +69,7 @@ var frame_data: FrameDataManager
 var combo_system: AIComboSystem
 var space_control: SpaceControl
 var hitbox_cache: HitboxCache = null  # 【新增】投擲框碰撞檢測
+var match_snap: AIMatchSnapshot = null
 
 # Move restrictions (set by AIBehavior)
 var restricted_moves: Array[String] = []
@@ -119,16 +120,11 @@ func _get_unrestricted_alternative(primary_move: String, alternatives: Array[Str
 	# If all alternatives are restricted, return the least-priority one (last in alternatives)
 	return alternatives[-1] if alternatives.size() > 0 else "stand_block"
 
-func _ready() -> void:
-	"""Initialize HitboxCache reference"""
-	call_deferred("_init_hitbox_cache")
+func bind_hitbox_cache(cache: HitboxCache) -> void:
+	hitbox_cache = cache
 
-func _init_hitbox_cache() -> void:
-	"""初始化 HitboxCache 引用"""
-	hitbox_cache = get_tree().get_first_node_in_group("hitbox_cache")
-	
-	if not hitbox_cache:
-		push_warning("[AIDecisionLayers] HitboxCache 未找到，投擲決策將使用後備距離")
+func bind_match_snapshot(snapshot: AIMatchSnapshot) -> void:
+	match_snap = snapshot
 
 func _process(delta: float) -> void:
 	"""Update cache and cooldown timers"""
@@ -137,8 +133,8 @@ func _process(delta: float) -> void:
 	if special_cooldown_timer > 0:
 		special_cooldown_timer -= delta
 
-func get_best_decision(ai_player: Player, opponent: Player) -> Decision:
-	var current_threat = threat_system.evaluate_threats(ai_player, opponent) if threat_system else null
+func get_best_decision(ai_player: AIFighterSnapshot, opponent: AIFighterSnapshot) -> Decision:
+	var current_threat = threat_system.evaluate_threats(match_snap) if threat_system and match_snap else null
 	var has_active_threat = current_threat != null and current_threat.level >= ThreatAssessment.ThreatLevel.MEDIUM
 	var cached_special = decision_cache != null and decision_cache.action in SPECIAL_MOVE_ACTIONS
 	
@@ -255,13 +251,13 @@ func _cache_decision(decision: Decision) -> void:
 		else:  # < 0, disable caching
 			cache_timer = 0.0
 
-func _evaluate_survival_layer(ai_player: Player, opponent: Player) -> Decision:
-	var threat = threat_system.evaluate_threats(ai_player, opponent)
+func _evaluate_survival_layer(ai_player: AIFighterSnapshot, opponent: AIFighterSnapshot) -> Decision:
+	var threat = threat_system.evaluate_threats(match_snap) if match_snap else ThreatAssessment.ThreatInfo.new()
 	var frame_count = Engine.get_physics_frames()
 	
 	# React to any threat level (including LOW for fireballs)
 	if threat.level == ThreatAssessment.ThreatLevel.NONE:
-		if opponent and FighterState.is_attacking_active(opponent):
+		if opponent and opponent.is_attacking:
 			var attack_type = opponent.attack_type if "attack_type" in opponent else "st_mp"
 			var distance = abs(ai_player.global_position.x - opponent.global_position.x)
 			var attack_range = threat_system.get_attack_range_for(opponent, attack_type) if threat_system else 100.0
@@ -335,10 +331,10 @@ func _evaluate_survival_layer(ai_player: Player, opponent: Player) -> Decision:
 	decision.reason = "Threat: " + threat.source
 	return decision
 
-func _evaluate_punish_layer(ai_player: Player, opponent: Player) -> Decision:
+func _evaluate_punish_layer(ai_player: AIFighterSnapshot, opponent: AIFighterSnapshot) -> Decision:
 	# 檢查對手是否處於可懲罰狀態
 	var punish_window = 0
-	if FighterState.is_hit_active(opponent) or FighterState.is_knockfly_active(opponent):
+	if opponent.is_hit or opponent.is_knockfly:
 		punish_window = max(punish_window, frame_data.get_hitstun_frames_remaining_logic(opponent))
 	if frame_data.is_in_recovery(opponent):
 		punish_window = max(punish_window, frame_data.get_punish_window_logic(ai_player, opponent))
@@ -362,7 +358,7 @@ func _evaluate_punish_layer(ai_player: Player, opponent: Player) -> Decision:
 	decision.reason = "Punish window %dF" % punish_window
 	return decision
 
-func _select_punish_attack(ai_player: Player, distance: float, punish_window: int) -> String:
+func _select_punish_attack(ai_player: AIFighterSnapshot, distance: float, punish_window: int) -> String:
 	var char_id = ai_player.character_id if "character_id" in ai_player else "UNKNOWN"
 	
 	# 根據角色和距離選擇最佳懲罰招式
@@ -404,7 +400,7 @@ func _select_punish_attack(ai_player: Player, distance: float, punish_window: in
 	
 	return best_move
 
-func _can_use_special(ai_player: Player, opponent: Player) -> bool:
+func _can_use_special(ai_player: AIFighterSnapshot, opponent: AIFighterSnapshot) -> bool:
 	if not ai_player or not opponent:
 		return false
 	# 必殺技冷卻中，不允許再次使用
@@ -413,14 +409,14 @@ func _can_use_special(ai_player: Player, opponent: Player) -> bool:
 			Debug.log("[_can_use_special] cooldown_timer=%.2f > 0 → BLOCK SPECIAL" % special_cooldown_timer)
 		return false
 	# 懲罰窗口：永遠允許
-	if FighterState.is_hit_active(opponent) or FighterState.is_knockfly_active(opponent):
+	if opponent.is_hit or opponent.is_knockfly:
 		return true
 	if frame_data and frame_data.is_in_recovery(opponent):
 		return true
 	# 中立狀態下允許：只要 AI 玩家自己不在攻擊/受傷/被擊飛/空中的狀態
-	var is_attacking = FighterState.is_attacking_active(ai_player)
-	var is_hit = FighterState.is_hit_active(ai_player)
-	var is_knockfly = FighterState.is_knockfly_active(ai_player)
+	var is_attacking = ai_player.is_attacking
+	var is_hit = ai_player.is_hit
+	var is_knockfly = ai_player.is_knockfly
 	var is_on_floor = ai_player.is_on_floor()
 	var can_use = not is_attacking and not is_hit and not is_knockfly and is_on_floor
 	
@@ -431,12 +427,12 @@ func _can_use_special(ai_player: Player, opponent: Player) -> bool:
 	
 	return can_use
 
-func _is_punish_opportunity(opponent: Player) -> bool:
+func _is_punish_opportunity(opponent: AIFighterSnapshot) -> bool:
 	"""對手是否處於可懲罰狀態（被擊中、被擊飛、或在恢復動作）"""
-	return FighterState.is_hit_active(opponent) or FighterState.is_knockfly_active(opponent) or frame_data.is_in_recovery(opponent)
+	return opponent.is_hit or opponent.is_knockfly or frame_data.is_in_recovery(opponent)
 
 # 【新增】輔助函數：檢查攻擊是否在有效範圍內（使用 HitboxCache）
-func _is_attack_in_range(ai_player: Player, opponent: Player, attack_name: String) -> bool:
+func _is_attack_in_range(ai_player: AIFighterSnapshot, opponent: AIFighterSnapshot, attack_name: String) -> bool:
 	"""
 	使用 HitboxCache 檢查攻擊是否能到達對手
 	
@@ -480,14 +476,14 @@ func _is_attack_in_range(ai_player: Player, opponent: Player, attack_name: Strin
 
 @export var debug_attack_range: bool = false  # 【新增】調試標誌
 
-func _get_special_priority(opponent: Player) -> float:
+func _get_special_priority(opponent: AIFighterSnapshot) -> float:
 	"""取得必殺技優先級：懲罰時高於普通攻擊，中立時低於普通攻擊"""
 	if _is_punish_opportunity(opponent):
 		return PRIORITY_PUNISH + randf_range(0.0, 5.0)  # 90-95，確保懲罰時使用
 	else:
 		return PRIORITY_SPECIAL_CLOSE - 9.0 + randf_range(-1.0, 5.0)  # 61-66，與普通攻擊競爭但通常落敗
 
-func _evaluate_tactical_layer(ai_player: Player, opponent: Player) -> Array[Decision]:
+func _evaluate_tactical_layer(ai_player: AIFighterSnapshot, opponent: AIFighterSnapshot) -> Array[Decision]:
 	"""
 	Tactical decision layer - DETERMINISTIC priority system
 	NO random action selection - uses clear hierarchy
@@ -501,7 +497,7 @@ func _evaluate_tactical_layer(ai_player: Player, opponent: Player) -> Array[Deci
 	if distance > 250:
 		# Priority 1: Fireball (zoning) - only if not busy
 		var can_special = _can_use_special(ai_player, opponent)
-		var has_move_set = ai_player and ai_player.move_set and not ai_player.move_set.is_spmove
+		var has_move_set = ai_player != null and ai_player.has_move_set and not ai_player.is_spmove
 		
 		if Engine.get_physics_frames() % 30 == 0:
 			Debug.log("[TACTICAL LAYER] Frame=%d | dist=%.0f | can_special=%s move_set=%s restricted=%s" % [
@@ -823,7 +819,7 @@ func _evaluate_tactical_layer(ai_player: Player, opponent: Player) -> Array[Deci
 			# 後備：使用硬編碼距離 (100 像素)
 			throw_hitbox_collision = distance < 100
 		
-		var throw_eligible = throw_hitbox_collision and not FighterState.is_attacking_active(ai_player) and not FighterState.is_hit_active(ai_player) and not FighterState.is_knockfly_active(ai_player)
+		var throw_eligible = throw_hitbox_collision and not ai_player.is_attacking and not ai_player.is_hit and not ai_player.is_knockfly
 		if throw_eligible:
 			var throw_dec = Decision.new()
 			throw_dec.layer = DecisionLayer.TACTICAL
@@ -950,7 +946,7 @@ func _evaluate_tactical_layer(ai_player: Player, opponent: Player) -> Array[Deci
 			var throw_dec = Decision.new()
 			throw_dec.layer = DecisionLayer.TACTICAL
 			throw_dec.action = "throw"
-			if FighterState.is_blocking_active(opponent):
+			if opponent.is_blocking:
 				# 對手正在格擋時摔投優先級大幅提升（摔投無視格擋）
 				throw_dec.priority = 79.0 + randf_range(-1.0, 1.0)
 				throw_dec.reason = "Close range: throw beats block (real hitbox)"
@@ -971,13 +967,13 @@ func _evaluate_tactical_layer(ai_player: Player, opponent: Player) -> Array[Deci
 	
 	return decisions
 
-func _evaluate_positioning_layer(ai_player: Player, opponent: Player) -> Decision:
+func _evaluate_positioning_layer(ai_player: AIFighterSnapshot, opponent: AIFighterSnapshot) -> Decision:
 	var decision = Decision.new()
 	decision.layer = DecisionLayer.POSITIONING
 	decision.priority = PRIORITY_POSITIONING
 	
 	# 檢查角落逃脫
-	var escape_action = space_control.get_escape_action(ai_player, opponent, ai_player.world)
+	var escape_action = space_control.get_escape_action(ai_player, opponent)
 	if escape_action != "":
 		decision.action = escape_action
 		decision.reason = "Escape corner"
@@ -1011,7 +1007,7 @@ func _get_idle_decision() -> Decision:
 	decision.reason = "Default behavior"
 	return decision
 
-func get_fallback_decision(ai_player: Player, opponent: Player) -> Decision:
+func get_fallback_decision(ai_player: AIFighterSnapshot, opponent: AIFighterSnapshot) -> Decision:
 	"""
 	當主要決策被限制時，獲取替代決策
 	這個函數再次評估所有層級，但跳過被限制的招式

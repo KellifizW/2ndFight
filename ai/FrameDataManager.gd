@@ -22,10 +22,6 @@ var frame_database: Dictionary = {
 	"hdk": {"startup": 12, "active": 4, "recovery": 16, "total": 32},
 }
 
-# ============================================================
-# PRE-COMPUTED CACHES (Phase 2 Optimization)
-# ============================================================
-# 避免每次查詢都進行字典查找，提高性能 3-5%
 var startup_cache: Dictionary = {}
 var total_cache: Dictionary = {}
 var active_cache: Dictionary = {}
@@ -34,23 +30,19 @@ var recovery_cache: Dictionary = {}
 @export var enable_cache: bool = true
 
 func _ready() -> void:
-	"""初始化預計算快取"""
 	if enable_cache:
 		_build_caches()
 
 func _build_caches() -> void:
-	"""預計算所有幀數據以進行快速查詢"""
 	for move_name in frame_database:
 		var data = frame_database[move_name]
 		startup_cache[move_name] = data.get("startup", 10)
 		total_cache[move_name] = data.get("total", 30)
 		active_cache[move_name] = data.get("active", 3)
 		recovery_cache[move_name] = data.get("recovery", 10)
-	
-	# 調試：報告快取大小
+
 	if Engine.is_editor_hint():
 		return
-	#print("[FRAME DATA] Pre-computed %d move entries" % startup_cache.size())
 
 func get_startup_frames(move_name: String) -> int:
 	if enable_cache and startup_cache.has(move_name):
@@ -72,42 +64,41 @@ func get_recovery_frames(move_name: String) -> int:
 		return recovery_cache[move_name]
 	return frame_database.get(move_name, {}).get("recovery", 10)
 
-func get_recovery_frames_remaining(player: Player) -> int:
-	if not player or not player.animation_player:
+func get_recovery_frames_remaining(player: AIFighterSnapshot) -> int:
+	if player == null:
 		return 0
-	
-	var current_anim = player.animation_player.current_animation
+
+	var current_anim: String = player.clip
+	if player.is_attacking and player.attack_type != "":
+		current_anim = player.attack_type
+	elif current_anim == "" and player.attack_type != "":
+		current_anim = player.attack_type
 	if not frame_database.has(current_anim):
 		return 0
-	var anim_length = player.animation_player.current_animation_length
-	if anim_length <= 0:
+	if player.length_logic_frames <= 0.0:
 		return 0
-	
-	var progress = player.animation_player.current_animation_position / anim_length
-	var total = get_total_frames(current_anim)
-	var current_frame = int(progress * total)
-	
-	var startup = get_startup_frames(current_anim)
-	var active = get_active_frames(current_anim)
-	var recovery_start = startup + active
-	
+
+	var progress: float = player.logic_frame / player.length_logic_frames
+	var total: int = get_total_frames(current_anim)
+	var current_frame: int = int(progress * total)
+
+	var startup: int = get_startup_frames(current_anim)
+	var active: int = get_active_frames(current_anim)
+	var recovery_start: int = startup + active
+
 	return total - current_frame if current_frame >= recovery_start else 0
 
-func get_blockstun_frames_remaining_logic(player: Player) -> int:
-	if not player:
-		return 0
-	if not ("blockstun_frames" in player):
+func get_blockstun_frames_remaining_logic(player: AIFighterSnapshot) -> int:
+	if player == null:
 		return 0
 	return _physics_to_logic_frames(player.blockstun_frames)
 
-func get_hitstun_frames_remaining_logic(player: Player) -> int:
-	if not player:
-		return 0
-	if not ("hitstun_frames" in player):
+func get_hitstun_frames_remaining_logic(player: AIFighterSnapshot) -> int:
+	if player == null:
 		return 0
 	return _physics_to_logic_frames(player.hitstun_frames)
 
-func get_punish_window_logic(ai_player: Player, opponent: Player) -> int:
+func get_punish_window_logic(ai_player: AIFighterSnapshot, opponent: AIFighterSnapshot) -> int:
 	var opponent_recovery = get_recovery_frames_remaining(opponent)
 	if opponent_recovery <= 0:
 		return 0
@@ -122,5 +113,5 @@ func _physics_to_logic_frames(physics_frames: int) -> int:
 		return 0
 	return int(round(physics_frames * float(LOGIC_FPS) / float(physics_fps)))
 
-func is_in_recovery(player: Player) -> bool:
+func is_in_recovery(player: AIFighterSnapshot) -> bool:
 	return get_recovery_frames_remaining(player) > 0
