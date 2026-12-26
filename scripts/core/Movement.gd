@@ -452,44 +452,19 @@ func _physics_process(delta: float) -> void:
 	# 兩條 AI 路徑與人類雙擊路徑（DashHandler 內部同樣呼叫 can_dash）現在讀同一份
 	# 定義，蹲下時 AI 後衝被正確擋下。這是切片 3 披露的刻意行為修正，由 test_35 釘住。
 	var _ai_can_dash: bool = FighterState.can_dash(self, is_special_moving)
-
-	if has_dash_pressed and _ai_can_dash:
-		# AI wants to dash forward
-		if input_dir * facing_direction > 0:
-			# Same direction as facing - forward dash
-			is_dashing = true
-			dash_timer = Movement.seconds_to_frames_nearest(dash_time)
-			dash_total_time = dash_timer
-			dash_initial_speed = dash_speed * scale_factor * input_dir
-			fixed_velocity.x = int(dash_initial_speed)
-			# 前衝：在「發動的那個位置」生成一團煙（掛在 world，不跟著身體跑）。
+	if (has_dash_pressed or has_backdash_pressed) and _ai_can_dash:
+		var ai_dash_started: String = MovementSim.try_ai_dash(
+			self, input_dir, scale_factor, is_special_moving, has_dash_pressed, has_backdash_pressed
+		)
+		if ai_dash_started == MovementSim.DASH_FORWARD:
 			spawn_dash_smoke()
-			# 前衝聲效（全局：所有角色場景掛了 DashSoundPlayer 就有）。
 			play_dash_sound(false)
-		else:
-			# Opposite direction - backdash
-			is_backdashing = true
-			dash_timer = Movement.seconds_to_frames_nearest(backdash_time)
-			dash_total_time = dash_timer
-			dash_initial_speed = backdash_speed * scale_factor * input_dir
-			fixed_velocity.x = int(dash_initial_speed)
-			# 後衝：仿照前衝煙，在發動的位置生成一團後撤步煙（bdashsmoke）。
+		elif ai_dash_started == MovementSim.DASH_BACK:
 			spawn_bdash_smoke()
-			# 後撤步有專屬聲效（bdash.mp3）。
 			play_dash_sound(true)
-	elif has_backdash_pressed and _ai_can_dash:
-		# AI wants to backdash
-		is_backdashing = true
-		dash_timer = Movement.seconds_to_frames_nearest(backdash_time)
-		dash_total_time = dash_timer
-		dash_initial_speed = backdash_speed * scale_factor * (-int(facing_direction))
-		fixed_velocity.x = int(dash_initial_speed)
-		# 後衝：仿照前衝煙，在發動的位置生成一團後撤步煙（bdashsmoke）。
-		spawn_bdash_smoke()
-		# 後撤步有專屬聲效（bdash.mp3）。
-		play_dash_sound(true)
 	else:
-		# Normal double-tap dash detection
+		# Normal double-tap dash detection. Also the fall-through when an AI
+		# dash flag is set but can_dash is false, matching the old if/elif/else.
 		dash_handler.handle_dash(input_dir, scale_factor, is_special_moving)
 	
 	walk_handler.handle_walk(input_dir, scale_factor, is_special_moving)
@@ -497,7 +472,7 @@ func _physics_process(delta: float) -> void:
 	knockfly_handler.handle_knockfly_layground(delta, floor_y)
 	gravity_handler.handle_gravity(delta, move_set)
 	
-	fixed_position += Vector2i(roundi(fixed_velocity.x * delta), roundi(fixed_velocity.y * delta))
+	MovementSim.integrate(self, delta)
 	
 	global_position = world.to_scaled_vector2(fixed_position) if world else Vector2(float(fixed_position.x) / 1000.0, float(fixed_position.y) / 1000.0)
 	
@@ -546,9 +521,7 @@ func _on_animation_player_finished(anim_name: String) -> void:
 			animation_state.travel("cr_idle")
 
 func is_on_floor() -> bool:
-	if jump_delay_timer > 0 or just_jumped:
-		return false
-	return fixed_position.y >= (world.FLOOR_Y if world else 200000)
+	return MovementSim.is_on_floor(self, world.FLOOR_Y if world else 200000)
 
 func get_input() -> Dictionary:
 	return input_handler.get_input()

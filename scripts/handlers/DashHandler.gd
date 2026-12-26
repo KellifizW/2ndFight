@@ -15,61 +15,20 @@ func handle_dash(input_dir: int, scale_factor: float, is_special_moving: bool) -
 			seat, input_dir, movement_node.neutral_timer, movement_node.pending_dash_dir,
 			movement_node.last_input_dir, movement_node.is_on_floor(), FighterState.is_attacking_active(movement_node), FighterState.is_dashing_active(movement_node)
 		])
-	
-	var is_landing_locked = FighterState.is_landing_active(movement_node)
-	# Stage 2 切片 3：衝刺守衛收攏到 FighterState.can_dash（值等價，見 test_31）。
-	# is_landing_locked 保留給除錯輸出（can_dash 內部已經包含此項）。
-	if FighterState.can_dash(movement_node, is_special_moving):
-		
-		if movement_node.neutral_timer > 0 and input_dir != 0 and movement_node.pending_dash_dir == input_dir:
-			# 🟢 double-tap 被檢出！
-			if debug_dash:
-				Debug.log("[DASH DETECTED] %s | neutral_timer=%.1f | input_dir=%d | pending_dir=%d | facing=%.1f" % [
-					seat, movement_node.neutral_timer, input_dir, movement_node.pending_dash_dir,
-					movement_node.facing_direction
-				])
-			if input_dir * movement_node.facing_direction > 0:
-				movement_node.is_dashing = true
-				# 🔴 【關鍵修復】轉換秒數為幀計數（在 120 FPS 物理上下文中遞減）
-				movement_node.dash_timer = Movement.seconds_to_frames_nearest(movement_node.dash_time)
-				movement_node.dash_total_time = movement_node.dash_timer  # 保存初始幀數用於進度計算
-				movement_node.dash_initial_speed = movement_node.dash_speed * scale_factor * input_dir
-				movement_node.fixed_velocity.x = int(movement_node.dash_initial_speed)
-				if debug_dash:
-					Debug.log("[DASH STARTED] %s | timer_frames=%d | vel=%d | speed_value=%.0f" % [
-						seat, movement_node.dash_timer, movement_node.fixed_velocity.x, movement_node.dash_initial_speed
-					])
-				# 前衝：在「發動的那個位置」生成一團煙（掛在 world 底下，
-				# 所以不會跟著身體移動；播完自己消失）。
-				movement_node.spawn_dash_smoke()
-				# 前衝聲效（全局；受擊時由 take_hit 中斷）。
-				movement_node.play_dash_sound(false)
-			elif not (FighterState.is_blocking_active(movement_node) and movement_node.is_opponent_proximity and movement_node.block_type == "proximity"):
-				movement_node.is_backdashing = true
-				# 🔴 【關鍵修復】轉換秒數為幀計數（在 120 FPS 物理上下文中遞減）
-				movement_node.dash_timer = Movement.seconds_to_frames_nearest(movement_node.backdash_time)
-				movement_node.dash_total_time = movement_node.dash_timer  # 保存初始幀數用於進度計算
-				movement_node.dash_initial_speed = movement_node.backdash_speed * scale_factor * input_dir
-				movement_node.fixed_velocity.x = int(movement_node.dash_initial_speed)
-				if debug_dash:
-					Debug.log("[BACKDASH STARTED] %s | timer_frames=%d | vel=%d | speed_value=%.0f" % [
-						seat, movement_node.dash_timer, movement_node.fixed_velocity.x, movement_node.dash_initial_speed
-					])
-				# 後衝：仿照前衝煙，在發動的位置生成一團後撤步煙（bdashsmoke）。
-				movement_node.spawn_bdash_smoke()
-				# 後撤步有專屬聲效（全局）。
-				movement_node.play_dash_sound(true)
-			movement_node.neutral_timer = 0
-			movement_node.pending_dash_dir = 0
-			movement_node.last_input_dir = 0
-			movement_node.landing_facing_lock = true
-		elif input_dir != movement_node.last_input_dir:
-			if movement_node.last_input_dir != 0 and input_dir == 0:
-				# 鍵盤被釋放，開始 double-tap 窗口
-				movement_node.neutral_timer = Movement.seconds_to_frames_nearest(movement_node.double_tap_window_seconds)
-				movement_node.pending_dash_dir = movement_node.last_input_dir
-				if debug_dash:
-					Debug.log("[DASH WINDOW START] %s | neutral_timer_frames=%d (%.2fs) | pending_dir=%d" % [
-						seat, movement_node.neutral_timer, movement_node.neutral_timer / 120.0, movement_node.pending_dash_dir
-					])
-			movement_node.last_input_dir = input_dir
+
+	var started: String = MovementSim.handle_dash(movement_node, input_dir, scale_factor, is_special_moving)
+	# Smoke and dash audio stay in the shell.
+	if started == MovementSim.DASH_FORWARD:
+		if debug_dash:
+			Debug.log("[DASH STARTED] %s | timer_frames=%d | vel=%d | speed_value=%.0f" % [
+				seat, movement_node.dash_timer, movement_node.fixed_velocity.x, movement_node.dash_initial_speed
+			])
+		movement_node.spawn_dash_smoke()
+		movement_node.play_dash_sound(false)
+	elif started == MovementSim.DASH_BACK:
+		if debug_dash:
+			Debug.log("[BACKDASH STARTED] %s | timer_frames=%d | vel=%d | speed_value=%.0f" % [
+				seat, movement_node.dash_timer, movement_node.fixed_velocity.x, movement_node.dash_initial_speed
+			])
+		movement_node.spawn_bdash_smoke()
+		movement_node.play_dash_sound(true)
