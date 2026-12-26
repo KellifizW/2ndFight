@@ -100,6 +100,8 @@ var attack_execution_lock_frames: int = 1  # Minimum frames between same attack 
 # ── 狀態旗標 ─────────────────────
 # Stage 2：`current_mode` 已刪除（只有 world.reset_players() 寫入，零讀取）。
 var attack_type: String = "none"
+## Last input sampled by get_input(); read by LiveShadowCompare only.
+var last_shadow_input: Dictionary = {}
 # Stage 2 切片 7：`is_wakeup_locked` 已刪除 —— 它與 `is_wakeup` 是**永遠同時**
 # 寫入/清除的重複對（4 個寫入點全部成對），兩個 bool 表達的是同一個 WAKEUP 狀態。
 # Stage 2 切片 8：`is_wakeup` 本身也刪除了 —— 它與 `wakeup_timer` 永遠同步
@@ -680,6 +682,11 @@ var default_input: Dictionary = {
 	"super_pressed": false
 }
 
+func _record_shadow_input(input: Dictionary) -> Dictionary:
+	last_shadow_input = input
+	return input
+
+
 func get_input() -> Dictionary:
 	# Stage 2 切片 4：吞輸入判定收攏到 FighterState.is_input_locked
 	# （knockfly / wakeup / hit / layground / 摔投發起 / 被摔投）。
@@ -693,7 +700,7 @@ func get_input() -> Dictionary:
 		var locked_input: Dictionary = default_input.duplicate()
 		locked_input["attack_type"] = "none"
 		locked_input["character_id"] = character_id
-		return locked_input
+		return _record_shadow_input(locked_input)
 	if is_ai_controlled:
 		var ai = $AIBehavior if has_node("AIBehavior") else null
 		if ai and ai.has_method("get_ai_input"):
@@ -708,9 +715,9 @@ func get_input() -> Dictionary:
 			# 邏輯與人類路徑共用同一份優先級表（17 行鏈）。
 			ai_input["character_id"] = character_id
 			ai_input["attack_type"] = PlayerController.resolve_attack_type(ai_input)
-			return InputFrame.from_dict(ai_input).to_dict()
+			return _record_shadow_input(InputFrame.from_dict(ai_input).to_dict())
 		push_warning("[Player] %s is AI-controlled but AIBehavior input provider is unavailable" % seat)
-		return default_input.duplicate()
+		return _record_shadow_input(default_input.duplicate())
 	if player_controller:
 		var data = player_controller.get_input_data()
 		var sample: Dictionary = InputSampler.sample_device(seat)
@@ -725,8 +732,8 @@ func get_input() -> Dictionary:
 			])
 			# Don't return yet - let Player decide in attack logic
 
-		return InputFrame.from_dict(data).to_dict()
-	return default_input.duplicate()
+		return _record_shadow_input(InputFrame.from_dict(data).to_dict())
+	return _record_shadow_input(default_input.duplicate())
 
 # Override take_hit to clear attack timer when getting hit
 func take_hit(

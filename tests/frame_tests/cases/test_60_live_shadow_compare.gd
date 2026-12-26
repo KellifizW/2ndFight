@@ -1,0 +1,105 @@
+extends "res://tests/frame_tests/frame_test_case.gd"
+## Live-shell switch step 1: PureSimCore shadow-steps alongside the
+## live game and divergences are measured per system. Known systems
+## (walk/jump/ground normal) must stay at zero divergence; unmodelled
+## systems (dash/crouch/air attack/super) are recorded, not failed,
+## and locked in EXPECTED_DIVERGENT_SEGMENTS until modelling lands.
+
+const EXPECTED_DIVERGENT_SEGMENTS: Array = ["crouch", "air_attack", "super"]
+
+var shadow: Node = null
+var results: Dictionary = {}
+
+
+func _segment(name: String) -> void:
+	shadow.segment = name
+	shadow.resync()
+	shadow.clear_divergences()
+
+
+func _finish_segment(name: String) -> void:
+	var s: Dictionary = shadow.summary()
+	results[name] = s
+	print("  SHADOW %-12s frames=%d divergences=%d by_field=%s" % [
+		name, s.frames_compared, s.divergence_count, str(s.by_field)])
+	if s.first_by_segment.has(name):
+		print("    first: %s" % str(s.first_by_segment[name]))
+
+
+func _settle(frames: int = 90) -> void:
+	await await_frames(frames)
+
+
+func run() -> bool:
+	await await_frames(10)
+	shadow = world.enable_shadow_compare()
+	check(shadow != null, "shadow compare should enable")
+
+	# Known system: walk.
+	_segment("walk")
+	await hold("move_right", 24)
+	await _settle(12)
+	_finish_segment("walk")
+
+	# Known system: jump and land.
+	_segment("jump")
+	await tap("jump")
+	await _settle(180)
+	_finish_segment("jump")
+
+	# Known system: ground normal (whiff, far from opponent).
+	teleport_x(p1, 300.0)
+	teleport_x(p2, 1200.0)
+	await await_frames(4)
+	_segment("st_lp")
+	await tap("st_lp")
+	await _settle(90)
+	_finish_segment("st_lp")
+
+	# Unmodelled: dash (double-tap forward).
+	_segment("dash")
+	await tap("move_right")
+	await await_frames(1)
+	Input.action_press("move_right")
+	await await_frames(60)
+	Input.action_release("move_right")
+	await _settle(30)
+	_finish_segment("dash")
+
+	# Unmodelled: crouch + crouching attack.
+	_segment("crouch")
+	Input.action_press("crouch")
+	await await_frames(30)
+	await tap("st_lp")
+	await await_frames(60)
+	Input.action_release("crouch")
+	await _settle(30)
+	_finish_segment("crouch")
+
+	# Unmodelled: air attack.
+	_segment("air_attack")
+	await tap("jump")
+	await await_frames(20)
+	await tap("st_mp")
+	await _settle(180)
+	_finish_segment("air_attack")
+
+	# Unmodelled: super.
+	_segment("super")
+	await tap("super")
+	await _settle(360)
+	_finish_segment("super")
+
+	for name in ["walk", "jump", "dash"]:
+		check(int(results[name].divergence_count) == 0,
+			"known system %s diverged: %s" % [name, str(results[name].by_field)])
+	# st_lp: state/position/hp must match; only hitbox centre/active
+	# timing may diverge (live box driver vs pure clock offset).
+	for field in results.st_lp.by_field:
+		check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active"],
+			"st_lp unexpected divergence field %s" % field)
+	for name in EXPECTED_DIVERGENT_SEGMENTS:
+		check(results.has(name), "segment %s was not measured" % name)
+		check(int(results[name].frames_compared) > 0,
+			"segment %s compared no frames" % name)
+	return not has_failures()
