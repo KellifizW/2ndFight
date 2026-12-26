@@ -9,8 +9,9 @@ class_name PureSimCore extends RefCounted
 ##
 ## Scope: the systems the golden trace exercises (walk, jump, landing,
 ## ground normals, cancel into projectile special, throw, hit/block
-## stun, knockfly/layground/wakeup, proximity block, pushbox).
-## Dash/crouch/air attacks/super are not modelled yet.
+## stun, knockfly/layground/wakeup, proximity block, pushbox), plus
+## dash and crouching normals (live-shell switch step 2).
+## Air attacks/super are not modelled yet.
 
 const FLOOR_Y: int = 550000
 const GRAVITY: int = 7400000
@@ -341,7 +342,9 @@ func _attack_step(rt: FighterRuntime, opp: FighterRuntime, inp: Dictionary) -> v
 		if FighterState.can_start_ground_attack(snap) or rt.cancel_open:
 			_start_spmove(rt, attack_type)
 			return
-	if bool(inp.get("throw_pressed", false)) and not FighterState.is_attacking_active(snap):
+	# AttackExecutor: throw does not come out while crouching.
+	if bool(inp.get("throw_pressed", false)) and not snap.is_crouching \
+			and not FighterState.is_attacking_active(snap):
 		if FighterState.can_initiate_throw(snap):
 			snap.is_attacking = true
 			snap.attack_type = "throw_enter"
@@ -349,10 +352,13 @@ func _attack_step(rt: FighterRuntime, opp: FighterRuntime, inp: Dictionary) -> v
 			snap.fixed_velocity.x = 0
 			rt.throw_phase = "startup"
 			return
+	# AttackExecutor.BUTTON_PRIORITY (heavy > medium > light), with the
+	# stance prefix from crouch state: cr_lp while crouching, else st_lp.
 	var pressed: String = ""
-	for move in FighterState.GROUND_ATTACK_IDS:
-		if bool(inp.get(str(move) + "_pressed", false)):
-			pressed = str(move)
+	for button in ["st_hp", "st_hk", "st_mp", "st_mk", "st_lp", "st_lk"]:
+		if bool(inp.get(button + "_pressed", false)):
+			pressed = ("cr_" if snap.is_crouching else "st_") \
+				+ button.trim_prefix("st_")
 			break
 	if pressed == "" or FighterState.is_attacking_active(snap):
 		return
