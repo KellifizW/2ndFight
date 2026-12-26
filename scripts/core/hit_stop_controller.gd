@@ -397,6 +397,12 @@ func _apply_frozen_poses() -> void:
 			# 節點已被 process_mode = DISABLED 停掉，引擎不會再自動處理它；
 			# advance() 是手動推進的唯一入口，delta = 0 代表「只套用、不前進」。
 			anim_tree.advance(0.0)
+		# Sprite tracks were removed from .tscn; flushing the tree no longer
+		# writes AnimatedSprite2D. Re-apply the JSON sprite from the flushed
+		# playhead so hitstop starts on the hit pose, then leave it frozen.
+		var actor: Node = entry.get("node") as Node
+		if actor != null and actor.has_method("sync_json_sprite_from_animation_state"):
+			actor.sync_json_sprite_from_animation_state()
 
 
 func _apply_jitter() -> void:

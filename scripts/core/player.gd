@@ -207,8 +207,21 @@ func _poll_json_event_shadow() -> void:
 		var method_name: String = str(ev.get("method", ""))
 		if method_name != "" and has_method(method_name):
 			callv(method_name, ev.get("args", []))
-	_poll_box_shadow(anim_name, int(floor(logic_frame)))
 	_drive_sprite(anim_name, int(floor(logic_frame)))
+
+
+## Boxes follow the AnimationTree pose. The tree uses IDLE callback mode, so
+## this runs from JsonBoxDriver._process after the tree has updated.
+func drive_json_boxes_from_animation_state() -> void:
+	if _character_json == null:
+		_character_json = CharacterJsonData.load_for_character(character_id)
+	if _character_json == null or animation_state == null:
+		return
+	var anim_name: String = str(animation_state.get_current_node())
+	if anim_name == "":
+		return
+	var logic_frame: int = int(floor(animation_state.get_current_play_position() * 60.0))
+	_poll_box_shadow(anim_name, logic_frame)
 
 
 func _poll_box_shadow(anim_name: String, logic_frame: int) -> void:
@@ -221,7 +234,9 @@ func _poll_box_shadow(anim_name: String, logic_frame: int) -> void:
 		var expected: Dictionary = _character_json.get_box_at_frame(anim_name, box_name, logic_frame)
 		# Boxes 切換：JSON 正式驅動，.tscn box tracks 已刪除。
 		_drive_box(node, expected)
-		var live_active: bool = node.shape != null and not node.disabled
+		# Golden trace records not disabled, even when the scene default
+		# HitShape has no rectangle (DAV idle/walk).
+		var live_active: bool = not node.disabled
 		box_shadow_checks += 1
 		if bool(expected.get("active", false)) != live_active:
 			_record_box_mismatch(anim_name, logic_frame, box_name, "active", expected.get("active"), live_active)
@@ -238,12 +253,15 @@ func _poll_box_shadow(anim_name: String, logic_frame: int) -> void:
 
 
 func _drive_box(node: CollisionShape2D, expected: Dictionary) -> void:
+	# Old box tracks kept writing position while the shape was disabled.
+	# Golden trace compares hitbox_x/y on those inactive frames too.
+	node.position = expected.get("position", node.position)
 	if not bool(expected.get("active", false)):
 		node.disabled = true
 		return
 	node.disabled = false
-	node.position = expected.get("position", Vector2.ZERO)
 	var expected_size: Vector2 = expected.get("size", Vector2.ZERO)
+	var shape_id: String = str(expected.get("shape_id", ""))
 	if expected_size != Vector2.ZERO:
 		var rect: RectangleShape2D = node.shape as RectangleShape2D
 		if rect == null:
@@ -251,10 +269,52 @@ func _drive_box(node: CollisionShape2D, expected: Dictionary) -> void:
 			node.shape = rect
 		if rect.size != expected_size:
 			rect.size = expected_size
+	elif shape_id == "":
+		# Scene default with no shape (DAV idle HitShape): keep the node
+		# enabled, but drop any leftover attack rectangle.
+		node.shape = null
+
+## Apply the JSON sprite for the current AnimationTree node and playhead.
+## Hitstop calls this after advance(0) so the flushed hit pose is visible
+## on the same frame the tree freezes.
+func sync_json_sprite_from_animation_state() -> void:
+	if _character_json == null:
+		_character_json = CharacterJsonData.load_for_character(character_id)
+	if _character_json == null or animation_state == null:
+		return
+	var anim_name: String = str(animation_state.get_current_node())
+	if anim_name == "":
+		return
+	var logic_frame: int = int(floor(animation_state.get_current_play_position() * 60.0))
+	_drive_sprite(anim_name, logic_frame)
+
+
+func _ensure_json_box_driver() -> void:
+	if animation_tree == null or has_node("JsonBoxDriver"):
+		return
+	var driver: Node = _JsonBoxDriver.new()
+	driver.name = "JsonBoxDriver"
+	driver.player = self
+	add_child(driver)
+	move_child(driver, animation_tree.get_index() + 1)
+
+
+class _JsonBoxDriver extends Node:
+	var player: Player
+
+	func _process(_delta: float) -> void:
+		# AnimationTree uses IDLE callback mode, so the pose used by the
+		# golden-trace snapshot is the one written on the idle frame.
+		if player != null:
+			player.drive_json_boxes_from_animation_state()
+
 
 func _drive_sprite(anim_name: String, logic_frame: int) -> void:
 	if _character_json == null:
 		return
+	# Sprite pose follows the AnimationTree playhead. When hitstop sets
+	# process_mode = DISABLED, that playhead stays put, so the JSON sprite
+	# stays on the frozen frame instead of advancing on its own clock.
 	var anim: Dictionary = _character_json.get_animation(anim_name)
 	var tracks: Dictionary = anim.get("sprite_tracks", {}) as Dictionary
 	_apply_sprite_tracks(get_node_or_null("AnimatedSprite2D"), tracks.get("animated_sprite", {}), logic_frame)
@@ -359,6 +419,7 @@ func _ready() -> void:
 		animation_tree.animation_finished.connect(_on_animation_tree_finished)
 		animation_tree.active = true
 		animation_state.travel("Walk")
+		_ensure_json_box_driver()
 	
 	# Reconnect animation_player to use Player's override
 	if animation_player:

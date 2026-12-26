@@ -106,6 +106,17 @@ func get_box_at_frame(anim_name: String, box_name: String, logic_frame: int) -> 
 		if size_arr.size() >= 2:
 			box_size = Vector2(float(size_arr[0]), float(size_arr[1]))
 
+	# AnimationTree applies a track's first key at animation start even
+	# when that key is after t=0. The extracted timeline keeps the scene
+	# default until the key time, which made inactive startup hitboxes
+	# sit at the idle offset instead of the attack offset.
+	var tracks: Dictionary = box_entry.get("tracks", {}) as Dictionary
+	var sampled_pos: Variant = _sample_track_value(tracks.get("position", []), logic_frame)
+	if typeof(sampled_pos) == TYPE_ARRAY:
+		var sampled_arr: Array = sampled_pos as Array
+		if sampled_arr.size() >= 2:
+			pos_arr = sampled_arr
+
 	var shape_raw: Variant = chosen.get("shape_id", "")
 	return {
 		"active": bool(chosen.get("active", false)),
@@ -113,6 +124,22 @@ func get_box_at_frame(anim_name: String, box_name: String, logic_frame: int) -> 
 		"size": box_size,
 		"shape_id": "" if shape_raw == null else str(shape_raw),
 	}
+
+
+func _sample_track_value(keys_var: Variant, logic_frame: int) -> Variant:
+	if typeof(keys_var) != TYPE_ARRAY:
+		return null
+	var keys: Array = keys_var as Array
+	if keys.is_empty():
+		return null
+	var chosen: Dictionary = keys[0] as Dictionary
+	for key_var: Variant in keys:
+		var key: Dictionary = key_var as Dictionary
+		if int(key.get("logic_frame", 0)) <= logic_frame:
+			chosen = key
+		else:
+			break
+	return chosen.get("value", null)
 
 
 func get_active_windows(anim_name: String, box_name: String = "hitbox") -> Array:
@@ -202,9 +229,13 @@ func _get_default_box(box_name: String) -> Dictionary:
 			box_size = Vector2(float(size_arr[0]), float(size_arr[1]))
 	var shape_raw: Variant = def_entry.get("shape_id", "")
 	var disabled: bool = bool(def_entry.get("disabled", false))
-	var has_size: bool = box_size.x > 0.0 and box_size.y > 0.0
+	# Live CollisionShape2D and the golden-trace recorder treat a box as
+	# active when it is not disabled. DAV's scene HitShape is enabled with
+	# no shape, so idle/walk/hit/block keep hitbox_active = true even
+	# though size and shape_id are empty. Requiring a shape here turned
+	# that default hitbox off after the JSON box switch.
 	return {
-		"active": (not disabled) and has_size and shape_raw != null,
+		"active": not disabled,
 		"position": Vector2(float(pos_arr[0]), float(pos_arr[1])) if pos_arr.size() >= 2 else Vector2.ZERO,
 		"size": box_size,
 		"shape_id": "" if shape_raw == null else str(shape_raw),
