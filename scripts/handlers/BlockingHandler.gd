@@ -1,9 +1,9 @@
-class_name BlockingHandler extends Node
+class_name BlockingHandler extends RefCounted
 
 # Handles blocking logic and state
-var movement_node: Node
+var movement_node: Object
 
-func _init(movement: Node) -> void:
+func _init(movement: Object) -> void:
 	movement_node = movement
 
 func handle_blocking(input_dir: int, is_special_moving: bool) -> void:

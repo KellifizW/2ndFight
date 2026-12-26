@@ -1,10 +1,10 @@
-class_name WalkHandler extends Node
+class_name WalkHandler extends RefCounted
 
 # Handles walking movement logic
-var movement_node: Node
+var movement_node: Object
 var debug_walk_blocked: bool = false  # 調試開關
 
-func _init(movement: Node) -> void:
+func _init(movement: Object) -> void:
 	movement_node = movement
 
 func handle_walk(input_dir: int, scale_factor: float, is_special_moving: bool) -> void:

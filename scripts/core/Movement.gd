@@ -52,11 +52,11 @@ var _landing_forced_frames: int = 0  # 【新增】追蹤著地強制幀數，�
 
 ## 著地開始時的強制鎖定幀數（等價於舊值 2.0/60.0 秒）。
 ## checkpoint 在第 2 幀就會覆寫它，所以只在 checkpoint 未觸發時才用得到。
-const LANDING_FORCED_LOCK_FRAMES: int = 5
+const LANDING_FORCED_LOCK_FRAMES: int = TimeFrames.LANDING_FORCED_LOCK_FRAMES
 ## 著地被輸入中斷時剩餘的幀數（等價於舊的 0.001 秒魔數）。
 ## 不設 0 的原因：要留 1 幀讓 is_landing 在下一幀才解除，
 ## JumpHandler 才有機會在該幀處理跳躍延遲。
-const LANDING_INTERRUPT_FRAMES: int = 1
+const LANDING_INTERRUPT_FRAMES: int = TimeFrames.LANDING_INTERRUPT_FRAMES
 
 # ── 基本狀態 ──────────────────────────────
 @export var landing_duration: float = 0.2  # 秒（設計師調參用；經 seconds_to_lock_frames 轉幀）

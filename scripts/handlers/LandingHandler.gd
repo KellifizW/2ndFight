@@ -1,10 +1,10 @@
-class_name LandingHandler extends Node
+class_name LandingHandler extends RefCounted
 
 # Handles landing mechanics for both normal jumps and knockfly states
 # 【改進】支援正常著地和被擊飛著地（→layground）
-var movement_node: Node
+var movement_node: Object
 
-func _init(movement: Node) -> void:
+func _init(movement: Object) -> void:
 	movement_node = movement
 
 func handle_landing(input_data: Dictionary, floor_y: int, delta: float) -> void:
@@ -120,11 +120,11 @@ func _handle_normal_landing(input_data: Dictionary, floor_y: int, delta: float) 
 	# 否則即使視覺上被中斷，仍會殘留 ~2 幀的鎖（硬直），違反「輸入中斷 = 零等待」的預期。
 	# 物理狀態（位置、速度、旗標）已在上方重置完畢，此處只需要決定是否進入 landing 狀態。
 	#
-	# 判定統一走 Movement.has_actionable_input()（回傳 bool，鍵名清單只有一份）。
+	# 判定統一走 TimeFrames.has_actionable_input()（回傳 bool，鍵名清單只有一份）。
 	# 原本這裡展開成一長串 `input_data.get(...) or ...` 並用 `:=` 推導，
 	# 但 Dictionary.get() 是 Variant，or 鏈也是 Variant → GDScript 無法推導型別，
 	# 腳本會編譯失敗。
-	var has_immediate_input: bool = Movement.has_actionable_input(input_data)
+	var has_immediate_input: bool = TimeFrames.has_actionable_input(input_data)
 	
 	if has_immediate_input:
 		Debug.log("[LANDING_INTERRUPT_INSTANT] %s: input detected at landing moment — skipping landing animation AND lock (no stun)" % seat)
@@ -140,13 +140,13 @@ func _handle_normal_landing(input_data: Dictionary, floor_y: int, delta: float) 
 		# 著地特效在輸入中斷 landing 動畫時也要保留。
 		movement_node.spawn_landing_smoke()
 		# 【推擠系統】處理著地時的pushbox碰撞
-		var push_manager2 = movement_node.get_tree().get_first_node_in_group("push_manager")
+		var push_manager2 = movement_node.get_tree().get_first_node_in_group("push_manager") if movement_node.get_tree() else null
 		if push_manager2:
 			push_manager2._physics_process(delta)
 		return
 	
 	# 【新規則】無輸入時才播放 landing 動畫（2幀強制 → checkpoint 決定後續）
-	movement_node.landing_lock_frames = Movement.LANDING_FORCED_LOCK_FRAMES
+	movement_node.landing_lock_frames = TimeFrames.LANDING_FORCED_LOCK_FRAMES
 	movement_node._landing_checkpoint_executed = false  # 【新增】重置checkpoint執行標記
 	movement_node._landing_forced_frames = 0  # 【新增】重置強制幀數計數器
 	# 【面向規則】著地「開始」時**不**更新面向。
@@ -176,6 +176,6 @@ func _handle_normal_landing(input_data: Dictionary, floor_y: int, delta: float) 
 	movement_node.landing_lock_frames = saved_landing_frames
 	
 	# 【推擠系統】處理著地時的pushbox碰撞
-	var push_manager = movement_node.get_tree().get_first_node_in_group("push_manager")
+	var push_manager = movement_node.get_tree().get_first_node_in_group("push_manager") if movement_node.get_tree() else null
 	if push_manager:
 		push_manager._physics_process(delta)

@@ -1,11 +1,11 @@
-class_name InputHandler extends Node
+class_name InputHandler extends RefCounted
 
 # Handles all input-related operations for the movement system.
 # Leftover Movement.get_input() path: still produces the same InputFrame
 # mapping as keyboard / touch / tests, using the combat action names.
-var movement_node: Node
+var movement_node: Object
 
-func _init(movement: Node) -> void:
+func _init(movement: Object) -> void:
 	movement_node = movement
 
 func get_input() -> Dictionary:

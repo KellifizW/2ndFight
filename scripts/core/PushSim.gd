@@ -70,8 +70,8 @@ static func is_at_corner(
 
 
 static func pushboxes_overlap_y(
-		parent: Node,
-		other: Node,
+		parent: Object,
+		other: Object,
 		pushbox_offset_a: Vector2,
 		pushbox_offset_b: Vector2,
 		simulation_scale: float = SIMULATION_SCALE
@@ -85,8 +85,8 @@ static func pushboxes_overlap_y(
 
 
 static func restore_if_tunneled(
-		parent: Node,
-		other: Node,
+		parent: Object,
+		other: Object,
 		prev_parent_x: int,
 		prev_other_x: int,
 		pushbox_offset_a: Vector2,
@@ -137,7 +137,7 @@ static func restore_if_tunneled(
 	return true
 
 
-static func _collider_for(fighter: Node, pushbox_offset: Vector2, simulation_scale: float) -> Collider:
+static func _collider_for(fighter: Object, pushbox_offset: Vector2, simulation_scale: float) -> Collider:
 	var fixed_position = Vector2i(round(fighter.global_position.x * simulation_scale), round(fighter.global_position.y * simulation_scale))
 	var fixed_offset = Vector2i(round(pushbox_offset.x * simulation_scale), round(pushbox_offset.y * simulation_scale))
 	var side = Vector2i(int(fighter.facing_direction), 1)
@@ -147,8 +147,8 @@ static func _collider_for(fighter: Node, pushbox_offset: Vector2, simulation_sca
 
 
 static func resolve_pair(
-		parent: Node,
-		other: Node,
+		parent: Object,
+		other: Object,
 		pushbox_offset_a: Vector2,
 		pushbox_offset_b: Vector2,
 		parent_in_spmove_jump: bool,
@@ -296,8 +296,8 @@ static func resolve_pair(
 
 
 static func enforce_max_distance(
-		left_player: Node,
-		right_player: Node,
+		left_player: Object,
+		right_player: Object,
 		collision_epsilon: float,
 		simulation_scale: float = SIMULATION_SCALE
 	) -> void:
@@ -317,7 +317,7 @@ static func enforce_max_distance(
 
 
 static func clamp_to_arena(
-		player: Node,
+		player: Object,
 		arena_left: float,
 		arena_right: float,
 		simulation_scale: float = SIMULATION_SCALE

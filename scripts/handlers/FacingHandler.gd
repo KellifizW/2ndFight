@@ -1,9 +1,9 @@
-class_name FacingHandler extends Node
+class_name FacingHandler extends RefCounted
 
 # Handles facing direction updates and management
-var movement_node: Node
+var movement_node: Object
 
-func _init(movement: Node) -> void:
+func _init(movement: Object) -> void:
 	movement_node = movement
 
 func set_facing(new_facing: float) -> void:
@@ -38,12 +38,12 @@ func update_facing_direction(ignore_locks: bool = false) -> void:
 	if not ignore_locks and (FighterState.is_attacking_active(movement_node) or movement_node.landing_facing_lock or is_landing_state or FighterState.is_layground_active(movement_node)):
 		return
 	
-	var players = movement_node.get_tree().get_nodes_in_group("players")
-	var other_player = null
-	for p in players:
-		if p != movement_node:
-			other_player = p
-			break
+	var other_player = movement_node.get("opponent") if "opponent" in movement_node else null
+	if other_player == null and movement_node.get_tree():
+		for p in movement_node.get_tree().get_nodes_in_group("players"):
+			if p != movement_node:
+				other_player = p
+				break
 	
 	if not other_player:
 		set_facing(1.0)
@@ -60,7 +60,7 @@ func update_facing_direction(ignore_locks: bool = false) -> void:
 	elif self_right < other_left - epsilon:
 		set_facing(1.0)
 	else:
-		var push_manager = movement_node.get_tree().get_first_node_in_group("push_manager")
+		var push_manager = movement_node.get_tree().get_first_node_in_group("push_manager") if movement_node.get_tree() else null
 		var is_at_left_corner = push_manager.is_at_corner(movement_node) if push_manager else false
 		if is_at_left_corner:
 			set_facing(-1.0 if movement_node.global_position.x > other_player.global_position.x else 1.0)
@@ -79,7 +79,7 @@ func _is_airborne_normal_jump() -> bool:
 	if FighterState.is_hit_active(movement_node) or FighterState.is_knockfly_active(movement_node) or FighterState.is_layground_active(movement_node) \
 			or FighterState.is_air_reset_active(movement_node) or FighterState.is_being_thrown_active(movement_node):
 		return false
-	var move_set: Node = movement_node.get_node_or_null("MoveSet")
+	var move_set: Object = movement_node.get_node_or_null("MoveSet")
 	if move_set != null and "is_spmove" in move_set and move_set.is_spmove:
 		return false
 	return true

@@ -1,11 +1,11 @@
-class_name AnimationManager extends Node
+class_name AnimationManager extends RefCounted
 
 # Handles animation state management and updates
-var movement_node: Node
+var movement_node: Object
 # 🟢 去重: 追蹤最後一次打印的狀態轉換，避免重複
 var last_printed_transition: String = ""
 
-func _init(movement: Node) -> void:
+func _init(movement: Object) -> void:
 	movement_node = movement
 
 func set_animation_conditions(target_state: String, on_floor: bool, crouch_input: bool) -> void:
