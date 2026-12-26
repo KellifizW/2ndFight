@@ -43,6 +43,19 @@ var actual_method_events: Array = []
 var shadow_debug_last_anim: String = ""
 var shadow_debug_last_frame: float = -1.0
 var shadow_debug_polls: int = 0
+# Boxes 影子（Issue #78）：JSON boxes 與 live .tscn 軌道逐幀比對，只記錄。
+var _character_json: CharacterJsonData = null
+var box_shadow_mismatches: Array = []
+var box_shadow_checks: int = 0
+const BOX_NODE_PATHS: Dictionary = {
+	"hitbox": "Hitbox/HitShape",
+	"hurtbox": "Hurtbox/HurtShape",
+	"attack_hurtbox": "Hurtbox/AttackHurtShape",
+	"proximitybox": "Proximitybox/ProxShape",
+	"pushbox": "Pushbox",
+	"throw_hit": "ThrowBox/ThrowHit",
+	"throw_hurt": "ThrowBox/ThrowHurt",
+}
 
 # 角色唯一 ID（例如 "DAV" 或 "DEN"），用來判斷特殊招式
 var character_id: String:
@@ -174,6 +187,7 @@ func _poll_json_event_shadow() -> void:
 		var json_data: CharacterJsonData = CharacterJsonData.load_for_character(character_id)
 		if json_data == null:
 			return
+		_character_json = json_data
 		_json_event_dispatcher = JsonEventDispatcher.new(json_data)
 	if animation_state == null:
 		return
@@ -193,7 +207,40 @@ func _poll_json_event_shadow() -> void:
 		var method_name: String = str(ev.get("method", ""))
 		if method_name != "" and has_method(method_name):
 			callv(method_name, ev.get("args", []))
+	_poll_box_shadow(anim_name, int(floor(logic_frame)))
 
+
+func _poll_box_shadow(anim_name: String, logic_frame: int) -> void:
+	if _character_json == null:
+		return
+	for box_name: String in BOX_NODE_PATHS:
+		var node: CollisionShape2D = get_node_or_null(BOX_NODE_PATHS[box_name]) as CollisionShape2D
+		if node == null:
+			continue
+		var expected: Dictionary = _character_json.get_box_at_frame(anim_name, box_name, logic_frame)
+		var live_active: bool = node.shape != null and not node.disabled
+		box_shadow_checks += 1
+		if bool(expected.get("active", false)) != live_active:
+			_record_box_mismatch(anim_name, logic_frame, box_name, "active", expected.get("active"), live_active)
+			continue
+		if not live_active:
+			continue
+		var expected_pos: Vector2 = expected.get("position", Vector2.ZERO)
+		if node.position.distance_to(expected_pos) > 0.01:
+			_record_box_mismatch(anim_name, logic_frame, box_name, "position", expected_pos, node.position)
+		var rect: RectangleShape2D = node.shape as RectangleShape2D
+		var expected_size: Vector2 = expected.get("size", Vector2.ZERO)
+		if rect != null and expected_size != Vector2.ZERO and rect.size.distance_to(expected_size) > 0.01:
+			_record_box_mismatch(anim_name, logic_frame, box_name, "size", expected_size, rect.size)
+
+
+func _record_box_mismatch(anim_name: String, logic_frame: int, box_name: String, field: String, expected: Variant, live: Variant) -> void:
+	if box_shadow_mismatches.size() < 50:
+		box_shadow_mismatches.append({
+			"anim": anim_name, "logic_frame": logic_frame, "box": box_name,
+			"field": field, "expected": str(expected), "live": str(live),
+			"physics_frame": Engine.get_physics_frames(),
+		})
 
 func _record_actual_method_event(method_name: String) -> void:
 	actual_method_events.append({
