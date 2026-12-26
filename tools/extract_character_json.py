@@ -1138,6 +1138,22 @@ def preserve_json_events(data: dict[str, Any], spec: dict[str, Any]) -> dict[str
                 )
                 if old_events:
                     anim["events"] = old_events
+            # Boxes switch: .tscn box tracks deleted, JSON boxes are truth.
+            if not anim.get("boxes"):
+                old_boxes = (
+                    existing_data.get("animations", {})
+                    .get(anim_name, {})
+                    .get("boxes", {})
+                )
+                if old_boxes:
+                    anim["boxes"] = old_boxes
+                    old_summary = (
+                        existing_data.get("animations", {})
+                        .get(anim_name, {})
+                        .get("frame_summary", {})
+                    )
+                    if old_summary:
+                        anim["frame_summary"] = old_summary
     return data
 
 

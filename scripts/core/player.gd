@@ -218,6 +218,8 @@ func _poll_box_shadow(anim_name: String, logic_frame: int) -> void:
 		if node == null:
 			continue
 		var expected: Dictionary = _character_json.get_box_at_frame(anim_name, box_name, logic_frame)
+		# Boxes 切換：JSON 正式驅動，.tscn box tracks 已刪除。
+		_drive_box(node, expected)
 		var live_active: bool = node.shape != null and not node.disabled
 		box_shadow_checks += 1
 		if bool(expected.get("active", false)) != live_active:
@@ -233,6 +235,21 @@ func _poll_box_shadow(anim_name: String, logic_frame: int) -> void:
 		if rect != null and expected_size != Vector2.ZERO and rect.size.distance_to(expected_size) > 0.01:
 			_record_box_mismatch(anim_name, logic_frame, box_name, "size", expected_size, rect.size)
 
+
+func _drive_box(node: CollisionShape2D, expected: Dictionary) -> void:
+	if not bool(expected.get("active", false)):
+		node.disabled = true
+		return
+	node.disabled = false
+	node.position = expected.get("position", Vector2.ZERO)
+	var expected_size: Vector2 = expected.get("size", Vector2.ZERO)
+	if expected_size != Vector2.ZERO:
+		var rect: RectangleShape2D = node.shape as RectangleShape2D
+		if rect == null:
+			rect = RectangleShape2D.new()
+			node.shape = rect
+		if rect.size != expected_size:
+			rect.size = expected_size
 
 func _record_box_mismatch(anim_name: String, logic_frame: int, box_name: String, field: String, expected: Variant, live: Variant) -> void:
 	if box_shadow_mismatches.size() < 50:
