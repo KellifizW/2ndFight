@@ -2,12 +2,12 @@ extends "res://tests/frame_tests/frame_test_case.gd"
 ## Live-shell switch step 1: PureSimCore shadow-steps alongside the
 ## live game and divergences are measured per system. Known systems
 ## (walk/jump/dash) must stay at zero divergence; ground/crouch
-## normals may only diverge on box centre/active timing (live boxes
-## are idle-driven, so those counts vary run to run); unmodelled
-## systems (air attack/super) are recorded, not failed, and locked
+## normals and air attacks may only diverge on box centre/active
+## timing (live boxes are idle-driven, so those counts vary run to
+## run); the unmodelled system (super) is recorded, not failed, and locked
 ## in EXPECTED_DIVERGENT_SEGMENTS until modelling lands.
 
-const EXPECTED_DIVERGENT_SEGMENTS: Array = ["air_attack", "super"]
+const EXPECTED_DIVERGENT_SEGMENTS: Array = ["super"]
 
 var shadow: Node = null
 var results: Dictionary = {}
@@ -78,7 +78,7 @@ func run() -> bool:
 	await _settle(30)
 	_finish_segment("crouch")
 
-	# Unmodelled: air attack.
+	# Air attack (jump_mp).
 	_segment("air_attack")
 	await tap("jump")
 	await await_frames(20)
@@ -106,6 +106,12 @@ func run() -> bool:
 		check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
 			"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active"],
 			"crouch unexpected divergence field %s" % field)
+	# air_attack (jump_mp modelled): state/position/hp must match;
+	# only box centre/active timing may diverge, as with st_lp.
+	for field in results.air_attack.by_field:
+		check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
+			"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active"],
+			"air_attack unexpected divergence field %s" % field)
 	for name in EXPECTED_DIVERGENT_SEGMENTS:
 		check(results.has(name), "segment %s was not measured" % name)
 		check(int(results[name].frames_compared) > 0,
