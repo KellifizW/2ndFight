@@ -56,13 +56,8 @@ func _ready() -> void:
 	
 	if hitbox:
 		hitbox.monitoring = true  # 明確確保 monitoring 已啟用（防禦性設置）
-		hitbox.area_entered.connect(_on_hitbox_area_entered)
 	else:
 		push_error("[Fireball] CRITICAL: Hitbox node not found for %s!" % owner_character_id)
-	if hurtbox:
-		hurtbox.area_entered.connect(_on_hurtbox_area_entered)
-	if prox_shape:
-		prox_shape.get_parent().area_entered.connect(_on_proximitybox_area_entered)
 	
 	monitoring = true
 	monitorable = true
@@ -209,181 +204,145 @@ func _target_is_combo_stunned(target: Node) -> bool:
 	# 定義 FighterState.is_combo_stunned()，不再各抄一份 5 條 or 鏈。
 	return FighterState.is_combo_stunned(target)
 
-func _on_hitbox_area_entered(area: Area2D) -> void:
-	if not is_active: return
-	
-	# 過濾 1: 不要打發射者角色
-	if fireball_owner and area.get_parent() == fireball_owner:
+func resolve_json_box_combat(combat: Node, p1: Node, p2: Node, fireballs: Array) -> void:
+	if not is_active or combat == null:
 		return
-	
-	# 過濾 2: 不要打自己的 Hurtbox（內部碰撞）
-	if area.get_parent() == self:
+	var hit_shape: CollisionShape2D = get_node_or_null("Hitbox/HitShape") as CollisionShape2D
+	var hurt_shape: CollisionShape2D = get_node_or_null("Hurtbox/HurtShape") as CollisionShape2D
+	var prox: CollisionShape2D = prox_shape
+	var hit_box: Dictionary = combat.shape_world_box(hit_shape)
+	var hurt_box: Dictionary = combat.shape_world_box(hurt_shape)
+	var prox_box: Dictionary = combat.shape_world_box(prox)
+
+	for other in fireballs:
+		if other == self or other == null or not is_instance_valid(other):
+			continue
+		if not bool(other.get("is_active")):
+			continue
+		var other_hit: CollisionShape2D = other.get_node_or_null("Hitbox/HitShape") as CollisionShape2D
+		if HitSim.overlaps(hurt_box, combat.shape_world_box(other_hit)):
+			_apply_fireball_clash(other.global_position)
+			return
+
+	for target in [p1, p2]:
+		if target == null or target == fireball_owner:
+			continue
+		var hurt_boxes: Array = combat.fighter_hurt_boxes(target)
+		if HitSim.any_overlap([hit_box], hurt_boxes):
+			_apply_fireball_player_hit(target, HitSim.first_overlap_contact([hit_box], hurt_boxes))
+			return
+		if HitSim.any_overlap([prox_box], hurt_boxes):
+			_apply_fireball_proximity_block(target, HitSim.first_overlap_contact([prox_box], hurt_boxes))
+			if not is_active:
+				return
+
+
+func _apply_fireball_player_hit(target: Node, contact: Vector2) -> void:
+	if not is_active or target == null:
 		return
-	
-	if area.name == "Hurtbox" and area.get_parent().is_in_group("players"):
-		var target = area.get_parent()
-		
-		# 進入穿透模式，繼續移動進入對手body內部
+	is_active = false
+	is_penetrating = true
+	hit_target = target
+	penetration_traveled = 0.0
+	if hitbox:
+		hitbox.monitoring = false
+	if prox_shape:
+		prox_shape.disabled = true
+	_clear_owner_reference()
+	_stop_trail_immediately()
+	_play_explosion_particles()
+	if hit_sound_player:
+		var sound = hit_sound_player.duplicate()
+		get_tree().current_scene.add_child(sound)
+		sound.play()
+		sound.finished.connect(func(): sound.queue_free())
+	else:
+		push_warning("Warning: HitSoundPlayer not found in Fireball!")
+	var final_hitstun = hit_hitstun
+	var final_blockstun = hit_blockstun
+	var final_damage = hit_damage
+	var final_knockback = hit_knockback
+	var world = get_tree().get_first_node_in_group("world")
+	var was_in_stun = _target_is_combo_stunned(target)
+	if target.has_node("Hitbox/HitShape"):
+		var target_hitbox = target.get_node("Hitbox/HitShape")
+		target_hitbox.disabled = true
+	target.take_hit(final_hitstun, final_blockstun, final_damage, false, false, {}, final_knockback)
+	if world:
+		var slowmo_controller = world.get_node_or_null("SlowMoController")
+		if slowmo_controller:
+			slowmo_controller.request_hit_freeze(null, target)
+	var is_blocked = FighterState.is_blocking_active(target) and target.block_type == "ordinary"
+	var signal_owner = fireball_owner if fireball_owner and fireball_owner.has_signal("hit_detected") else target
+	if signal_owner and signal_owner.has_signal("hit_detected"):
+		signal_owner.hit_detected.emit(target.name, final_hitstun, is_blocked, was_in_stun)
+	var vfx_position = contact if contact != Vector2.ZERO else global_position
+	var vfx_type = "block" if is_blocked else "hit"
+	var preloader = get_tree().get_first_node_in_group("resource_preloader")
+	if preloader:
+		var vfx_scene = preloader.get_vfx_scene(vfx_type)
+		if vfx_scene:
+			var vfx = vfx_scene.instantiate()
+			vfx.global_position = vfx_position
+			get_tree().current_scene.add_child(vfx)
+
+
+func _apply_fireball_clash(other_pos: Vector2) -> void:
+	if not is_active:
+		return
+	is_active = false
+	if hitbox:
+		hitbox.monitoring = false
+	if prox_shape:
+		prox_shape.disabled = true
+	_stop_trail_immediately()
+	_clear_owner_reference()
+	_play_explosion_particles()
+	if hit_sound_player:
+		var sound = hit_sound_player.duplicate()
+		get_tree().current_scene.add_child(sound)
+		sound.play()
+		sound.finished.connect(func(): sound.queue_free())
+	var vfx_position = (global_position + other_pos) / 2.0
+	var preloader = get_tree().get_first_node_in_group("resource_preloader")
+	if preloader:
+		var vfx_scene = preloader.get_vfx_scene("hit")
+		if vfx_scene:
+			var vfx = vfx_scene.instantiate()
+			vfx.global_position = vfx_position
+			get_tree().current_scene.add_child(vfx)
+	animation_player.play("fireball/ball_impact")
+
+
+func _apply_fireball_proximity_block(target: Node, contact: Vector2) -> void:
+	if not is_active or target == null:
+		return
+	if (FighterState.is_holding_back_active(target) or FighterState.is_crouch_blocking_active(target)) \
+			and not FighterState.is_dashing_active(target) and not FighterState.is_backdashing_active(target):
 		is_active = false
 		is_penetrating = true
 		hit_target = target
 		penetration_traveled = 0.0
-		
-		# 立即禁用碰撞檢測，避免重複觸發
-		if hitbox: hitbox.monitoring = false
-		if prox_shape: prox_shape.disabled = true
-		
+		if hitbox:
+			hitbox.monitoring = false
+		if prox_shape:
+			prox_shape.disabled = true
 		_clear_owner_reference()
-		
-		# 🟢 【重要】立即播放粒子特效和音效（在穿透時持續顯示）
-		_stop_trail_immediately()
-		_play_explosion_particles()
-		
-		# 擊中音效
+		if target.has_signal("block_detected"):
+			target.block_detected.emit(name, "proximity")
 		if hit_sound_player:
 			var sound = hit_sound_player.duplicate()
 			get_tree().current_scene.add_child(sound)
 			sound.play()
 			sound.finished.connect(func(): sound.queue_free())
-		else:
-			push_warning("Warning: HitSoundPlayer not found in Fireball!")
-		
-		# 🟢 【重要】先呼叫 take_hit() 讓受擊動畫立即播放
-		# 戰鬥屬性已在 spawn 時直接寫入，不需運行時查找
-		var final_hitstun = hit_hitstun
-		var final_blockstun = hit_blockstun
-		var final_damage = hit_damage
-		var final_knockback = hit_knockback
-		var world = get_tree().get_first_node_in_group("world")
-		# Must be captured before take_hit(); after take_hit() the new hitstun
-		# would make every projectile hit look like a combo continuation.
-		var was_in_stun = _target_is_combo_stunned(target)
-		
-		# 🟢 【關鍵】禁用 target 的 hitbox 碰撞，避免 HitResponseHandler 重複調用 take_hit()
-		if target.has_node("Hitbox/HitShape"):
-			var target_hitbox = target.get_node("Hitbox/HitShape")
-			target_hitbox.disabled = true
-		
-		# 與普通攻擊統一：傳遞所有參數
-		target.take_hit(final_hitstun, final_blockstun, final_damage, false, false, {}, final_knockback)
-		
-		# 🟢 【重要】在 take_hit() 之後才請求擊中定格（Hitstop）
-		# 這樣受擊動畫已經開始播放，hitstop 凍結會發生在動畫進行中
-		# 火球不凍結攻擊者（距離遠），只定格受擊者並施予視覺微震動。
-		if world:
-			var slowmo_controller = world.get_node_or_null("SlowMoController")
-			if slowmo_controller:
-				slowmo_controller.request_hit_freeze(null, target)
-		var is_blocked = FighterState.is_blocking_active(target) and target.block_type == "ordinary"
-		# Fireball is owned by the attacker, so emit hit_detected from the owner.
-		# This keeps hit-confirm/cancel and combo ownership identical to melee hits.
-		var signal_owner = fireball_owner if fireball_owner and fireball_owner.has_signal("hit_detected") else target
-		if signal_owner and signal_owner.has_signal("hit_detected"):
-			# 傳遞 4 個參數：target名稱、hitstun幀數、是否格擋、是否已在硬直中
-			signal_owner.hit_detected.emit(target.name, final_hitstun, is_blocked, was_in_stun)
-		
-		# VFX
-		var vfx_position = (global_position + area.global_position) / 2.0
-		var vfx_type = "block" if is_blocked else "hit"
-		
-		# 使用預載和預熱的資源（零卡頓）
+		var vfx_position = contact if contact != Vector2.ZERO else global_position
 		var preloader = get_tree().get_first_node_in_group("resource_preloader")
 		if preloader:
-			var vfx_scene = preloader.get_vfx_scene(vfx_type)
+			var vfx_scene = preloader.get_vfx_scene("block")
 			if vfx_scene:
 				var vfx = vfx_scene.instantiate()
 				vfx.global_position = vfx_position
 				get_tree().current_scene.add_child(vfx)
-
-func _on_hurtbox_area_entered(area: Area2D) -> void:
-	if not is_active: return
-	
-	# 過濾 1: 不要被發射者角色打到
-	if fireball_owner and area.get_parent() == fireball_owner:
-		return
-	
-	# 過濾 2: 不要被自己的 Hitbox 打到（內部碰撞）
-	if area.get_parent() == self:
-		return
-	
-	if area.name == "Hitbox" and (area.get_parent().is_in_group("players") or area.get_parent().is_in_group("fireball")):
-		is_active = false
-		if hitbox: hitbox.monitoring = false
-		if prox_shape: prox_shape.disabled = true
-		
-		_stop_trail_immediately()
-		_clear_owner_reference()
-		
-		# 🟢 播放擊中特效（與打中角色時相同）
-		_play_explosion_particles()
-		
-		# 擊中音效
-		if hit_sound_player:
-			var sound = hit_sound_player.duplicate()
-			get_tree().current_scene.add_child(sound)
-			sound.play()
-			sound.finished.connect(func(): sound.queue_free())
-		
-		# 擊中 VFX（在碰撞點顯示）
-		var vfx_position = (global_position + area.global_position) / 2.0
-		var preloader = get_tree().get_first_node_in_group("resource_preloader")
-		if preloader:
-			var vfx_scene = preloader.get_vfx_scene("hit")
-			if vfx_scene:
-				var vfx = vfx_scene.instantiate()
-				vfx.global_position = vfx_position
-				get_tree().current_scene.add_child(vfx)
-		
-		animation_player.play("fireball/ball_impact")
-
-func _on_proximitybox_area_entered(area: Area2D) -> void:
-	if not is_active:
-		return
-	
-	# 過濾自己，避免近距離格擋自己
-	if fireball_owner and area.get_parent() == fireball_owner:
-		return
-	
-	if area.name == "Hurtbox" and area.get_parent().is_in_group("players"):
-		var target = area.get_parent()
-		
-		# 【衝刺承諾】dash / backdash 途中不得觸發格擋（含火球近距離穿透格擋）。
-		if (FighterState.is_holding_back_active(target) or FighterState.is_crouch_blocking_active(target)) \
-				and not FighterState.is_dashing_active(target) and not FighterState.is_backdashing_active(target):
-			# 進入穿透模式
-			is_active = false
-			is_penetrating = true
-			hit_target = target
-			penetration_traveled = 0.0
-			
-			if hitbox: hitbox.monitoring = false
-			if prox_shape: prox_shape.disabled = true
-			
-			_clear_owner_reference()
-			
-			# 🟢 近距離格擋：只播放音效和信號，不額外調用 take_hit()
-			# Hitbox 已經在之前調用過 take_hit() 了
-			if target.has_signal("block_detected"):
-				target.block_detected.emit(name, "proximity")
-			
-			# 近距離格擋音效
-			if hit_sound_player:
-				var sound = hit_sound_player.duplicate()
-				get_tree().current_scene.add_child(sound)
-				sound.play()
-				sound.finished.connect(func(): sound.queue_free())
-			
-			# 格擋 VFX
-			var vfx_position = (global_position + area.global_position) / 2.0
-			
-			# 使用預載和預熱的資源（零卡頓）
-			var preloader = get_tree().get_first_node_in_group("resource_preloader")
-			if preloader:
-				var vfx_scene = preloader.get_vfx_scene("block")
-				if vfx_scene:
-					var vfx = vfx_scene.instantiate()
-					vfx.global_position = vfx_position
-					get_tree().current_scene.add_child(vfx)
 
 func _on_animation_finished(anim_name: String) -> void:
 	if anim_name == "fireball/ball_impact":

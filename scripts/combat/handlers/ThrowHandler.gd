@@ -147,66 +147,57 @@ func check_grab_collision() -> Node:
 			if debug_enabled:
 				Debug.log("[ThrowHandler] ThrowHit is disabled - skipping grab detection")
 			return null
-	
-	var overlapping_areas = throw_box.get_overlapping_areas()
-	
-	if debug_enabled and overlapping_areas.size() > 0:
-		Debug.log("[ThrowHandler] Found %d overlapping areas" % overlapping_areas.size())
-	
-	for area in overlapping_areas:
-		# 尋找對手的 ThrowBox
-		if area.name != "ThrowBox":
-			continue
-		
-		var potential_target = area.get_parent()
-		if not potential_target or not potential_target.is_in_group("players"):
-			continue
-		
-		if potential_target == player_node:
-			continue  # 自己
-		
-		# 驗證 ThrowHurt 存在
-		if not area.has_node("ThrowHurt"):
-			continue
-		
-		# 檢查對手狀態（是否可被摔投）
-		# Stage 2 切片 4：目標守衛收攏到 FighterState.can_be_thrown()
-		# （knockfly 中 / 已被摔投者不可抓）。
-		if not FighterState.can_be_thrown(potential_target):
-			if debug_enabled:
-				Debug.log("[ThrowHandler] Target %s in invalid state (knockfly or already thrown)" % potential_target.name)
-			continue
-		
-		# 找到有效目標
+
+	var combat: Node = null
+	if player_node.get_tree():
+		combat = player_node.get_tree().get_first_node_in_group("hit_combat")
+	var potential_target: Node = null
+	if combat and combat.has_method("live_throw_target"):
+		potential_target = combat.live_throw_target(player_node)
+	if potential_target == null:
+		return null
+	if not potential_target.is_in_group("players"):
+		return null
+	if potential_target == player_node:
+		return null
+	if not potential_target.has_node("ThrowBox/ThrowHurt"):
+		return null
+
+	# 檢查對手狀態（是否可被摔投）
+	# Stage 2 切片 4：目標守衛收攏到 FighterState.can_be_thrown()
+	# （knockfly 中 / 已被摔投者不可抓）。
+	if not FighterState.can_be_thrown(potential_target):
 		if debug_enabled:
-			Debug.log("[ThrowHandler] Valid throw target found: %s" % potential_target.name)
-		
-		# 【雙向摔投衝突檢測】—— Throw Escape
-		# 情況 A: 對手的 ThrowHandler 也在 STARTUP 階段（同幀处理）
-		# 情況 B: 對手的 InputBuffer 內有近期 throw 輸入（捣處理順序差異）
-		var target_throw_handler = _get_throw_handler(potential_target)
-		var target_also_threw: bool = false
-		
-		if target_throw_handler and target_throw_handler.current_phase == ThrowPhase.STARTUP:
-			target_also_threw = true
-		else:
-			# 檢查對手的 input buffer 是否在最近 8 物理幀內按了 throw
-			var throw_clash_window: int = 8  # ~67ms @120FPS —— 標準碰擋判定窗口
-			if potential_target.has_node("PlayerController"):
-				var opp_controller = potential_target.get_node("PlayerController")
-				var opp_buffer = opp_controller.input_buffer if "input_buffer" in opp_controller else null
-				if opp_buffer and opp_buffer.has_method("is_input_buffered_within"):
-					target_also_threw = opp_buffer.is_input_buffered_within("throw", throw_clash_window)
-		
-		if target_also_threw:
-			if debug_enabled:
-				Debug.log("[ThrowHandler] MUTUAL THROW detected! Triggering Throw Escape")
-			handle_mutual_throw_collision(potential_target)
-			return null  # 不抓取任何人，雙方觸發 throw escape
-		
-		return potential_target
-	
-	return null
+			Debug.log("[ThrowHandler] Target %s in invalid state (knockfly or already thrown)" % potential_target.name)
+		return null
+
+	if debug_enabled:
+		Debug.log("[ThrowHandler] Valid throw target found: %s" % potential_target.name)
+
+	# 【雙向摔投衝突檢測】—— Throw Escape
+	# 情況 A: 對手的 ThrowHandler 也在 STARTUP 階段（同幀处理）
+	# 情況 B: 對手的 InputBuffer 內有近期 throw 輸入（捣處理順序差異）
+	var target_throw_handler = _get_throw_handler(potential_target)
+	var target_also_threw: bool = false
+
+	if target_throw_handler and target_throw_handler.current_phase == ThrowPhase.STARTUP:
+		target_also_threw = true
+	else:
+		# 檢查對手的 input buffer 是否在最近 8 物理幀內按了 throw
+		var throw_clash_window: int = 8  # ~67ms @120FPS —— 標準碰擋判定窗口
+		if potential_target.has_node("PlayerController"):
+			var opp_controller = potential_target.get_node("PlayerController")
+			var opp_buffer = opp_controller.input_buffer if "input_buffer" in opp_controller else null
+			if opp_buffer and opp_buffer.has_method("is_input_buffered_within"):
+				target_also_threw = opp_buffer.is_input_buffered_within("throw", throw_clash_window)
+
+	if target_also_threw:
+		if debug_enabled:
+			Debug.log("[ThrowHandler] MUTUAL THROW detected! Triggering Throw Escape")
+		handle_mutual_throw_collision(potential_target)
+		return null  # 不抓取任何人，雙方觸發 throw escape
+
+	return potential_target
 
 
 func lock_opponent(opponent: Node) -> void:

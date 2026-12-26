@@ -382,10 +382,6 @@ func _ready() -> void:
 		colbox_half_width = $Pushbox.shape.size.x * collision_scale.x / 2.0
 		colbox_half_height = $Pushbox.shape.size.y * collision_scale.y / 2.0
 	
-	if has_node("Hurtbox"):
-		$Hurtbox.area_entered.connect(_on_hurtbox_area_entered)
-		$Hurtbox.area_exited.connect(_on_hurtbox_area_exited)
-	
 	if animation_player:
 		animation_player.speed_scale = 1.0
 		animation_player.animation_finished.connect(_on_animation_player_finished)
@@ -549,34 +545,6 @@ func get_is_hit() -> bool:
 
 func get_is_knockfly() -> bool:
 	return FighterState.is_knockfly_active(self)
-
-func _on_hurtbox_area_entered(area: Area2D) -> void:
-	var player_seat = player.seat if player and "seat" in player else "?"
-	
-	# 檢測對手玩家的 Proximitybox
-	if area.name == "Proximitybox" and area.get_parent().is_in_group("players") and area.get_parent() != self:
-		is_opponent_proximity = true
-		return
-	
-	# 檢測 fireball 的 proximity area (Layer 8 = 128)
-	if area.collision_layer & 128:  # Layer 8 檢測
-		is_opponent_proximity = true
-		return
-
-func _on_hurtbox_area_exited(area: Area2D) -> void:
-	var player_seat = player.seat if player and "seat" in player else "?"
-	
-	# 檢測對手玩家的 Proximitybox 離開
-	if area.name == "Proximitybox" and area.get_parent().is_in_group("players") and area.get_parent() != self:
-		is_opponent_proximity = false
-		is_proximity_blocking = false
-		return
-	
-	# 檢測 fireball 的 proximity area 離開 (Layer 8 = 128)
-	if area.collision_layer & 128:
-		is_opponent_proximity = false
-		is_proximity_blocking = false
-		return
 
 func _set_facing(new_facing: float) -> void:
 	facing_handler.set_facing(new_facing)

@@ -47,6 +47,10 @@ var shadow_debug_polls: int = 0
 var _character_json: CharacterJsonData = null
 var box_shadow_mismatches: Array = []
 var box_shadow_checks: int = 0
+## Last JSON box pose written by JsonBoxDriver. Combat overlap reads this
+## snapshot so it matches the CollisionShape2D state Area2D used to flush.
+var json_box_anim: String = ""
+var json_box_logic_frame: int = 0
 # Scene rest pose for JSON sprite drive. Clips such as air_reset write
 # rotation / flip_h; later clips often omit those tracks, so the drive
 # must restore the rest pose before applying the current clip.
@@ -236,6 +240,8 @@ func drive_json_boxes_from_animation_state() -> void:
 	if anim_name == "":
 		return
 	var logic_frame: int = int(floor(animation_state.get_current_play_position() * 60.0))
+	json_box_anim = anim_name
+	json_box_logic_frame = logic_frame
 	_poll_box_shadow(anim_name, logic_frame)
 
 
@@ -563,8 +569,6 @@ func _ready() -> void:
 		ATTACK_TABLE[a] = attack_data.get_attack(a)
 	super._ready()
 	world = get_tree().get_first_node_in_group("world")
-	if has_node("Hitbox"):
-		$Hitbox.area_entered.connect(_on_hitbox_area_entered)
 	if animation_tree:
 		animation_tree.animation_finished.connect(_on_animation_tree_finished)
 		animation_tree.active = true
@@ -713,9 +717,6 @@ func _physics_process(delta: float) -> void:
 	if _is_in_hitstop():
 		return
 
-	if hit_response_handler:
-		hit_response_handler.process_multi_hit_overlaps()
-	
 	# ── 攻擊移動處理（必須在 super._physics_process 之前，確保速度在應用前被設置） ──
 	if attack_movement_handler:
 		attack_movement_handler.process_movement(delta)
@@ -1059,12 +1060,6 @@ func _reset_landing_anim() -> void:
 	has_air_attacked = false
 	var input_data = get_input()
 	_update_animation_state(0, input_data.crouch_pressed)
-
-# ── 擊中處理（Phase 4：委派給 HitResponseHandler）─────────────────────
-func _on_hitbox_area_entered(area: Area2D) -> void:
-	"""Hitbox 碰撞處理（委派給 HitResponseHandler）"""
-	if hit_response_handler:
-		hit_response_handler.handle_hitbox_collision(area)
 
 func _on_hit_detected(_target: String, _stun_duration: float, _is_blocked: bool, _was_in_stun: bool) -> void:
 	# 擊中確認取消（Hit-Confirm Cancel）：只有在擊中對手時才真正開啟取消窗口

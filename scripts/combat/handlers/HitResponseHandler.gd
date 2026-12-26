@@ -48,24 +48,21 @@ func _ready() -> void:
 		slow_mo_controller = world.get_node("SlowMoController")
 
 func process_multi_hit_overlaps() -> void:
-	"""多段連打專用：每幀輪詢重疊的 Hurtbox，避免只靠 area_entered 漏段"""
+	"""多段連打：HitCombat 每幀用 JSON boxes 輪詢，這裡保留給舊呼叫點。"""
 	if not parent_player:
 		return
-	var move_set = parent_player.move_set if "move_set" in parent_player else null
-	if not move_set or not move_set.is_spmove or not move_set.current_move_state.active_move:
+	var combat: Node = null
+	if parent_player.get_tree():
+		combat = parent_player.get_tree().get_first_node_in_group("hit_combat")
+	if combat == null:
 		return
-	var active_move = move_set.current_move_state.active_move
-	if not active_move.is_multi_hit:
+	var target: Node = _opponent_of(parent_player)
+	if target == null:
 		return
-	
-	var hitbox = parent_player.get_node_or_null("Hitbox")
-	if not hitbox:
+	var hit_box: Dictionary = combat.fighter_world_box(parent_player, "hitbox")
+	if not HitSim.any_overlap([hit_box], combat.fighter_hurt_boxes(target)):
 		return
-	
-	var overlapping = hitbox.get_overlapping_areas()
-	for area in overlapping:
-		if area is Area2D:
-			handle_hitbox_collision(area)
+	handle_target_hit(target, HitSim.first_overlap_contact([hit_box], combat.fighter_hurt_boxes(target)))
 
 # ═══════════════════════════════════════════════════════════════════════════
 # 主要碰撞處理
@@ -76,8 +73,21 @@ func handle_hitbox_collision(area: Area2D) -> void:
 	# ── 碰撞過濾 ──
 	if not _is_valid_hit(area):
 		return
-	
-	var target = area.get_parent()
+	handle_target_hit(area.get_parent(), _calculate_contact_point(area))
+
+
+func handle_target_hit(target: Node, contact: Vector2 = Vector2.ZERO) -> void:
+	"""JSON-box hit path. Area2D is no longer the combat source of truth."""
+	if target == null or parent_player == null:
+		return
+	if parent_player.attack_type in ["throw_enter", "throw_seq"]:
+		return
+	if not target.is_in_group("players"):
+		return
+	if target == parent_player:
+		return
+	if contact == Vector2.ZERO:
+		contact = _contact_from_json_boxes(target)
 	# Capture combo state before applying the new hit.  Using is_hit alone is
 	# unsafe because legacy timers can leave that boolean set after hitstun has
 	# reached 0; combo continuation must be based on active stun/knockfly frames.
@@ -151,7 +161,6 @@ func handle_hitbox_collision(area: Area2D) -> void:
 	_play_hit_sound(is_blocked, hit_params.damage)
 	
 	# ── 生成 VFX ──
-	var contact = _calculate_contact_point(area)
 	_spawn_hit_vfx(is_blocked, contact, target.is_on_floor())
 	
 	# ── 發射擊中信號（用於 Hit-confirm cancel）──
@@ -166,6 +175,25 @@ func handle_hitbox_collision(area: Area2D) -> void:
 # ═══════════════════════════════════════════════════════════════════════════
 # 內部輔助函數
 # ═══════════════════════════════════════════════════════════════════════════
+
+func _opponent_of(fighter: Node) -> Node:
+	if fighter == null or fighter.get_tree() == null:
+		return null
+	for node in fighter.get_tree().get_nodes_in_group("players"):
+		if node != fighter:
+			return node
+	return null
+
+
+func _contact_from_json_boxes(target: Node) -> Vector2:
+	if parent_player == null or parent_player.get_tree() == null:
+		return Vector2.ZERO
+	var combat: Node = parent_player.get_tree().get_first_node_in_group("hit_combat")
+	if combat == null:
+		return Vector2.ZERO
+	var hit_box: Dictionary = combat.fighter_world_box(parent_player, "hitbox")
+	return HitSim.first_overlap_contact([hit_box], combat.fighter_hurt_boxes(target))
+
 
 func _is_valid_hit(area: Area2D) -> bool:
 	"""檢查碰撞是否有效"""
