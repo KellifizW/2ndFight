@@ -940,16 +940,17 @@ semantics, `test_24` the 36-tick double-tap window). Stage 2 adds:
 
 ### Known flakiness (honest disclosure)
 
-- **`test_17_ai_toggle_drives_player` and `test_23_ai_decision_timers_in_frames`
-  are flaky, and it is not the harness's fault.** Both assert on AI *decisions*
-  (`test_17`: the AI must produce non-neutral input at round-start distance;
-  `test_23`: a new decision must establish ≥1 frame of commitment). The AI
-  spec (`ai/specs/ai_behavior.gd`) rolls `randf()` **without seeding**, so the
-  decisions differ run to run. Observed on the same commit: `main` failed
-  `test_23`, and an unchanged tree produced one 44/44 green run followed by a
-  run that failed `test_17` + `test_23`. Seeding the AI's RNG in tests (or
-  making these two cases assert on something deterministic) is its own piece
-  of work — disclosed here so a red run is not misread as a regression.
+- **`test_17_ai_toggle_drives_player` can be flaky, and it is not the
+  harness's fault.** It asserts on an AI *decision*: the AI must produce
+  non-neutral input at round-start distance. The AI spec
+  (`ai/specs/ai_behavior.gd`) rolls `randf()` **without seeding**, so the
+  decisions differ run to run. `test_17` now polls for up to 120 physics
+  frames, which reduces the flake but still depends on a live decision.
+  `test_23` no longer asserts on decision content: it checks that the
+  cooldown drops by 1, reseeds after it hits 0, and that a direct
+  `_commit_action("walk_forward", 0.3)` converts to physics frames. A red
+  `test_17` run should not be misread as a regression until that case is
+  made deterministic.
 
 ### Not yet covered (honest disclosure)
 
