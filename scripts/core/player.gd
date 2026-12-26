@@ -314,10 +314,45 @@ func _drive_sprite(anim_name: String, logic_frame: int) -> void:
 	# Sprite pose follows the AnimationTree playhead. When hitstop sets
 	# process_mode = DISABLED, that playhead stays put, so the JSON sprite
 	# stays on the frozen frame instead of advancing on its own clock.
-	var anim: Dictionary = _character_json.get_animation(anim_name)
+	# Tree node names are not JSON clip names: Walk is a blend of idle /
+	# move_f / move_b, and Dash / Jump_* differ from dash / jump_* only
+	# by case. Looking up the raw node name leaves idle, walk, dash, and
+	# jump sprites frozen on the scene default or the previous attack pose.
+	var clip_name: String = _json_clip_for_tree_node(anim_name)
+	var anim: Dictionary = _character_json.get_animation(clip_name)
 	var tracks: Dictionary = anim.get("sprite_tracks", {}) as Dictionary
 	_apply_sprite_tracks(get_node_or_null("AnimatedSprite2D"), tracks.get("animated_sprite", {}), logic_frame)
 	_apply_sprite_tracks(get_node_or_null("Sprite2D"), tracks.get("sprite2d", {}), logic_frame)
+
+
+## Map an AnimationTree state-machine node onto the character JSON clip
+## that actually holds sprite_tracks. Combat / golden-trace still read the
+## tree node name; only the sprite drive needs the clip alias.
+func _json_clip_for_tree_node(tree_node: String) -> String:
+	if tree_node == "Walk":
+		var blend: float = 0.0
+		if animation_tree:
+			blend = float(animation_tree.get("parameters/Walk/blend_position"))
+		# Blend points sit at -1 / 0 / 1. Scene defaults can be a small
+		# non-zero leftover (DAV/WOO store about -0.16), which is still idle.
+		if blend >= 0.5:
+			return "move_f"
+		if blend <= -0.5:
+			return "move_b"
+		return "idle"
+	match tree_node:
+		"Dash":
+			return "dash"
+		"Backdash":
+			return "backdash"
+		"Jump_F":
+			return "jump_f"
+		"Jump_B":
+			return "jump_b"
+		"Jump_V":
+			return "jump_v"
+		_:
+			return tree_node
 
 
 func _apply_sprite_tracks(node: Node, props: Dictionary, logic_frame: int) -> void:
