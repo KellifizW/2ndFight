@@ -820,7 +820,8 @@ def extract_animations(
         if not sub:
             continue
         props = sub["__props__"]
-        length_s = float(props.get("length", 0.0))
+        # Godot Animation.length defaults to 1.0s when the scene omits it.
+        length_s = float(props.get("length", 1.0))
         step_s = float(props.get("step", 1.0 / LOGIC_FPS))
         loop_mode_int = int(props.get("loop_mode", 0))
 
@@ -1153,7 +1154,14 @@ def preserve_json_events(data: dict[str, Any], spec: dict[str, Any]) -> dict[str
                         .get("frame_summary", {})
                     )
                     if old_summary:
-                        anim["frame_summary"] = old_summary
+                        summary = dict(old_summary)
+                        total_frames = int(anim.get("length_logic_frames", summary.get("total_frames", 0)))
+                        summary["total_frames"] = total_frames
+                        if "last_active_frame" in summary:
+                            summary["recovery_frames"] = max(
+                                0, total_frames - int(summary.get("last_active_frame", 0))
+                            )
+                        anim["frame_summary"] = summary
             # Sprite switch: .tscn sprite tracks deleted, JSON is truth.
             old_anim = existing_data.get("animations", {}).get(anim_name, {})
             if not anim.get("sprite_timeline") and old_anim.get("sprite_timeline"):

@@ -7890,14 +7890,14 @@
         "active_frames": 10,
         "first_active_frame": 5,
         "last_active_frame": 15,
-        "recovery_frames": 0,
+        "recovery_frames": 45,
         "source_box": "hitbox",
         "startup_frames": 5,
-        "total_frames": 0,
+        "total_frames": 60,
         "window_count": 1
       },
-      "length_logic_frames": 0,
-      "length_seconds": 0.0,
+      "length_logic_frames": 60,
+      "length_seconds": 1.0,
       "loop_mode": "none",
       "sprite_timeline": [
         {
@@ -9175,14 +9175,14 @@
         "active_frames": 10,
         "first_active_frame": 5,
         "last_active_frame": 15,
-        "recovery_frames": 0,
+        "recovery_frames": 45,
         "source_box": "hitbox",
         "startup_frames": 5,
-        "total_frames": 0,
+        "total_frames": 60,
         "window_count": 1
       },
-      "length_logic_frames": 0,
-      "length_seconds": 0.0,
+      "length_logic_frames": 60,
+      "length_seconds": 1.0,
       "loop_mode": "none",
       "sprite_timeline": [
         {

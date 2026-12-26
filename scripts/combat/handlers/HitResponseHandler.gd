@@ -261,12 +261,13 @@ func _get_hit_parameters(phase_data = null) -> Dictionary:
 		# ──  特殊招式的特殊參數 ──
 		var move_name = active_move.name
 		if move_name == "spnk":
-			# spnk 的傷害會根據動畫時間調整
-			var animation_player = parent_player.animation_player if "animation_player" in parent_player else null
-			if animation_player:
-				var pos = animation_player.current_animation_position
-				if pos < 0.2667:
-					params.damage = 6.0
+			# spnk 的傷害會根據動畫時間調整。Combat timing comes from the
+			# JSON CombatClock, not AnimationPlayer.current_animation_position.
+			var pos: float = 0.0
+			if parent_player != null and parent_player.get("combat_clock") != null:
+				pos = float(parent_player.combat_clock.logic_frame) / 60.0
+			if pos < 0.2667:
+				params.damage = 6.0
 		
 		# ✅ 【新增】檢查強制 Knockfly 選項
 		var phase_force_knockfly = phase_data.force_knockfly if phase_data != null else false

@@ -3548,10 +3548,10 @@
       },
       "events": [],
       "frame_summary": {
-        "total_frames": 0
+        "total_frames": 60
       },
-      "length_logic_frames": 0,
-      "length_seconds": 0.0,
+      "length_logic_frames": 60,
+      "length_seconds": 1.0,
       "loop_mode": "none",
       "sprite_timeline": [
         {
@@ -6745,10 +6745,10 @@
       "boxes": {},
       "events": [],
       "frame_summary": {
-        "total_frames": 0
+        "total_frames": 60
       },
-      "length_logic_frames": 0,
-      "length_seconds": 0.0,
+      "length_logic_frames": 60,
+      "length_seconds": 1.0,
       "loop_mode": "none",
       "sprite_timeline": [],
       "sprite_tracks": {
@@ -12644,14 +12644,14 @@
         "active_frames": 4,
         "first_active_frame": 14,
         "last_active_frame": 32,
-        "recovery_frames": 0,
+        "recovery_frames": 28,
         "source_box": "hitbox",
         "startup_frames": 14,
-        "total_frames": 0,
+        "total_frames": 60,
         "window_count": 2
       },
-      "length_logic_frames": 0,
-      "length_seconds": 0.0,
+      "length_logic_frames": 60,
+      "length_seconds": 1.0,
       "loop_mode": "none",
       "sprite_timeline": [
         {
