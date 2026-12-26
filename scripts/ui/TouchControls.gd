@@ -4,6 +4,7 @@
 ## 佈局：
 ##   - 左下：虛擬十字鍵（上 = 跳躍、下 = 蹲下、左/右 = 移動），
 ##           以 Input.action_press / action_release 模擬 Player A 的鍵盤輸入。
+##           InputSampler 再把這份 Godot Input 狀態收成與鍵盤相同的 InputFrame。
 ##   - 右下：4 個圓形快速招式按鈕 SPM1～SPM4，
 ##           直接呼叫 Player A 的 MoveSet 出招（與鍵盤 spmove1/2/3 + super 對應）。
 ##

@@ -78,7 +78,8 @@ func update_input():
 	var parent = get_parent()
 	
 	# 改用 seat 判斷輸入後綴與特殊招式可用性
-	var suffix = "_p2" if parent.seat == "player_b" else ""
+	var seat: String = str(parent.seat) if parent and "seat" in parent else "player_a"
+	var sample: Dictionary = InputSampler.sample_device(seat)
 	# var _is_dav = parent.character_id == "DAV"   # DAV 擁有 powerkk、dp、fireball
 	# var _is_den = parent.character_id == "DEN"   # DEN 擁有 spnk、hdk、fireball
 	
@@ -86,18 +87,17 @@ func update_input():
 	var input_data = {}
 	
 	# super 招式檢查（只在 InputMap 有定義時才檢查）
-	var super_action = "super" + suffix
-	if InputMap.has_action(super_action) and Input.is_action_just_pressed(super_action):
+	if InputSampler.just_flag(sample, "super"):
 		input_data["super_pressed"] = true
 	
 	# 普通按鈕輸入 - MP (Power Punch)
-	if Input.is_action_just_pressed("st_mp" + suffix):
+	if InputSampler.just_flag(sample, "st_mp"):
 		# 檢查特殊招式（只檢查該角色擁有的招式）
 		# 【重要】不在這裡設置 input_data，由 PlayerController 從 buffer 處理
 		pass
 	
 	# 普通按鈕輸入 - MK (Power Kick) 【新增】
-	if Input.is_action_just_pressed("st_mk" + suffix):
+	if InputSampler.just_flag(sample, "st_mk"):
 		# 檢查特殊招式（只檢查該角色擁有的招式）
 		# 【重要】不在這裡設置 input_data，由 PlayerController 從 buffer 處理
 		pass
@@ -109,14 +109,15 @@ func get_current_raw_input() -> int:
 	var parent = get_parent()
 	var facing = parent.facing_direction if parent and "facing_direction" in parent else 1.0
 	input_side = sign(facing)
-	var suffix = "_p2" if parent.seat == "player_b" else ""
+	var seat: String = str(parent.seat) if parent and "seat" in parent else "player_a"
+	var sample: Dictionary = InputSampler.sample_device(seat)
 	
 	var dir = DirectionalInputs.NEUTRAL
-	var down = Input.is_action_pressed("crouch" + suffix)
-	var up = Input.is_action_pressed("jump" + suffix)
+	var down = InputSampler.held_flag(sample, "crouch")
+	var up = InputSampler.held_flag(sample, "jump")
 	# ⭐ 改為使用絕對方向（實際按鍵），不根據角色面向反轉
-	var right = Input.is_action_pressed("move_right" + suffix)
-	var left = Input.is_action_pressed("move_left" + suffix)
+	var right = InputSampler.held_flag(sample, "move_right")
+	var left = InputSampler.held_flag(sample, "move_left")
 	
 	# 優先級: 上下互斥（下 > 上），左右互斥（右 > 左）
 	# 使用絕對方向編碼：RIGHT=FORWARD(3), LEFT=BACK(5)
@@ -139,17 +140,17 @@ func get_current_raw_input() -> int:
 	
 	# 使用位元遮罩支援多按鈕同時按下
 	var buttons = 0
-	if Input.is_action_pressed("st_lp" + suffix):
+	if InputSampler.held_flag(sample, "st_lp"):
 		buttons |= ButtonInputs.ST_LP
-	if Input.is_action_pressed("st_mp" + suffix):
+	if InputSampler.held_flag(sample, "st_mp"):
 		buttons |= ButtonInputs.ST_MP
-	if Input.is_action_pressed("st_hp" + suffix):
+	if InputSampler.held_flag(sample, "st_hp"):
 		buttons |= ButtonInputs.ST_HP
-	if Input.is_action_pressed("st_lk" + suffix):
+	if InputSampler.held_flag(sample, "st_lk"):
 		buttons |= ButtonInputs.ST_LK
-	if Input.is_action_pressed("st_mk" + suffix):
+	if InputSampler.held_flag(sample, "st_mk"):
 		buttons |= ButtonInputs.ST_MK
-	if Input.is_action_pressed("st_hk" + suffix):
+	if InputSampler.held_flag(sample, "st_hk"):
 		buttons |= ButtonInputs.ST_HK
 	
 	return (dir << 8) | buttons
