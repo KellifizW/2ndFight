@@ -196,6 +196,7 @@ func _ready() -> void:
 	player_a.block_detected.connect(_on_block_detected)
 	player_b.hit_detected.connect(_on_hit_detected)
 	player_b.block_detected.connect(_on_block_detected)
+	_ensure_hit_combat()
 	
 	# 其餘初始化（保持不變）
 	if not slowmo_controller:
@@ -265,6 +266,14 @@ func _spawn_player(char_data: CharacterData, pos: Vector2, seat: String) -> Play
 	instance.character_data = char_data   # ← 這一行！關鍵！
 	add_child(instance)
 	return instance
+
+
+func _ensure_hit_combat() -> void:
+	if has_node("HitCombat"):
+		return
+	var combat: Node = HitCombat.new()
+	combat.name = "HitCombat"
+	add_child(combat)
 
 # 其餘函式（_input, _process, _physics_process, advantage 計算, reset_players 等）保持原樣不變
 # （為了節省篇幅這裡省略，但請保留你原本的所有程式碼）

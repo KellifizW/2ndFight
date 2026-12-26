@@ -70,6 +70,7 @@ const CASES: Array = [
 	"res://tests/frame_tests/cases/test_52_pushbox_air_tunnel.gd",
 	"res://tests/frame_tests/cases/test_53_json_sound_playback.gd",
 	"res://tests/frame_tests/cases/test_54_json_spawnfire_vfx.gd",
+	"res://tests/frame_tests/cases/test_55_json_box_hit_without_area2d.gd",
 ]
 
 var _passed: int = 0
