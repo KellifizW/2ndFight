@@ -23,8 +23,10 @@ func run() -> bool:
 	check(p2.is_attacking == false, "P2 生成時不應該在攻擊")
 
 	await await_frames(10)
-	var a_state = p1.animation_state.get_current_node() if p1.animation_state else "?"
-	var b_state = p2.animation_state.get_current_node() if p2.animation_state else "?"
+	var a_state = p1.display_anim_name
+	var b_state = p2.display_anim_name
+	check(not p1.animation_tree.active and not p2.animation_tree.active,
+		"C2: AnimationTree should stay inactive")
 	check(a_state in ["Walk", "idle"], "P1 初始動畫應為 Walk/idle，實為 %s" % a_state)
 	check(b_state in ["Walk", "idle"], "P2 初始動畫應為 Walk/idle，實為 %s" % b_state)
 

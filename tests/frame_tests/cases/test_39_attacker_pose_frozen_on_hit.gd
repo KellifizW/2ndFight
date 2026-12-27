@@ -57,7 +57,7 @@ func run() -> bool:
 	# ── 逐幀取樣，記住「hitstop 開始前最後一幀」的攻擊者姿勢 ──
 	var prev_anim: StringName = attacker_sprite.animation
 	var prev_frame: int = attacker_sprite.frame
-	var prev_node: StringName = attacker.animation_state.get_current_node()
+	var prev_node: String = attacker.display_anim_name
 	var hitstop_started: bool = false
 	for i in 120:
 		await await_frames(1)
@@ -66,7 +66,7 @@ func run() -> bool:
 			break
 		prev_anim = attacker_sprite.animation
 		prev_frame = attacker_sprite.frame
-		prev_node = attacker.animation_state.get_current_node()
+		prev_node = attacker.display_anim_name
 
 	check(hitstop_started, "st_mp 命中時應該進入 hitstop")
 	if not hitstop_started:
@@ -83,10 +83,10 @@ func run() -> bool:
 	check(attacker_sprite.animation == prev_anim,
 		"攻擊者在打中瞬間應停在打擊動畫 '%s'，實測被切成 '%s'（狀態機 '%s' → '%s'）"
 		% [prev_anim, attacker_sprite.animation, prev_node,
-			attacker.animation_state.get_current_node()])
-	check(attacker.animation_state.get_current_node() == prev_node,
+			attacker.display_anim_name])
+	check(attacker.display_anim_name == prev_node,
 		"攻擊者的狀態機節點不得因為定格而改變（'%s' → '%s'）"
-		% [prev_node, attacker.animation_state.get_current_node()])
+		% [prev_node, attacker.display_anim_name])
 	check(attacker_sprite.frame >= prev_frame,
 		"攻擊者的動畫格不得倒退（打中前 %d → 定格 %d）"
 		% [prev_frame, attacker_sprite.frame])
@@ -105,9 +105,9 @@ func run() -> bool:
 			"定格期間攻擊者的姿勢不得改變（第 %d 幀：%s/%d → %s/%d）"
 			% [frames_in_hitstop, frozen_anim, frozen_frame,
 				attacker_sprite.animation, attacker_sprite.frame])
-		check(attacker.animation_state.get_current_node() == prev_node,
+		check(attacker.display_anim_name == prev_node,
 			"定格期間攻擊者的狀態機節點不得改變（第 %d 幀：'%s' → '%s'）"
-			% [frames_in_hitstop, prev_node, attacker.animation_state.get_current_node()])
+			% [frames_in_hitstop, prev_node, attacker.display_anim_name])
 
 	check(frames_in_hitstop >= HITSTOP_FRAMES - 3,
 		"定格長度應約等於 %d 物理幀，實測 %d" % [HITSTOP_FRAMES, frames_in_hitstop])
@@ -118,19 +118,19 @@ func run() -> bool:
 	#    （hitstop 期間才被 speed_scale = 0 壓住），單看 sprite 的 frame 倒退無法
 	#    區分「SpriteFrames 自己循環」與「打擊動畫被重播」。狀態機重新 travel 進
 	#    攻擊節點才是「重播」的唯一定義。
-	var last_node: StringName = attacker.animation_state.get_current_node()
+	var last_node: String = attacker.display_anim_name
 	var reentries: int = 0
 	var trace: Array[String] = []
 	var last_trace: String = ""
 	# 觀察窗與 test_38 一致（90 物理幀）：這段時間內攻擊者不會有第二次出招。
 	for i in 90:
 		await await_frames(1)
-		var node: StringName = attacker.animation_state.get_current_node()
+		var node: String = attacker.display_anim_name
 		var line: String = "%s/%d node=%s atk=%s type=%s timer=%s tree_pm=%d" % [
 			attacker_sprite.animation, attacker_sprite.frame, node,
 			attacker.is_attacking, attacker.attack_type,
 			attacker.attack_duration_timer if "attack_duration_timer" in attacker else "n/a",
-			attacker.animation_tree.process_mode if attacker.animation_tree else -1]
+			-1]
 		if line != last_trace:
 			trace.append("[+%d] %s" % [i, line])
 			last_trace = line

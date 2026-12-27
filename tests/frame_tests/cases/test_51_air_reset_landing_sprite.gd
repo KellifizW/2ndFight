@@ -1,8 +1,8 @@
 extends "res://tests/frame_tests/frame_test_case.gd"
 ## After an air reset, landing must show the landing clip and then return
-## to an unflipped idle. air_reset writes rotation / flip_h; landing turns
-## AnimationTree off, so sprite drive has to follow AnimationPlayer and
-## clear those leftover pose properties.
+## to an unflipped idle. air_reset writes rotation / flip_h; C2 sprite
+## drive follows the pure snapshot pose (landing clip included) and
+## must clear those leftover pose properties.
 
 func run() -> bool:
 	await await_frames(10)
@@ -45,9 +45,7 @@ func run() -> bool:
 		if str(sprite.animation) in ["landing", "jumpV", "jump_v"]:
 			saw_landing_sprite = true
 			break
-		if not FighterState.is_landing_active(me) and me.is_on_floor() \
-				and me.animation_tree != null and me.animation_tree.active \
-				and i > 8:
+		if not FighterState.is_landing_active(me) and me.is_on_floor() and i > 8:
 			break
 	check(saw_landing_sprite,
 		"Landing after air reset should show the landing sprite, got '%s:%d'"

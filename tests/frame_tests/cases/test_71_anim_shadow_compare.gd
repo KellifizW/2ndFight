@@ -1,10 +1,10 @@
 extends "res://tests/frame_tests/frame_test_case.gd"
-## AI-compat C1: pure snapshot anim_name/anim_clip/anim_frame
-## shadow-compared against the live AnimationTree node + combat
-## clock across idle/walk/jump/crouch/attack/hit/block/fireball/
-## super/throw. Display is still tree-driven (C2 flips it);
-## this case locks the measured agreement so C2 starts from a
-## known-bounded phase difference, not a guess.
+## AI-compat C2: live display pose must follow the pure
+## snapshot anim_name/anim_clip/anim_frame exactly across
+## idle/walk/jump/crouch/attack/hit/block/fireball/super/throw,
+## with the AnimationTree inactive. C1 measured the tree lag
+## this replaced (98.8-100% name agreement, single-frame
+## transition residuals, jump non-loop frame diff up to 11).
 
 var shadow: Node = null
 var totals: Dictionary = {}
@@ -112,18 +112,24 @@ func run() -> bool:
 	await await_frames(720)
 	_finish_segment("throw")
 
-	# Caps locked from the C1 measurement (see PR body): name
-	# agreement is near-total; residual pairs are transition
-	# phase (tree travel lands a physics frame after the pure
-	# state flips) plus the cr_down crouch-entry transition.
+	check(not p1.animation_tree.active and not p2.animation_tree.active,
+		"C2: AnimationTree must stay inactive")
+	# Exact caps: pose is applied from the snapshot before
+	# compare, so any mismatch is a display-drive bug.
 	for name in totals:
 		var a: Dictionary = totals[name]
 		check(int(a.frames) > 0, "%s compared no anim frames" % name)
-		var rate: float = float(a.name_match) / maxf(1.0, float(a.frames))
-		check(rate >= 0.95,
-			"%s anim name agreement %.3f below cap 0.95 pairs=%s" % [
-				name, rate, str(a.mismatch_pairs)])
-		check(int(a.frame_max_diff_nonloop) <= 12,
-			"%s anim frame max diff %d over cap 12 hist=%s" % [
-				name, int(a.frame_max_diff_nonloop), str(a.frame_diff_hist)])
+		check(int(a.name_match) == int(a.frames),
+			"%s anim name match %d/%d pairs=%s" % [
+				name, int(a.name_match), int(a.frames), str(a.mismatch_pairs)])
+		check(int(a.clip_match) == int(a.frames),
+			"%s anim clip match %d/%d" % [
+				name, int(a.clip_match), int(a.frames)])
+		check(int(a.frame_max_diff) == 0,
+			"%s anim frame max diff %d hist=%s" % [
+				name, int(a.frame_max_diff), str(a.frame_diff_hist)])
+		check(int(a.get("box_pose_mismatches", -1)) == 0,
+			"%s box pose mismatches %s first=%s" % [name,
+				str(a.get("box_pose_mismatches", -1)),
+				str(a.get("box_pose_first", ""))])
 	return not has_failures()

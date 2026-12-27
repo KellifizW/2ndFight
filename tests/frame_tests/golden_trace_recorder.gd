@@ -8,7 +8,9 @@ extends "res://tests/frame_tests/frame_test_case.gd"
 ## Recorded fields per fighter:
 ##   position (fixed_position / 1000), FighterState name, HP,
 ##   hitbox/hurtbox on-off and global position.
-## Animation is read through animation_state, never AnimationPlayer.current_animation.
+## Animation is read from the C2 display pose (pure snapshot
+## anim_node/anim_pos applied to the live shell), never the
+## inactive AnimationTree.
 
 const TRACE_PATH: String = "res://tests/golden_traces/dav_vs_den_core.json"
 const POS_EPS: float = 0.0001
@@ -366,11 +368,8 @@ func _record_frame() -> void:
 func _snapshot(player: Node) -> Dictionary:
 	var hit: Dictionary = _box_snapshot(player, "Hitbox/HitShape")
 	var hurt: Dictionary = _box_snapshot(player, "Hurtbox/HurtShape")
-	var anim_name: String = ""
-	var anim_pos: float = 0.0
-	if player.animation_state != null:
-		anim_name = str(player.animation_state.get_current_node())
-		anim_pos = float(player.animation_state.get_current_play_position())
+	var anim_name: String = player.display_anim_node
+	var anim_pos: float = player.display_anim_pos
 	return {
 		"x": float(player.fixed_position.x) / SIM_SCALE_F,
 		"y": float(player.fixed_position.y) / SIM_SCALE_F,

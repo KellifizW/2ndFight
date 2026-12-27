@@ -7,8 +7,9 @@ const DISPLAY_FPS: int = 60
 # ── 變數宣告 ─────────────────────
 var target_player: Node = null      # 要追蹤的玩家（FrameBar 所屬玩家）
 var opponent_player: Node = null    # 對手玩家（未來若需要對比用，目前可留空）
-var animation_tree: AnimationTree = null
-var playback: AnimationNodeStateMachinePlayback = null
+# C2: anim identity/position come from the target's pure
+# display pose; AnimationPlayer is only an animation-length
+# library lookup now.
 var animation_player: AnimationPlayer = null
 var hitbox_shape: CollisionShape2D = null
 var display_frame_counter: int = 0
@@ -134,9 +135,7 @@ func initialize(target: Node, opponent: Node = null) -> void:
 	target_player = target
 	opponent_player = opponent
 	
-	animation_tree = target.get_node("AnimationTree")
-	playback = animation_tree.get("parameters/playback") if animation_tree else null
-	animation_player = target.get_node("AnimationPlayer")
+	animation_player = target.get_node_or_null("AnimationPlayer")
 	hitbox_shape = target.get_node("Hitbox/HitShape")
 	
 	# 🟢 【新增】註冊到 group，讓 Player 可以找到這個 FrameBar
@@ -145,12 +144,10 @@ func initialize(target: Node, opponent: Node = null) -> void:
 		add_to_group("frame_bar_" + seat)
 
 	
-	if playback and not animation_tree.animation_finished.is_connected(_on_animation_finished):
-		animation_tree.animation_finished.connect(_on_animation_finished)
 
 # ── 主循環 ─────────────────────
 func _process(delta: float) -> void:
-	if not playback or not animation_player or not target_player or not hitbox_shape:
+	if not target_player or not hitbox_shape:
 		return
 	
 	# 🟢 【新增】檢查是否在 hit stop 期間
@@ -211,8 +208,16 @@ func _process(delta: float) -> void:
 		if reset_delay_timer <= 0:
 			reset_delay_timer = 0.0
 	
-	var anim_name := playback.get_current_node()
-	var pos := playback.get_current_play_position()
+	var anim_name: String = target_player.display_anim_name
+	var pos: float = target_player.display_anim_pos
+	# C2 finished detection: pose position reached clip length
+	# (tree animation_finished no longer fires).
+	if anim_name in TRACKED_ANIMS and not animation_finished_locking \
+			and anim_name != last_finished_animation:
+		var clip_len: float = float(target_player.json_clip_length_seconds(
+			target_player.display_anim_clip))
+		if clip_len > 0.0 and pos >= clip_len - 0.0001:
+			_on_animation_finished(anim_name)
 	var on_floor: bool = target_player.is_on_floor() if target_player.has_method("is_on_floor") else false
 	
 	_update_airborne(anim_name, on_floor)
@@ -451,9 +456,8 @@ func _get_attack_state_from_hitbox_track(anim_name: String, pos: float) -> int:
 		return 1  # Active
 	return 2 if had_active else 0
 
-func _get_anim_position(anim_name: String, fallback_pos: float) -> float:
-	if animation_player and animation_player.current_animation == anim_name:
-		return animation_player.current_animation_position
+func _get_anim_position(_anim_name: String, fallback_pos: float) -> float:
+	# C2: pose position is the only playhead.
 	return fallback_pos
 
 func _handle_block_hit_chain(flags: Dictionary) -> void:

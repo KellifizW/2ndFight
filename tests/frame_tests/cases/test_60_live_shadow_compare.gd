@@ -19,6 +19,16 @@ extends "res://tests/frame_tests/frame_test_case.gd"
 ## live display catches up), so they keep small count caps.
 ## Exact frame-for-frame behaviour is locked by the golden
 ## trace (test_48/59), not by this case.
+##
+## C2 box phase: display pose is applied from the snapshot
+## before compare, so the A3 one-frame box residual is gone.
+## Locked below: box_pose_mismatches == 0, box active never
+## diverges, and box centre divergence count never exceeds the
+## position (x/y) adapter-lag count for the same seat (centre
+## offset is identical; only origin lag remains). Baseline
+## before C2: hitbox_x exceeded x by 2 per attack segment
+## (st_lp 2 vs 0, powerkk 113 vs 111, super 324 vs 323) and
+## hitbox_active diverged once in air/block/crouch_block.
 
 var shadow: Node = null
 var results: Dictionary = {}
@@ -33,8 +43,9 @@ func _segment(name: String) -> void:
 func _finish_segment(name: String) -> void:
 	var s: Dictionary = shadow.summary()
 	results[name] = s
-	print("  SHADOW %-12s frames=%d divergences=%d by_field=%s" % [
-		name, s.frames_compared, s.divergence_count, str(s.by_field)])
+	print("  SHADOW %-12s frames=%d divergences=%d box_pose_mismatch=%d by_field=%s" % [
+		name, s.frames_compared, s.divergence_count,
+		int(s.get("box_pose_mismatches", -1)), str(s.by_field)])
 	if s.first_by_segment.has(name):
 		print("    first: %s" % str(s.first_by_segment[name]))
 
@@ -259,6 +270,26 @@ func run() -> bool:
 	for name in results:
 		check(int(results[name].frames_compared) > 0,
 			"%s segment compared no frames" % name)
+		check(int(results[name].get("box_pose_mismatches", -1)) == 0,
+			"%s box pose mismatches %s first=%s" % [name,
+				str(results[name].get("box_pose_mismatches", -1)),
+				str(results[name].get("box_pose_first", ""))])
+		# C2 box phase caps (see header): active exact, centre
+		# divergence bounded by origin adapter lag alone.
+		for seat in ["p1", "p2"]:
+			var bf: Dictionary = results[name].by_field
+			for box_name in ["hitbox", "hurtbox"]:
+				check(int(bf.get(seat + "." + box_name + "_active", 0)) == 0,
+					"%s %s.%s_active diverged x%d (C2 cap 0)" % [name, seat,
+						box_name, int(bf.get(seat + "." + box_name + "_active", 0))])
+				check(int(bf.get(seat + "." + box_name + "_x", 0)) <= int(bf.get(seat + ".x", 0)),
+					"%s %s.%s_x x%d exceeds x lag x%d (box phase residual)" % [name, seat,
+						box_name, int(bf.get(seat + "." + box_name + "_x", 0)),
+						int(bf.get(seat + ".x", 0))])
+				check(int(bf.get(seat + "." + box_name + "_y", 0)) <= int(bf.get(seat + ".y", 0)),
+					"%s %s.%s_y x%d exceeds y lag x%d (box phase residual)" % [name, seat,
+						box_name, int(bf.get(seat + "." + box_name + "_y", 0)),
+						int(bf.get(seat + ".y", 0))])
 		check(float(results[name].max_pos_lag) <= 45.0,
 			"%s max_pos_lag %.3f over cap 45" % [
 				name, float(results[name].max_pos_lag)])

@@ -1,7 +1,8 @@
 extends "res://tests/frame_tests/frame_test_case.gd"
-## Slice 5: combat timing must keep moving when the AnimationTree playhead
-## is frozen. If boxes, hit windows, or attack length still read the
-## playhead, st_mp stays on startup frame 0 and never hits.
+## Slice 5 / C2: combat timing must keep moving with the
+## AnimationTree inactive. Boxes, hit windows and attack length
+## follow the pure snapshot pose; if anything still read the
+## tree playhead, st_mp would stay on startup frame 0.
 
 func run() -> bool:
 	await await_frames(10)
@@ -15,15 +16,14 @@ func run() -> bool:
 
 	var started: bool = await wait_until(
 		func(): return p1.is_attacking and p1.attack_type == "st_mp" \
-			and str(p1.animation_state.get_current_node()) == "st_mp", 12)
-	check(started, "st_mp should start before the playhead is frozen")
+			and p1.display_anim_name == "st_mp", 12)
+	check(started, "st_mp should start with the tree inactive")
 	if not started:
 		return not has_failures()
 
-	var frozen_pos: float = float(p1.animation_state.get_current_play_position())
+	check(not p1.animation_tree.active and not p2.animation_tree.active,
+		"C2: AnimationTree must stay inactive")
 	var frozen_box_frame: int = int(p1.json_box_logic_frame)
-	p1.animation_tree.process_mode = Node.PROCESS_MODE_DISABLED
-	p2.animation_tree.process_mode = Node.PROCESS_MODE_DISABLED
 
 	var box_advanced: bool = false
 	var hitbox_opened: bool = false
@@ -40,18 +40,13 @@ func run() -> bool:
 			took_damage = true
 			break
 
-	var live_pos: float = float(p1.animation_state.get_current_play_position())
-	check(abs(live_pos - frozen_pos) < 0.0001,
-		"AnimationTree playhead should stay frozen, started %.4f now %.4f" % [frozen_pos, live_pos])
 	check(box_advanced,
-		"JSON box logic frame should advance while the playhead is frozen (started %d now %d)" % [
+		"JSON box logic frame should advance with the tree inactive (started %d now %d)" % [
 			frozen_box_frame, int(p1.json_box_logic_frame)])
-	check(hitbox_opened, "st_mp hitbox should open from the JSON clock while the playhead is frozen")
-	check(took_damage, "st_mp should still hit from the JSON clock while the playhead is frozen")
+	check(hitbox_opened, "st_mp hitbox should open from the snapshot pose")
+	check(took_damage, "st_mp should still hit from the snapshot pose")
 	if p2.healthbar:
 		check(p2.healthbar.current_health < 100.0,
-			"P2 HP should drop after the frozen-playhead st_mp, got %s" % p2.healthbar.current_health)
+			"P2 HP should drop after the tree-inactive st_mp, got %s" % p2.healthbar.current_health)
 
-	p1.animation_tree.process_mode = Node.PROCESS_MODE_INHERIT
-	p2.animation_tree.process_mode = Node.PROCESS_MODE_INHERIT
 	return not has_failures()

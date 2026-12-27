@@ -15,7 +15,7 @@ func run() -> bool:
 	var me = p1
 	var started: bool = await wait_until(
 		func(): return me.is_attacking and me.attack_type == "st_mp" \
-			and me.animation_state.get_current_node() == "st_mp", 12)
+			and me.display_anim_name == "st_mp", 12)
 	check(started, "st_mp 攻擊應開始，且動畫狀態已切換至 st_mp")
 	if not started:
 		return not has_failures()

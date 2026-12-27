@@ -108,10 +108,10 @@ def part1_static_census(quiet: bool) -> list[str]:
                 else:
                     other.append(where)
 
-    # 種子點：player.gd（動畫長度 / fallback 60）與 KnockflyHandler.gd
-    # （動畫長度 / fallback 120）各兩行，且每一行都必須是正值來源。
-    expected_seed_files = {"scripts/core/player.gd": 2,
-                           "scripts/handlers/KnockflyHandler.gd": 2}
+    # 種子點：KnockflyHandler.gd（動畫長度 / fallback 120）兩行。
+    # player.gd 的 layground 收尾種子已隨 C2 刪 AnimationTree
+    # finished handler 一併刪除（pure core 經同一 handler 種值）。
+    expected_seed_files = {"scripts/handlers/KnockflyHandler.gd": 2}
     seen_seed_files: dict[str, int] = {}
     for where in seeds:
         f = where.split(":")[0]
@@ -153,14 +153,11 @@ def part1_static_census(quiet: bool) -> list[str]:
         elif not quiet:
             print("  %s wakeup 動畫 %.3fs → %d 物理幀" % (name, length, frames))
 
-    # fallback 常數（player.gd = 60、KnockflyHandler.gd = 120）必須是正整數字面值
-    with open(os.path.join(REPO_ROOT, "scripts", "core", "player.gd"), encoding="utf-8") as fh:
-        player_src = fh.read()
+    # fallback 常數（KnockflyHandler.gd = 120）必須是正整數字面值
     with open(os.path.join(REPO_ROOT, "scripts", "handlers", "KnockflyHandler.gd"),
               encoding="utf-8") as fh:
         knockfly_src = fh.read()
-    for label, src, expected in (("player.gd", player_src, 60),
-                                 ("KnockflyHandler.gd", knockfly_src, 120)):
+    for label, src, expected in (("KnockflyHandler.gd", knockfly_src, 120),):
         if not re.search(r"wakeup_timer\s*=\s*%d\b" % expected, strip_lines(src)):
             errors.append("%s 找不到 wakeup_timer fallback 常數 %d" % (label, expected))
 
