@@ -137,27 +137,71 @@ region = Rect2(1364, 0, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_logj4"]
 atlas = ExtResource("6_m6kb8")
-region = Rect2(0, 682, 682, 682)
+region = Rect2(2046, 0, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rusne"]
 atlas = ExtResource("6_m6kb8")
-region = Rect2(682, 682, 682, 682)
+region = Rect2(2728, 0, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h5h1q"]
 atlas = ExtResource("6_m6kb8")
-region = Rect2(1364, 682, 682, 682)
+region = Rect2(0, 682, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xd3qv"]
 atlas = ExtResource("6_m6kb8")
-region = Rect2(0, 1364, 682, 682)
+region = Rect2(682, 682, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tbmh1"]
 atlas = ExtResource("6_m6kb8")
-region = Rect2(682, 1364, 682, 682)
+region = Rect2(1364, 682, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fukwy"]
 atlas = ExtResource("6_m6kb8")
+region = Rect2(2046, 682, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_623k09"]
+atlas = ExtResource("6_m6kb8")
+region = Rect2(2728, 682, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_623k10"]
+atlas = ExtResource("6_m6kb8")
+region = Rect2(0, 1364, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_623k11"]
+atlas = ExtResource("6_m6kb8")
+region = Rect2(682, 1364, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_623k12"]
+atlas = ExtResource("6_m6kb8")
 region = Rect2(1364, 1364, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_623k13"]
+atlas = ExtResource("6_m6kb8")
+region = Rect2(2046, 1364, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_623k14"]
+atlas = ExtResource("6_m6kb8")
+region = Rect2(2728, 1364, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_623k15"]
+atlas = ExtResource("6_m6kb8")
+region = Rect2(0, 2046, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_623k16"]
+atlas = ExtResource("6_m6kb8")
+region = Rect2(682, 2046, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_623k17"]
+atlas = ExtResource("6_m6kb8")
+region = Rect2(1364, 2046, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_623k18"]
+atlas = ExtResource("6_m6kb8")
+region = Rect2(2046, 2046, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_623k19"]
+atlas = ExtResource("6_m6kb8")
+region = Rect2(2728, 2046, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qwt0x"]
 atlas = ExtResource("14_4tpku")
@@ -1342,30 +1386,82 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_e0ha2")
-}, {
+},
+{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vm7lc")
-}, {
+},
+{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gq53x")
-}, {
+},
+{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_logj4")
-}, {
+},
+{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rusne")
-}, {
+},
+{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_h5h1q")
-}, {
+},
+{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xd3qv")
-}, {
+},
+{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tbmh1")
-}, {
+},
+{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fukwy")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_623k09")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_623k10")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_623k11")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_623k12")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_623k13")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_623k14")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_623k15")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_623k16")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_623k17")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_623k18")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_623k19")
 }],
 "loop": 1,
 "name": &"623K",
