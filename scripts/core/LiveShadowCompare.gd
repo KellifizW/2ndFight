@@ -487,11 +487,24 @@ func _write_back() -> void:
 	frames_written_back += 1
 
 
-## B1 slice 4: live MoveSet/cancel/throw handler state is a
-## mirror of pure state under drive. Consumers (HitCombat
-## multi-hit/damage, PushManager penetrable, FighterState
-## animation_for, fireball spawn event) read these live
-## objects, so they must track pure every frame.
+## B1 slice 4 mirror, pruned in B2 slice 3 after a reader audit.
+## Kept writes each have a drive-path reader: is_spmove /
+## active_move (HitCombat multi-hit, PushManager penetrable,
+## FighterState animation_for, fireball spawn), is_special_moving
+## (Movement gate, world recovery), has_jumped (PushManager
+## helpers), timer + total_duration (HitResponseHandler multi-hit
+## elapsed; MoveSet anim-finished stop gate),
+## is_spmove_animation_playing (MoveSet anim-finished handler,
+## still ungated — gating it is hatch-retirement work), and
+## cancel is_window_open (golden-trace recorder).
+## Removed writes had no drive reader, only escape-hatch
+## (PURE_DRIVE=0) handler internals: cancel allowed/pending
+## targets (CancelWindowHandler.check_cancel, gated off under
+## drive), the whole ThrowHandler phase mirror (handle_throw
+## gated off; nothing else reads it), and MoveSet state
+## jump_timer / initial_speed (MoveSet.process_move only).
+## Pure state remains authoritative; test_69 locks the kept
+## mirror contract and that the removed mirrors stay untouched.
 func _mirror_attack_shell(live: Node,
 		rt: PureSimCore.FighterRuntime) -> void:
 	var snap: PureFighterSnapshot = rt.snap
@@ -506,43 +519,11 @@ func _mirror_attack_shell(live: Node,
 		elif rt.spmove_name == "":
 			state.active_move = null
 		state.timer = rt.spmove_timer
-		state.jump_timer = rt.spmove_jump_timer
 		state.has_jumped = rt.spmove_has_jumped
 		state.total_duration = \
 			float(snap.move_set.current_move_state.total_duration)
-		state.initial_speed = rt.spmove_initial_speed
 	if live.cancel_window_handler:
 		live.cancel_window_handler.is_window_open = rt.cancel_open
-		live.cancel_window_handler.allowed_targets = \
-			rt.cancel_allowed.duplicate()
-		live.cancel_window_handler.pending_targets = []
-	if live.throw_handler:
-		var th: Node = live.throw_handler
-		# ThrowHandler.ThrowPhase: NONE/STARTUP/GRAB/HOLD/
-		# EXECUTE/RECOVERY. Pure phases: none/startup/hold/
-		# recovery (grab+execute are instant in pure).
-		match rt.throw_phase:
-			"startup":
-				th.current_phase = 1
-				th.is_grabbing = true
-				th.is_executing_throw = false
-				th.grabbed_opponent = null
-			"hold":
-				th.current_phase = 3
-				th.is_grabbing = false
-				th.is_executing_throw = true
-				th.grabbed_opponent = _world.player_b \
-					if live == _world.player_a else _world.player_a
-			"recovery":
-				th.current_phase = 5
-				th.is_grabbing = false
-				th.is_executing_throw = true
-				th.grabbed_opponent = null
-			_:
-				th.current_phase = 0
-				th.is_grabbing = false
-				th.is_executing_throw = false
-				th.grabbed_opponent = null
 
 
 ## Shell side effects of Player._execute_attack, replayed on
