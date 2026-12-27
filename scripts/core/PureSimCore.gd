@@ -12,6 +12,11 @@ class_name PureSimCore extends RefCounted
 ## stun, knockfly/layground/wakeup, proximity block, pushbox), plus
 ## dash, crouching normals, air attacks and super (live-shell switch
 ## step 2), including super's opening freeze as a frame profile.
+## AI-compat A3: every special move (powerkk/spnk/hdk/dp variants/
+## 100p/214K/623K/fireball variants/AI direct variants) runs through
+## the same generic start/step/stop as super, from the JSON smd_
+## data; before this only super+fireball were modelled and drive
+## write-back fought the live shell on every other special.
 
 const FLOOR_Y: int = 550000
 const GRAVITY: int = 7400000
@@ -72,7 +77,7 @@ class PureMoveSet:
 
 	## LandingHandler ends an airborne-extended special on touchdown
 	## through this call, exactly as it does on the live MoveSet.
-	## Velocity/facing cleanup stays in PureSimCore._stop_super,
+	## Velocity/facing cleanup stays in PureSimCore._stop_special,
 	## which notices is_spmove cleared while a super was running.
 	func stop_special_move() -> void:
 		is_spmove = false
@@ -275,7 +280,7 @@ func _step_fighter(rt: FighterRuntime, opp: FighterRuntime, input: Dictionary) -
 	# Mirror the running special into the move set the shared
 	# handlers read (landing/gravity), as of the end of last frame's
 	# process_move — the same values the live handlers see.
-	if rt.spmove_name == "super" and snap.move_set.is_spmove:
+	if rt.spmove_name != "" and snap.move_set.is_spmove:
 		snap.move_set.current_move_state.timer = rt.spmove_timer
 		snap.move_set.current_move_state.has_jumped = rt.spmove_has_jumped
 		snap.move_set.current_move_state.jump_timer = rt.spmove_jump_timer
@@ -447,51 +452,48 @@ func _cancel_check(rt: FighterRuntime, inp: Dictionary) -> void:
 
 
 func _spmove_step(rt: FighterRuntime) -> void:
-	if rt.spmove_name == "super":
-		_super_step(rt)
+	if rt.spmove_name != "":
+		_special_step(rt)
 		return
-	if rt.spmove_timer <= 0:
+	if rt.snap.move_set.is_spmove:
 		# Never leave is_spmove stuck on: an unresolved clip
 		# (timer 0 at start) would freeze the fighter forever
 		# under drive. A2 found this via generic "fireball".
-		if rt.snap.move_set.is_spmove:
-			rt.snap.move_set.is_spmove = false
-			rt.snap.move_set.active_move_name = "none"
-			rt.spmove_name = ""
-		return
-	rt.spmove_timer -= 1
-	if rt.spmove_timer <= 0:
 		rt.snap.move_set.is_spmove = false
 		rt.snap.move_set.active_move_name = "none"
-		rt.spmove_name = ""
 
 
-## MoveSet.process_move for super, in live order: caster-jump timer,
-## hit interruption, acceleration curve, the extra x integration
-## process_move performs on top of Movement's, timer, airborne
-## deferral. Runs at the player tail, after Movement integrated.
-func _super_step(rt: FighterRuntime) -> void:
+## MoveSet.process_move for any special, in live order: caster-jump
+## timer, hit interruption, acceleration curve, the extra x
+## integration process_move performs on top of Movement's, timer,
+## airborne deferral. Runs at the player tail, after Movement
+## integrated. (Was super-only until A3.)
+func _special_step(rt: FighterRuntime) -> void:
 	var snap: PureFighterSnapshot = rt.snap
 	if not snap.move_set.is_spmove:
 		# LandingHandler already ended it on touchdown this frame.
-		_stop_super(rt)
+		_stop_special(rt)
 		return
 	var data: Dictionary = rt.spmove_data
-	# _process_jump: jump_delay is logic frames, converted x2 at start.
-	if not rt.spmove_has_jumped:
+	# _process_jump runs only for caster-airborne moves in live
+	# (caster_jump_enabled or jump_speed != 0); jump_delay is logic
+	# frames, converted x2 at start.
+	var active: RefCounted = snap.move_set.current_move_state.active_move
+	var caster_airborne: bool = active != null and active.is_caster_airborne_move()
+	if caster_airborne and not rt.spmove_has_jumped:
 		rt.spmove_jump_timer -= 1
 		if rt.spmove_jump_timer <= 0:
-			snap.fixed_velocity.y = int(float(data.get("jump_speed", 0.0)) * SIM_SCALE)
+			snap.fixed_velocity.y = int(active.jump_speed * SIM_SCALE)
 			snap.fixed_position.y = FLOOR_Y - 1
 			snap.is_jumping = true
 			snap.just_jumped = true
 			rt.spmove_has_jumped = true
 			snap.sync_global_position()
 	if FighterState.is_hit_active(snap) or FighterState.is_knockfly_active(snap):
-		_stop_super(rt)
+		_stop_special(rt)
 		return
 	# Acceleration curve ("none" keeps the start velocity).
-	var curve: String = str(data.get("acceleration_curve", "none"))
+	var curve: String = _curve_name(data)
 	var total: float = float(snap.move_set.current_move_state.total_duration)
 	if curve != "none" and total > 0.0:
 		var elapsed_ratio: float = (total - float(rt.spmove_timer)) / total
@@ -512,7 +514,18 @@ func _super_step(rt: FighterRuntime) -> void:
 		if rt.spmove_has_jumped and not snap.is_on_floor():
 			rt.spmove_timer = 1
 		else:
-			_stop_super(rt)
+			_stop_special(rt)
+
+
+## JSON smd_ acceleration_curve is an int enum in most entries and
+## a string in a few (super/dp); live _smd_to_move_data maps the
+## enum through the same table.
+static func _curve_name(data: Dictionary) -> String:
+	var raw: Variant = data.get("acceleration_curve", "none")
+	if raw is String:
+		return raw
+	const CURVE_NAMES: Array = ["none", "accelerate", "decelerate", "three_phase"]
+	return CURVE_NAMES[clampi(int(raw), 0, CURVE_NAMES.size() - 1)]
 
 
 static func _three_phase_velocity(rt: FighterRuntime, data: Dictionary,
@@ -536,8 +549,9 @@ static func _three_phase_velocity(rt: FighterRuntime, data: Dictionary,
 
 
 ## MoveSet.stop_special_move, minus display/AI hooks.
-func _stop_super(rt: FighterRuntime) -> void:
+func _stop_special(rt: FighterRuntime) -> void:
 	var snap: PureFighterSnapshot = rt.snap
+	var ended_name: String = rt.spmove_name
 	snap.move_set.is_spmove = false
 	snap.move_set.is_special_moving = false
 	snap.is_special_moving = false
@@ -561,28 +575,61 @@ func _stop_super(rt: FighterRuntime) -> void:
 	rt.spmove_jump_timer = 0
 	rt.spmove_has_jumped = false
 	rt.spmove_initial_speed = 0.0
-	events.append({"frame": frame, "seat": snap.seat, "method": "super_end"})
+	events.append({"frame": frame, "seat": snap.seat,
+		"method": "super_end" if ended_name == "super" else "special_end",
+		"move": ended_name})
 
 
-## MoveSet._start_special("super") from the JSON special-move data,
-## including the opening freeze profile (see FREEZE_FRAMES).
-func _start_super(rt: FighterRuntime) -> void:
+## MoveSet._start_special(move_name) from the JSON smd_ data,
+## including super's opening freeze profile (see FREEZE_FRAMES).
+## Returns false when the character has no such special (live
+## _start_special push_errors and does nothing), so input routing
+## can fall through exactly like live.
+func _start_special(rt: FighterRuntime, move_name: String) -> bool:
 	var snap: PureFighterSnapshot = rt.snap
-	var data: Dictionary = rt.json.get_special_move("smd_super")
-	if data.is_empty():
-		return
+	if move_name.begins_with("fireball") \
+			and _clip_physics_frames(rt, move_name) <= 0:
+		# Live input resolves to generic "fireball" while DAV
+		# only has fireballL/M/H clips; MoveSet.start_fireball
+		# picks a variant (default strength M) the same way.
+		# Resolving here matters beyond the timer: animation,
+		# JSON events (_spawn_fireball) and smd_ data all key
+		# off the variant name. Unresolved, the timer is 0,
+		# is_spmove never clears and no projectile spawns —
+		# hidden while drive was opt-in, fatal as default (A2).
+		for candidate in ["fireballM", "fireballL", "fireballH", "fireball"]:
+			if _clip_physics_frames(rt, candidate) > 0:
+				move_name = candidate
+				break
+	var data: Dictionary = rt.json.get_special_move("smd_" + move_name)
+	if data.is_empty() and _clip_physics_frames(rt, move_name) <= 0:
+		return false
+	var requirement: String = str(data.get("character_requirement", "*"))
+	if requirement != "*" and requirement != snap.character_id:
+		return false
 	var duration_physics: int = int(data.get("duration_frames", 0)) * 2
 	if duration_physics == 0:
-		duration_physics = _clip_physics_frames(rt, "super")
+		duration_physics = _clip_physics_frames(rt, move_name)
+	if duration_physics <= 0:
+		return false
 	snap.move_set.is_spmove = true
 	snap.move_set.is_special_moving = true
 	snap.is_special_moving = true
-	snap.move_set.active_move_name = "super"
+	snap.move_set.active_move_name = move_name
 	var active := PureActiveMove.new()
-	active.name = "super"
-	active.gravity = float(data.get("gravity", 0.0))
-	active.jump_speed = float(data.get("jump_speed", 0.0))
-	active.jump_delay = float(data.get("jump_delay_frames", 0))
+	active.name = move_name
+	# _smd_to_move_data: caster_jump_gravity wins when set, else
+	# the legacy gravity field; jump delay/speed likewise prefer
+	# the caster_* fields (super still carries the legacy pair).
+	var caster_gravity: float = float(data.get("caster_jump_gravity", 0.0))
+	active.gravity = caster_gravity if caster_gravity > 0.0 \
+		else float(data.get("gravity", 0.0))
+	active.jump_speed = float(data.get("caster_jump_vertical_speed", 0.0))
+	if active.jump_speed == 0.0:
+		active.jump_speed = float(data.get("jump_speed", 0.0))
+	active.jump_delay = float(data.get("caster_jump_delay_frames", 0))
+	if active.jump_delay == 0.0:
+		active.jump_delay = float(data.get("jump_delay_frames", 0))
 	active.caster_jump_enabled = bool(data.get("caster_jump_enabled", false))
 	snap.move_set.current_move_state.active_move = active
 	snap.move_set.current_move_state.total_duration = float(duration_physics)
@@ -590,12 +637,12 @@ func _start_super(rt: FighterRuntime) -> void:
 	snap.is_attacking = false
 	# MoveSet._start_special writes parent.attack_type = move_name;
 	# the player tail clears it next frame (see _attack_step).
-	snap.attack_type = "super"
+	snap.attack_type = move_name
 	rt.cancel_open = false
-	rt.spmove_name = "super"
+	rt.spmove_name = move_name
 	rt.spmove_data = data
 	rt.spmove_timer = duration_physics
-	rt.spmove_jump_timer = int(data.get("jump_delay_frames", 0)) * 2
+	rt.spmove_jump_timer = int(active.jump_delay) * 2
 	rt.spmove_has_jumped = false
 	var move_distance: float = float(data.get("move_distance", 0.0))
 	if move_distance > 0.0:
@@ -603,7 +650,7 @@ func _start_super(rt: FighterRuntime) -> void:
 			/ maxf(float(duration_physics) / 120.0, 0.001) \
 			* SIM_SCALE * snap.facing_direction
 		rt.spmove_initial_speed = base_speed
-		match str(data.get("acceleration_curve", "none")):
+		match _curve_name(data):
 			"accelerate", "three_phase":
 				snap.fixed_velocity.x = 0
 			_:
@@ -611,10 +658,78 @@ func _start_super(rt: FighterRuntime) -> void:
 	else:
 		snap.fixed_velocity = Vector2i.ZERO
 		rt.spmove_initial_speed = 0.0
-	rt.melee_hit_applied = false
+	# Fireball cancel must not re-arm melee: the normal that
+	# cancelled already applied its hit and the boxes are still
+	# overlapping (golden trace f190; old _start_spmove did not
+	# reset this, _start_super did).
+	if not move_name.begins_with("fireball"):
+		rt.melee_hit_applied = false
 	if bool(data.get("is_freeze", false)):
 		_freeze_frame = 0
-	events.append({"frame": frame, "seat": snap.seat, "method": "super_start"})
+	events.append({"frame": frame, "seat": snap.seat,
+		"method": "super_start" if move_name == "super" else "special_start",
+		"move": move_name})
+	return true
+
+
+## MoveSet._handle_input routing, in live order: AI direct variant,
+## super, dp, 623K, 214K, spm2 fireball, fireball variants, 100p,
+## spm1/spm3 per-character shortcuts. Returns the move name to
+## start, or "" for none. Guards (attacking/dash/hit/knockfly/on
+## floor) live in _attack_step, mirroring process_move.
+func _special_input_name(rt: FighterRuntime, inp: Dictionary) -> String:
+	var character_id: String = rt.snap.character_id
+	var ai_variant: String = str(inp.get("ai_special_variant", ""))
+	if ai_variant != "":
+		if ai_variant.begins_with("fireball") or ai_variant.begins_with("dp") \
+				or ai_variant in ["powerkk", "spnk", "hdk", "214K", "623K"]:
+			return ai_variant
+		if ai_variant == "100p" and character_id == "DAV":
+			return "100p"
+		return ""
+	if bool(inp.get("super_pressed", false)):
+		return "super"
+	if bool(inp.get("dp_pressed", false)) \
+			or (character_id == "DAV" and bool(inp.get("spm3_pressed", false))):
+		# start_dp picks by buffered punch strength; the input
+		# dict's punch flags are the same evidence live reads.
+		var strength: String = "M"
+		if bool(inp.get("st_hp_pressed", false)):
+			strength = "H"
+		elif bool(inp.get("st_lp_pressed", false)) \
+				and not bool(inp.get("st_mp_pressed", false)):
+			strength = "L"
+		for candidate in ["dp" + strength, "dpM", "dpH", "dpL", "dp"]:
+			if _clip_physics_frames(rt, candidate) > 0 \
+					or not rt.json.get_special_move("smd_" + candidate).is_empty():
+				return candidate
+		return ""
+	if bool(inp.get("sp623k_pressed", false)):
+		return "623K"
+	if bool(inp.get("sp214k_pressed", false)):
+		return "214K"
+	if bool(inp.get("spm2_pressed", false)):
+		return "fireball"
+	for variant in ["fireballL", "fireballM", "fireballH"]:
+		if bool(inp.get(variant + "_pressed", false)):
+			return variant
+	if bool(inp.get("100p_pressed", false)) and character_id == "DAV":
+		return "100p"
+	if bool(inp.get("spm1_pressed", false)):
+		match character_id:
+			"DAV":
+				return "powerkk"
+			"DEN":
+				return "spnk"
+			"WOO":
+				return "214K"
+	if bool(inp.get("spm3_pressed", false)):
+		match character_id:
+			"DEN":
+				return "hdk"
+			"WOO":
+				return "623K"
+	return ""
 
 
 func _attack_step(rt: FighterRuntime, opp: FighterRuntime, inp: Dictionary) -> void:
@@ -627,24 +742,19 @@ func _attack_step(rt: FighterRuntime, opp: FighterRuntime, inp: Dictionary) -> v
 		snap.is_attacking = false
 		snap.attack_type = "none"
 		return
-	# MoveSet._handle_input order: super first. Guards mirror
-	# process_move (on floor, dash commitment) and _start_special
-	# (not attacking, not dashing); landing lock is bypassed.
-	if bool(inp.get("super_pressed", false)) \
-			and not FighterState.is_attacking_active(snap) \
+	# Special move start (cancel or neutral), routed like live
+	# MoveSet._handle_input. Guards mirror process_move (on
+	# floor, dash commitment) and _start_special (not attacking,
+	# not dashing); landing lock is bypassed.
+	var special_name: String = _special_input_name(rt, inp)
+	if special_name != "" \
+			and (not FighterState.is_attacking_active(snap) or rt.cancel_open) \
 			and snap.is_on_floor() \
 			and not FighterState.is_dashing_active(snap) \
 			and not FighterState.is_backdashing_active(snap) \
 			and not FighterState.is_hit_active(snap) \
 			and not FighterState.is_knockfly_active(snap):
-		_start_super(rt)
-		if rt.spmove_name == "super":
-			return
-	var attack_type: String = str(inp.get("attack_type", "none"))
-	# Special move start (cancel or neutral).
-	if attack_type.begins_with("fireball") and not FighterState.is_attacking_active(snap):
-		if FighterState.can_start_ground_attack(snap) or rt.cancel_open:
-			_start_spmove(rt, attack_type)
+		if _start_special(rt, special_name):
 			return
 	# AttackExecutor: throw does not come out while crouching.
 	if bool(inp.get("throw_pressed", false)) and not snap.is_crouching \
@@ -701,34 +811,6 @@ func _attack_step(rt: FighterRuntime, opp: FighterRuntime, inp: Dictionary) -> v
 	rt.attack_movement = movement if movement is Dictionary else {}
 	rt.attack_movement_elapsed = 0
 	rt.melee_hit_applied = false
-
-
-func _start_spmove(rt: FighterRuntime, move_name: String) -> void:
-	if _clip_physics_frames(rt, move_name) <= 0 \
-			and move_name.begins_with("fireball"):
-		# Live input resolves to generic "fireball" while DAV
-		# only has fireballL/M/H clips; MoveSet.start_fireball
-		# picks a variant (default strength M) the same way.
-		# Resolving here matters beyond the timer: animation,
-		# JSON events (_spawn_fireball) and smd_ data all key
-		# off the variant name. Unresolved, the timer is 0,
-		# is_spmove never clears and no projectile spawns —
-		# hidden while drive was opt-in, fatal as default (A2).
-		for candidate in ["fireballM", "fireballL", "fireballH", "fireball"]:
-			if _clip_physics_frames(rt, candidate) > 0:
-				move_name = candidate
-				break
-	rt.snap.move_set.is_spmove = true
-	rt.snap.move_set.active_move_name = move_name
-	rt.spmove_name = move_name
-	rt.spmove_timer = _clip_physics_frames(rt, move_name)
-	rt.snap.is_attacking = false
-	# MoveSet._start_special: parent.attack_type = move_name for the
-	# start frame; cleared next frame by the player tail mirror in
-	# _attack_step.
-	rt.snap.attack_type = move_name
-	rt.snap.fixed_velocity.x = 0
-	rt.cancel_open = false
 
 
 func _clip_physics_frames(rt: FighterRuntime, clip: String) -> int:
@@ -1019,9 +1101,11 @@ func _resolve_melee(attacker: FighterRuntime, defender: FighterRuntime) -> void:
 	if not was or attacker.melee_hit_applied:
 		return
 	attacker.melee_hit_applied = true
-	if attacker.spmove_name == "super":
-		# Super hitbox windows come from the clip; stats from the
-		# JSON special data. melee_hit_applied resets whenever the
+	if attacker.spmove_name != "" \
+			and not attacker.spmove_name.begins_with("fireball"):
+		# Special hitbox windows come from the clip; stats from
+		# the JSON smd_ data (live HitResponseHandler reads the
+		# same MoveData). melee_hit_applied resets whenever the
 		# boxes separate, as with normals.
 		var data: Dictionary = attacker.spmove_data
 		_apply_hit(attacker, defender,
