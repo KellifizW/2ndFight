@@ -569,6 +569,16 @@ func _reset_layground_with_health_check() -> void:
 
 
 func apply_health_damage(damage: float) -> float:
+	# A2 default drive: PureSimCore already booked this damage
+	# and write-back set current_health to the pure value. The
+	# old live hit path still runs for signals/VFX/sound, but
+	# subtracting again would double-apply for one frame (and
+	# could transiently cross 0 and trigger KO slow-mo) before
+	# write-back restores it. HP is pure-authoritative.
+	if world != null and world.has_method("pure_drive_active") \
+			and world.pure_drive_active():
+		sync_healthbar_display()
+		return current_health
 	current_health = RoundSim.apply_damage(current_health, damage, max_health)
 	sync_healthbar_display()
 	return current_health

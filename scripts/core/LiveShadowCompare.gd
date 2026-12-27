@@ -7,10 +7,10 @@ class_name LiveShadowCompare extends Node
 ## frame, field, live value, pure value, live state and the inputs
 ## fed that frame. Read-only: the shadow never writes live state.
 ##
-## Off by default. Enable via world export `enable_pure_shadow`,
-## environment variable PURE_SHADOW=1, or world.enable_shadow_compare()
-## (frame tests). Divergence storage is capped; counts keep accruing
-## after the cap so long sessions stay bounded.
+## Compare-only shadow is opt-in (world export `enable_pure_shadow`,
+## PURE_SHADOW=1, or world.enable_shadow_compare()) and only runs
+## when pure drive is off. Divergence storage is capped; counts
+## keep accruing after the cap so long sessions stay bounded.
 ##
 ## Step 3 slice 1 (pure-drive write-back seam): with `drive_live`
 ## on, each frame still compares live against pure first (so
@@ -18,8 +18,19 @@ class_name LiveShadowCompare extends Node
 ## pure snapshot's position/velocity/facing/health back onto the
 ## live players. Pure becomes authoritative for those fields and
 ## drift cannot accumulate, while live logic keeps running as the
-## display/adapter shell. Off by default; enable via world export
-## `enable_pure_drive` or PURE_DRIVE=1.
+## display/adapter shell.
+##
+## AI-compat A2: drive is ON by default (world export
+## `enable_pure_drive` defaults true). Escape hatch: PURE_DRIVE=0
+## or unticking the export falls back to the old live-driven
+## shell; PURE_DRIVE=1 forces drive on. The old orchestration
+## (player.gd handlers, HitCombat melee/fireball/proximity
+## resolution, PushManager, BlockingHandler) still writes
+## authoritative fields within the frame; write-back at physics
+## priority 1000 corrects them before the next frame, so it is
+## demoted to shadow-compare duty. Deleting those writes piece
+## by piece is stage B — removing them here would change
+## within-frame consumer timing without per-segment proof.
 ##
 ## Step 3 slice 3 (state-flag write-back): the comparison also
 ## covers the FighterState.resolve input flags PureSimCore models
@@ -65,8 +76,9 @@ const COMBAT_FLAG_FIELDS: Array = ["is_crouch_blocking",
 const COMBAT_INT_FIELDS: Array = ["hitstun_frames", "blockstun_frames"]
 
 var sim: PureSimCore = null
-## Step 3: write pure position/velocity/facing/health back to live
-## after comparing. Default off (pure shadow, read-only).
+## Step 3: write pure state back to live after comparing. The
+## node itself defaults to read-only shadow; world turns drive
+## on by default since A2 (see world.enable_pure_drive).
 var drive_live: bool = false
 var frames_written_back: int = 0
 var divergences: Array = []
@@ -114,6 +126,25 @@ func resync() -> void:
 	_prev_pure.clear()
 
 
+## Copy live placement (position/velocity/facing) into the pure
+## snapshots without touching pure animation/clock/flags. For
+## test setup teleports under default drive (A2): write-back
+## must not undo the teleport or a restored facing, but a full
+## resync would lose mid-action pure state.
+func sync_live_placement() -> void:
+	if sim == null or _world == null:
+		return
+	for i in 2:
+		var live: Node = _world.player_a if i == 0 else _world.player_b
+		var snap: PureFighterSnapshot = sim.fighters[i].snap
+		snap.fixed_position = live.fixed_position
+		snap.fixed_velocity = live.fixed_velocity
+		snap.facing_direction = live.facing_direction
+		snap.scale.x = live.facing_direction
+		snap.sync_global_position()
+		snap.prev_position = snap.global_position
+
+
 func clear_divergences() -> void:
 	divergences.clear()
 	divergence_count = 0
@@ -128,6 +159,16 @@ func _physics_process(_delta: float) -> void:
 		return
 	var inputs: Array = [_world.player_a.last_shadow_input.duplicate(),
 		_world.player_b.last_shadow_input.duplicate()]
+	# Input-side live state the pure core cannot derive: AI
+	# control toggle (CPUController can flip it mid-match) and
+	# the editor-tuned hitstop length (A2, test_35/38).
+	sim.fighters[0].snap.is_ai_controlled = _world.player_a.is_ai_controlled
+	sim.fighters[1].snap.is_ai_controlled = _world.player_b.is_ai_controlled
+	var hitstop_controller: Node = _world.get_node_or_null("HitStopController")
+	if hitstop_controller != null \
+			and hitstop_controller.has_method("get_hitstop_physics_frames"):
+		sim.hitstop_physics_frames = maxi(0,
+			int(hitstop_controller.get_hitstop_physics_frames()) - 1)
 	sim.step(inputs)
 	frames_compared += 1
 	var pure: Dictionary = sim.snapshot_row()

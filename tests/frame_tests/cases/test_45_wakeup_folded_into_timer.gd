@@ -27,6 +27,9 @@ var _wakeup_frames: int = 0
 
 func run() -> bool:
 	await await_frames(10)
+	# A2: take_hit injection below is live-shell setup the pure
+	# core cannot see; drive write-back would undo it.
+	world.disable_pure_drive_mode()
 	teleport_x(p1, 540.0)
 	teleport_x(p2, 700.0)
 	await await_frames(5)

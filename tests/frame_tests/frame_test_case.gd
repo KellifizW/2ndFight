@@ -54,6 +54,12 @@ func teleport_x(player: Node, x_px: float) -> void:
 	player.fixed_position = Vector2i(int(x_px * float(SIM_SCALE)), int(FLOOR_Y_PX * float(SIM_SCALE)))
 	player.global_position = player.world.to_scaled_vector2(player.fixed_position)
 	player.fixed_velocity = Vector2i.ZERO
+	# A2: pure drive is on by default, so a setup teleport must
+	# sync the pure sim positions or write-back would undo it
+	# next frame. Positions only: a full resync would lose
+	# mid-action pure animation/clock state.
+	if world != null and world.get("shadow_compare") != null:
+		world.shadow_compare.sync_live_placement()
 
 ## player 的 x 座標（px）
 func px(player: Node) -> float:
