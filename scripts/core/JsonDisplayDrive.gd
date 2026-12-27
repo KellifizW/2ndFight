@@ -5,8 +5,7 @@ class_name JsonDisplayDrive extends RefCounted
 ## sprite/VFX drive and the combat/landing clocks. Pure move, behaviour
 ## unchanged: call timing, side-effect order and the Player-facing API
 ## (wrappers + property forwarding in player.gd) are preserved.
-## The escape hatch (PURE_DRIVE=0) is untouched; this adapter is display
-## only and runs in both modes exactly as the inline code did.
+## Display only; pure drive is the only path (escape hatch retired).
 
 var player  # Player (untyped: avoids class_name cycle)
 

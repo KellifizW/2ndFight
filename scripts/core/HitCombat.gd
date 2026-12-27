@@ -8,12 +8,6 @@ class_name HitCombat extends Node
 var world: Node = null
 ## Last physics-flush throw overlaps, keyed by attacker instance id.
 var throw_targets: Dictionary = {}
-## Previous-frame melee overlap, keyed by attacker instance id.
-## Area2D area_entered was edge-triggered; a held overlap after cancel
-## must not apply a second hit.
-var melee_was_overlapping: Dictionary = {}
-var melee_hit_applied: Dictionary = {}
-var proximity_was_overlapping: Dictionary = {}
 
 
 func _ready() -> void:
@@ -41,42 +35,12 @@ func _resolve_combat_frame() -> void:
 		p1.drive_json_boxes_from_animation_state()
 	if p2.has_method("drive_json_boxes_from_animation_state"):
 		p2.drive_json_boxes_from_animation_state()
-	# AI-compat B1 slice 1: live proximity resolution is retired
-	# under pure drive. PureSimCore._resolve_proximity models the
-	# same overlap (melee proximitybox + fireball proximity, A1
-	# falling-edge timing) and both flags are write-back
-	# authoritative, so the live write only fought write-back
-	# within the frame. It still runs with PURE_DRIVE=0, keeping
-	# the escape hatch a complete old shell; deleting the code
-	# outright waits until the hatch itself is retired (stage B
-	# end).
-	# B1 slice 6 retires melee/fireball resolution the same way:
-	# PureSimCore._resolve_melee/_resolve_fireballs book every
-	# hit (hp/stun/knockback/corner/hitstop) and write-back is
-	# authoritative, so the live take_hit only re-booked the
-	# same hit a frame later. The shell side effects that hung
-	# off it (hit/block sound, VFX, hitstop freeze, hurt grunt,
-	# input-buffer clear, hit_detected/block_detected signals,
-	# live fireball death) replay from the pure hit event in
-	# LiveShadowCompare._replay_hit_feedback. Opposing fireballs
-	# cancel in pure (PR #118 fireball_clash event); both live
-	# nodes replay their impact death in _replay_fireball_clash.
-	# Known visual delta, already authoritative-pure before this
-	# slice: a blocked fireball now explodes at hitbox contact
-	# instead of proximity-box contact. Throw overlap caching
-	# stays: it is a read-only query for the throw path, not a
-	# state write.
-	if not _pure_drive_active():
-		_resolve_proximity(p1, p2)
-		_resolve_melee(p1, p2)
-		_resolve_melee(p2, p1)
-		_resolve_fireballs(p1, p2)
+	# Melee/fireball/proximity resolution is pure-core only
+	# (B1 slices 1+6 retired the live writes; B2 deleted them).
+	# Shell side effects replay from pure hit events in
+	# LiveShadowCompare. Throw overlap caching stays: it is a
+	# read-only query for the throw path, not a state write.
 	_cache_throws(p1, p2)
-
-
-func _pure_drive_active() -> bool:
-	return world != null and world.has_method("pure_drive_active") \
-		and world.pure_drive_active()
 
 
 func cached_throw_target(attacker: Node) -> Node:
@@ -147,74 +111,6 @@ func shape_world_box(shape: CollisionShape2D) -> Dictionary:
 	}
 
 
-func _resolve_proximity(p1: Node, p2: Node) -> void:
-	_set_proximity(p1, p2)
-	_set_proximity(p2, p1)
-
-
-func _set_proximity(fighter: Node, opponent: Node) -> void:
-	var overlapping: bool = HitSim.any_overlap(
-		fighter_hurt_boxes(fighter),
-		[fighter_world_box(opponent, "proximitybox")]
-	)
-	if not overlapping:
-		for fireball in _active_fireballs():
-			if fireball.get("fireball_owner") == fighter:
-				continue
-			var prox: CollisionShape2D = fireball.get_node_or_null("Proximitybox/ProxShape") as CollisionShape2D
-			if HitSim.any_overlap(fighter_hurt_boxes(fighter), [shape_world_box(prox)]):
-				overlapping = true
-				break
-	var fighter_id: int = fighter.get_instance_id()
-	var was_overlapping: bool = bool(proximity_was_overlapping.get(fighter_id, false))
-	proximity_was_overlapping[fighter_id] = overlapping
-	# Area2D proximity enter/exit landed on the following physics sample.
-	fighter.is_opponent_proximity = was_overlapping
-	if not was_overlapping:
-		fighter.is_proximity_blocking = false
-
-
-func _resolve_melee(attacker: Node, defender: Node) -> void:
-	if attacker == null or defender == null:
-		return
-	var attacker_id: int = attacker.get_instance_id()
-	if attacker.get("attack_type") in ["throw_enter", "throw_seq"]:
-		melee_was_overlapping[attacker_id] = false
-		melee_hit_applied[attacker_id] = false
-		return
-	var hit_box: Dictionary = fighter_world_box(attacker, "hitbox")
-	var hurt_boxes: Array = fighter_hurt_boxes(defender)
-	var overlapping: bool = HitSim.is_hittable(hit_box) and HitSim.any_overlap([hit_box], hurt_boxes)
-	var was_overlapping: bool = bool(melee_was_overlapping.get(attacker_id, false))
-	melee_was_overlapping[attacker_id] = overlapping
-	if not overlapping:
-		melee_hit_applied[attacker_id] = false
-		return
-	# First overlapping idle only arms the hit. Area2D flushed on the next
-	# physics frame, which is when the golden recorder first sees the hit.
-	if not was_overlapping:
-		return
-	var move_set = attacker.get("move_set")
-	var is_multi_hit: bool = false
-	if move_set and move_set.is_spmove and move_set.current_move_state.active_move:
-		is_multi_hit = bool(move_set.current_move_state.active_move.is_multi_hit)
-	if not is_multi_hit and bool(melee_hit_applied.get(attacker_id, false)):
-		return
-	melee_hit_applied[attacker_id] = true
-	var handler: Node = attacker.get("hit_response_handler")
-	if handler == null or not handler.has_method("handle_target_hit"):
-		return
-	var contact: Vector2 = HitSim.first_overlap_contact([hit_box], hurt_boxes)
-	handler.handle_target_hit(defender, contact)
-
-
-func _resolve_fireballs(p1: Node, p2: Node) -> void:
-	var fireballs: Array = _active_fireballs()
-	for fireball in fireballs:
-		if fireball.has_method("resolve_json_box_combat"):
-			fireball.resolve_json_box_combat(self, p1, p2, fireballs)
-
-
 func _cache_throws(p1: Node, p2: Node) -> void:
 	throw_targets.clear()
 	_cache_throw_pair(p1, p2)
@@ -247,11 +143,3 @@ func _throw_boxes_overlap(attacker: Node, defender: Node) -> bool:
 	return HitSim.any_overlap(attacker_shapes, defender_shapes)
 
 
-func _active_fireballs() -> Array:
-	var result: Array = []
-	if world == null or world.get_tree() == null:
-		return result
-	for node in world.get_tree().get_nodes_in_group("fireball"):
-		if node != null and is_instance_valid(node) and bool(node.get("is_active")):
-			result.append(node)
-	return result

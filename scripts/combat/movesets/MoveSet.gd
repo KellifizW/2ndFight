@@ -433,8 +433,7 @@ func _start_special(move_name: String) -> void:
 	# must start the pure special too, or write-back mirror
 	# clears is_spmove next frame and the move never spawns.
 	var drive_world = get_tree().get_first_node_in_group("world") if get_tree() else null
-	if drive_world and drive_world.has_method("pure_drive_active") \
-			and drive_world.pure_drive_active():
+	if drive_world and drive_world.has_method("request_pure_special"):
 		drive_world.request_pure_special(parent, move_name)
 
 # ============================================================

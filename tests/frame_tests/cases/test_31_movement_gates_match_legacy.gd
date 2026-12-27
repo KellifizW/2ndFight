@@ -22,9 +22,8 @@ const SEED: int = 20260831
 
 func run() -> bool:
 	await await_frames(10)
-	# A2: gate-vs-legacy parity samples the live shell; default
-	# pure drive would contaminate the sampled states.
-	world.disable_pure_drive_mode()
+	# B2: pure drive is the only path; gate-vs-legacy parity
+	# samples the driven (write-back) states.
 	# 距離拉近一點，確保攻擊 / 受擊 / knockback / layground 等戰鬥狀態在樣本裡
 	teleport_x(p1, 520.0)
 	teleport_x(p2, 680.0)

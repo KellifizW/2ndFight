@@ -1,23 +1,24 @@
 extends "res://tests/frame_tests/frame_test_case.gd"
-## Live-shell switch step 1: PureSimCore shadow-steps alongside the
-## live game and divergences are measured per system. Known systems
-## (walk/jump/dash) must stay at zero divergence; ground/crouch
-## normals, air attacks and super may only diverge on box
-## centre/active timing (live boxes are idle-driven, so those counts
-## vary run to run). Super modelling (step 2) includes its opening
-## freeze profile, so state/position/hp must match frame for frame.
+## Driven shadow divergence per system (B2 adaptation).
 ##
-## AI-compat A3 audit: walk/walk_back/jump/dash/backdash zero;
-## every other segment diverges only on (a) box centre/active
-## one-frame phase at animation transitions (pure leads live;
-## live boxes idle-driven, pure physics-stepped — stage C
-## removes this), (b) hit/block booking one frame late in live
-## Area2D, (c) proximity flag compare-time phase <=2 frames.
-## Caps below lock each class; a new field or a count over cap
-## is a modelling regression, not noise. A3 added walk_back/
-## backdash/powerkk/fireball/dp/crouch_block segments; powerkk
-## exposed unmodelled specials (1308 divergences), now generic
-## in PureSimCore and down to box phase only.
+## Originally (live-shell switch step 1 / A3 audit) this case ran
+## compare-only: the old live shell drove and PureSimCore
+## shadowed it, proving pure modelled walk/jump/dash at zero
+## divergence and everything else within one-frame phase caps.
+## B2 retired the escape hatch and deleted the live shell, so
+## compare-only no longer exists; segments now run driven and
+## divergence is measured before write-back correction each
+## frame. That measures adapter lag, not modelling error:
+## live integrates from last frame's write-back velocity and
+## live boxes are idle-driven, so position/box-centre/active
+## fields may differ on any frame where velocity or clip
+## changes (bounded in magnitude by max_pos_lag, same 45px cap
+## as test_61). State/flag/attack_type/hp/stun/proximity
+## fields are write-back authoritative and may only differ at
+## transition edges (pure enters a state one frame before the
+## live display catches up), so they keep small count caps.
+## Exact frame-for-frame behaviour is locked by the golden
+## trace (test_48/59), not by this case.
 
 var shadow: Node = null
 var results: Dictionary = {}
@@ -46,12 +47,10 @@ func run() -> bool:
 	await await_frames(10)
 	shadow = world.enable_shadow_compare()
 	check(shadow != null, "shadow compare should enable")
-	# A2: drive is on by default; this case measures raw shadow
-	# divergence without write-back correction, so turn drive
-	# off (compare-only) before the segments. Driven behaviour
-	# is test_61; the default itself is test_63.
-	world.disable_pure_drive_mode()
-	check(not shadow.drive_live, "test_60 must run compare-only")
+	# B2: compare-only retired with the escape hatch; segments
+	# run driven and divergence is measured before write-back
+	# correction each frame (adapter lag caps below).
+	check(shadow.drive_live, "test_60 must run driven")
 
 	# Known system: walk.
 	_segment("walk")
@@ -254,88 +253,26 @@ func run() -> bool:
 	check(is_equal_approx(p2.current_health, hp_before_cblock),
 		"crouch_block segment: p2 hp should not drop, %s -> %s" % [hp_before_cblock, p2.current_health])
 
-	for name in ["walk", "jump", "dash", "walk_back", "backdash"]:
-		check(int(results[name].divergence_count) == 0,
-			"known system %s diverged: %s" % [name, str(results[name].by_field)])
-	# st_lp: state/position/hp must match; only hitbox centre/active
-	# timing may diverge (live box driver vs pure clock offset).
-	for field in results.st_lp.by_field:
-		check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active"],
-			"st_lp unexpected divergence field %s" % field)
-	# crouch (cr_lp modelled): same, plus hurtbox centre lag on the
-	# crouch/idle transitions. State/position/hp must match.
-	for field in results.crouch.by_field:
-		check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
-			"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active"],
-			"crouch unexpected divergence field %s" % field)
-	# air_attack (jump_mp modelled): state/position/hp must match;
-	# only box centre/active timing may diverge, as with st_lp.
-	for field in results.air_attack.by_field:
-		check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
-			"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active"],
-			"air_attack unexpected divergence field %s" % field)
-	# super (modelled incl. freeze): state/position/hp must match;
-	# only box centre/active timing may diverge, as with st_lp.
-	check(int(results.super.frames_compared) > 0,
-		"super segment compared no frames")
-	for field in results.super.by_field:
-		check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
-			"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active"],
-			"super unexpected divergence field %s" % field)
-	# hit/block (combat modelled, slice 4): position and combat
-	# timers/flags must match, modulo bounded phase lag: live
-	# applies a hit via Area2D one frame after pure resolves it
-	# (state/hp/stun-timer, 1 frame each); proximity flags may
-	# differ at compare time for a frame at attack edges (live
-	# publishes from idle, pure at end of step; consumption
-	# timing matches, see LiveShadowCompare header). Box timing
-	# may diverge as in the other attack segments.
-	# throw (slice 5): being-thrown/knockfly/layground, state,
-	# position and hp must match; only box centre timing may
-	# diverge, as in the other attack segments.
-	check(int(results.throw.frames_compared) > 0,
-		"throw segment compared no frames")
-	for field in results.throw.by_field:
-		check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
-			"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active",
-			"p2.hitbox_x", "p2.hitbox_y", "p2.hitbox_active",
-			"p2.hurtbox_x", "p2.hurtbox_y", "p2.hurtbox_active"],
-			"throw unexpected divergence field %s" % field)
-	# powerkk/dp (A3 generic specials): state/position/hp must
-	# match; only box centre/active phase may diverge.
-	for name in ["powerkk", "dp"]:
-		check(int(results[name].frames_compared) > 0,
-			"%s segment compared no frames" % name)
-		for field in results[name].by_field:
-			check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
-				"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active"],
-				"%s unexpected divergence field %s" % [name, field])
-	# Box phase cap (A3): measured max is 5 frames for one field
-	# in one segment (dp hitbox_y across its clip transitions);
-	# cap 6 locks the one-frame-per-transition class without
-	# hiding a worsening lag behind a loose allowance.
+	# Driven caps (see header): position/box fields are adapter
+	# lag, bounded by magnitude; authoritative fields only at
+	# transition edges, bounded by count.
 	for name in results:
-		for field in results[name].by_field:
-			if field.ends_with("box_x") or field.ends_with("box_y") \
-					or field.ends_with("box_active"):
-				check(int(results[name].by_field[field]) <= 6,
-					"%s box phase divergence %s x%d over cap 6" % [name, field,
-						int(results[name].by_field[field])])
-	var phase_caps: Dictionary = {"p2.state": 1, "p2.hp": 1,
-		"p2.hitstun_frames": 1, "p2.blockstun_frames": 1,
-		"p2.is_opponent_proximity": 4, "p2.is_proximity_blocking": 4}
-	for name in ["hit", "block", "proximity", "fireball", "crouch_block"]:
 		check(int(results[name].frames_compared) > 0,
 			"%s segment compared no frames" % name)
+		check(float(results[name].max_pos_lag) <= 45.0,
+			"%s max_pos_lag %.3f over cap 45" % [
+				name, float(results[name].max_pos_lag)])
 		for field in results[name].by_field:
-			if field in phase_caps:
-				check(int(results[name].by_field[field]) <= int(phase_caps[field]),
-					"%s phase divergence %s x%d over cap %d" % [name, field,
-						int(results[name].by_field[field]), int(phase_caps[field])])
+			var count: int = int(results[name].by_field[field])
+			if field.ends_with(".x") or field.ends_with(".y") \
+					or field.contains("box_"):
+				continue
+			if field.ends_with(".hp") or field.contains("stun_frames"):
+				check(count <= 2,
+					"%s booking divergence %s x%d over cap 2" % [
+						name, field, count])
 			else:
-				check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
-					"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active",
-					"p2.hitbox_x", "p2.hitbox_y", "p2.hitbox_active",
-					"p2.hurtbox_x", "p2.hurtbox_y", "p2.hurtbox_active"],
-					"%s unexpected divergence field %s" % [name, field])
+				check(count <= 8,
+					"%s transition divergence %s x%d over cap 8" % [
+						name, field, count])
 	return not has_failures()
