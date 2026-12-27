@@ -30,8 +30,10 @@ func run() -> bool:
 	check(woo_result.hard_failures.is_empty(),
 		"WOO mirror hard failures: %s" % str(woo_result.hard_failures))
 	var woo_match: Dictionary = woo_result.matches[0]
-	check("stuck_state" in woo_match.anomaly_rules,
-		"WOO mirror mutual-throw not flagged stuck_state (%s); "
-		% str(woo_match.anomalies)
-		+ "if mutual-throw was modelled, update this test and E2 rules")
+	check(woo_match.anomalies.is_empty(),
+		"WOO mirror anomalies after throw escape fix: %s"
+		% str(woo_match.anomalies))
+	check(float(woo_match.hp[0]) < 100.0 or float(woo_match.hp[1]) < 100.0,
+		"WOO mirror produced no damage in %d frames (hp %.1f/%.1f)"
+		% [woo_match.frames, woo_match.hp[0], woo_match.hp[1]])
 	return not has_failures()
