@@ -77,6 +77,7 @@ const CASES: Array = [
 	"res://tests/frame_tests/cases/test_59_pure_core_golden_trace.gd",
 	"res://tests/frame_tests/cases/test_60_live_shadow_compare.gd",
 	"res://tests/frame_tests/cases/test_61_pure_drive_writeback.gd",
+	"res://tests/frame_tests/cases/test_62_round_timer_frame_based.gd",
 ]
 
 var _passed: int = 0

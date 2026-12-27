@@ -14,7 +14,7 @@ func run() -> bool:
 	check(world.get("round_sim") != null, "world should own RoundSim")
 	if world.get("round_sim") != null:
 		check(int(world.round_sim.remaining_seconds) == 99,
-			"round timer should stay in wall-clock seconds starting at 99, got %s" % world.round_sim.remaining_seconds)
+			"round timer should display 99 at start (frame-based), got %s" % world.round_sim.remaining_seconds)
 
 	# Lie on the display node, then detach it. Combat HP must still drop.
 	if p2.healthbar:
