@@ -89,6 +89,10 @@ var attack_start_frame: int = -1
 var attack_duration_frames: int = 0
 var hit_frame: int = -1
 var hitstun_frames: int = 0
+# Attack instance at hit time: if the attacker cancels into a new
+# attack before recovering, actual-recovery polling would measure
+# the wrong move, so that case falls back to the formula below.
+var hit_attack_instance_id: int = -1
 
 # Block Advantage (改用幀計數器)
 var block_attacker: Node = null
@@ -455,50 +459,55 @@ func _physics_process(_delta: float) -> void:
 
 # （以下函式保持不變，只修正了血量檢查部分）
 func _calculate_hit_advantage() -> void:
-	# 🟢 【改進】使用確定的幀數計算，避免狀態檢查和轉換誤差
+	# Measure actual recovery frames on the FrameCounter clock,
+	# mirroring _calculate_block_advantage. The old formula
+	# (attack_start + clip length vs hit_frame + hitstun) broke
+	# twice under pure drive: attack_start_frame was recorded on
+	# the Engine clock while hit_frame is a FrameCounter frame
+	# (FrameCounter pauses through hitstop, so the display drifted
+	# ~9-10 logic frames per hit), and multi-window moves such as
+	# st_hk land a second hit that extends hitstun past the first
+	# hit's formula (displayed -9F, measured +2F). Polling actual
+	# recovery is immune to both: hitstop pauses the counter for
+	# both fighters, and a re-hit simply keeps hitstun > 0.
+	# test_65 locks light/heavy hit and block values.
 	if not frame_counter or hit_frame == -1:
 		return
-	
-	# 🟢 【第1步】計算被擊者恢復時間（基於確定的 hitstun_frames）
-	if target_recover_frame == -1:
-		# 直接使用 target_player.hitstun_frames（物理幀，已是確定值）
-		if is_instance_valid(target_player) and "hitstun_frames" in target_player and target_player.hitstun_frames > 0:
-			# ✅ 兩個都是物理幀，直接相加（無轉換誤差）
-			target_recover_frame = hit_frame + target_player.hitstun_frames
-		else:
-			# 備用方案（不應到達）
-			var fallback_hitstun = int(hitstun_frames * frame_counter.FPS_RATIO) if hitstun_frames > 0 else 26
-			target_recover_frame = hit_frame + fallback_hitstun
-	if attacker_recover_frame == -1 and is_instance_valid(attacker):
-		# 🟢 【修復】使用攻擊開始幀 + 完整動畫時長（而非「當前幀 + 剩餘timer」）
-		# 根本原因：hit stop 期間會凍結 FrameCounter，導致「當前幀 + timer」計算出錯
-		# 正確做法：攻擊的持續時間是確定的，不會因 hit stop 而改變
-		
-		if "attack_start_frame" in attacker and attack_start_frame != -1 and attack_duration_frames > 0:
-			# ✅ 最精確方式：attack_start_frame + 完整動畫時長（不受 hit stop 影響）
+	if not is_instance_valid(attacker) or not is_instance_valid(target_player):
+		return
+
+	var cancelled: bool = hit_attack_instance_id != -1 \
+		and "attack_instance_id" in attacker \
+		and attacker.attack_instance_id != hit_attack_instance_id
+	if cancelled:
+		# Attacker cancelled into a new attack before recovering:
+		# polling would measure the new move, so fall back to the
+		# formula for the move that landed (both inputs are
+		# FrameCounter frames now).
+		if attacker_recover_frame == -1 and attack_start_frame != -1 \
+				and attack_duration_frames > 0:
 			attacker_recover_frame = attack_start_frame + attack_duration_frames
+		if target_recover_frame == -1 and hitstun_frames > 0:
+			target_recover_frame = hit_frame + hitstun_frames
+	else:
+		if attacker_recover_frame == -1 \
+				and not FighterState.is_attacking_active(attacker):
+			var move_set = attacker.get_node_or_null("MoveSet")
+			var recovered: bool = true
+			if move_set:
+				recovered = not (move_set.is_special_moving or move_set.is_spmove)
+			if recovered:
+				attacker_recover_frame = frame_counter.get_current_frame()
+		if target_recover_frame == -1 \
+				and "hitstun_frames" in target_player \
+				and target_player.hitstun_frames <= 0:
+			target_recover_frame = frame_counter.get_current_frame()
 
-		elif "is_attacking" in attacker and not FighterState.is_attacking_active(attacker):
-			# 備用：攻擊已結束，記錄當前幀
-			attacker_recover_frame = frame_counter.get_current_frame()
-
-		else:
-			# 備用：未知狀態
-			pass
-	
-	# 🟢 【第3步】計算優勢（都確認恢復時）
-	if attacker_recover_frame != -1 and target_recover_frame != -1 and not advantage_calculated:
-		# 物理幀計算（都是 120 FPS，直接計算）
+	if attacker_recover_frame != -1 and target_recover_frame != -1 \
+			and not advantage_calculated:
 		var physics_advantage_frames = target_recover_frame - attacker_recover_frame
-		
-		# 邏輯幀計算（轉換為 60 FPS）
-		# 🟢 【修復】使用 int() 舍入（向下）而非 round()
-		# 理由：當 advantage = 4.5 邏輯幀時，應取 4（還需等待直到第5幀）
 		var logic_advantage_frames = int(float(physics_advantage_frames) / frame_counter.FPS_RATIO)
-		
-		# 秒數計算（基於邏輯幀）
 		var advantage_seconds = frame_counter.logic_frames_to_seconds(logic_advantage_frames)
-		
 		_update_advantage_labels(attacker, logic_advantage_frames, false, advantage_seconds)
 		advantage_calculated = true
 
@@ -912,7 +921,9 @@ func _on_hit_detected(target: String, stun_duration: float, is_blocked: bool, wa
 		attacker_recover_frame = -1
 		target_recover_frame = -1
 		advantage_calculated = false
-		
+		hit_attack_instance_id = attacker.attack_instance_id \
+			if attacker and "attack_instance_id" in attacker else -1
+
 		block_attacker = null
 		blocker = null
 		block_attack_recover_frame = -1
