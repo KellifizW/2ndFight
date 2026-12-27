@@ -68,6 +68,23 @@ func process_multi_hit_overlaps() -> void:
 # 主要碰撞處理
 # ═══════════════════════════════════════════════════════════════════════════
 
+func replay_pure_hit_feedback(target: Node, contact: Vector2,
+		is_blocked: bool, damage: float) -> void:
+	"""B1 slice 6: shell feedback for a hit PureSimCore booked.
+
+	Under pure drive HitCombat no longer resolves melee live, so
+	handle_target_hit's sound/VFX replay from the pure hit event
+	(LiveShadowCompare._replay_hit_feedback). State booking
+	(take_hit), hitstop freeze and the hit_detected signal are
+	replayed there too; this is only the attacker's sound + VFX,
+	reading the same attack_type the live path read.
+	"""
+	if target == null or parent_player == null:
+		return
+	_play_hit_sound(is_blocked, damage)
+	_spawn_hit_vfx(is_blocked, contact, target.is_on_floor())
+
+
 func handle_hitbox_collision(area: Area2D) -> void:
 	"""處理 Hitbox 碰撞到 Hurtbox 的邏輯"""
 	# ── 碰撞過濾 ──

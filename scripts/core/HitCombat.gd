@@ -49,13 +49,28 @@ func _resolve_combat_frame() -> void:
 	# within the frame. It still runs with PURE_DRIVE=0, keeping
 	# the escape hatch a complete old shell; deleting the code
 	# outright waits until the hatch itself is retired (stage B
-	# end). Melee/fireball/throw resolution below still runs for
-	# hit signals, VFX and sound until their own B slices.
+	# end).
+	# B1 slice 6 retires melee/fireball resolution the same way:
+	# PureSimCore._resolve_melee/_resolve_fireballs book every
+	# hit (hp/stun/knockback/corner/hitstop) and write-back is
+	# authoritative, so the live take_hit only re-booked the
+	# same hit a frame later. The shell side effects that hung
+	# off it (hit/block sound, VFX, hitstop freeze, hurt grunt,
+	# input-buffer clear, hit_detected/block_detected signals,
+	# live fireball death) replay from the pure hit event in
+	# LiveShadowCompare._replay_hit_feedback. Opposing fireballs
+	# cancel in pure (PR #118 fireball_clash event); both live
+	# nodes replay their impact death in _replay_fireball_clash.
+	# Known visual delta, already authoritative-pure before this
+	# slice: a blocked fireball now explodes at hitbox contact
+	# instead of proximity-box contact. Throw overlap caching
+	# stays: it is a read-only query for the throw path, not a
+	# state write.
 	if not _pure_drive_active():
 		_resolve_proximity(p1, p2)
-	_resolve_melee(p1, p2)
-	_resolve_melee(p2, p1)
-	_resolve_fireballs(p1, p2)
+		_resolve_melee(p1, p2)
+		_resolve_melee(p2, p1)
+		_resolve_fireballs(p1, p2)
 	_cache_throws(p1, p2)
 
 

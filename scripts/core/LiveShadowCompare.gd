@@ -68,8 +68,13 @@ class_name LiveShadowCompare extends Node
 ## clamp) and corner booking in _apply_hit; PUSH_* fields
 ## joined write-back. calculate_required_knockback_velocity /
 ## is_at_corner stay as pure helpers for live handlers.
-## Remaining live writes: HitCombat melee/fireball resolution
-## (hit signals/VFX/sound still hang off it).
+## B1 slice 6 retired the last piece, HitCombat melee/fireball
+## resolution: PureSimCore books every hit and the shell side
+## effects (sound/VFX/hitstop freeze/hurt grunt/buffer clear/
+## hit_detected + block_detected signals/live fireball death)
+## replay from the pure hit event in _replay_hit_feedback.
+## No live orchestration writes remain under drive; B2 thins
+## player.gd to an adapter next.
 ##
 ## Step 3 slice 3 (state-flag write-back): the comparison also
 ## covers the FighterState.resolve input flags PureSimCore models
@@ -295,7 +300,7 @@ func _physics_process(_delta: float) -> void:
 			and hitstop_controller.has_method("get_hitstop_physics_frames"):
 		sim.hitstop_physics_frames = maxi(0,
 			int(hitstop_controller.get_hitstop_physics_frames()) - 1)
-	sim.step(inputs)
+	var step_events: Array = sim.step(inputs)
 	frames_compared += 1
 	var pure: Dictionary = sim.snapshot_row()
 	_normalize_active(pure)
@@ -320,6 +325,14 @@ func _physics_process(_delta: float) -> void:
 	_compare_seat("p2", _live_row(_world.player_b), pure.p2, inputs)
 	if drive_live:
 		_write_back()
+		# B1 slice 6: hit feedback replays after write-back so
+		# signal consumers (world combo/advantage) read the pure
+		# booked hitstun/attack state, not last frame's.
+		for ev in step_events:
+			if str(ev.get("method", "")) == "hit":
+				_replay_hit_feedback(ev)
+			elif str(ev.get("method", "")) == "fireball_clash":
+				_replay_fireball_clash(ev)
 	_prev_pure = sim.snapshot_row()
 	_normalize_active(_prev_pure)
 
@@ -622,6 +635,79 @@ func _replay_special_end(live: Node) -> void:
 		ai_behavior.clear_special_move_commitment()
 	if live.animation_player:
 		live.animation_player.stop()
+
+
+## B1 slice 6: shell side effects of a pure-booked hit, in the
+## order the retired live path produced them (take_hit feedback,
+## hitstop freeze, attacker sound/VFX, signals). Authoritative
+## booking (hp/stun/knockback/corner) is already write-back.
+func _replay_hit_feedback(ev: Dictionary) -> void:
+	var attacker: Node = _world.player_a \
+		if str(ev.get("seat", "")) == "player_a" else _world.player_b
+	var defender: Node = _world.player_b \
+		if attacker == _world.player_a else _world.player_a
+	var blocked: bool = bool(ev.get("blocked", false))
+	var projectile: bool = bool(ev.get("projectile", false))
+	var contact: Vector2 = ev.get("contact", Vector2.ZERO)
+	var move_damage: float = float(ev.get("move_damage", 0.0))
+	if projectile:
+		# Live fireball node dies visually; pure booked the hit.
+		var fb: Node = attacker.get("active_fireball")
+		if fb != null and is_instance_valid(fb) \
+				and fb.has_method("apply_pure_hit_visual"):
+			fb.apply_pure_hit_visual(defender, contact, blocked)
+		var hit_shape: Node = defender.get_node_or_null("Hitbox/HitShape")
+		if hit_shape != null:
+			hit_shape.disabled = true
+	# take_hit feedback: buffered input dies with the hit, and a
+	# clean hit interrupts the defender's own grunt/dash sound
+	# and plays the hurt grunt (heavy at damage >= 8).
+	if defender.has_node("PlayerController"):
+		var controller: Node = defender.get_node("PlayerController")
+		if controller.has_method("clear_buffer"):
+			controller.clear_buffer()
+	if not blocked:
+		AttackSoundResolver.stop_attack_grunts(defender)
+		AttackSoundResolver.stop_dash_sounds(defender)
+		var hurt_name: String = "HeavyHurtGruntPlayer" \
+			if move_damage >= 8.0 else "HurtGruntPlayer"
+		if not AttackSoundResolver.play(defender, hurt_name):
+			AttackSoundResolver.play(defender, "HurtGruntPlayer")
+	# take_hit queued the hit/block animation travel explicitly;
+	# write-back only refreshes on flag changes and a plain hit
+	# changes no flag (hitstun is a timer), so queue it here or
+	# the freeze flush finds no travel and the defender stays in
+	# idle through hitstop (test_37).
+	if defender.has_method("_update_animation_state"):
+		var dinp: Dictionary = defender.last_shadow_input
+		defender._update_animation_state(0,
+			bool(dinp.get("crouch_pressed", false)))
+	var slowmo: Node = _world.get_node_or_null("SlowMoController")
+	if slowmo != null and slowmo.has_method("request_hit_freeze"):
+		# Projectile hitstop freezes only the defender (pure
+		# hitstop_exempt mirrors this); melee freezes both.
+		slowmo.request_hit_freeze(null if projectile else attacker,
+			defender)
+	if not projectile and attacker.hit_response_handler != null:
+		attacker.hit_response_handler.replay_pure_hit_feedback(
+			defender, contact, blocked, move_damage)
+	if blocked and defender.has_signal("block_detected"):
+		defender.block_detected.emit(defender.name, defender.block_type)
+	if attacker.has_signal("hit_detected"):
+		attacker.hit_detected.emit(defender.name,
+			float(ev.get("stun_logic", 0)), blocked,
+			bool(ev.get("was_in_stun", false)))
+
+
+## B1 slice 6: opposing fireballs cancel in pure (PR #118);
+## both live nodes play their clash death at the contact point.
+func _replay_fireball_clash(ev: Dictionary) -> void:
+	var contact: Vector2 = ev.get("contact", Vector2.ZERO)
+	for live in [_world.player_a, _world.player_b]:
+		var fb: Node = live.get("active_fireball")
+		if fb != null and is_instance_valid(fb) and fb.is_active \
+				and fb.has_method("_apply_fireball_clash"):
+			fb._apply_fireball_clash(contact)
 
 
 func _live_row(player: Node) -> Dictionary:

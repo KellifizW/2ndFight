@@ -1149,6 +1149,8 @@ func _resolve_melee(attacker: FighterRuntime, defender: FighterRuntime) -> void:
 	if not was or attacker.melee_hit_applied:
 		return
 	attacker.melee_hit_applied = true
+	var contact: Vector2 = HitSim.first_overlap_contact([hit_box],
+		_hurt_boxes(defender))
 	if attacker.spmove_name != "" \
 			and not attacker.spmove_name.begins_with("fireball"):
 		# Special hitbox windows come from the clip; stats from
@@ -1161,7 +1163,7 @@ func _resolve_melee(attacker: FighterRuntime, defender: FighterRuntime) -> void:
 			int(data.get("blockstun_frames", 10)),
 			float(data.get("damage", 0.0)),
 			float(data.get("knockback", 0.0)), false,
-			bool(data.get("penetrable", false)))
+			bool(data.get("penetrable", false)), contact)
 		return
 	var normals: Dictionary = attacker.json.get_normal_moves()
 	var move: String = attacker.snap.attack_type
@@ -1169,13 +1171,19 @@ func _resolve_melee(attacker: FighterRuntime, defender: FighterRuntime) -> void:
 		int(normals.get(move + "_hitstun_frames", 14)),
 		int(normals.get(move + "_blockstun_frames", 12)),
 		float(normals.get(move + "_damage", 3.0)),
-		float(normals.get(move + "_knockback", 60.0)))
+		float(normals.get(move + "_knockback", 60.0)), false, false,
+		contact)
 
 
 func _apply_hit(attacker: FighterRuntime, defender: FighterRuntime,
 		hitstun_logic: int, blockstun_logic: int, damage: float, knockback: float,
-		projectile: bool = false, penetrable: bool = false) -> void:
+		projectile: bool = false, penetrable: bool = false,
+		contact: Vector2 = Vector2.ZERO) -> void:
 	var snap: PureFighterSnapshot = defender.snap
+	# Combo continuation is judged on the pre-hit stun state, exactly
+	# like the live handlers captured it before take_hit (B1 slice 6:
+	# the hit event below is what the shell replays feedback from).
+	var was_in_stun: bool = FighterState.is_combo_stunned(snap)
 	var physics_hitstun: int = hitstun_logic * 2
 	var physics_blockstun: int = blockstun_logic * 2
 	snap.was_hit_while_crouching = FighterState.is_crouching_active(snap)
@@ -1197,18 +1205,38 @@ func _apply_hit(attacker: FighterRuntime, defender: FighterRuntime,
 		snap.block_push_frames = physics_blockstun
 	else:
 		snap.apply_health_damage(damage)
+		# Air reset (B1 slice 6): live take_hit applied it via
+		# AirReset and write-back then overwrote the timer with
+		# pure 0, so under drive an airborne light/medium hit
+		# never reset (test_44). Model it here with the same
+		# AirReset rule the shell used; knockfly itself (damage
+		# > 10 / KO / force-knockfly specials, whose flag is not
+		# in the JSON smd_ data) stays unmodelled as before.
+		var should_knockfly: bool = damage > 10.0 \
+			or snap.is_health_depleted()
+		var air_reset: bool = AirReset.should_air_reset(snap,
+			should_knockfly)
 		# Hitstop starts now; knockback applies when it ends.
 		# Hitstun is booked immediately like the live shell (which
 		# sets hitstun_frames on hit and freezes it through
 		# hitstop); _apply_pending_hits re-books the same value.
+		# Air reset owns velocity, so no knockback is pending.
 		snap.hitstun_frames = physics_hitstun
 		snap.waiting_for_hit_stop_end = true
 		snap.pending_hit_params = {
 			"hit_frames": physics_hitstun,
-			"velocity": _required_knockback_velocity(int(knockback * SIM_SCALE), physics_hitstun),
+			"velocity": 0.0 if air_reset else _required_knockback_velocity(int(knockback * SIM_SCALE), physics_hitstun),
+			"air_reset": air_reset,
 		}
 		snap.hit_lock_frames = physics_hitstun
-		snap.fixed_velocity.y = 0
+		if air_reset:
+			snap.jump_delay_timer = 0
+			AirReset.apply(snap, physics_hitstun,
+				snap.get_facing_multiplier())
+			defender.spmove_name = ""
+			defender.spmove_data = {}
+		else:
+			snap.fixed_velocity.y = 0
 	# Corner pushback (B1 slice 5): live HitResponseHandler books
 	# it on the attacker when the defender is cornered (melee
 	# only, not penetrable, not projectile — fireball.gd has no
@@ -1226,7 +1254,12 @@ func _apply_hit(attacker: FighterRuntime, defender: FighterRuntime,
 	hitstop_frames_left = hitstop_physics_frames
 	hitstop_exempt = fighters.find(attacker) if projectile else -1
 	events.append({"frame": frame, "seat": attacker.snap.seat, "method": "hit",
-		"blocked": blocking, "damage": 0.0 if blocking else damage})
+		"blocked": blocking, "damage": 0.0 if blocking else damage,
+		"move_damage": damage,
+		"stun_logic": blockstun_logic if blocking else hitstun_logic,
+		"was_in_stun": was_in_stun, "projectile": projectile,
+		"contact": contact, "attack_type": attacker.snap.attack_type,
+		"spmove_name": attacker.spmove_name})
 
 
 func _apply_pending_hits() -> void:
@@ -1238,9 +1271,16 @@ func _apply_pending_hits() -> void:
 		var hit_frames: int = int(snap.pending_hit_params.get("hit_frames", 0))
 		snap.hitstun_frames = hit_frames
 		snap.hit_lock_frames = hit_frames
-		snap.knockback_frames = hit_frames
-		snap.initial_knockback_frames = hit_frames
-		snap.hit_push_velocity = float(snap.pending_hit_params.get("velocity", 0.0))
+		if bool(snap.pending_hit_params.get("air_reset", false)):
+			# Air reset trajectory owns velocity; booking knockback
+			# here would overwrite the reset vector (test_44).
+			snap.knockback_frames = 0
+			snap.initial_knockback_frames = 0
+			snap.hit_push_velocity = 0.0
+		else:
+			snap.knockback_frames = hit_frames
+			snap.initial_knockback_frames = hit_frames
+			snap.hit_push_velocity = float(snap.pending_hit_params.get("velocity", 0.0))
 		snap.pending_hit_params = {}
 
 
@@ -1324,7 +1364,8 @@ func _resolve_fireballs() -> void:
 				a.active = false
 				b.active = false
 				events.append({"frame": frame, "seat": a.owner.snap.seat,
-					"method": "fireball_clash"})
+					"method": "fireball_clash",
+					"contact": Vector2((a.x + b.x) / 2.0, a.y)})
 				break
 	for fb in fireballs:
 		if not fb.active:
@@ -1335,7 +1376,10 @@ func _resolve_fireballs() -> void:
 		fb.was_overlapping = overlapping
 		if overlapping and was:
 			fb.active = false
-			_apply_hit(fb.owner, defender, fb.hitstun, fb.blockstun, fb.damage, fb.knockback, true)
+			_apply_hit(fb.owner, defender, fb.hitstun, fb.blockstun,
+				fb.damage, fb.knockback, true, false,
+				HitSim.first_overlap_contact([fb.hit_box()],
+					_hurt_boxes(defender)))
 
 
 func _json_clip_for_node(rt: FighterRuntime) -> String:
