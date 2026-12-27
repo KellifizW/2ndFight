@@ -113,6 +113,38 @@ func run() -> bool:
 	check(is_equal_approx(p2.current_health, hp_before_block),
 		"block segment: p2 hp should not drop, %s -> %s" % [hp_before_block, p2.current_health])
 
+	# Proximity whiff (A1): DAV st_mk proximity box reaches
+	# 200px, its hitbox only 175px and it has no forward
+	# movement. At ~255px separation p2 holding back must
+	# enter proximity block (walk-back stops)
+	# without taking a hit; entry/exit edges measure the
+	# live-vs-pure proximity flag phase difference.
+	teleport_x(p1, 425.0)
+	teleport_x(p2, 680.0)
+	await await_frames(4)
+	var hp_before_prox: float = p2.current_health
+	_segment("proximity")
+	# Idle past the 0.3s double-tap dash window so holding
+	# back cannot be read as a backdash on either side.
+	await _settle(60)
+	Input.action_press("move_right_p2")
+	await await_frames(2)
+	await tap("st_mk")
+	var saw_proximity_block: bool = false
+	for i in 90:
+		await await_frames(1)
+		if p2.is_proximity_blocking:
+			saw_proximity_block = true
+	Input.action_release("move_right_p2")
+	await _settle(30)
+	_finish_segment("proximity")
+	check(saw_proximity_block,
+		"proximity segment: p2 never entered proximity block")
+	check(is_equal_approx(p2.current_health, hp_before_prox),
+		"proximity segment: st_mk should whiff, hp %s -> %s" % [hp_before_prox, p2.current_health])
+	check(not p2.is_proximity_blocking and not p2.is_opponent_proximity,
+		"proximity segment: flags should clear after the whiff")
+
 	# Throw (slice 5): st_lp+st_lk at 80px (golden-trace geometry);
 	# being-thrown/knockfly/layground must match frame for frame.
 	teleport_x(p1, 600.0)
@@ -174,8 +206,10 @@ func run() -> bool:
 	# hit/block (combat modelled, slice 4): position and combat
 	# timers/flags must match, modulo bounded phase lag: live
 	# applies a hit via Area2D one frame after pure resolves it
-	# (state/hp/stun-timer, 1 frame each) and live proximity
-	# overlap lags pure by 1-3 frames at the edges. Box timing
+	# (state/hp/stun-timer, 1 frame each); proximity flags may
+	# differ at compare time for a frame at attack edges (live
+	# publishes from idle, pure at end of step; consumption
+	# timing matches, see LiveShadowCompare header). Box timing
 	# may diverge as in the other attack segments.
 	# throw (slice 5): being-thrown/knockfly/layground, state,
 	# position and hp must match; only box centre timing may
@@ -191,7 +225,7 @@ func run() -> bool:
 	var phase_caps: Dictionary = {"p2.state": 1, "p2.hp": 1,
 		"p2.hitstun_frames": 1, "p2.blockstun_frames": 1,
 		"p2.is_opponent_proximity": 4, "p2.is_proximity_blocking": 4}
-	for name in ["hit", "block"]:
+	for name in ["hit", "block", "proximity"]:
 		check(int(results[name].frames_compared) > 0,
 			"%s segment compared no frames" % name)
 		for field in results[name].by_field:
