@@ -7,6 +7,8 @@ extends "res://tests/frame_tests/frame_test_case.gd"
 ## drift cannot accumulate. A deliberate live-position perturbation
 ## must be recorded as a divergence and then corrected by write-back.
 ##
+## Slice 4: write-back also covers combat timers/flags, proven by
+## driven hit/block segments.
 ## Slice 3: write-back also covers the modelled FighterState.resolve
 ## flags + attack_type (compared every frame, so any flag
 ## divergence fails the segment allowances below), and a deliberate
@@ -40,6 +42,12 @@ func _finish_segment(name: String) -> void:
 		# Slice 3: state flags + attack_type are pure-authoritative.
 		for field in LiveShadowCompare.STATE_FLAG_FIELDS:
 			check(bool(live.get(field)) == bool(snap.get(field)),
+				"%s seat %d live %s != pure after write-back" % [name, i, field])
+		for field in LiveShadowCompare.COMBAT_FLAG_FIELDS:
+			check(bool(live.get(field)) == bool(snap.get(field)),
+				"%s seat %d live %s != pure after write-back" % [name, i, field])
+		for field in LiveShadowCompare.COMBAT_INT_FIELDS:
+			check(int(live.get(field)) == int(snap.get(field)),
 				"%s seat %d live %s != pure after write-back" % [name, i, field])
 		check(str(live.get("attack_type")) == snap.attack_type,
 			"%s seat %d live attack_type != pure after write-back" % [name, i])
@@ -99,6 +107,35 @@ func run() -> bool:
 	await await_frames(180)
 	_finish_segment("air_attack")
 
+	# Hit, driven (slice 4): st_mp connects; pure authoritative
+	# for hitstun/knockback/hp. Teleport+resync same frame, as
+	# with st_lp above.
+	teleport_x(p1, 550.0)
+	teleport_x(p2, 680.0)
+	_segment("hit")
+	await await_frames(4)
+	await tap("st_mp")
+	await await_frames(360)
+	_finish_segment("hit")
+	check(is_equal_approx(p2.current_health, 94.0),
+		"driven hit: p2 hp should be exactly 94 (single st_mp), hp=%s" % p2.current_health)
+
+	# Block, driven (slice 4): p2 holds back, st_mp blocked.
+	teleport_x(p1, 550.0)
+	teleport_x(p2, 680.0)
+	_segment("block")
+	await await_frames(4)
+	var hp_before_block: float = p2.current_health
+	Input.action_press("move_right_p2")
+	await await_frames(10)
+	await tap("st_mp")
+	await await_frames(360)
+	Input.action_release("move_right_p2")
+	await await_frames(30)
+	_finish_segment("block")
+	check(is_equal_approx(p2.current_health, hp_before_block),
+		"driven block: p2 hp should not drop, %s -> %s" % [hp_before_block, p2.current_health])
+
 	# Super (freeze, travel, caster jump), driven. Earlier local
 	# runs showed a p1.x travel divergence (live 612.101 vs pure
 	# 610.819) in the shadow-only segment; under write-back any
@@ -129,8 +166,32 @@ func run() -> bool:
 	for name in ["st_lp", "crouch", "air_attack", "super"]:
 		for field in results[name].by_field:
 			check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
-				"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active"],
+				"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active",
+				"p2.hitbox_x", "p2.hitbox_y", "p2.hitbox_active",
+				"p2.hurtbox_x", "p2.hurtbox_y", "p2.hurtbox_active"],
 				"%s unexpected divergence field %s" % [name, field])
+
+	# Driven hit/block: bounded phase caps as test_60
+	# (divergences are measured before write-back correction),
+	# except hp: write-back books pure damage one frame before
+	# the live Area2D hit lands, live then applies damage again
+	# and write-back restores the pure value (2 frames, final
+	# hp asserted exact above).
+	var phase_caps: Dictionary = {"p2.state": 1, "p2.hp": 2,
+		"p2.hitstun_frames": 1, "p2.blockstun_frames": 1,
+		"p2.is_opponent_proximity": 4, "p2.is_proximity_blocking": 4}
+	for name in ["hit", "block"]:
+		for field in results[name].by_field:
+			if field in phase_caps:
+				check(int(results[name].by_field[field]) <= int(phase_caps[field]),
+					"driven %s phase divergence %s x%d over cap %d" % [name, field,
+						int(results[name].by_field[field]), int(phase_caps[field])])
+			else:
+				check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
+					"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active",
+					"p2.hitbox_x", "p2.hitbox_y", "p2.hitbox_active",
+					"p2.hurtbox_x", "p2.hurtbox_y", "p2.hurtbox_active"],
+					"driven %s unexpected divergence field %s" % [name, field])
 
 	# Perturbation: shove live p1 50px; the next comparison must
 	# record the drift, and write-back must restore pure position.

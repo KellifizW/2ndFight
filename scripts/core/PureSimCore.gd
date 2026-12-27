@@ -1001,7 +1001,11 @@ func _apply_hit(attacker: FighterRuntime, defender: FighterRuntime,
 		snap.block_push_frames = physics_blockstun
 	else:
 		snap.apply_health_damage(damage)
-		# Hitstop starts now; hitstun/knockback apply when it ends.
+		# Hitstop starts now; knockback applies when it ends.
+		# Hitstun is booked immediately like the live shell (which
+		# sets hitstun_frames on hit and freezes it through
+		# hitstop); _apply_pending_hits re-books the same value.
+		snap.hitstun_frames = physics_hitstun
 		snap.waiting_for_hit_stop_end = true
 		snap.pending_hit_params = {
 			"hit_frames": physics_hitstun,

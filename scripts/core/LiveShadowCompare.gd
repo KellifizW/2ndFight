@@ -26,11 +26,14 @@ class_name LiveShadowCompare extends Node
 ## (STATE_FLAG_FIELDS + attack_type), and drive mode writes them
 ## back too, so pure is authoritative for state as well as
 ## position/health. Animation stays live-driven (display only).
-## Flags owned by systems with no driven segment yet (hitstun /
-## blockstun timers, knockfly, layground, being-thrown, proximity
-## block stance) are deliberately not written back until those
-## systems are modelled and segmented like walk/jump/dash/crouch/
-## air/super were.
+## Step 3 slice 4 (combat write-back): hit/block segments prove
+## the stun timers and holding-back/crouch block stance
+## frame-equal (modulo the live Area2D one-frame hit-application
+## lag), so they join drive write-back. Knockfly/layground/
+## being-thrown and the proximity flags are compared every frame
+## but not written back yet: no driven segment exercises the
+## former, and live proximity (Area2D overlap) lags pure by
+## 1-3 frames at the edges. Animation stays live-driven.
 
 const EPS: float = 0.0001
 const MAX_RECORDED: int = 200
@@ -43,6 +46,16 @@ const BOOL_FIELDS: Array = ["hitbox_active", "hurtbox_active"]
 const STATE_FLAG_FIELDS: Array = ["is_crouching", "is_dashing",
 	"is_backdashing", "is_jumping", "is_attacking",
 	"is_air_attacking", "has_air_attacked"]
+## Combat fields modelled by PureSimCore and proven frame-equal
+## in the test_60/61 hit/block segments (slice 4). Compared every
+## frame; written back in drive mode.
+const COMBAT_FLAG_FIELDS: Array = ["is_crouch_blocking",
+	"is_holding_back"]
+const COMBAT_INT_FIELDS: Array = ["hitstun_frames", "blockstun_frames"]
+## Compared every frame, never written back (see header).
+const COMBAT_COMPARE_ONLY_FIELDS: Array = ["is_knockfly",
+	"is_layground", "is_being_thrown", "is_proximity_blocking",
+	"is_opponent_proximity"]
 
 var sim: PureSimCore = null
 ## Step 3: write pure position/velocity/facing/health back to live
@@ -83,8 +96,11 @@ func resync() -> void:
 		snap.facing_direction = live.facing_direction
 		snap.scale.x = live.facing_direction
 		snap.current_health = live.current_health
-		for field in STATE_FLAG_FIELDS:
+		for field in STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS \
+				+ COMBAT_COMPARE_ONLY_FIELDS:
 			snap.set(field, bool(live.get(field)))
+		for field in COMBAT_INT_FIELDS:
+			snap.set(field, int(live.get(field)))
 		snap.attack_type = str(live.get("attack_type"))
 		snap.sync_global_position()
 		snap.prev_position = snap.global_position
@@ -115,8 +131,11 @@ func _physics_process(_delta: float) -> void:
 	for i in 2:
 		var snap: PureFighterSnapshot = sim.fighters[i].snap
 		var seat: String = "p1" if i == 0 else "p2"
-		for field in STATE_FLAG_FIELDS:
+		for field in STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS \
+				+ COMBAT_COMPARE_ONLY_FIELDS:
 			pure[seat][field] = bool(snap.get(field))
+		for field in COMBAT_INT_FIELDS:
+			pure[seat][field] = int(snap.get(field))
 		pure[seat]["attack_type"] = snap.attack_type
 	# Live boxes are driven at the start of the next player physics
 	# frame, so box fields compare against the previous pure row;
@@ -162,8 +181,10 @@ func _write_back() -> void:
 		live.fixed_velocity = snap.fixed_velocity
 		live.facing_direction = snap.facing_direction
 		live.current_health = snap.current_health
-		for field in STATE_FLAG_FIELDS:
+		for field in STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS:
 			live.set(field, bool(snap.get(field)))
+		for field in COMBAT_INT_FIELDS:
+			live.set(field, int(snap.get(field)))
 		live.attack_type = snap.attack_type
 		live.global_position = Vector2(
 			float(snap.fixed_position.x) / 1000.0,
@@ -186,8 +207,11 @@ func _live_row(player: Node) -> Dictionary:
 		"hurtbox_x": hurt.global_position.x if hurt else 0.0,
 		"hurtbox_y": hurt.global_position.y if hurt else 0.0,
 	}
-	for field in STATE_FLAG_FIELDS:
+	for field in STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS \
+			+ COMBAT_COMPARE_ONLY_FIELDS:
 		row[field] = bool(player.get(field))
+	for field in COMBAT_INT_FIELDS:
+		row[field] = int(player.get(field))
 	row["attack_type"] = str(player.get("attack_type"))
 	return row
 
@@ -198,8 +222,12 @@ func _compare_seat(seat: String, live: Dictionary, pure: Dictionary,
 		_record(seat, "state", live, pure, inputs)
 	if str(live.attack_type) != str(pure.attack_type):
 		_record(seat, "attack_type", live, pure, inputs)
-	for field in BOOL_FIELDS + STATE_FLAG_FIELDS:
+	for field in BOOL_FIELDS + STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS \
+			+ COMBAT_COMPARE_ONLY_FIELDS:
 		if bool(live[field]) != bool(pure[field]):
+			_record(seat, field, live, pure, inputs)
+	for field in COMBAT_INT_FIELDS:
+		if int(live[field]) != int(pure[field]):
 			_record(seat, field, live, pure, inputs)
 	for field in NUMERIC_FIELDS:
 		if absf(float(live[field]) - float(pure[field])) > EPS:
