@@ -934,9 +934,17 @@ func _resolve_proximity(rt: FighterRuntime, opp: FighterRuntime) -> void:
 			if HitSim.any_overlap(_hurt_boxes(rt), [fb.proximity_box()]):
 				overlapping = true
 				break
+	# Live HitCombat publishes last frame's overlap from idle;
+	# entry still lands on the same physics frame pure does
+	# (attack start offsets the lag), but exit lands one frame
+	# later. Measured in test_60 proximity segment: entry exact,
+	# pure exit one frame early, walk-back resumed a frame early
+	# (2px persistent offset). Delay only the falling edge:
+	# publish current-or-previous overlap.
+	var published: bool = overlapping or rt.proximity_was_overlapping
 	rt.proximity_was_overlapping = overlapping
-	rt.snap.is_opponent_proximity = overlapping
-	if not overlapping:
+	rt.snap.is_opponent_proximity = published
+	if not published:
 		rt.snap.is_proximity_blocking = false
 
 

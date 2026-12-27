@@ -10,6 +10,8 @@ extends "res://tests/frame_tests/frame_test_case.gd"
 ## Slice 4: write-back also covers combat timers/flags, proven by
 ## driven hit/block segments. Slice 5: being-thrown/knockfly/
 ## layground join write-back, proven by the driven throw segment.
+## Slice 6 (A1): proximity flags join write-back, proven by the
+## driven proximity-whiff segment.
 ## Slice 3: write-back also covers the modelled FighterState.resolve
 ## flags + attack_type (compared every frame, so any flag
 ## divergence fails the segment allowances below), and a deliberate
@@ -137,6 +139,36 @@ func run() -> bool:
 	check(is_equal_approx(p2.current_health, hp_before_block),
 		"driven block: p2 hp should not drop, %s -> %s" % [hp_before_block, p2.current_health])
 
+	# Proximity whiff, driven (A1): st_mk proximity reaches
+	# 200px, hitbox 175px, no forward movement; p2 holding
+	# back enters proximity block without a hit, pure
+	# authoritative for both flags.
+	teleport_x(p1, 425.0)
+	teleport_x(p2, 680.0)
+	_segment("proximity")
+	await await_frames(4)
+	var hp_before_prox: float = p2.current_health
+	# Idle past the 0.3s double-tap dash window so holding
+	# back cannot be read as a backdash on either side.
+	await await_frames(60)
+	Input.action_press("move_right_p2")
+	await await_frames(2)
+	await tap("st_mk")
+	var saw_proximity_block: bool = false
+	for i in 90:
+		await await_frames(1)
+		if p2.is_proximity_blocking:
+			saw_proximity_block = true
+	Input.action_release("move_right_p2")
+	await await_frames(30)
+	_finish_segment("proximity")
+	check(saw_proximity_block,
+		"driven proximity: p2 never entered proximity block")
+	check(is_equal_approx(p2.current_health, hp_before_prox),
+		"driven proximity: st_mk should whiff, hp %s -> %s" % [hp_before_prox, p2.current_health])
+	check(not p2.is_proximity_blocking and not p2.is_opponent_proximity,
+		"driven proximity: flags should clear after the whiff")
+
 	# Throw, driven (slice 5): st_lp+st_lk at 80px; pure
 	# authoritative for being-thrown/knockfly/layground.
 	# Teleport+resync same frame, as with hit above.
@@ -204,7 +236,7 @@ func run() -> bool:
 	var phase_caps: Dictionary = {"p2.state": 1, "p2.hp": 2,
 		"p2.hitstun_frames": 1, "p2.blockstun_frames": 1,
 		"p2.is_opponent_proximity": 4, "p2.is_proximity_blocking": 4}
-	for name in ["hit", "block"]:
+	for name in ["hit", "block", "proximity"]:
 		for field in results[name].by_field:
 			if field in phase_caps:
 				check(int(results[name].by_field[field]) <= int(phase_caps[field]),
