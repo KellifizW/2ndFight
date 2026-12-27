@@ -158,7 +158,25 @@ func _ready() -> void:
 	late.process_physics_priority = 100
 	add_child(late)
 
+## AI-compat B1 slice 5: live push writes are retired under pure
+## drive. PureSimCore models knockback/block/corner-push
+## velocity, lock timers and pushbox separation (throw /
+## penetrable / skip skips, tunnel restore, max distance, arena
+## clamp); PUSH_* fields are write-back authoritative, so the
+## live writes only fought write-back within the frame. Still
+## runs with PURE_DRIVE=0 (complete old shell); deleting the
+## code waits until the hatch is retired (stage B end).
+## calculate_required_knockback_velocity / is_at_corner stay:
+## pure helpers live handlers still call.
+func _pure_drive_active() -> bool:
+	var world: Node = get_tree().get_first_node_in_group("world") if get_tree() else null
+	return world != null and world.has_method("pure_drive_active") \
+		and world.pure_drive_active()
+
+
 func _physics_process(delta: float) -> void:
+	if _pure_drive_active():
+		return
 	players = get_tree().get_nodes_in_group("players")
 	if players.size() < 2:
 		return
@@ -396,6 +414,8 @@ func _physics_process(delta: float) -> void:
 		PushSim.clamp_to_arena(player, arena_left, arena_right, SIMULATION_SCALE)
 
 func resolve_pushboxes_after_move() -> void:
+	if _pure_drive_active():
+		return
 	players = get_tree().get_nodes_in_group("players")
 	if players.size() < 2:
 		return

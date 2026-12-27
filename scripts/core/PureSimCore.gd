@@ -50,6 +50,7 @@ class PureActiveMove:
 	var jump_speed: float = 0.0
 	var jump_delay: float = 0.0
 	var caster_jump_enabled: bool = false
+	var penetrable: bool = false
 
 	func is_caster_airborne_move() -> bool:
 		return caster_jump_enabled or jump_speed != 0.0
@@ -643,6 +644,7 @@ func _start_special(rt: FighterRuntime, move_name: String) -> bool:
 	if active.jump_delay == 0.0:
 		active.jump_delay = float(data.get("jump_delay_frames", 0))
 	active.caster_jump_enabled = bool(data.get("caster_jump_enabled", false))
+	active.penetrable = bool(data.get("penetrable", false))
 	snap.move_set.current_move_state.active_move = active
 	snap.move_set.current_move_state.total_duration = float(duration_physics)
 	snap.is_facing_locked = true
@@ -991,6 +993,14 @@ func _push_velocity_pass() -> void:
 	# PushManager velocity application + lock timers, then separation.
 	for rt in fighters:
 		var snap: PureFighterSnapshot = rt.snap
+		# Air reset owns horizontal velocity; PushManager zeroes the
+		# push timers instead of rewriting velocity (B1 slice 5).
+		if FighterState.is_air_reset_active(snap):
+			snap.knockback_frames = 0
+			snap.hit_push_velocity = 0.0
+			snap.block_knockback_frames = 0
+			snap.corner_push_frames = 0
+			continue
 		if snap.knockback_frames > 0:
 			var total: int = maxi(snap.initial_knockback_frames, 1)
 			var ratio: float = float(snap.knockback_frames) / float(total)
@@ -999,6 +1009,13 @@ func _push_velocity_pass() -> void:
 			var total_b: int = maxi(snap.initial_block_knockback_frames, 1)
 			var ratio_b: float = float(snap.block_knockback_frames) / float(total_b)
 			snap.fixed_velocity.x = int(-snap.block_push_initial_velocity * _knockback_multiplier(ratio_b) * snap.facing_direction)
+		if snap.corner_push_frames > 0:
+			# Corner pushback (B1 slice 5): booked in _apply_hit when
+			# the defender is cornered; same curve/order as live
+			# PushManager (after block knockback, before knockfly).
+			var total_c: int = maxi(snap.initial_corner_push_frames, 1)
+			var ratio_c: float = float(snap.corner_push_frames) / float(total_c)
+			snap.fixed_velocity.x = int(-snap.corner_push_velocity * _knockback_multiplier(ratio_c) * snap.facing_direction)
 		if snap.hit_lock_frames > 0 and FighterState.is_hit_active(snap):
 			snap.hit_lock_frames -= 1
 		if snap.block_lock_frames > 0:
@@ -1031,6 +1048,15 @@ func _separate_pushboxes(frame_start_x: Array = []) -> void:
 	var b: FighterRuntime = fighters[1]
 	if _in_throw(a) or _in_throw(b):
 		return
+	# Penetrable specials (DAV dp/fireball) and skip_pushbox pass
+	# through, mirroring PushManager's per-pair skip (B1 slice 5).
+	# skip_pushbox is never set true live today; kept for parity.
+	if _push_penetrable(a) or _push_penetrable(b) \
+			or a.snap.skip_pushbox or b.snap.skip_pushbox:
+		for rt in fighters:
+			PushSim.clamp_to_arena(rt.snap, ARENA_LEFT, ARENA_RIGHT, SIM_SCALE)
+			rt.snap.sync_global_position()
+		return
 	var offset_a: Vector2 = _pushbox_offset(a)
 	var offset_b: Vector2 = _pushbox_offset(b)
 	# Mirror PushManager.resolve_pushboxes_after_move: if the
@@ -1042,10 +1068,11 @@ func _separate_pushboxes(frame_start_x: Array = []) -> void:
 	if frame_start_x.size() == 2:
 		restored = PushSim.restore_if_tunneled(a.snap, b.snap,
 			int(frame_start_x[0]), int(frame_start_x[1]),
-			offset_a, offset_b, false, false,
+			offset_a, offset_b, _spmove_jumped(a), _spmove_jumped(b),
 			FLOOR_Y, true, 5.0, ARENA_LEFT, ARENA_RIGHT, 0.6, 0.6, SIM_SCALE)
 	if not restored:
-		PushSim.resolve_pair(a.snap, b.snap, offset_a, offset_b, false, false,
+		PushSim.resolve_pair(a.snap, b.snap, offset_a, offset_b,
+			_spmove_jumped(a), _spmove_jumped(b),
 			FLOOR_Y, true, 5.0, ARENA_LEFT, ARENA_RIGHT, 0.6, 0.6, SIM_SCALE)
 	var left: FighterRuntime = a if a.snap.fixed_position.x < b.snap.fixed_position.x else b
 	var right: FighterRuntime = b if left == a else a
@@ -1053,6 +1080,15 @@ func _separate_pushboxes(frame_start_x: Array = []) -> void:
 	for rt in fighters:
 		PushSim.clamp_to_arena(rt.snap, ARENA_LEFT, ARENA_RIGHT, SIM_SCALE)
 		rt.snap.sync_global_position()
+
+
+func _push_penetrable(rt: FighterRuntime) -> bool:
+	var active: RefCounted = rt.snap.move_set.current_move_state.active_move
+	return rt.snap.move_set.is_spmove and active != null and active.penetrable
+
+
+func _spmove_jumped(rt: FighterRuntime) -> bool:
+	return rt.snap.move_set.is_spmove and rt.spmove_has_jumped
 
 
 func _in_throw(rt: FighterRuntime) -> bool:
@@ -1124,7 +1160,8 @@ func _resolve_melee(attacker: FighterRuntime, defender: FighterRuntime) -> void:
 			int(data.get("hitstun_frames", 18)),
 			int(data.get("blockstun_frames", 10)),
 			float(data.get("damage", 0.0)),
-			float(data.get("knockback", 0.0)))
+			float(data.get("knockback", 0.0)), false,
+			bool(data.get("penetrable", false)))
 		return
 	var normals: Dictionary = attacker.json.get_normal_moves()
 	var move: String = attacker.snap.attack_type
@@ -1137,7 +1174,7 @@ func _resolve_melee(attacker: FighterRuntime, defender: FighterRuntime) -> void:
 
 func _apply_hit(attacker: FighterRuntime, defender: FighterRuntime,
 		hitstun_logic: int, blockstun_logic: int, damage: float, knockback: float,
-		projectile: bool = false) -> void:
+		projectile: bool = false, penetrable: bool = false) -> void:
 	var snap: PureFighterSnapshot = defender.snap
 	var physics_hitstun: int = hitstun_logic * 2
 	var physics_blockstun: int = blockstun_logic * 2
@@ -1172,6 +1209,20 @@ func _apply_hit(attacker: FighterRuntime, defender: FighterRuntime,
 		}
 		snap.hit_lock_frames = physics_hitstun
 		snap.fixed_velocity.y = 0
+	# Corner pushback (B1 slice 5): live HitResponseHandler books
+	# it on the attacker when the defender is cornered (melee
+	# only, not penetrable, not projectile — fireball.gd has no
+	# corner path). Distance is the move knockback, else the
+	# 250px corner_push_distance default; duration is the stun.
+	if not projectile and not penetrable and PushSim.is_at_corner(
+			snap.fixed_position.x, snap.colbox_half_width, 5.0,
+			ARENA_LEFT, ARENA_RIGHT, SIM_SCALE):
+		var push_frames: int = physics_blockstun if blocking else physics_hitstun
+		var push_distance: float = knockback if knockback > 0.0 else 250.0
+		attacker.snap.corner_push_velocity = _required_knockback_velocity(
+			int(push_distance * SIM_SCALE), push_frames)
+		attacker.snap.corner_push_frames = push_frames
+		attacker.snap.initial_corner_push_frames = push_frames
 	hitstop_frames_left = hitstop_physics_frames
 	hitstop_exempt = fighters.find(attacker) if projectile else -1
 	events.append({"frame": frame, "seat": attacker.snap.seat, "method": "hit",

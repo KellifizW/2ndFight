@@ -81,6 +81,7 @@ const CASES: Array = [
 	"res://tests/frame_tests/cases/test_63_pure_drive_default_on.gd",
 	"res://tests/frame_tests/cases/test_64_first_hit_healthbar.gd",
 	"res://tests/frame_tests/cases/test_65_advantage_display.gd",
+	"res://tests/frame_tests/cases/test_66_corner_pushback_pure_drive.gd",
 ]
 
 var _passed: int = 0
