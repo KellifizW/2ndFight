@@ -14,7 +14,9 @@ extends "res://tests/frame_tests/frame_test_case.gd"
 ## driven proximity-whiff segment. B1 slice 3: live movement
 ## handler chain retired under drive; movement timers/flags join
 ## write-back, compare-time position/state lag is capped adapter
-## lag (see allowance block below).
+## lag (see allowance block below). B1 slice 4: live attack
+## orchestration retired under drive; attack fields + MoveSet
+## mirror asserted pure-authoritative in _finish_segment.
 ## Slice 3: write-back also covers the modelled FighterState.resolve
 ## flags + attack_type (compared every frame, so any flag
 ## divergence fails the segment allowances below), and a deliberate
@@ -69,6 +71,19 @@ func _finish_segment(name: String) -> void:
 		for field in LiveShadowCompare.MOVEMENT_BOOL_FIELDS:
 			check(bool(live.get(field)) == bool(snap.get(field)),
 				"%s seat %d live %s != pure after write-back" % [name, i, field])
+		# B1 slice 4: attack-orchestration fields pure-authoritative,
+		# live MoveSet mirror tracks pure special state.
+		for field in LiveShadowCompare.ATTACK_INT_FIELDS:
+			check(int(live.get(field)) == int(snap.get(field)),
+				"%s seat %d live %s != pure after write-back" % [name, i, field])
+		for field in LiveShadowCompare.ATTACK_BOOL_FIELDS:
+			check(bool(live.get(field)) == bool(snap.get(field)),
+				"%s seat %d live %s != pure after write-back" % [name, i, field])
+		check(live.move_set.is_spmove == snap.move_set.is_spmove,
+			"%s seat %d live move_set.is_spmove != pure" % [name, i])
+		check(live.move_set.get_active_move_name()
+			== shadow.sim.fighters[i].spmove_name,
+			"%s seat %d live active move != pure spmove" % [name, i])
 
 
 func run() -> bool:
@@ -250,6 +265,11 @@ func run() -> bool:
 		"reset positions not held under drive: p1=%s p2=%s" % [px(p1), px(p2)])
 
 	check(shadow.frames_written_back > 0, "write-back never ran")
+	# B1 slice 4: live attack orchestration is likewise retired,
+	# so attack start/end edges (is_attacking/attack_type/air
+	# flags, 2 frames each) and attack-movement velocity-curve
+	# x lag (magnitude capped, count uncapped like gravity)
+	# join the expected adapter lag below.
 	# B1 slice 3: the live movement handler chain is retired under
 	# drive, so at compare time live holds last frame's pure state
 	# integrated with last frame's velocity. Compare-time x/y/box
@@ -271,6 +291,7 @@ func run() -> bool:
 		"p1.is_dashing": 2, "p1.is_backdashing": 2,
 		"p2.is_dashing": 2, "p2.is_backdashing": 2,
 		"p1.is_attacking": 4, "p2.is_attacking": 4,
+		"p1.is_air_attacking": 2, "p1.has_air_attacked": 2,
 		"p1.attack_type": 6, "p2.attack_type": 6,
 		"p2.is_being_thrown": 6, "p2.is_knockfly": 4,
 		"p2.is_layground": 4}

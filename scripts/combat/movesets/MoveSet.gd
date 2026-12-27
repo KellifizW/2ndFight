@@ -427,6 +427,16 @@ func _start_special(move_name: String) -> void:
 	
 	Debug.log("[MoveSet] ✅ Started %s! Char: %s, Duration: %.3f, Seat: %s" % [move_name, character_id, current_move_state.timer, seat_str])
 
+	# B1 slice 4: under pure drive, input-routed specials start
+	# in PureSimCore and this live path is gated off; direct
+	# start_* calls (TouchControls/tests) land here instead and
+	# must start the pure special too, or write-back mirror
+	# clears is_spmove next frame and the move never spawns.
+	var drive_world = get_tree().get_first_node_in_group("world") if get_tree() else null
+	if drive_world and drive_world.has_method("pure_drive_active") \
+			and drive_world.pure_drive_active():
+		drive_world.request_pure_special(parent, move_name)
+
 # ============================================================
 # INPUT HANDLERS (Clean, DRY)
 # ============================================================
