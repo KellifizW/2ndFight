@@ -27,9 +27,8 @@ var _wakeup_frames: int = 0
 
 func run() -> bool:
 	await await_frames(10)
-	# A2: take_hit injection below is live-shell setup the pure
-	# core cannot see; drive write-back would undo it.
-	world.disable_pure_drive_mode()
+	# B2: pure drive is the only path; the take_hit injection
+	# below is re-seeded into pure via shadow resync.
 	teleport_x(p1, 540.0)
 	teleport_x(p2, 700.0)
 	await await_frames(5)
@@ -43,6 +42,9 @@ func run() -> bool:
 
 	# ── 階段 1：確定性逼出起身（knockfly → layground → wakeup）──────────
 	p2.take_hit(18, 10, 12.0, true, true, {}, -1.0)
+	# Seed the injected live state into pure, or write-back
+	# would undo it next frame (drive is the only path).
+	world.shadow_compare.resync()
 	var saw_wakeup: bool = false
 	for i in WAKEUP_WAIT_FRAMES:
 		await await_frames(1)

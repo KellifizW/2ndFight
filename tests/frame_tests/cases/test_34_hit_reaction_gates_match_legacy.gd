@@ -45,10 +45,9 @@ var _samples: int = 0
 
 func run() -> bool:
 	await await_frames(10)
-	# A2: take_hit injection below is live-shell setup the pure
-	# core cannot see; drive write-back would undo it. This case
-	# pins live gate parity, so run compare-only.
-	world.disable_pure_drive_mode()
+	# B2: pure drive is the only path; gate parity samples the
+	# driven states (take_hit injection is re-seeded into pure
+	# via shadow resync below where the case needs it).
 	# 距離拉近，確保受擊 / 格擋 / knockfly / layground / wakeup 在樣本裡真的發生。
 	teleport_x(p1, 540.0)
 	teleport_x(p2, 700.0)
@@ -57,6 +56,9 @@ func run() -> bool:
 	# ── 階段 1：確定性把 P2 打進 knockfly（can_be_thrown=false 的覆蓋來源）──
 	# 走與 test_18 相同的入口：take_hit(force_knockfly=true)。
 	p2.take_hit(18, 10, 12.0, true, true, {}, -1.0)
+	# Seed the injected live state into pure, or write-back
+	# would undo it next frame (drive is the only path).
+	world.shadow_compare.resync()
 	var saw_knockfly: bool = false
 	for i in 240:
 		await await_frames(1)

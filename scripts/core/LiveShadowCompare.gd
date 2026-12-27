@@ -7,10 +7,9 @@ class_name LiveShadowCompare extends Node
 ## frame, field, live value, pure value, live state and the inputs
 ## fed that frame. Read-only: the shadow never writes live state.
 ##
-## Compare-only shadow is opt-in (world export `enable_pure_shadow`,
-## PURE_SHADOW=1, or world.enable_shadow_compare()) and only runs
-## when pure drive is off. Divergence storage is capped; counts
-## keep accruing after the cap so long sessions stay bounded.
+## Pure drive is the only path (escape hatch retired in B2):
+## the shadow always writes back. Divergence storage is capped;
+## counts keep accruing after the cap so long sessions stay bounded.
 ##
 ## Step 3 slice 1 (pure-drive write-back seam): with `drive_live`
 ## on, each frame still compares live against pure first (so
@@ -20,26 +19,12 @@ class_name LiveShadowCompare extends Node
 ## drift cannot accumulate, while live logic keeps running as the
 ## display/adapter shell.
 ##
-## AI-compat A2: drive is ON by default (world export
-## `enable_pure_drive` defaults true). Escape hatch: PURE_DRIVE=0
-## or unticking the export falls back to the old live-driven
-## shell; PURE_DRIVE=1 forces drive on. The old orchestration
-## (player.gd handlers, HitCombat melee/fireball/proximity
-## resolution, PushManager, BlockingHandler) still writes
-## authoritative fields within the frame; write-back at physics
-## priority 1000 corrects them before the next frame, so it is
-## demoted to shadow-compare duty. Deleting those writes piece
-## by piece is stage B — removing them here would change
-## within-frame consumer timing without per-segment proof.
-## B1 slice 1 retired the first piece: HitCombat live proximity
-## resolution no longer runs under pure drive (pure models it,
-## flags are write-back authoritative); it remains for the
-## PURE_DRIVE=0 escape hatch. B1 slice 2 retired the second:
-## Movement no longer samples the live BlockingHandler stance
-## under pure drive (PureSimCore runs the same handler on the
-## snapshot; stance flags are write-back authoritative, and
-## within-frame live consumers read last frame's pure stance,
-## which matches the one-frame hit/block booking lag).
+## AI-compat A2/B1: drive became default, then each live
+## orchestration piece was retired under drive segment by
+## segment (proximity, blocking stance, movement chain, attack
+## orchestration, push, melee/fireball). B2 deleted the retired
+## live code and the PURE_DRIVE=0 escape hatch itself; what
+## remains live is the display/input adapter shell.
 ## B1 slice 3 retired the Movement handler chain (timer/landing/
 ## dash/walk/jump/knockfly/gravity/facing) under pure drive:
 ## PureSimCore runs the same handlers on the snapshot, the
@@ -181,9 +166,8 @@ const PUSH_FLOAT_FIELDS: Array = ["corner_push_velocity",
 	"block_push_initial_velocity", "knockfly_accumulated_distance"]
 
 var sim: PureSimCore = null
-## Step 3: write pure state back to live after comparing. The
-## node itself defaults to read-only shadow; world turns drive
-## on by default since A2 (see world.enable_pure_drive).
+## Write pure state back to live after comparing. Always on:
+## world enables drive unconditionally at spawn.
 var drive_live: bool = false
 var frames_written_back: int = 0
 var divergences: Array = []
@@ -498,7 +482,7 @@ func _write_back() -> void:
 ## still ungated — gating it is hatch-retirement work), and
 ## cancel is_window_open (golden-trace recorder).
 ## Removed writes had no drive reader, only escape-hatch
-## (PURE_DRIVE=0) handler internals: cancel allowed/pending
+## retired-live handler internals: cancel allowed/pending
 ## targets (CancelWindowHandler.check_cancel, gated off under
 ## drive), the whole ThrowHandler phase mirror (handle_throw
 ## gated off; nothing else reads it), and MoveSet state
@@ -526,7 +510,7 @@ func _mirror_attack_shell(live: Node,
 		live.cancel_window_handler.is_window_open = rt.cancel_open
 
 
-## Shell side effects of Player._execute_attack, replayed on
+## Shell side effects of the retired Player._execute_attack, replayed on
 ## the pure attack-start transition: damage for the live hit
 ## path, whoosh/grunt, animation travel, input consumption
 ## (an unconsumed buffer entry would retrigger after the

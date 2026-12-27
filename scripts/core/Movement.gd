@@ -409,12 +409,6 @@ func _physics_process(delta: float) -> void:
 	var jump_pressed: bool = input_data["jump_pressed"]
 	is_crouching = crouch_pressed
 	
-	var move_set = $MoveSet if has_node("MoveSet") else null
-	var is_special_moving: bool = move_set.is_special_moving if move_set and "is_special_moving" in move_set else false
-	
-	var scale_factor: float = world.SIMULATION_SCALE if world else 1000.0
-	var floor_y: int = world.FLOOR_Y if world else 200000
-	
 	# ── 蹲姿狀態檢測 ──
 	# Stage 2：原本這裡有一段 if/else，兩個分支都只是把 `is_crouch_transition_played`
 	# 設成 false（外加 `is_crouch_held = true`）。兩個旗標都沒有任何讀取點，
@@ -422,24 +416,12 @@ func _physics_process(delta: float) -> void:
 	# （AnimationManager 用它決定要不要 travel 到 cr_down）。
 	was_crouching_last_frame = (is_on_floor() and crouch_pressed and not FighterState.is_blocking_active(self))
 	
-	# AI-compat B1 slice 3: the whole live movement handler chain
-	# (timer/landing/dash/walk/jump/knockfly/gravity, plus the AI
-	# direct-dash branch and the tail facing/timer writes below) is
-	# retired under pure drive. PureSimCore runs the same handlers
-	# on the snapshot in the same order; every field they write is
-	# write-back authoritative (LiveShadowCompare MOVEMENT_* fields),
-	# and shell side effects (dash/landing/jump smoke, dash sound,
-	# wakeup travel) are replayed from pure transitions at
-	# write-back. Within-frame live consumers read last frame's
-	# pure state, as with slices 1-2. Live integrate stays: it is
-	# adapter motion from the write-back velocity, corrected to
-	# the pure position at write-back before render. The chain
-	# still runs with PURE_DRIVE=0 (complete old shell); deleting
-	# the calls outright waits for the hatch to retire (B end).
-	var _drive: bool = _pure_drive_active()
-	if not _drive:
-		timer_handler.handle_timers(delta)
-	
+	# Pure drive is the only path (B1 slices 2-3 retired the live
+	# handler chain; B2 deleted it): PureSimCore runs the same
+	# handlers on the snapshot and write-back is authoritative.
+	# Live integrate below stays as adapter motion from the
+	# write-back velocity, corrected to the pure position at
+	# write-back before render.
 	# 【遊戲速度監視】每 120 物理幀輸出一次時間檢查點
 	if get_physics_process_delta_time() > 0:
 		var frame_time = get_physics_process_delta_time()
@@ -449,64 +431,7 @@ func _physics_process(delta: float) -> void:
 				expected_time, frame_time, 1.0 / max(frame_time, 0.0001)
 			])
 	
-	# AI-compat B1 slice 2: live blocking-stance sampling is
-	# retired under pure drive. PureSimCore runs the same
-	# BlockingHandler on the snapshot (same input, same order
-	# before landing/dash/walk), and is_holding_back /
-	# is_crouch_blocking / is_proximity_blocking are write-back
-	# authoritative, so the live write only fought write-back
-	# within the frame. Within-frame live consumers (walk
-	# proximity stop, take_hit block decision, animation
-	# resolve) now read last frame's pure stance; hit/block
-	# booking already lagged pure by one frame (A3), so
-	# take_hit's block decision now matches the pure booking
-	# frame instead of re-sampling a newer input. It still runs
-	# with PURE_DRIVE=0, keeping the escape hatch a complete
-	# old shell; deleting the handler call outright waits until
-	# the hatch itself is retired (stage B end).
-	if not _drive:
-		blocking_handler.handle_blocking(input_dir, is_special_moving)
-	
-	# 【關鍵修復】著地處理必須在 dash 之前，以清除 dash 相關狀態
-	# 否則著地時的輸入會触發遺留的 pending_dash_dir
-	if not _drive:
-		landing_handler.handle_landing(input_data, floor_y, delta)
-	
-	# 🔴 【FIX】Check for AI direct dash request (dash_pressed flag)
-	# AI cannot simulate complex double-tap pattern, so we allow direct trigger
-	# 【關鍵】Only use dash_pressed/backdash_pressed for AI - human players use dash_handler's double-tap detection
-	var has_dash_pressed = (player and player.is_ai_controlled and input_data.get("dash_pressed", false))
-	var has_backdash_pressed = (player and player.is_ai_controlled and input_data.get("backdash_pressed", false))
-	# Stage 2 切片 4：AI 的前衝與後衝現在**共用同一條**守衛 FighterState.can_dash。
-	# 切片 3 時前衝已收攏，但後衝仍用一條手寫展開（`_ai_backdash_can_dash`），
-	# 而那條展開**漏掉了 `not is_crouching`** —— 與前衝分支 / DashHandler 都不一致：
-	# 蹲下時 AI 仍會後衝。切片 3 為守「行為一幀不變」保留舊式並記錄，本切片統一修：
-	# 兩條 AI 路徑與人類雙擊路徑（DashHandler 內部同樣呼叫 can_dash）現在讀同一份
-	# 定義，蹲下時 AI 後衝被正確擋下。這是切片 3 披露的刻意行為修正，由 test_35 釘住。
-	var _ai_can_dash: bool = FighterState.can_dash(self, is_special_moving)
-	if not _drive and (has_dash_pressed or has_backdash_pressed) and _ai_can_dash:
-		var ai_dash_started: String = MovementSim.try_ai_dash(
-			self, input_dir, scale_factor, is_special_moving, has_dash_pressed, has_backdash_pressed
-		)
-		if ai_dash_started == MovementSim.DASH_FORWARD:
-			spawn_dash_smoke()
-			play_dash_sound(false)
-		elif ai_dash_started == MovementSim.DASH_BACK:
-			spawn_bdash_smoke()
-			play_dash_sound(true)
-	else:
-		# Normal double-tap dash detection. Also the fall-through when an AI
-		# dash flag is set but can_dash is false, matching the old if/elif/else.
-		if not _drive:
-			dash_handler.handle_dash(input_dir, scale_factor, is_special_moving)
-	
-	if not _drive:
-		walk_handler.handle_walk(input_dir, scale_factor, is_special_moving)
-		jump_handler.handle_jump(jump_pressed, input_dir, scale_factor, floor_y, is_special_moving)
-		knockfly_handler.handle_knockfly_layground(delta, floor_y)
-		gravity_handler.handle_gravity(delta, move_set)
-	
-	MovementSim.integrate(self, delta)
+		MovementSim.integrate(self, delta)
 	
 	global_position = world.to_scaled_vector2(fixed_position) if world else Vector2(float(fixed_position.x) / 1000.0, float(fixed_position.y) / 1000.0)
 	
@@ -522,25 +447,7 @@ func _physics_process(delta: float) -> void:
 			is_on_floor()
 		])
 	
-	if not _drive and just_jumped and fixed_velocity.y > 0:
-		just_jumped = false
-	
-	if not _drive and floor_snap_immunity_timer > 0:
-		# 🔴 【關鍵修復】floor_snap_immunity_timer 是幀數，需轉换為幀數逅減 跟頭（不是 delta）
-		floor_snap_immunity_timer -= 1
-		if floor_snap_immunity_timer <= 0:
-			is_immune_to_floor_snap = false
-	
-	var is_landing_state: bool = FighterState.is_landing_active(self)
-	if not (FighterState.is_attacking_active(self) or landing_facing_lock or is_landing_state):
-		if not _drive:
-			update_facing_direction()
-	if not _drive and is_on_floor() and was_in_air and not is_landing_state and not is_special_moving and not FighterState.is_jumping_active(self) and not landing_facing_lock:
-		update_facing_direction()
 	was_in_air = not is_on_floor()
-	if not _drive and is_on_floor() and prev_position.x != global_position.x and not is_special_moving and not is_landing_state and not FighterState.is_jumping_active(self) and not landing_facing_lock:
-		update_facing_direction()
-	
 	prev_position = global_position
 	
 	if not ("landing_lock_frames" in self and self.landing_lock_frames > 0) and not FighterState.is_layground_active(self):
@@ -604,22 +511,11 @@ func _reset_layground_with_health_check() -> void:
 	knockfly_handler.reset_layground_with_health_check()
 
 
-func _pure_drive_active() -> bool:
-	return world != null and world.has_method("pure_drive_active") \
-		and world.pure_drive_active()
-
-
-func apply_health_damage(damage: float) -> float:
-	# A2 default drive: PureSimCore already booked this damage
-	# and write-back set current_health to the pure value. The
-	# old live hit path still runs for signals/VFX/sound, but
-	# subtracting again would double-apply for one frame (and
-	# could transiently cross 0 and trigger KO slow-mo) before
-	# write-back restores it. HP is pure-authoritative.
-	if _pure_drive_active():
-		sync_healthbar_display()
-		return current_health
-	current_health = RoundSim.apply_damage(current_health, damage, max_health)
+func apply_health_damage(_damage: float) -> float:
+	# HP is pure-authoritative: PureSimCore books damage and
+	# write-back sets current_health. Live callers (fighter
+	# take_hit, ThrowHandler) only need the healthbar synced;
+	# subtracting here would double-apply.
 	sync_healthbar_display()
 	return current_health
 

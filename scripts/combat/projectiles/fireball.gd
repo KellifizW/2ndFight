@@ -199,54 +199,6 @@ func _play_explosion_particles() -> void:
 		hitexp_particles.restart()
 		hitexp_particles.emitting = true
 
-func _target_is_combo_stunned(target: Node) -> bool:
-	# Stage 2 切片 4：連段續航判定與近身攻擊（HitResponseHandler）共用同一個
-	# 定義 FighterState.is_combo_stunned()，不再各抄一份 5 條 or 鏈。
-	return FighterState.is_combo_stunned(target)
-
-func resolve_json_box_combat(combat: Node, p1: Node, p2: Node, fireballs: Array) -> void:
-	if not is_active or combat == null:
-		return
-	var hit_shape: CollisionShape2D = get_node_or_null("Hitbox/HitShape") as CollisionShape2D
-	var hurt_shape: CollisionShape2D = get_node_or_null("Hurtbox/HurtShape") as CollisionShape2D
-	var prox: CollisionShape2D = prox_shape
-	var hit_box: Dictionary = combat.shape_world_box(hit_shape)
-	var hurt_box: Dictionary = combat.shape_world_box(hurt_shape)
-	var prox_box: Dictionary = combat.shape_world_box(prox)
-
-	for other in fireballs:
-		if other == self or other == null or not is_instance_valid(other):
-			continue
-		if not bool(other.get("is_active")):
-			continue
-		if other.get("fireball_owner") == fireball_owner:
-			continue
-		var other_hit: CollisionShape2D = other.get_node_or_null("Hitbox/HitShape") as CollisionShape2D
-		if HitSim.overlaps(hurt_box, combat.shape_world_box(other_hit)):
-			# Cancel BOTH projectiles. Resolving only self left the
-			# other active: when its turn came, this one was already
-			# inactive and skipped by the is_active check above, so
-			# it flew through the clash in ball_idle and hit the
-			# fighter behind (Wan report 2026-12-27, test_67).
-			var other_pos: Vector2 = other.global_position
-			if other.has_method("_apply_fireball_clash"):
-				other._apply_fireball_clash(global_position)
-			_apply_fireball_clash(other_pos)
-			return
-
-	for target in [p1, p2]:
-		if target == null or target == fireball_owner:
-			continue
-		var hurt_boxes: Array = combat.fighter_hurt_boxes(target)
-		if HitSim.any_overlap([hit_box], hurt_boxes):
-			_apply_fireball_player_hit(target, HitSim.first_overlap_contact([hit_box], hurt_boxes))
-			return
-		if HitSim.any_overlap([prox_box], hurt_boxes):
-			_apply_fireball_proximity_block(target, HitSim.first_overlap_contact([prox_box], hurt_boxes))
-			if not is_active:
-				return
-
-
 func apply_pure_hit_visual(target: Node, contact: Vector2,
 		is_blocked: bool) -> void:
 	"""B1 slice 6: visual death for a hit PureSimCore booked.
@@ -256,7 +208,7 @@ func apply_pure_hit_visual(target: Node, contact: Vector2,
 	LiveShadowCompare replays the signals/freeze, so the live
 	node only needs its death presentation: stop, penetrate,
 	explosion particles, hit sound, impact VFX. Mirrors the
-	visual half of _apply_fireball_player_hit (PURE_DRIVE=0).
+	visual half of the retired live fireball hit path.
 	"""
 	if not is_active or target == null:
 		return
@@ -276,56 +228,6 @@ func apply_pure_hit_visual(target: Node, contact: Vector2,
 		get_tree().current_scene.add_child(sound)
 		sound.play()
 		sound.finished.connect(func(): sound.queue_free())
-	var vfx_position = contact if contact != Vector2.ZERO else global_position
-	var vfx_type = "block" if is_blocked else "hit"
-	var preloader = get_tree().get_first_node_in_group("resource_preloader")
-	if preloader:
-		var vfx_scene = preloader.get_vfx_scene(vfx_type)
-		if vfx_scene:
-			var vfx = vfx_scene.instantiate()
-			vfx.global_position = vfx_position
-			get_tree().current_scene.add_child(vfx)
-
-
-func _apply_fireball_player_hit(target: Node, contact: Vector2) -> void:
-	if not is_active or target == null:
-		return
-	is_active = false
-	is_penetrating = true
-	hit_target = target
-	penetration_traveled = 0.0
-	if hitbox:
-		hitbox.monitoring = false
-	if prox_shape:
-		prox_shape.disabled = true
-	_clear_owner_reference()
-	_stop_trail_immediately()
-	_play_explosion_particles()
-	if hit_sound_player:
-		var sound = hit_sound_player.duplicate()
-		get_tree().current_scene.add_child(sound)
-		sound.play()
-		sound.finished.connect(func(): sound.queue_free())
-	else:
-		push_warning("Warning: HitSoundPlayer not found in Fireball!")
-	var final_hitstun = hit_hitstun
-	var final_blockstun = hit_blockstun
-	var final_damage = hit_damage
-	var final_knockback = hit_knockback
-	var world = get_tree().get_first_node_in_group("world")
-	var was_in_stun = _target_is_combo_stunned(target)
-	if target.has_node("Hitbox/HitShape"):
-		var target_hitbox = target.get_node("Hitbox/HitShape")
-		target_hitbox.disabled = true
-	target.take_hit(final_hitstun, final_blockstun, final_damage, false, false, {}, final_knockback)
-	if world:
-		var slowmo_controller = world.get_node_or_null("SlowMoController")
-		if slowmo_controller:
-			slowmo_controller.request_hit_freeze(null, target)
-	var is_blocked = FighterState.is_blocking_active(target) and target.block_type == "ordinary"
-	var signal_owner = fireball_owner if fireball_owner and fireball_owner.has_signal("hit_detected") else target
-	if signal_owner and signal_owner.has_signal("hit_detected"):
-		signal_owner.hit_detected.emit(target.name, final_hitstun, is_blocked, was_in_stun)
 	var vfx_position = contact if contact != Vector2.ZERO else global_position
 	var vfx_type = "block" if is_blocked else "hit"
 	var preloader = get_tree().get_first_node_in_group("resource_preloader")
@@ -363,36 +265,6 @@ func _apply_fireball_clash(other_pos: Vector2) -> void:
 			get_tree().current_scene.add_child(vfx)
 	animation_player.play("fireball/ball_impact")
 
-
-func _apply_fireball_proximity_block(target: Node, contact: Vector2) -> void:
-	if not is_active or target == null:
-		return
-	if (FighterState.is_holding_back_active(target) or FighterState.is_crouch_blocking_active(target)) \
-			and not FighterState.is_dashing_active(target) and not FighterState.is_backdashing_active(target):
-		is_active = false
-		is_penetrating = true
-		hit_target = target
-		penetration_traveled = 0.0
-		if hitbox:
-			hitbox.monitoring = false
-		if prox_shape:
-			prox_shape.disabled = true
-		_clear_owner_reference()
-		if target.has_signal("block_detected"):
-			target.block_detected.emit(name, "proximity")
-		if hit_sound_player:
-			var sound = hit_sound_player.duplicate()
-			get_tree().current_scene.add_child(sound)
-			sound.play()
-			sound.finished.connect(func(): sound.queue_free())
-		var vfx_position = contact if contact != Vector2.ZERO else global_position
-		var preloader = get_tree().get_first_node_in_group("resource_preloader")
-		if preloader:
-			var vfx_scene = preloader.get_vfx_scene("block")
-			if vfx_scene:
-				var vfx = vfx_scene.instantiate()
-				vfx.global_position = vfx_position
-				get_tree().current_scene.add_child(vfx)
 
 func _on_animation_finished(anim_name: String) -> void:
 	if anim_name == "fireball/ball_impact":
