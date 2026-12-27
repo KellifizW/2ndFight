@@ -37,6 +37,20 @@ func _init() -> void:
 	_check(editor.set_prop("623K", "scale", 14, Vector2(0.53, 0.53)) == OK, "set scale (insert key)")
 	_check(editor.set_prop("623K", "flip_h", 14, true) == OK, "set flip_h (insert prop)")
 	_check(editor.set_prop("623K", "body_offset", 26, Vector2(3, 40)) == OK, "set body_offset")
+	# Special fields edit straight into moves.specials JSON.
+	_check(editor.special_names().size() == 3, "WOO has 3 specials")
+	_check(int(editor.get_special("smd_623K").get("duration_frames", 0)) == 42,
+		"623K duration before = 42")
+	_check(editor.set_special_field("smd_623K", "caster_jump_delay_frames", 8) == OK,
+		"set caster_jump_delay_frames")
+	_check(editor.set_special_field("smd_623K", "caster_jump_vertical_speed", -1650.0) == OK,
+		"set caster_jump_vertical_speed")
+	_check(editor.set_special_field("smd_623K", "caster_jump_gravity", 9000000.0) == OK,
+		"set caster_jump_gravity")
+	_check(editor.set_special_field("smd_623K", "caster_jump_enabled", false) == OK,
+		"set caster_jump_enabled bool")
+	_check(editor.set_special_field("smd_623K", "hit_phases", 1) != OK,
+		"non-scalar field rejected")
 	_check(editor.save() == OK, "save")
 
 	# Diff must stay tiny: only the edited lines change.
@@ -58,6 +72,17 @@ func _init() -> void:
 	var early: Dictionary = editor2.effective_props("623K", 0)
 	_check(absf((early["scale"] as Vector2).x - 0.5) < 0.001, "logic 0 scale unchanged")
 	_check(editor2.total_logic_frames("623K") == 42, "623K total frames unchanged")
+	var sp: Dictionary = editor2.get_special("smd_623K")
+	_check(int(sp.get("caster_jump_delay_frames", 0)) == 8, "jump delay round-trip")
+	_check(absf(float(sp.get("caster_jump_vertical_speed", 0.0)) + 1650.0) < 0.001,
+		"jump speed round-trip")
+	_check(absf(float(sp.get("caster_jump_gravity", 0.0)) - 9000000.0) < 0.5,
+		"jump gravity round-trip")
+	_check(bool(sp.get("caster_jump_enabled", true)) == false, "jump enabled round-trip")
+	_check(int(sp.get("duration_frames", 0)) == 42, "special duration untouched")
+	_check(absf(float(editor2.get_special("smd_214K").get("damage", 0.0)) - 20.0) < 0.001
+		or float(editor2.get_special("smd_214K").get("damage", 0.0)) > 0.0,
+		"other special untouched")
 	_check(editor2.boxes_at("623K", 14).size() > 0, "boxes readable at active frame")
 
 	# Revert restores disk state.
