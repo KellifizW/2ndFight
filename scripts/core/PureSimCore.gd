@@ -118,6 +118,7 @@ class FighterRuntime:
 	var was_landing: bool = false
 	var anim_dir: float = 1.0
 	var anim_lag_frames: int = 0
+	var crouch_entry_frames: int = 0
 
 
 var fighters: Array = []
@@ -1416,6 +1417,45 @@ func _is_special_anim(rt: FighterRuntime) -> bool:
 	return rt.anim.begins_with("fireball") or rt.anim in ["dp", "super", "100p", "214k", "623k", "powerkk"]
 
 
+## AI-compat C1: publish the pure-derived pose onto the snapshot.
+## Shadow only — display still follows the AnimationTree until C2.
+## Landing is the one place rt.anim deliberately differs from the
+## displayed clip (tree node stays Walk, AnimationPlayer plays
+## landing), so the snapshot reports the landing pose instead:
+## frame counts up as landing_lock_frames counts down.
+func _sync_snapshot_anim(rt: FighterRuntime) -> void:
+	var snap: PureFighterSnapshot = rt.snap
+	if rt.was_landing or FighterState.is_landing_active(snap):
+		snap.anim_name = "landing"
+		snap.anim_clip = "landing"
+		var total: int = TimeFrames.LANDING_FORCED_LOCK_FRAMES
+		snap.anim_frame = maxi(0, (total - snap.landing_lock_frames) / 2)
+		snap.anim_pos = float(snap.anim_frame) / 60.0
+		snap.anim_blend = 0.0
+		return
+	if rt.anim == "cr_idle" and rt.crouch_entry_frames > 0:
+		# AnimationManager deferred-travels cr_down on crouch
+		# entry; animation_for only reports cr_idle. Mirror the
+		# transition clip (8 logic frames) in the snapshot pose.
+		snap.anim_name = "cr_down"
+		snap.anim_clip = "cr_down"
+		snap.anim_frame = (17 - rt.crouch_entry_frames) / 2
+		snap.anim_pos = float(snap.anim_frame) / 60.0
+		snap.anim_blend = 0.0
+		rt.crouch_entry_frames -= 1
+		return
+	snap.anim_name = rt.anim
+	snap.anim_clip = _json_clip_for_node(rt)
+	snap.anim_pos = rt.anim_pos
+	# Frame from the pure CombatClock (same semantics/loop rules
+	# as the live display clock C2 will replace), not anim_pos:
+	# anim_pos emulates the tree playhead for the golden trace
+	# and resets on Walk blend changes the clock does not.
+	snap.anim_frame = int(floor(rt.clock.logic_frame)) \
+			if rt.clock.clip == rt.anim else 0
+	snap.anim_blend = rt.blend
+
+
 func _update_anim(rt: FighterRuntime, input: Dictionary) -> void:
 	var snap: PureFighterSnapshot = rt.snap
 	var crouch: bool = bool(snap.current_input.get("crouch_pressed", false))
@@ -1426,11 +1466,13 @@ func _update_anim(rt: FighterRuntime, input: Dictionary) -> void:
 		rt.anim_pos = 0.0
 		rt.blend = 0.0
 		rt.was_landing = true
+		_sync_snapshot_anim(rt)
 		return
 	if rt.was_landing:
 		rt.was_landing = false
 		rt.anim = "Walk"
 		rt.anim_pos = 0.0
+		_sync_snapshot_anim(rt)
 		return
 	if target != rt.anim:
 		# Leaving a special/wakeup: tree travel lands one frame
@@ -1440,12 +1482,16 @@ func _update_anim(rt: FighterRuntime, input: Dictionary) -> void:
 			rt.anim_lag_frames = 1
 			rt.anim_pos = minf(rt.anim_pos + DELTA,
 				rt.json.get_animation_length_seconds(_json_clip_for_node(rt)))
+			_sync_snapshot_anim(rt)
 			return
 		rt.anim_lag_frames = 0
+		if target == "cr_idle" and rt.anim == "Walk":
+			rt.crouch_entry_frames = 17
 		rt.anim = target
 		rt.anim_pos = 0.0
 		rt.anim_dir = 1.0
 		rt.blend = float(int(snap.current_input.get("input_dir", 0))) * snap.facing_direction if target == "Walk" else 0.0
+		_sync_snapshot_anim(rt)
 		return
 	if rt.anim == "Walk":
 		var new_blend: float = float(int(snap.current_input.get("input_dir", 0))) * snap.facing_direction
@@ -1455,6 +1501,7 @@ func _update_anim(rt: FighterRuntime, input: Dictionary) -> void:
 			else:
 				rt.anim_pos = DELTA
 			rt.blend = new_blend
+			_sync_snapshot_anim(rt)
 			return
 	rt.anim_pos += DELTA * _time_scale * rt.anim_dir
 	var clip: String = _json_clip_for_node(rt)
@@ -1471,7 +1518,7 @@ func _update_anim(rt: FighterRuntime, input: Dictionary) -> void:
 			rt.anim_dir = 1.0
 	elif loop_mode == "none" and length > 0.0:
 		rt.anim_pos = minf(rt.anim_pos, length)
-
+	_sync_snapshot_anim(rt)
 
 func snapshot_row() -> Dictionary:
 	return {"i": frame, "p1": _fighter_row(fighters[0]), "p2": _fighter_row(fighters[1])}
