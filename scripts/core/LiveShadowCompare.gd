@@ -61,9 +61,15 @@ class_name LiveShadowCompare extends Node
 ## _write_back. Throw escape/mutual-throw were live-only and
 ## unmodelled in pure; under drive they no longer fight
 ## write-back (recorded gap, D/E stages to model or drop).
-## Remaining live writes, in planned deletion order:
-## PushManager, HitCombat melee/fireball resolution (hit
-## signals/VFX/sound still hang off it).
+## B1 slice 5 retired PushManager live writes under drive:
+## PureSimCore models knockback/block/corner-push velocity,
+## lock timers, separation (throw/penetrable/skip skips,
+## spmove-jump flags, tunnel restore, max distance, arena
+## clamp) and corner booking in _apply_hit; PUSH_* fields
+## joined write-back. calculate_required_knockback_velocity /
+## is_at_corner stay as pure helpers for live handlers.
+## Remaining live writes: HitCombat melee/fireball resolution
+## (hit signals/VFX/sound still hang off it).
 ##
 ## Step 3 slice 3 (state-flag write-back): the comparison also
 ## covers the FighterState.resolve input flags PureSimCore models
@@ -155,6 +161,19 @@ const ATTACK_INT_FIELDS: Array = ["attack_duration_timer",
 	"attack_instance_id"]
 const ATTACK_BOOL_FIELDS: Array = ["is_special_moving",
 	"is_facing_locked"]
+## Push fields (B1 slice 5): knockback/block/corner-push timers
+## and velocities written by the retired live PushManager +
+## fighter timers, modelled by PureSimCore._push_velocity_pass
+## and corner booking in _apply_hit. Written back in drive mode
+## (not compared: live holds last frame's pure values by design,
+## and FighterState/MovementSim read corner/knockback timers).
+const PUSH_INT_FIELDS: Array = ["knockback_frames",
+	"initial_knockback_frames", "block_knockback_frames",
+	"initial_block_knockback_frames", "corner_push_frames",
+	"initial_corner_push_frames", "block_push_frames"]
+const PUSH_FLOAT_FIELDS: Array = ["corner_push_velocity",
+	"hit_push_velocity", "hit_push_initial_velocity",
+	"block_push_initial_velocity", "knockfly_accumulated_distance"]
 
 var sim: PureSimCore = null
 ## Step 3: write pure state back to live after comparing. The
@@ -220,6 +239,10 @@ func resync() -> void:
 			snap.set(field, int(live.get(field)))
 		for field in ATTACK_BOOL_FIELDS:
 			snap.set(field, bool(live.get(field)))
+		for field in PUSH_INT_FIELDS:
+			snap.set(field, int(live.get(field)))
+		for field in PUSH_FLOAT_FIELDS:
+			snap.set(field, float(live.get(field)))
 		snap.attack_type = str(live.get("attack_type"))
 		snap.sync_global_position()
 		snap.prev_position = snap.global_position
@@ -390,6 +413,10 @@ func _write_back() -> void:
 			live.set(field, int(snap.get(field)))
 		for field in ATTACK_BOOL_FIELDS:
 			live.set(field, bool(snap.get(field)))
+		for field in PUSH_INT_FIELDS:
+			live.set(field, int(snap.get(field)))
+		for field in PUSH_FLOAT_FIELDS:
+			live.set(field, float(snap.get(field)))
 		live.attack_type = snap.attack_type
 		_mirror_attack_shell(live, rt)
 		if attack_started:
