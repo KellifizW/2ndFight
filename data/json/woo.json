@@ -929,14 +929,14 @@
         "active_frames": 2,
         "first_active_frame": 14,
         "last_active_frame": 16,
-        "recovery_frames": 38,
+        "recovery_frames": 26,
         "source_box": "hitbox",
         "startup_frames": 14,
-        "total_frames": 54,
+        "total_frames": 42,
         "window_count": 1
       },
-      "length_logic_frames": 54,
-      "length_seconds": 0.9,
+      "length_logic_frames": 42,
+      "length_seconds": 0.7,
       "loop_mode": "none",
       "sprite_timeline": [
         {
@@ -1123,7 +1123,7 @@
         },
         {
           "frame_index": 14,
-          "logic_frame": 35,
+          "logic_frame": 34,
           "region": {
             "h": 682,
             "w": 682,
@@ -1132,11 +1132,11 @@
           },
           "sprite_anim": "623K",
           "texture": "res://assets/HD_Woo/woo_623k.png",
-          "time_seconds": 0.583333
+          "time_seconds": 0.566667
         },
         {
           "frame_index": 15,
-          "logic_frame": 38,
+          "logic_frame": 35,
           "region": {
             "h": 682,
             "w": 682,
@@ -1145,11 +1145,11 @@
           },
           "sprite_anim": "623K",
           "texture": "res://assets/HD_Woo/woo_623k.png",
-          "time_seconds": 0.633333
+          "time_seconds": 0.583333
         },
         {
           "frame_index": 16,
-          "logic_frame": 41,
+          "logic_frame": 37,
           "region": {
             "h": 682,
             "w": 682,
@@ -1158,11 +1158,11 @@
           },
           "sprite_anim": "623K",
           "texture": "res://assets/HD_Woo/woo_623k.png",
-          "time_seconds": 0.683333
+          "time_seconds": 0.616667
         },
         {
           "frame_index": 17,
-          "logic_frame": 44,
+          "logic_frame": 38,
           "region": {
             "h": 682,
             "w": 682,
@@ -1171,11 +1171,11 @@
           },
           "sprite_anim": "623K",
           "texture": "res://assets/HD_Woo/woo_623k.png",
-          "time_seconds": 0.733333
+          "time_seconds": 0.633333
         },
         {
           "frame_index": 18,
-          "logic_frame": 47,
+          "logic_frame": 40,
           "region": {
             "h": 682,
             "w": 682,
@@ -1184,11 +1184,11 @@
           },
           "sprite_anim": "623K",
           "texture": "res://assets/HD_Woo/woo_623k.png",
-          "time_seconds": 0.783333
+          "time_seconds": 0.666667
         },
         {
           "frame_index": 19,
-          "logic_frame": 50,
+          "logic_frame": 41,
           "region": {
             "h": 682,
             "w": 682,
@@ -1197,7 +1197,7 @@
           },
           "sprite_anim": "623K",
           "texture": "res://assets/HD_Woo/woo_623k.png",
-          "time_seconds": 0.833333
+          "time_seconds": 0.683333
         }
       ],
       "sprite_tracks": {
@@ -1232,7 +1232,7 @@
               "time": 0.4,
               "value": [
                 0,
-                12
+                18
               ]
             },
             {
@@ -1240,7 +1240,7 @@
               "time": 0.416667,
               "value": [
                 0,
-                24
+                30
               ]
             },
             {
@@ -1264,7 +1264,7 @@
               "time": 0.466667,
               "value": [
                 0,
-                12
+                24
               ]
             },
             {
@@ -1272,7 +1272,7 @@
               "time": 0.483333,
               "value": [
                 0,
-                12
+                18
               ]
             },
             {
@@ -1356,33 +1356,33 @@
               "value": 13
             },
             {
+              "frame": 34,
+              "time": 0.566667,
+              "value": 14
+            },
+            {
               "frame": 35,
               "time": 0.583333,
-              "value": 14
+              "value": 15
+            },
+            {
+              "frame": 37,
+              "time": 0.616667,
+              "value": 16
             },
             {
               "frame": 38,
               "time": 0.633333,
-              "value": 15
+              "value": 17
+            },
+            {
+              "frame": 40,
+              "time": 0.666667,
+              "value": 18
             },
             {
               "frame": 41,
               "time": 0.683333,
-              "value": 16
-            },
-            {
-              "frame": 44,
-              "time": 0.733333,
-              "value": 17
-            },
-            {
-              "frame": 47,
-              "time": 0.783333,
-              "value": 18
-            },
-            {
-              "frame": 50,
-              "time": 0.833333,
               "value": 19
             }
           ],
@@ -17803,7 +17803,7 @@
         "active_source": "res://data/specials/woo_623K.tres",
         "data": {
           "acceleration_curve": 3,
-          "acceleration_ratio": 0.01,
+          "acceleration_ratio": 0.0052,
           "blockstun_frames": 10,
           "caster_jump_delay_frames": 10,
           "caster_jump_enabled": true,
@@ -17811,8 +17811,8 @@
           "caster_jump_vertical_speed": -1500.0,
           "character_requirement": "*",
           "damage": 30.0,
-          "deceleration_ratio": 1.0,
-          "duration_frames": 22,
+          "deceleration_ratio": 0.5238,
+          "duration_frames": 42,
           "gravity": 0.0,
           "hit_phases": [],
           "hitstun_frames": 18,
@@ -17824,13 +17824,13 @@
           "knockfly_gravity": 7000000.0,
           "knockfly_horizontal_speed": 3000.0,
           "knockfly_vertical_speed": -1500.0,
-          "move_distance": 200.0,
+          "move_distance": 381.8,
           "move_id": "623K",
           "movement_duration_frames": 22,
           "penetrable": false,
           "projectile_speed": 0.0,
           "sound_type": "special",
-          "stationary_ratio": 0.2,
+          "stationary_ratio": 0.1048,
           "trajectory_delay_frames": 0
         },
         "fallback_path": "res://data/specials/woo_623K.tres",

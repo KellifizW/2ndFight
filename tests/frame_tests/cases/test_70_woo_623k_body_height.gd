@@ -17,9 +17,12 @@ func run() -> bool:
 	check(sprite != null, "AnimatedSprite2D exists")
 	p1.move_set.start_623K()
 	var samples := {}
+	var spmove_end_logic := -1
 	for physics_i in 130:
 		await await_frames(1)
 		var logic := physics_i / 2
+		if spmove_end_logic < 0 and physics_i > 4 and not p1.move_set.is_spmove:
+			spmove_end_logic = logic
 		if physics_i % 2 == 0 and logic <= 56:
 			var body_y := float(p1.fixed_position.y) / 1000.0
 			samples[logic] = {
@@ -32,10 +35,10 @@ func run() -> bool:
 			}
 			print("SAMPLE logic=%d body_y=%.1f height=%.1f offset_y=%.1f pos_y=%.1f frame=%d anim=%s" % [
 				logic, body_y, floor_y - body_y, sprite.offset.y, sprite.position.y, sprite.frame, sprite.animation])
-	# Landing/kneel display segment (logic 29-38): displayed feet must
+	# Landing/kneel display segment (logic 25-41, remapped into 42f total): displayed feet must
 	# be near ground. Body height minus body_offset compensation and
 	# sprite offset lift must stay small.
-	for logic in [32, 35, 38, 41, 47, 53]:
+	for logic in [29, 31, 33, 35, 39, 41]:
 		if samples.has(logic):
 			var s: Dictionary = samples[logic]
 			var lift: float = float(s["height"]) - float(s["pos_y"]) \
@@ -53,4 +56,10 @@ func run() -> bool:
 				- maxf(0.0, -10.0 - float(s["offset_y"])) * 0.5
 			check(lift2 <= 30.0 and float(s["offset_y"]) >= -10.0,
 				"623K kneel logic %d lift %.1f offset_y %.1f" % [logic, lift2, s["offset_y"]])
+	# Wan 2026-12-27: total 42 logic frames @60FPS (movement/active
+	# phase 22f + 20f recovery). Actual end may vary a frame by start
+	# alignment; must not end at old ~33f landing truncation.
+	print("SPMOVE_END logic=%d" % spmove_end_logic)
+	check(spmove_end_logic >= 40 and spmove_end_logic <= 44,
+		"623K total duration should end ~42 logic frames, ended %d" % spmove_end_logic)
 	return not has_failures()
