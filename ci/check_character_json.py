@@ -5,7 +5,7 @@ Checks:
   1. Re-running tools/extract_character_json.py produces byte-identical JSON
      (zero drift between .tscn and data/json/*.json (specials preserved as JSON truth)).
   2. JSON contains no unresolved Godot parser markers (__raw__, __ref__, __type__).
-  3. Every AnimationLibrary entry in DAV.tscn / DEN.tscn / WOO.tscn is present.
+  3. No AnimationPlayer/AnimationTree node in character scenes (C3).
   4. Schema version, fps_basis, defaults, sounds, sprites, animations, moves exist.
   5. Reports any referenced res:// texture/audio paths missing on disk as warnings
      (without failing on pre-existing orphaned asset paths).
@@ -82,24 +82,18 @@ def check_character(spec: dict[str, str]) -> tuple[list[str], set[str]]:
             "run `python3 tools/extract_character_json.py`"
         )
 
-    # Verify AnimationLibrary coverage
+    # C3: AnimationPlayer/AnimationTree must stay deleted from
+    # character scenes; JSON animations are the truth.
     scene_doc = extractor.parse_godot_file(ROOT / spec["scene"])
-    lib_names: set[str] = set()
     for node in scene_doc["nodes"]:
-        if node["__attrs__"].get("name") == "AnimationPlayer":
-            lib_ref = node["__props__"].get("libraries/")
-            if extractor._is_ref(lib_ref, "SubResource"):
-                lib_sub = scene_doc["sub_resources"].get(lib_ref["id"])
-                if lib_sub:
-                    lib_names = set(lib_sub["__props__"].get("_data", {}).keys())
-            break
-
+        if node["__attrs__"].get("name") in ("AnimationPlayer", "AnimationTree"):
+            errors.append(
+                f"{spec['output']}: {node['__attrs__'].get('name')} node "
+                f"reappeared in {spec['scene']} (C3 deleted it)"
+            )
     json_anims = set(data.get("animations", {}).keys())
-    if lib_names != json_anims:
-        errors.append(
-            f"{spec['output']}: animation mismatch vs {spec['scene']} "
-            f"(missing={sorted(lib_names - json_anims)}, extra={sorted(json_anims - lib_names)})"
-        )
+    if not json_anims:
+        errors.append(f"{spec['output']}: animations empty")
 
     # Validate box active_windows invariants
     for anim_name, anim in data.get("animations", {}).items():

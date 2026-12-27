@@ -194,7 +194,6 @@ func _physics_process(delta: float) -> void:
 	# Player._compute_target_state / AnimationManager.compute_target_state 裡面，
 	# 這個 if 只是噪音（與 Movement._physics_process 裡切片 1 收掉的
 	# is_crouch_transition_played if/else 同一類殘骸）。
-	_update_animation_state(input_data.input_dir, input_data.crouch_pressed)
 
 func post_physics_process(_delta: float) -> void:
 	pass
@@ -276,7 +275,6 @@ func take_hit(
 			block_push_frames = physics_blockstun
 		
 		block_detected.emit(name, block_type)
-		_update_animation_state(0, input_data.crouch_pressed)
 		return
 	
 	# ── 離開格擋狀態 ──
@@ -356,7 +354,6 @@ func take_hit(
 			knockfly_velocity_x = calculated_velocity
 			fixed_velocity.x = int(knockfly_velocity_x)
 		
-		_update_animation_state(0, input_data.crouch_pressed)
 		
 	else:
 		# ── 普通受擊 → 空中/地面分別處理 ──
@@ -434,7 +431,6 @@ func take_hit(
 		# compute_target_state 會選對受擊動畫）；真正套用由 HitStopController
 		# 凍結時的 advance(0)（delta=0 沖洗）完成，sprite 會停在受擊動畫第 0 格、
 		# 直到 hitstop 結束才開始播放。
-		_update_animation_state(0, input_data.crouch_pressed)
 
 func take_knockfly() -> void:
 	var move_set = $MoveSet if has_node("MoveSet") else null
@@ -447,7 +443,6 @@ func take_knockfly() -> void:
 		# Stage 1：秒 → 物理幀
 		start_knockfly_timer(max(default_knockfly_duration, min_hitstun_duration))
 		Debug.log("[KNOCKFLY TAKE DEBUG] default_knockfly_duration: %.3fs -> knockfly_frames: %d" % [default_knockfly_duration, knockfly_frames])
-		_update_animation_state(0, FighterState.is_crouching_active(self))
 
 func get_contact_point(hit_area: Area2D, hurt_area: Area2D) -> Vector2:
 	var hit_shape_node = hit_area.get_node_or_null("HitShape") as CollisionShape2D

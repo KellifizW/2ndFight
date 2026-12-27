@@ -25,8 +25,9 @@ func run() -> bool:
 	await await_frames(10)
 	var a_state = p1.display_anim_name
 	var b_state = p2.display_anim_name
-	check(not p1.animation_tree.active and not p2.animation_tree.active,
-		"C2: AnimationTree should stay inactive")
+	check(not p1.has_node("AnimationTree") and not p2.has_node("AnimationTree")
+		and not p1.has_node("AnimationPlayer") and not p2.has_node("AnimationPlayer"),
+		"C3: AnimationTree/AnimationPlayer nodes should be deleted")
 	check(a_state in ["Walk", "idle"], "P1 初始動畫應為 Walk/idle，實為 %s" % a_state)
 	check(b_state in ["Walk", "idle"], "P2 初始動畫應為 Walk/idle，實為 %s" % b_state)
 

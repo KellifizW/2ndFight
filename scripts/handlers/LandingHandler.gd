@@ -168,7 +168,6 @@ func _handle_normal_landing(input_data: Dictionary, floor_y: int, delta: float) 
 	var saved_landing_frames = movement_node.landing_lock_frames
 	
 	# 更新動畫狀態以觸發landing動畫
-	movement_node._update_animation_state(input_data.input_dir, input_data.crouch_pressed)
 	
 	# 恢復landing狀態（防止被其他狀態覆蓋）
 	movement_node.landing_lock_frames = saved_landing_frames

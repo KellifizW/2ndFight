@@ -7,10 +7,8 @@ const DISPLAY_FPS: int = 60
 # ── 變數宣告 ─────────────────────
 var target_player: Node = null      # 要追蹤的玩家（FrameBar 所屬玩家）
 var opponent_player: Node = null    # 對手玩家（未來若需要對比用，目前可留空）
-# C2: anim identity/position come from the target's pure
-# display pose; AnimationPlayer is only an animation-length
-# library lookup now.
-var animation_player: AnimationPlayer = null
+# C3: anim identity/position/length/box activity all come
+# from the target's pure display pose + character JSON.
 var hitbox_shape: CollisionShape2D = null
 var display_frame_counter: int = 0
 
@@ -135,7 +133,6 @@ func initialize(target: Node, opponent: Node = null) -> void:
 	target_player = target
 	opponent_player = opponent
 	
-	animation_player = target.get_node_or_null("AnimationPlayer")
 	hitbox_shape = target.get_node("Hitbox/HitShape")
 	
 	# 🟢 【新增】註冊到 group，讓 Player 可以找到這個 FrameBar
@@ -427,33 +424,24 @@ func _get_state(anim_name: String, flags: Dictionary, on_floor: bool, pos: float
 	return -1
 
 func _get_attack_state_from_hitbox_track(anim_name: String, pos: float) -> int:
-	if not animation_player:
+	# C3: JSON hitbox active_windows replace the deleted
+	# AnimationPlayer HitShape:disabled track.
+	if target_player == null or not target_player.has_method("get_character_json"):
 		return -1
-	var eval_pos = _get_anim_position(anim_name, pos)
-	var anim = animation_player.get_animation(anim_name)
-	if not anim:
+	var json_data = target_player.get_character_json()
+	if json_data == null:
 		return -1
-	var track_path := NodePath("Hitbox/HitShape:disabled")
-	var track_idx = anim.find_track(track_path, Animation.TYPE_VALUE)
-	if track_idx == -1:
+	var windows: Array = json_data.get_active_windows(anim_name, "hitbox")
+	if windows.is_empty():
 		return -1
-	var key_count = anim.track_get_key_count(track_idx)
-	if key_count == 0:
-		return -1
-	var last_value = null
-	var had_active = false
-	for i in range(key_count):
-		var key_time = anim.track_get_key_time(track_idx, i)
-		if key_time > eval_pos:
-			break
-		var key_value = anim.track_get_key_value(track_idx, i)
-		last_value = key_value
-		if key_value == false:
+	var frame: int = int(round(pos * 60.0))
+	var had_active: bool = false
+	for win_var in windows:
+		var win: Dictionary = win_var as Dictionary
+		if frame >= int(win.get("start_frame", 0)) and frame <= int(win.get("end_frame", -1)):
+			return 1
+		if frame > int(win.get("end_frame", -1)):
 			had_active = true
-	if last_value == null:
-		return -1
-	if last_value == false:
-		return 1  # Active
 	return 2 if had_active else 0
 
 func _get_anim_position(_anim_name: String, fallback_pos: float) -> float:
@@ -515,13 +503,10 @@ func _start_new_animation(anim_name: String) -> void:
 			jump_frame_count = 0
 		
 		# 🟢 【新增】如果開始新攻擊動畫，記錄預期幀數
-		if anim_name in ATTACK_ANIMS and "animation_player" in target_player:
+		if anim_name in ATTACK_ANIMS:
 			current_attack_anim_name = anim_name
-			if target_player.animation_player.has_animation(anim_name):
-				var anim_length = target_player.animation_player.get_animation(anim_name).length
-				current_attack_expected_frames = int(round(anim_length * 60))
-			else:
-				current_attack_expected_frames = 0
+			var anim_length: float = float(target_player.json_clip_length_seconds(anim_name))
+			current_attack_expected_frames = int(round(anim_length * 60))
 		else:
 			current_attack_anim_name = ""
 			current_attack_expected_frames = 0

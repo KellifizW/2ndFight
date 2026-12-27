@@ -89,26 +89,10 @@ func _generate_timing_report(current_time: float, physics_delta: float) -> void:
 func _diagnose_animation_speed() -> void:
 	var players = get_tree().get_nodes_in_group("player")
 	for player in players:
-		if player and "animation_player" in player:
-			var anim_player = player.animation_player
-			if anim_player:
-				var anim_speed = anim_player.speed_scale
-				var is_playing = anim_player.is_playing()
-				var current_anim = anim_player.current_animation if is_playing else "(無)"
-				var progress = anim_player.current_animation_position if is_playing else 0.0
-				
-				var status = "播放中"
-				if not is_playing:
-					status = "停止"
-				elif anim_speed != 1.0:
-					status = "減速中 (speed_scale=%.2f)" % [anim_speed]
-				
-				Debug.log("    %s: %s | 動畫: '%s' | 進度: %.2f%%" % [
-					player.name,
-					status,
-					current_anim,
-					progress
-				])
+		if player and "display_anim_name" in player:
+			Debug.log("    %s: 動畫: '%s' | 進度: %.3fs" % [
+				player.name, player.display_anim_name, player.display_anim_pos
+			])
 
 func _diagnose_special_move_speed() -> void:
 	var players = get_tree().get_nodes_in_group("player")

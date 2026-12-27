@@ -54,7 +54,7 @@ func _run() -> void:
 	var wrong_snapshot := ""
 	for i in range(360):
 		await physics_frame
-		var current_anim: String = dav.animation_state.get_current_node() if dav.animation_state else "none"
+		var current_anim: String = dav.display_anim_name
 		var expected_facing: float = -1.0 if dav.global_position.x > opponent.global_position.x else 1.0
 		if _is_landing_active(dav, current_anim):
 			saw_landing = true
@@ -84,7 +84,7 @@ func _run() -> void:
 		crossed,
 		saw_landing,
 		wrong_frame,
-		_snapshot(dav, opponent, final_expected, dav.animation_state.get_current_node() if dav.animation_state else "none"),
+		_snapshot(dav, opponent, final_expected, dav.display_anim_name),
 		wrong_snapshot,
 	])
 
@@ -97,11 +97,11 @@ func _sprite_global_x_sign(player: Node) -> float:
 	return sign(animated_sprite.global_transform.x.x)
 
 func _is_landing_active(player: Node, current_anim: String) -> bool:
-	var player_anim: String = player.animation_player.current_animation if player.animation_player else ""
+	var player_anim: String = player.display_anim_clip
 	return current_anim == "landing" or player_anim == "landing" or FighterState.is_landing_active(player)
 
 func _snapshot(player: Node, opponent: Node, expected_facing: float, anim: String) -> String:
-	var player_anim: String = player.animation_player.current_animation if player.animation_player else ""
+	var player_anim: String = player.display_anim_clip
 	return "frame=%d state=%s player_anim=%s x=%.1f opp=%.1f expected=%.1f facing=%.1f root_scale=%.3f sprite_sign=%.1f landing=%s lock=%df facelock=%s attacking=%s" % [
 		Engine.get_physics_frames(),
 		anim,

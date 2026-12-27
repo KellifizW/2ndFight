@@ -29,7 +29,8 @@ func run() -> bool:
 		a.frames, a.name_match, rate, a.clip_match,
 		a.frame_max_diff_nonloop, str(a.frame_diff_hist), str(a.mismatch_pairs)])
 	check(int(a.frames) > 0, "623K compared no anim frames")
-	check(not p1.animation_tree.active and not p2.animation_tree.active,
+	check(not p1.has_node("AnimationTree") and not p2.has_node("AnimationTree")
+		and not p1.has_node("AnimationPlayer") and not p2.has_node("AnimationPlayer"),
 		"C2: AnimationTree must stay inactive")
 	check(int(a.name_match) == int(a.frames),
 		"623K anim name match %d/%d pairs=%s" % [

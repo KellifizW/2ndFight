@@ -666,13 +666,8 @@ func reload_physics_params() -> void:
 	Debug.log("✨ 物理參數熱重載完成\n")
 
 func reset_player_animation(player: Node, _target_state: String) -> void:
-	# C2: display pose reset; AnimationTree stays inactive and
-	# the resynced pure pose applies on the next write-back.
-	var animation_player = player.get_node_or_null("AnimationPlayer")
-	if animation_player:
-		animation_player.stop()
-		animation_player.clear_queue()
-		animation_player.speed_scale = 1.0
+	# C3: display pose reset; the resynced pure pose applies
+	# on the next write-back.
 	if player.get("json_display") != null:
 		player.json_display.reset_pose()
 	Debug.log("Debug: %s display pose reset at %s ms" % [player.name, Time.get_ticks_msec()])

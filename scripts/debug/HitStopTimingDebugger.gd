@@ -61,17 +61,9 @@ func start_hitstop_event(attacker: Node, defender: Node, attack_name: String) ->
 	current_event.start_frame = Engine.get_physics_frames()
 	
 	# 攻擊者動畫狀態
-	if attacker.has_node("AnimationPlayer"):
-		var anim_player = attacker.get_node("AnimationPlayer")
-		current_event.attacker_anim_time = anim_player.current_animation_position
-		if anim_player.current_animation != "" and anim_player.has_animation(anim_player.current_animation):
-			var anim = anim_player.get_animation(anim_player.current_animation)
-			if anim:
-				current_event.attacker_anim_length = anim.length
-			else:
-				current_event.attacker_anim_length = 0.0
-		else:
-			current_event.attacker_anim_length = 0.0
+	if "display_anim_pos" in attacker:
+		current_event.attacker_anim_time = attacker.display_anim_pos
+		current_event.attacker_anim_length = float(attacker.json_clip_length_seconds(attacker.display_anim_clip)) if attacker.has_method("json_clip_length_seconds") else 0.0
 	
 	# 防守者 hitstun 狀態
 	if "hitstun_frames" in defender:
@@ -104,9 +96,8 @@ func end_hitstop_event(attacker: Node, defender: Node) -> void:
 	current_event.duration_real = current_event.end_time - current_event.start_time
 	
 	# 攻擊者動畫狀態
-	if attacker.has_node("AnimationPlayer"):
-		var anim_player = attacker.get_node("AnimationPlayer")
-		current_event.attacker_anim_time_end = anim_player.current_animation_position
+	if "display_anim_pos" in attacker:
+		current_event.attacker_anim_time_end = attacker.display_anim_pos
 	
 	# 防守者 hitstun 狀態
 	if "hitstun_frames" in defender:

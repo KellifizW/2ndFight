@@ -209,11 +209,8 @@ func _ready() -> void:
 		ATTACK_TABLE[a] = attack_data.get_attack(a)
 	super._ready()
 	world = get_tree().get_first_node_in_group("world")
-	# C2: display follows the pure snapshot pose; the
-	# AnimationTree stays inactive (node kept for C3 deletion)
-	# and AnimationPlayer plays nothing.
-	if animation_tree:
-		animation_tree.active = false
+	# C3: display follows the pure snapshot pose; no
+	# AnimationTree/AnimationPlayer nodes exist.
 	_capture_sprite_rest_pose()
 	AttackSoundResolver.apply_json_sounds(self)
 	
@@ -337,14 +334,10 @@ func _physics_process(delta: float) -> void:
 	var input_data = get_input()
 	input_data.merge(special_input_data, true)
 
-	if not (landing_lock_frames > 0):
-		_update_animation_state(input_data.input_dir, input_data.crouch_pressed)
 
 # Stage 2 切片 5/6：死路徑 _physics_process_jump 與動畫鏈第二份抄本
 # _compute_target_state 覆寫已刪除（見 git 歷史）；動畫唯一定義在
 # FighterState.animation_for()。
-func _update_animation_state(dir_x: float, crouch_input: bool) -> void:
-	super._update_animation_state(dir_x, crouch_input)
 
 # ═══════════════════════════════════════════════════════════
 # 取消窗口系統（純 Call Method Track - Option 1）

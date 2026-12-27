@@ -15,10 +15,7 @@ var world: Node
 var max_health: float = RoundSim.DEFAULT_MAX_HEALTH
 var current_health: float = RoundSim.DEFAULT_MAX_HEALTH
 
-@onready var animation_tree = $AnimationTree
-@onready var animation_state = animation_tree.get("parameters/playback") if animation_tree else null
 @onready var sprite = $Sprite2D
-@onready var animation_player = $AnimationPlayer if has_node("AnimationPlayer") else null
 ## 前衝煙霧 / 著地煙的「生成點」（Marker2D）。
 ## 三個角色場景（WOO / DAV / DEN）都放了這個節點，位置可各自微調。
 ## 要給新角色加：在該角色場景裡拖一個同名 Marker2D 到腳下想要的位置即可，
@@ -28,7 +25,6 @@ var current_health: float = RoundSim.DEFAULT_MAX_HEALTH
 
 # Handler instances
 var input_handler: InputHandler
-var animation_manager: AnimationManager
 var dash_handler: DashHandler
 var jump_handler: JumpHandler
 var blocking_handler: BlockingHandler
@@ -196,12 +192,6 @@ var animation_conditions: Array = [
 	"air_reset", "214K", "623K"
 ]
 
-var anim_resets: Dictionary = {
-	"layground": func(): _reset_layground_with_health_check(),
-	"knockfly": func(): _reset_knockfly(),
-	"st_mp": func(): _reset_attack()
-}
-
 ## 「這一幀玩家有沒有下任何可執行的指令」判定用的按鍵鍵名清單。
 ##
 ## 只列**動作**輸入（方向由 input_dir 另外判定）。三個著地路徑
@@ -283,7 +273,6 @@ func _reset_layground() -> void:
 	is_layground = false
 	is_knockfly = false
 	is_knockfly_animation_finished = false
-	_update_animation_state(0, false)
 
 func _reset_knockfly() -> void:
 	if is_on_floor():
@@ -293,7 +282,6 @@ func _reset_knockfly() -> void:
 		# 轉換 layground_duration（秒）為物理幀（唯一秒→幀邊界 Movement.seconds_to_frames_nearest）
 		layground_timer = Movement.seconds_to_frames_nearest(layground_duration) if "layground_duration" in self else 24
 		is_knockfly_animation_finished = false
-		_update_animation_state(0, false)
 	else:
 		is_knockfly_animation_finished = true
 
@@ -363,7 +351,6 @@ func _ready() -> void:
 	
 	# Initialize handlers
 	input_handler = InputHandler.new(self)
-	animation_manager = AnimationManager.new(self)
 	dash_handler = DashHandler.new(self)
 	jump_handler = JumpHandler.new(self)
 	blocking_handler = BlockingHandler.new(self)
@@ -374,17 +361,13 @@ func _ready() -> void:
 	timer_handler = TimerHandler.new(self)
 	landing_handler = LandingHandler.new(self)
 	
-	# C2: AnimationTree inactive; display follows pure pose.
-	if animation_tree:
-		animation_tree.active = false
+	# C3: no AnimationTree/AnimationPlayer; display follows pure pose.
 	
 	if has_node("Pushbox") and $Pushbox.shape is RectangleShape2D:
 		var collision_scale: Vector2 = $Pushbox.scale
 		colbox_half_width = $Pushbox.shape.size.x * collision_scale.x / 2.0
 		colbox_half_height = $Pushbox.shape.size.y * collision_scale.y / 2.0
 	
-	if animation_player:
-		animation_player.speed_scale = 1.0
 	
 	prev_position = global_position
 	fixed_position = Vector2i(int(global_position.x * (world.SIMULATION_SCALE if world else 1000)), world.FLOOR_Y if world else 200000)
@@ -447,17 +430,8 @@ func _physics_process(delta: float) -> void:
 	was_in_air = not is_on_floor()
 	prev_position = global_position
 	
-	if not ("landing_lock_frames" in self and self.landing_lock_frames > 0) and not FighterState.is_layground_active(self):
-		_update_animation_state(input_dir, crouch_pressed)
 	
 	post_physics_process(delta)
-
-# C2: AnimationPlayer plays nothing and its finished signal is
-# no longer connected; pure timers own knockfly/layground/
-# wakeup transitions. Kept only as a dead-code marker for C3.
-func _on_animation_player_finished(anim_name: String) -> void:
-	if anim_name in anim_resets:
-		anim_resets[anim_name].call()
 
 func is_on_floor() -> bool:
 	return MovementSim.is_on_floor(self, world.FLOOR_Y if world else 200000)
@@ -494,15 +468,6 @@ func _set_facing(new_facing: float) -> void:
 
 func update_facing_direction() -> void:
 	facing_handler.update_facing_direction()
-
-func _set_animation_conditions(target_state: String, on_floor: bool, crouch_input: bool) -> void:
-	animation_manager.set_animation_conditions(target_state, on_floor, crouch_input)
-
-func _compute_target_state(_dir_x: float, crouch_input: bool, on_floor: bool, anim_jump_dir: float) -> String:
-	return animation_manager.compute_target_state(_dir_x, crouch_input, on_floor, anim_jump_dir)
-
-func _update_animation_state(dir_x: float, crouch_input: bool) -> void:
-	animation_manager.update_animation_state(dir_x, crouch_input)
 
 func _reset_layground_with_health_check() -> void:
 	knockfly_handler.reset_layground_with_health_check()
