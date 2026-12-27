@@ -41,11 +41,27 @@ func _resolve_combat_frame() -> void:
 		p1.drive_json_boxes_from_animation_state()
 	if p2.has_method("drive_json_boxes_from_animation_state"):
 		p2.drive_json_boxes_from_animation_state()
-	_resolve_proximity(p1, p2)
+	# AI-compat B1 slice 1: live proximity resolution is retired
+	# under pure drive. PureSimCore._resolve_proximity models the
+	# same overlap (melee proximitybox + fireball proximity, A1
+	# falling-edge timing) and both flags are write-back
+	# authoritative, so the live write only fought write-back
+	# within the frame. It still runs with PURE_DRIVE=0, keeping
+	# the escape hatch a complete old shell; deleting the code
+	# outright waits until the hatch itself is retired (stage B
+	# end). Melee/fireball/throw resolution below still runs for
+	# hit signals, VFX and sound until their own B slices.
+	if not _pure_drive_active():
+		_resolve_proximity(p1, p2)
 	_resolve_melee(p1, p2)
 	_resolve_melee(p2, p1)
 	_resolve_fireballs(p1, p2)
 	_cache_throws(p1, p2)
+
+
+func _pure_drive_active() -> bool:
+	return world != null and world.has_method("pure_drive_active") \
+		and world.pure_drive_active()
 
 
 func cached_throw_target(attacker: Node) -> Node:

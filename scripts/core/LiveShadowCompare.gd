@@ -31,6 +31,15 @@ class_name LiveShadowCompare extends Node
 ## demoted to shadow-compare duty. Deleting those writes piece
 ## by piece is stage B — removing them here would change
 ## within-frame consumer timing without per-segment proof.
+## B1 slice 1 retired the first piece: HitCombat live proximity
+## resolution no longer runs under pure drive (pure models it,
+## flags are write-back authoritative); it remains for the
+## PURE_DRIVE=0 escape hatch. Remaining live writes, in planned
+## deletion order: BlockingHandler stance, Movement handler
+## chain (timer/landing/dash/walk/jump/knockfly/gravity/facing),
+## player.gd attack orchestration (AttackExecutor/cancel/
+## MoveSet/ThrowHandler), PushManager, HitCombat melee/fireball
+## resolution (hit signals/VFX/sound still hang off it).
 ##
 ## Step 3 slice 3 (state-flag write-back): the comparison also
 ## covers the FighterState.resolve input flags PureSimCore models
