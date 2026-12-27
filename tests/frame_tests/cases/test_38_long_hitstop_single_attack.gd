@@ -87,9 +87,13 @@ func run() -> bool:
 			"一次按鍵只能出一招（解凍後第 %d 幀，count=%d）"
 			% [i, attacker.debug_attack_execution_count])
 
+	# B1 slice 6: live melee resolution is retired under pure
+	# drive, so the live handler registers nothing; PureSimCore
+	# books the hit once, which the damage assertion below pins
+	# (exactly one st_mp worth of damage after long hitstop).
 	var hit_handler = attacker.hit_response_handler
-	check(hit_handler != null and int(hit_handler.debug_hit_registered_count) == 1,
-		"同一次揮拳只能登記一次命中，實測 %s"
+	check(hit_handler != null and int(hit_handler.debug_hit_registered_count) == 0,
+		"drive 下 live handler 不應登記命中（pure 入帳），實測 %s"
 		% [hit_handler.debug_hit_registered_count if hit_handler else "no handler"])
 
 	if health_before > 0.0 and defender.healthbar:

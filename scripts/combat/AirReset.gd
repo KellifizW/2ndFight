@@ -57,7 +57,7 @@ const AIR_FRICTION: float = 90.0
 ##   - 這一招沒有 Launch / Hard Knockdown 屬性（force_knockfly）
 ##   - 沒有因傷害門檻或 KO 而升級成 knockfly
 ## 任何一項不成立就回到原本的 knockfly / 地面 hitstun 流程。
-static func should_air_reset(target: Node, should_knockfly: bool) -> bool:
+static func should_air_reset(target: Object, should_knockfly: bool) -> bool:
 	if target == null:
 		return false
 	if should_knockfly:
@@ -76,10 +76,12 @@ static func resolve_frames(hitstun_physics_frames: int) -> int:
 ##
 ## `facing_mult` = 受擊者的面向乘數（get_facing_multiplier）；X 推力方向為
 ## 「受擊者的背後」= -facing。
-static func apply(f: Node, hitstun_physics_frames: int, facing_mult: float) -> void:
+static func apply(f: Object, hitstun_physics_frames: int, facing_mult: float) -> void:
 	if f == null:
 		return
-	var scale: float = f.world.SIMULATION_SCALE if f.world else 1000.0
+	var scale: float = float(f.world.get("SIMULATION_SCALE")) \
+		if f.world != null and f.world.get("SIMULATION_SCALE") != null \
+		else 1000.0
 
 	# ── 3. 強制狀態轉換：先把受擊方身上「進攻中」的一切關掉 ──────────────
 	_cancel_offense(f)
@@ -110,12 +112,14 @@ static func apply(f: Node, hitstun_physics_frames: int, facing_mult: float) -> v
 
 ## 空中重置期間的每幀物理（由 KnockflyHandler 呼叫）：重力 + 空氣阻力。
 ## 回傳 true 表示這一幀「空中重置狀態已結束」（呼叫端負責收尾）。
-static func step(f: Node) -> bool:
+static func step(f: Object) -> bool:
 	f.air_hit_backjump_timer = max(0, f.air_hit_backjump_timer - 1)
 
 	# 重力：以真實物理步長（1/120）套用，並乘上 GRAVITY_SCALE。
 	# （舊版寫死 1/60 —— 在 120Hz 物理下等於**兩倍重力**，所以根本沒有滯空感。）
-	var gravity: float = float(f.world.GRAVITY) if f.world else 6000000.0
+	var gravity: float = float(f.world.get("GRAVITY")) \
+		if f.world != null and f.world.get("GRAVITY") != null \
+		else 6000000.0
 	var timestep: float = 1.0 / float(max(1, Engine.physics_ticks_per_second))
 	f.fixed_velocity.y += int(gravity * GRAVITY_SCALE * timestep)
 
@@ -135,8 +139,9 @@ static func step(f: Node) -> bool:
 ## is_air_attacking 沒清、Hitbox 還開著（空中對拳時會互相貫穿命中）、
 ## has_air_attacked 沒鎖（重置後還能在同一次滯空再出一招），
 ## 特殊招也還在跑。真正的空中重置必須把這些一次歸零。
-static func _cancel_offense(f: Node) -> void:
-	var move_set: Node = f.get_node_or_null("MoveSet")
+static func _cancel_offense(f: Object) -> void:
+	var move_set: Variant = f.get_node_or_null("MoveSet") \
+		if f.has_method("get_node_or_null") else null
 	if move_set != null and "is_spmove" in move_set and move_set.is_spmove \
 			and move_set.has_method("stop_special_move"):
 		move_set.stop_special_move()
@@ -156,6 +161,7 @@ static func _cancel_offense(f: Node) -> void:
 		f.is_special_moving = false
 
 	# 關掉自己還開著的 Hitbox：被重置的一方不該還能打到人。
-	var hit_shape: Node = f.get_node_or_null("Hitbox/HitShape")
+	var hit_shape: Variant = f.get_node_or_null("Hitbox/HitShape") \
+		if f.has_method("get_node_or_null") else null
 	if hit_shape != null and "disabled" in hit_shape:
 		hit_shape.set_deferred("disabled", true)

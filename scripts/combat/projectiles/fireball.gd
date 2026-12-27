@@ -247,6 +247,46 @@ func resolve_json_box_combat(combat: Node, p1: Node, p2: Node, fireballs: Array)
 				return
 
 
+func apply_pure_hit_visual(target: Node, contact: Vector2,
+		is_blocked: bool) -> void:
+	"""B1 slice 6: visual death for a hit PureSimCore booked.
+
+	Under pure drive HitCombat no longer resolves fireballs
+	live; the pure fireball books hp/stun/hitstop and
+	LiveShadowCompare replays the signals/freeze, so the live
+	node only needs its death presentation: stop, penetrate,
+	explosion particles, hit sound, impact VFX. Mirrors the
+	visual half of _apply_fireball_player_hit (PURE_DRIVE=0).
+	"""
+	if not is_active or target == null:
+		return
+	is_active = false
+	is_penetrating = true
+	hit_target = target
+	penetration_traveled = 0.0
+	if hitbox:
+		hitbox.monitoring = false
+	if prox_shape:
+		prox_shape.disabled = true
+	_clear_owner_reference()
+	_stop_trail_immediately()
+	_play_explosion_particles()
+	if hit_sound_player:
+		var sound = hit_sound_player.duplicate()
+		get_tree().current_scene.add_child(sound)
+		sound.play()
+		sound.finished.connect(func(): sound.queue_free())
+	var vfx_position = contact if contact != Vector2.ZERO else global_position
+	var vfx_type = "block" if is_blocked else "hit"
+	var preloader = get_tree().get_first_node_in_group("resource_preloader")
+	if preloader:
+		var vfx_scene = preloader.get_vfx_scene(vfx_type)
+		if vfx_scene:
+			var vfx = vfx_scene.instantiate()
+			vfx.global_position = vfx_position
+			get_tree().current_scene.add_child(vfx)
+
+
 func _apply_fireball_player_hit(target: Node, contact: Vector2) -> void:
 	if not is_active or target == null:
 		return
