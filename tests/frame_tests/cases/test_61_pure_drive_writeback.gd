@@ -252,8 +252,17 @@ func run() -> bool:
 	# lands; since A2 the live path no longer double-applies,
 	# so this is a 1-frame phase difference (final hp asserted
 	# exact above).
-	var phase_caps: Dictionary = {"p2.state": 1, "p2.hp": 2,
+	# B1 slice 2: live blocking-stance sampling is retired
+	# under drive, so live stance flags hold last frame's pure
+	# write-back at compare time — one phase frame at stance
+	# entry and one at exit (is_holding_back/is_crouch_blocking
+	# <= 2, state resolve follows the same two edges, and the
+	# walk proximity-stop reads the lagged stance for one frame
+	# so p2.x may differ before write-back corrects it).
+	var phase_caps: Dictionary = {"p2.state": 2, "p2.hp": 2,
 		"p2.hitstun_frames": 1, "p2.blockstun_frames": 1,
+		"p2.is_holding_back": 2, "p2.is_crouch_blocking": 2,
+		"p2.x": 2,
 		"p2.is_opponent_proximity": 4, "p2.is_proximity_blocking": 4}
 	for name in ["hit", "block", "proximity", "throw"]:
 		for field in results[name].by_field:

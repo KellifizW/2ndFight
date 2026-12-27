@@ -34,12 +34,18 @@ class_name LiveShadowCompare extends Node
 ## B1 slice 1 retired the first piece: HitCombat live proximity
 ## resolution no longer runs under pure drive (pure models it,
 ## flags are write-back authoritative); it remains for the
-## PURE_DRIVE=0 escape hatch. Remaining live writes, in planned
-## deletion order: BlockingHandler stance, Movement handler
-## chain (timer/landing/dash/walk/jump/knockfly/gravity/facing),
-## player.gd attack orchestration (AttackExecutor/cancel/
-## MoveSet/ThrowHandler), PushManager, HitCombat melee/fireball
-## resolution (hit signals/VFX/sound still hang off it).
+## PURE_DRIVE=0 escape hatch. B1 slice 2 retired the second:
+## Movement no longer samples the live BlockingHandler stance
+## under pure drive (PureSimCore runs the same handler on the
+## snapshot; stance flags are write-back authoritative, and
+## within-frame live consumers read last frame's pure stance,
+## which matches the one-frame hit/block booking lag).
+## Remaining live writes, in planned deletion order: Movement
+## handler chain (timer/landing/dash/walk/jump/knockfly/
+## gravity/facing), player.gd attack orchestration
+## (AttackExecutor/cancel/MoveSet/ThrowHandler), PushManager,
+## HitCombat melee/fireball resolution (hit signals/VFX/sound
+## still hang off it).
 ##
 ## Step 3 slice 3 (state-flag write-back): the comparison also
 ## covers the FighterState.resolve input flags PureSimCore models
@@ -272,11 +278,28 @@ func _write_back() -> void:
 		# setter early-returns when the value is unchanged.
 		if live.has_method("sync_healthbar_display"):
 			live.sync_healthbar_display()
+		var stance_before: Array = [live.is_holding_back,
+			live.is_crouch_blocking, live.is_proximity_blocking]
 		for field in STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS:
 			live.set(field, bool(snap.get(field)))
 		for field in COMBAT_INT_FIELDS:
 			live.set(field, int(snap.get(field)))
 		live.attack_type = snap.attack_type
+		# B1 slice 2: live stance sampling is retired, so the
+		# fighter's in-physics animation update read last frame's
+		# stance and the block animation travelled two frames
+		# late (golden trace frames 591-598). When write-back
+		# changes the stance, refresh the animation target now —
+		# display following pure state, the stage-C direction —
+		# so travel is queued in the same physics frame the pure
+		# stance changed, as it was when live sampled it.
+		if stance_before != [live.is_holding_back,
+				live.is_crouch_blocking, live.is_proximity_blocking] \
+				and live.has_method("_update_animation_state"):
+			var inp: Dictionary = live.last_shadow_input
+			live._update_animation_state(
+				int(inp.get("input_dir", 0)),
+				bool(inp.get("crouch_pressed", false)))
 		live.global_position = Vector2(
 			float(snap.fixed_position.x) / 1000.0,
 			float(snap.fixed_position.y) / 1000.0)
