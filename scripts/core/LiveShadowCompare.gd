@@ -50,11 +50,20 @@ class_name LiveShadowCompare extends Node
 ## motion from the write-back velocity; compare-time x/y/state
 ## therefore lag pure by the within-frame velocity change on
 ## transition frames (test_61 caps), while the rendered state is
-## the write-back state. Remaining live writes, in planned
-## deletion order: player.gd attack orchestration
-## (AttackExecutor/cancel/MoveSet/ThrowHandler), PushManager,
-## HitCombat melee/fireball resolution (hit signals/VFX/sound
-## still hang off it).
+## the write-back state. B1 slice 4 retired player.gd attack
+## orchestration (AttackMovement/ThrowHandler/cancel check/
+## MoveSet.process_move/AttackExecutor + tail timers) under
+## drive: ATTACK_* fields joined write-back, live MoveSet /
+## cancel / throw handler state is mirrored from pure, and
+## shell side effects (whoosh/grunt, special sound/freeze,
+## animation travel, input-buffer consumption, AI commitment
+## clear on special end) replay from pure transitions in
+## _write_back. Throw escape/mutual-throw were live-only and
+## unmodelled in pure; under drive they no longer fight
+## write-back (recorded gap, D/E stages to model or drop).
+## Remaining live writes, in planned deletion order:
+## PushManager, HitCombat melee/fireball resolution (hit
+## signals/VFX/sound still hang off it).
 ##
 ## Step 3 slice 3 (state-flag write-back): the comparison also
 ## covers the FighterState.resolve input flags PureSimCore models
@@ -138,6 +147,14 @@ const MOVEMENT_BOOL_FIELDS: Array = ["just_jumped",
 	"landing_facing_lock", "_landing_checkpoint_executed",
 	"is_knockfly_animation_finished", "just_thrown",
 	"is_immune_to_floor_snap", "was_hit_while_crouching"]
+## Attack-orchestration fields (B1 slice 4): written by the
+## retired live AttackExecutor/MoveSet/ThrowHandler path,
+## modelled by PureSimCore. Written back in drive mode (not
+## compared: live holds last frame's pure values by design).
+const ATTACK_INT_FIELDS: Array = ["attack_duration_timer",
+	"attack_instance_id"]
+const ATTACK_BOOL_FIELDS: Array = ["is_special_moving",
+	"is_facing_locked"]
 
 var sim: PureSimCore = null
 ## Step 3: write pure state back to live after comparing. The
@@ -198,6 +215,10 @@ func resync() -> void:
 		for field in MOVEMENT_FLOAT_FIELDS:
 			snap.set(field, float(live.get(field)))
 		for field in MOVEMENT_BOOL_FIELDS:
+			snap.set(field, bool(live.get(field)))
+		for field in ATTACK_INT_FIELDS:
+			snap.set(field, int(live.get(field)))
+		for field in ATTACK_BOOL_FIELDS:
 			snap.set(field, bool(live.get(field)))
 		snap.attack_type = str(live.get("attack_type"))
 		snap.sync_global_position()
@@ -322,6 +343,7 @@ func _write_back() -> void:
 		for field in STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS:
 			flags_before.append(bool(live.get(field)))
 		var facing_before: float = live.facing_direction
+		var landing_lock_before: int = live.landing_lock_frames
 		# B1 slice 3 shell side effects, detected as pure
 		# transitions against the live (last frame pure) state
 		# before write-back overwrites it. The retired live
@@ -341,6 +363,19 @@ func _write_back() -> void:
 			and sim.fighters[i].spmove_name == ""
 		var woke_up: bool = live.is_layground and not snap.is_layground \
 			and snap.wakeup_timer > 0
+		# B1 slice 4 attack transitions (pure vs last-frame live).
+		var rt: PureSimCore.FighterRuntime = sim.fighters[i]
+		var prev_attack_type: String = str(live.attack_type)
+		var prev_spmove_name: String = ""
+		if live.move_set and live.move_set.is_spmove:
+			prev_spmove_name = live.move_set.get_active_move_name()
+		var attack_started: bool = snap.is_attacking \
+			and snap.attack_type != "none" \
+			and snap.attack_type != prev_attack_type
+		var special_started: bool = rt.spmove_name != "" \
+			and rt.spmove_name != prev_spmove_name
+		var special_ended: bool = prev_spmove_name != "" \
+			and rt.spmove_name == "" 
 		for field in STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS:
 			live.set(field, bool(snap.get(field)))
 		for field in COMBAT_INT_FIELDS:
@@ -351,7 +386,18 @@ func _write_back() -> void:
 			live.set(field, float(snap.get(field)))
 		for field in MOVEMENT_BOOL_FIELDS:
 			live.set(field, bool(snap.get(field)))
+		for field in ATTACK_INT_FIELDS:
+			live.set(field, int(snap.get(field)))
+		for field in ATTACK_BOOL_FIELDS:
+			live.set(field, bool(snap.get(field)))
 		live.attack_type = snap.attack_type
+		_mirror_attack_shell(live, rt)
+		if attack_started:
+			_replay_attack_start(live, snap.attack_type)
+		if special_started:
+			_replay_special_start(live, rt.spmove_name)
+		if special_ended:
+			_replay_special_end(live)
 		# Facing display sync (retired FacingHandler.set_facing
 		# wrote these alongside facing_direction).
 		live.scale.x = signf(snap.facing_direction)
@@ -385,7 +431,11 @@ func _write_back() -> void:
 		for field in STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS:
 			flags_after.append(bool(live.get(field)))
 		if (flags_before != flags_after
-				or facing_before != live.facing_direction) \
+				or facing_before != live.facing_direction
+				or prev_attack_type != snap.attack_type
+				or special_started
+				or (landing_lock_before > 0
+					and live.landing_lock_frames <= 0)) \
 				and live.has_method("_update_animation_state"):
 			var inp: Dictionary = live.last_shadow_input
 			live._update_animation_state(
@@ -395,6 +445,140 @@ func _write_back() -> void:
 			float(snap.fixed_position.x) / 1000.0,
 			float(snap.fixed_position.y) / 1000.0)
 	frames_written_back += 1
+
+
+## B1 slice 4: live MoveSet/cancel/throw handler state is a
+## mirror of pure state under drive. Consumers (HitCombat
+## multi-hit/damage, PushManager penetrable, FighterState
+## animation_for, fireball spawn event) read these live
+## objects, so they must track pure every frame.
+func _mirror_attack_shell(live: Node,
+		rt: PureSimCore.FighterRuntime) -> void:
+	var snap: PureFighterSnapshot = rt.snap
+	if live.move_set:
+		var ms: Node = live.move_set
+		ms.is_spmove = snap.move_set.is_spmove
+		ms.is_special_moving = snap.move_set.is_special_moving
+		ms.is_spmove_animation_playing = snap.move_set.is_spmove
+		var state: RefCounted = ms.current_move_state
+		if rt.spmove_name != "" and ms.move_library.has(rt.spmove_name):
+			state.active_move = ms.move_library[rt.spmove_name]
+		elif rt.spmove_name == "":
+			state.active_move = null
+		state.timer = rt.spmove_timer
+		state.jump_timer = rt.spmove_jump_timer
+		state.has_jumped = rt.spmove_has_jumped
+		state.total_duration = \
+			float(snap.move_set.current_move_state.total_duration)
+		state.initial_speed = rt.spmove_initial_speed
+	if live.cancel_window_handler:
+		live.cancel_window_handler.is_window_open = rt.cancel_open
+		live.cancel_window_handler.allowed_targets = \
+			rt.cancel_allowed.duplicate()
+		live.cancel_window_handler.pending_targets = []
+	if live.throw_handler:
+		var th: Node = live.throw_handler
+		# ThrowHandler.ThrowPhase: NONE/STARTUP/GRAB/HOLD/
+		# EXECUTE/RECOVERY. Pure phases: none/startup/hold/
+		# recovery (grab+execute are instant in pure).
+		match rt.throw_phase:
+			"startup":
+				th.current_phase = 1
+				th.is_grabbing = true
+				th.is_executing_throw = false
+				th.grabbed_opponent = null
+			"hold":
+				th.current_phase = 3
+				th.is_grabbing = false
+				th.is_executing_throw = true
+				th.grabbed_opponent = _world.player_b \
+					if live == _world.player_a else _world.player_a
+			"recovery":
+				th.current_phase = 5
+				th.is_grabbing = false
+				th.is_executing_throw = true
+				th.grabbed_opponent = null
+			_:
+				th.current_phase = 0
+				th.is_grabbing = false
+				th.is_executing_throw = false
+				th.grabbed_opponent = null
+
+
+## Shell side effects of Player._execute_attack, replayed on
+## the pure attack-start transition: damage for the live hit
+## path, whoosh/grunt, animation travel, input consumption
+## (an unconsumed buffer entry would retrigger after the
+## attack ends, exactly what live consumption prevented).
+func _replay_attack_start(live: Node, attack_name: String) -> void:
+	var is_throw: bool = attack_name in ["throw_enter", "throw_seq"]
+	if is_throw:
+		live.current_damage = 0.0
+	elif live.ATTACK_TABLE.has(attack_name):
+		live.current_damage = live.ATTACK_TABLE[attack_name].damage
+	live.debug_attack_execution_count += 1
+	live.attack_start_frame = Engine.get_physics_frames()
+	live.last_executed_attack = attack_name
+	live.last_executed_attack_frame = Engine.get_physics_frames()
+	if not is_throw:
+		AttackSoundResolver.play_whoosh_sound(live, attack_name)
+		AttackSoundResolver.play_attack_grunt(live, attack_name,
+			live.attack_grunt_chance)
+	if live.animation_state:
+		live.animation_state.travel(attack_name)
+	if live.player_controller \
+			and live.player_controller.has_method("consume_button_input"):
+		if is_throw:
+			live.player_controller.consume_button_input("throw")
+		else:
+			var suffix: String = attack_name.get_slice("_", 1)
+			live.player_controller.consume_button_input("st_" + suffix)
+
+
+## Shell side effects of MoveSet._start_special, replayed on
+## the pure special-start transition.
+func _replay_special_start(live: Node, move_name: String) -> void:
+	if live.hit_response_handler:
+		live.hit_response_handler.reset_multi_hit_state()
+	var move_data: Variant = null
+	if live.move_set and live.move_set.move_library.has(move_name):
+		move_data = live.move_set.move_library[move_name]
+	if move_data != null:
+		live.current_damage = move_data.damage
+	if live.animation_state:
+		if str(live.animation_state.get_current_node()) == move_name \
+				and live.animation_player:
+			live.animation_player.play(move_name)
+		else:
+			live.animation_state.travel(move_name)
+	if move_data != null and move_data.is_freeze and live.move_set:
+		live.move_set.freeze_game(live.move_set.super_freeze_time)
+	if move_data != null:
+		var sound_name: String = move_data.sound_type
+		if AttackSoundResolver.play(live, sound_name):
+			var sound_player: AudioStreamPlayer = \
+				live.get_node_or_null(sound_name) as AudioStreamPlayer
+			if sound_player:
+				sound_player.volume_db = 0.0
+	if live.player_controller \
+			and live.player_controller.has_method("consume_button_input"):
+		for key in ["spmove1", "spmove2", "spmove3", "super",
+				"fireball", "fireballL", "fireballM", "fireballH",
+				"powerkk", "spnk", "hdk", "100p", "214K", "623K",
+				"dp", "dpL", "dpM", "dpH"]:
+			live.player_controller.consume_button_input(key)
+
+
+## Shell side effects of MoveSet.stop_special_move that pure
+## does not model: AI commitment clear + animation stop.
+## State/velocity/facing cleanup is pure write-back.
+func _replay_special_end(live: Node) -> void:
+	var ai_behavior: Node = live.get_node_or_null("AIBehavior")
+	if ai_behavior and ai_behavior.has_method(
+			"clear_special_move_commitment"):
+		ai_behavior.clear_special_move_commitment()
+	if live.animation_player:
+		live.animation_player.stop()
 
 
 func _live_row(player: Node) -> Dictionary:

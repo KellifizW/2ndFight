@@ -322,6 +322,17 @@ func pure_drive_active() -> bool:
 	return shadow_compare != null and shadow_compare.drive_live
 
 
+## B1 slice 4: route a direct MoveSet.start_* special into
+## the pure core so write-back mirror keeps it (see
+## PureSimCore.start_special_external).
+func request_pure_special(player: Node, move_name: String) -> bool:
+	if not pure_drive_active() or shadow_compare.sim == null:
+		return false
+	var seat_index: int = 0 if player == player_a else 1
+	return shadow_compare.sim.start_special_external(
+		seat_index, move_name)
+
+
 func _ensure_hit_combat() -> void:
 	if has_node("HitCombat"):
 		return

@@ -585,6 +585,18 @@ func _stop_special(rt: FighterRuntime) -> void:
 ## Returns false when the character has no such special (live
 ## _start_special push_errors and does nothing), so input routing
 ## can fall through exactly like live.
+## External special entry (B1 slice 4): direct MoveSet.start_*
+## calls (TouchControls, tests) bypass input routing; under
+## pure drive they must start the special in pure too, or
+## write-back mirror would clear the live special next frame.
+## Live-side guards (attacking/dash/character) already ran in
+## MoveSet._start_special before this is called.
+func start_special_external(seat_index: int, move_name: String) -> bool:
+	if seat_index < 0 or seat_index > 1:
+		return false
+	return _start_special(fighters[seat_index], move_name)
+
+
 func _start_special(rt: FighterRuntime, move_name: String) -> bool:
 	var snap: PureFighterSnapshot = rt.snap
 	if move_name.begins_with("fireball") \

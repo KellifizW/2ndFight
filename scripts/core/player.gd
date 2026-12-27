@@ -750,6 +750,12 @@ func take_hit(
 	# Call parent implementation
 	super.take_hit(hitstun_duration, blockstun_duration, damage, skip_push, force_knockfly, knockfly_params, knockback_distance)
 
+func _pure_drive_active() -> bool:
+	var w = world if world else get_tree().get_first_node_in_group("world")
+	return w != null and w.has_method("pure_drive_active") \
+		and w.pure_drive_active()
+
+
 func _physics_process(delta: float) -> void:
 	_poll_json_event_shadow()
 	if has_node("InputManager"):
@@ -775,8 +781,21 @@ func _physics_process(delta: float) -> void:
 	if _is_in_hitstop():
 		return
 
+	# AI-compat B1 slice 4: live attack orchestration
+	# (AttackMovement/ThrowHandler/cancel/MoveSet.process_move/
+	# AttackExecutor + attack/wakeup tail timers) is retired
+	# under pure drive. PureSimCore models normals/crouch/air,
+	# generic specials, super, throw phases and cancel; attack
+	# fields + MoveSet/cancel/throw handler state are mirrored
+	# at write-back and shell side effects (whoosh/grunt,
+	# special sound/freeze, animation travel, input-buffer
+	# consumption, AI commitment clear) replay from pure
+	# transitions there. PURE_DRIVE=0 keeps the complete old
+	# shell; deleting the calls waits for the hatch to retire.
+	var _drive: bool = _pure_drive_active()
+
 	# ── 攻擊移動處理（必須在 super._physics_process 之前，確保速度在應用前被設置） ──
-	if attack_movement_handler:
+	if not _drive and attack_movement_handler:
 		attack_movement_handler.process_movement(delta)
 	
 	super._physics_process(delta)
@@ -784,7 +803,7 @@ func _physics_process(delta: float) -> void:
 
 	# Handle air attack landing
 	# 【重點】檢查是否已經由 LandingHandler 處理
-	if FighterState.is_air_attacking_active(self) and is_on_floor() and not FighterState.is_landing_active(self):
+	if not _drive and FighterState.is_air_attacking_active(self) and is_on_floor() and not FighterState.is_landing_active(self):
 		is_air_attacking = false
 		has_air_attacked = false
 		is_jumping = false
@@ -800,7 +819,7 @@ func _physics_process(delta: float) -> void:
 	var input_data = get_input()
 	input_data.merge(special_input_data, true)
 
-	if throw_handler:
+	if not _drive and throw_handler:
 		throw_handler.handle_throw(delta, input_data)
 
 	# 移除：這段邏輯會在取消判定前清空按鈕，導致 attack_type 無法正確檢測
@@ -812,7 +831,7 @@ func _physics_process(delta: float) -> void:
 	# 「著地攻擊取消」後的重算版是兩份抄本，fighter.gd 的舊入口還有第三份變體）。
 	var is_valid_ground_state: bool = FighterState.can_start_ground_attack(self)
 
-	if move_set and move_set.is_spmove:
+	if not _drive and move_set and move_set.is_spmove:
 		is_attacking = false
 		attack_type = "none"
 		input_data.st_lp_pressed = false
@@ -823,7 +842,7 @@ func _physics_process(delta: float) -> void:
 		input_data.st_hk_pressed = false
 
 	# 取消判定：必須在清空按鈕輸入之前檢查！
-	if FighterState.is_attacking_active(self) and cancel_window_handler:
+	if not _drive and FighterState.is_attacking_active(self) and cancel_window_handler:
 		var input_move = input_data.get("attack_type", "none")
 		if cancel_window_handler.check_cancel(input_move, attack_type):
 			stop_attack()
@@ -831,7 +850,7 @@ func _physics_process(delta: float) -> void:
 	# 在取消判定之後才清空按鈕輸入，避免影響特殊招檢測
 	# 【DEBUG ATTACK LOCK】追蹤攻擊輸入清除的原因
 	var _has_any_atk_input_pre_block = _has_attack_input(input_data)
-	if FighterState.is_attacking_active(self) and animation_state.get_current_node() in FighterState.GROUND_ATTACK_IDS:
+	if not _drive and FighterState.is_attacking_active(self) and animation_state.get_current_node() in FighterState.GROUND_ATTACK_IDS:
 		if _has_any_atk_input_pre_block and not is_ai_controlled:
 			var frames_held = Engine.get_physics_frames() - last_executed_attack_frame
 			Debug.log("[LOCK_TRACE:IS_ATTACKING] F=%d Seat=%s | is_attacking=true anim_node='%s' attack_type='%s' | Input cleared (lock_frame=%d, held=%d physF=%.1f logicF)" % [
@@ -862,20 +881,20 @@ func _physics_process(delta: float) -> void:
 			is_valid_ground_state
 		])
 	
-	if move_set and move_set.is_spmove:
+	if not _drive and move_set and move_set.is_spmove:
 		# 特殊招式中：無條件呼叫 process_move
 		if is_ai_controlled and Engine.get_physics_frames() % 30 == 0 and has_special_input:
 			Debug.log("[Player PROCESS_MOVE] Frame=%d Seat=%s calling process_move(delta, input_data, true)" % [Engine.get_physics_frames(), seat])
 		if move_set.process_move(delta, input_data, true):
 			return
-	elif move_set:
+	elif not _drive and move_set:
 		if is_ai_controlled and Engine.get_physics_frames() % 30 == 0 and has_special_input:
 			Debug.log("[Player PROCESS_MOVE] Frame=%d Seat=%s calling process_move(delta, input_data, %s)" % [Engine.get_physics_frames(), seat, is_valid_ground_state])
 		if move_set.process_move(delta, input_data, is_valid_ground_state):
 			return
 
 	# 檢查取消窗口是否開啟
-	var is_cancel_open = cancel_window_handler and cancel_window_handler.is_window_open
+	var is_cancel_open = not _drive and cancel_window_handler and cancel_window_handler.is_window_open
 	var _has_any_atk_input_post_block = _has_attack_input(input_data)
 	if is_cancel_open:
 		if _has_any_atk_input_post_block and not is_ai_controlled:
@@ -913,7 +932,7 @@ func _physics_process(delta: float) -> void:
 		])
 
 	# 【著地攻擊取消】著地動畫可被攻擊指令取消（強制2幀後）
-	if has_ground_attack_input and FighterState.is_landing_active(self) and _landing_forced_frames >= 2:
+	if not _drive and has_ground_attack_input and FighterState.is_landing_active(self) and _landing_forced_frames >= 2:
 		landing_lock_frames = 0
 		landing_facing_lock = false
 		has_air_attacked = false
@@ -923,7 +942,7 @@ func _physics_process(delta: float) -> void:
 		# 函式即可，不需要第二份定義（兩式在所有旗標組合下等價）。
 		is_valid_ground_state = FighterState.can_start_ground_attack(self)
 
-	if has_ground_attack_input and is_valid_ground_state:
+	if not _drive and has_ground_attack_input and is_valid_ground_state:
 		force_update_facing_direction()
 		if attack_executor and attack_executor.try_execute_ground_attack(input_data, FighterState.is_crouching_active(self)):
 			# 攻擊已執行，只有在沒有攻擊移動激活時才清零速度
@@ -935,7 +954,7 @@ func _physics_process(delta: float) -> void:
 	# 【衝刺承諾】dash / backdash 是不可取消的整段動作（視同普通攻擊），
 	# 期間不得經由這條「摔投打斷」旁路發起摔投 —— 守衛與
 	# FighterState.can_initiate_throw 的 dash 條款一致。
-	elif input_data.get("throw_pressed", false) and not FighterState.is_crouching_active(self) \
+	elif not _drive and input_data.get("throw_pressed", false) and not FighterState.is_crouching_active(self) \
 			and not FighterState.is_dashing_active(self) and not FighterState.is_backdashing_active(self) \
 			and not FighterState.is_throw_in_progress(self):
 		Debug.log("[THROW INTERRUPT EXECUTION] Frame=%d Seat=%s | Interrupting '%s' with throw" % [
@@ -947,9 +966,9 @@ func _physics_process(delta: float) -> void:
 	# ── 空中攻擊執行（使用 AttackExecutor Handler）──
 	var is_valid_air_state: bool = FighterState.can_start_air_attack(self)
 	
-	if is_valid_air_state and attack_executor:
+	if not _drive and is_valid_air_state and attack_executor:
 		attack_executor.try_execute_air_attack(input_data)
-	else:
+	elif not _drive:
 		# 調試：顯示空中攻擊被阻擋的原因
 		if attack_executor:
 			attack_executor.debug_air_attack_blocked(input_data, self)
@@ -977,7 +996,7 @@ func _physics_process(delta: float) -> void:
 	# `world.reset_players()` 留下的過期計時器（清旗標但沒清計時器）；
 	# 該處現在連 `wakeup_timer` 一起歸零，所以倒數歸零必然代表「有人真的
 	# 在起身」。收尾動作（清著地鎖 / 清攻擊計時 / 重算面向）維持原樣。
-	if wakeup_timer > 0:
+	if not _drive and wakeup_timer > 0:
 		wakeup_timer -= 1
 		if wakeup_timer <= 0:
 			landing_lock_frames = 0
@@ -985,7 +1004,7 @@ func _physics_process(delta: float) -> void:
 			update_facing_direction()
 
 	# Countdown attack duration timer (FRAME-BASED, only when actually attacking)
-	if FighterState.is_attacking_active(self) and attack_duration_timer > 0:
+	if not _drive and FighterState.is_attacking_active(self) and attack_duration_timer > 0:
 		attack_duration_timer -= 1
 		if attack_duration_timer <= 0:
 			reset_attack_state()
@@ -1050,12 +1069,16 @@ func _on_animation_player_finished(anim_name: String) -> void:
 	var frames_since_last = Engine.get_physics_frames() - last_executed_attack_frame
 	Debug.log("[✓ ANIM_FINISHED] '%s' | Seat: %s | F=%d | is_spmove=%s | is_attacking=%s | since_last=%d physF(%.1f logicF)" % [anim_name, seat_str, Engine.get_physics_frames(), is_special_move, FighterState.is_attacking_active(self), frames_since_last, frames_since_last / 2.0])
 	
+	# B1 slice 4: attack/air/special/throw resets are pure-timer
+	# authoritative under drive; animation-finished callbacks
+	# must not clear attack state ahead of the pure clock.
+	var _drive: bool = _pure_drive_active()
 	# 地面攻擊重置
-	if anim_name in FighterState.GROUND_ATTACK_IDS:
+	if not _drive and anim_name in FighterState.GROUND_ATTACK_IDS:
 		Debug.log("  → Ground attack reset")
 		reset_attack_state()
 	# 空中攻擊重置
-	elif anim_name in FighterState.AIR_ATTACK_IDS:
+	elif not _drive and anim_name in FighterState.AIR_ATTACK_IDS:
 		Debug.log("  → Air attack reset")
 		reset_air_state()
 	# 跳躍重置
@@ -1063,7 +1086,7 @@ func _on_animation_player_finished(anim_name: String) -> void:
 		Debug.log("  → Jump reset")
 		_reset_jump_state()
 	# 特殊招式重置：白名單 + move_library（涵蓋未來新增招式，無需再改 SPECIAL_ANIMS）
-	elif anim_name in SPECIAL_ANIMS or (move_set and move_set.has_move_id(str(anim_name))):
+	elif not _drive and (anim_name in SPECIAL_ANIMS or (move_set and move_set.has_move_id(str(anim_name)))):
 		Debug.log("  → Special move reset")
 		# 升空招式（caster jump）：動畫播完但人還在空中時，不要立刻清 is_spmove，
 		# 否則 is_jumping 會把動畫切成 Jump_*。落地後由 MoveSet.process_move 收尾。
@@ -1075,13 +1098,21 @@ func _on_animation_player_finished(anim_name: String) -> void:
 			Debug.log("     (self-landing move)")
 		reset_special_state()
 	# 摔投重置
-	elif anim_name in ["throw_enter", "throw_seq"]:
+	elif not _drive and anim_name in ["throw_enter", "throw_seq"]:
 		Debug.log("  → Throw reset")
 		reset_attack_state()
 	# 著地重置
 	elif anim_name == "landing":
 		Debug.log("  → Landing reset")
 		_reset_landing_anim()
+	elif _drive and (anim_name in FighterState.GROUND_ATTACK_IDS
+			or anim_name in FighterState.AIR_ATTACK_IDS
+			or anim_name in SPECIAL_ANIMS
+			or anim_name in ["throw_enter", "throw_seq"]
+			or (move_set and move_set.has_move_id(str(anim_name)))):
+		# Parent anim_resets would reset st_mp attack state; pure
+		# timers own the reset under drive.
+		Debug.log("  → Pure-drive: reset owned by pure core")
 	else:
 		# 如果不在上述分類中，調用父類方法
 		Debug.log("  → Parent handler")
@@ -1121,7 +1152,9 @@ func _reset_landing_anim() -> void:
 
 func _on_hit_detected(_target: String, _stun_duration: float, _is_blocked: bool, _was_in_stun: bool) -> void:
 	# 擊中確認取消（Hit-Confirm Cancel）：只有在擊中對手時才真正開啟取消窗口
-	if cancel_window_handler:
+	# B1 slice 4: under drive the cancel window is pure state,
+	# mirrored onto the handler at write-back.
+	if not _pure_drive_active() and cancel_window_handler:
 		cancel_window_handler.on_hit_confirm()
 
 # ═══════════════════════════════════════════════════════════
@@ -1135,14 +1168,14 @@ func _on_hit_detected(_target: String, _stun_duration: float, _is_blocked: bool,
 func _open_cancel_window(allowed_moves: Array = []) -> void:
 	_record_actual_method_event("_open_cancel_window")
 	# 由動畫軌道調用，委派給 CancelWindowHandler
-	if cancel_window_handler:
+	if not _pure_drive_active() and cancel_window_handler:
 		cancel_window_handler.open_window(allowed_moves)
 
 # 關閉取消窗口（由動畫軌道調用）
 func _close_cancel_window() -> void:
 	_record_actual_method_event("_close_cancel_window")
 	# 由動畫軌道調用，委派給 CancelWindowHandler
-	if cancel_window_handler:
+	if not _pure_drive_active() and cancel_window_handler:
 		cancel_window_handler.close_window()
 
 # ═══════════════════════════════════════════════════════════
