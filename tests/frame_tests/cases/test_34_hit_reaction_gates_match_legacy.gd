@@ -45,6 +45,10 @@ var _samples: int = 0
 
 func run() -> bool:
 	await await_frames(10)
+	# A2: take_hit injection below is live-shell setup the pure
+	# core cannot see; drive write-back would undo it. This case
+	# pins live gate parity, so run compare-only.
+	world.disable_pure_drive_mode()
 	# 距離拉近，確保受擊 / 格擋 / knockfly / layground / wakeup 在樣本裡真的發生。
 	teleport_x(p1, 540.0)
 	teleport_x(p2, 700.0)

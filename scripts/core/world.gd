@@ -10,12 +10,19 @@ const GRAVITY: int = 7400000
 @export var arena_right: float = 1600.0  # 舞台右邊界（像素）
 @export var startup_logs: bool = false
 ## Step PureSimCore alongside live play and record divergences
-## (live-shell switch step 1). Off by default; PURE_SHADOW=1 also enables.
+## (live-shell switch step 1). Compare-only shadow; only relevant
+## when pure drive is off. PURE_SHADOW=1 also enables.
 @export var enable_pure_shadow: bool = false
-## Step 3 slice 1: pure core drives live position/velocity/facing/
-## health via write-back after each shadow comparison. Off by
-## default; PURE_DRIVE=1 also enables (implies shadow compare).
-@export var enable_pure_drive: bool = false
+## AI-compat A2: pure core drives live state via write-back after
+## each shadow comparison, ON by default — a normal game launch is
+## pure-driven and the old live orchestration only runs as the
+## shadow being compared against (its within-frame writes to
+## authoritative fields are corrected by write-back at physics
+## priority 1000; deleting that orchestration is stage B).
+## Escape hatch: PURE_DRIVE=0 (or untick this export) falls back
+## to the old live-driven shell; PURE_DRIVE=1 forces drive on.
+## Drive implies shadow compare.
+@export var enable_pure_drive: bool = true
 var shadow_compare: LiveShadowCompare = null
 
 @onready var position_label = $UI/PositionLabel
@@ -207,10 +214,13 @@ func _ready() -> void:
 	player_b.hit_detected.connect(_on_hit_detected)
 	player_b.block_detected.connect(_on_block_detected)
 	_ensure_hit_combat()
-	if enable_pure_shadow or OS.get_environment("PURE_SHADOW") == "1":
-		enable_shadow_compare()
-	if enable_pure_drive or OS.get_environment("PURE_DRIVE") == "1":
+	# A2: drive on by default; PURE_DRIVE=0 is the escape hatch,
+	# PURE_DRIVE=1 forces it on even if the export is unticked.
+	var drive_env: String = OS.get_environment("PURE_DRIVE")
+	if drive_env == "1" or (drive_env != "0" and enable_pure_drive):
 		enable_pure_drive_mode()
+	elif enable_pure_shadow or OS.get_environment("PURE_SHADOW") == "1":
+		enable_shadow_compare()
 	
 	# 其餘初始化（保持不變）
 	if not slowmo_controller:
@@ -298,6 +308,18 @@ func enable_pure_drive_mode() -> LiveShadowCompare:
 	var shadow: LiveShadowCompare = enable_shadow_compare()
 	shadow.drive_live = true
 	return shadow
+
+
+## A2 escape hatch at runtime: stop write-back, keep compare-only
+## shadow. The old live shell drives again from the next frame.
+func disable_pure_drive_mode() -> void:
+	if shadow_compare != null:
+		shadow_compare.drive_live = false
+
+
+## True while pure drive write-back is authoritative (A2 default).
+func pure_drive_active() -> bool:
+	return shadow_compare != null and shadow_compare.drive_live
 
 
 func _ensure_hit_combat() -> void:

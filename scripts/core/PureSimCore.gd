@@ -116,6 +116,11 @@ class FighterRuntime:
 
 var fighters: Array = []
 var frame: int = 0
+## Hitstop length remaining after the hit frame. Live shell
+## syncs this from HitStopController (world.tscn: 20 physics
+## frames total) so editor tuning reaches the pure core (A2:
+## test_38 sets 60); standalone default matches the scene.
+var hitstop_physics_frames: int = HITSTOP_PHYSICS_FRAMES
 var hitstop_frames_left: int = 0
 var hitstop_exempt: int = -1
 var fireballs: Array = []
@@ -238,10 +243,14 @@ func step(inputs: Array) -> Array:
 			hitstop_exempt = -1
 		return events
 
+	# PushManager captures frame-start x before movement so its
+	# late pass can undo a same-frame air tunnel (test_52).
+	var frame_start_x: Array = [fighters[0].snap.fixed_position.x,
+		fighters[1].snap.fixed_position.x]
 	_push_velocity_pass()
 	for i in 2:
 		_step_fighter(fighters[i], fighters[1 - i], _merge_buffered(i, inputs[i]))
-	_separate_pushboxes()
+	_separate_pushboxes(frame_start_x)
 	_resolve_combat()
 	for rt in fighters:
 		_update_anim(rt, inputs[fighters.find(rt)])
@@ -274,7 +283,20 @@ func _step_fighter(rt: FighterRuntime, opp: FighterRuntime, input: Dictionary) -
 	rt.handlers.timer.handle_timers(DELTA * _time_scale)
 	rt.handlers.blocking.handle_blocking(input_dir, special_moving)
 	rt.handlers.landing.handle_landing(inp, FLOOR_Y, DELTA * _time_scale)
-	rt.handlers.dash.handle_dash(input_dir, SIM_SCALE, special_moving)
+	# Movement AI direct-dash branch: AI cannot double-tap, so
+	# dash_pressed/backdash_pressed trigger directly (test_35).
+	# Missing here, default drive write-back cleared every AI
+	# backdash the live shell started (A2).
+	var has_dash_pressed: bool = snap.is_ai_controlled \
+		and bool(inp.get("dash_pressed", false))
+	var has_backdash_pressed: bool = snap.is_ai_controlled \
+		and bool(inp.get("backdash_pressed", false))
+	if (has_dash_pressed or has_backdash_pressed) \
+			and FighterState.can_dash(snap, special_moving):
+		MovementSim.try_ai_dash(snap, input_dir, SIM_SCALE,
+			special_moving, has_dash_pressed, has_backdash_pressed)
+	else:
+		rt.handlers.dash.handle_dash(input_dir, SIM_SCALE, special_moving)
 	rt.handlers.walk.handle_walk(input_dir, SIM_SCALE, special_moving)
 	rt.handlers.jump.handle_jump(bool(inp.get("jump_pressed", false)), input_dir, SIM_SCALE, FLOOR_Y, special_moving)
 	rt.handlers.knockfly.handle_knockfly_layground(DELTA * _time_scale, FLOOR_Y)
@@ -429,6 +451,13 @@ func _spmove_step(rt: FighterRuntime) -> void:
 		_super_step(rt)
 		return
 	if rt.spmove_timer <= 0:
+		# Never leave is_spmove stuck on: an unresolved clip
+		# (timer 0 at start) would freeze the fighter forever
+		# under drive. A2 found this via generic "fireball".
+		if rt.snap.move_set.is_spmove:
+			rt.snap.move_set.is_spmove = false
+			rt.snap.move_set.active_move_name = "none"
+			rt.spmove_name = ""
 		return
 	rt.spmove_timer -= 1
 	if rt.spmove_timer <= 0:
@@ -675,6 +704,20 @@ func _attack_step(rt: FighterRuntime, opp: FighterRuntime, inp: Dictionary) -> v
 
 
 func _start_spmove(rt: FighterRuntime, move_name: String) -> void:
+	if _clip_physics_frames(rt, move_name) <= 0 \
+			and move_name.begins_with("fireball"):
+		# Live input resolves to generic "fireball" while DAV
+		# only has fireballL/M/H clips; MoveSet.start_fireball
+		# picks a variant (default strength M) the same way.
+		# Resolving here matters beyond the timer: animation,
+		# JSON events (_spawn_fireball) and smd_ data all key
+		# off the variant name. Unresolved, the timer is 0,
+		# is_spmove never clears and no projectile spawns —
+		# hidden while drive was opt-in, fatal as default (A2).
+		for candidate in ["fireballM", "fireballL", "fireballH", "fireball"]:
+			if _clip_physics_frames(rt, candidate) > 0:
+				move_name = candidate
+				break
 	rt.snap.move_set.is_spmove = true
 	rt.snap.move_set.active_move_name = move_name
 	rt.spmove_name = move_name
@@ -889,15 +932,27 @@ func _push_velocity_pass() -> void:
 				snap.knockfly_accumulated_distance = 0.0
 
 
-func _separate_pushboxes() -> void:
+func _separate_pushboxes(frame_start_x: Array = []) -> void:
 	var a: FighterRuntime = fighters[0]
 	var b: FighterRuntime = fighters[1]
 	if _in_throw(a) or _in_throw(b):
 		return
 	var offset_a: Vector2 = _pushbox_offset(a)
 	var offset_b: Vector2 = _pushbox_offset(b)
-	PushSim.resolve_pair(a.snap, b.snap, offset_a, offset_b, false, false,
-		FLOOR_Y, true, 5.0, ARENA_LEFT, ARENA_RIGHT, 0.6, 0.6, SIM_SCALE)
+	# Mirror PushManager.resolve_pushboxes_after_move: if the
+	# fighters crossed this frame while pushboxes still overlapped
+	# on Y, restore the previous order before separating. Without
+	# it, resolve_pair's normal flips and pushes them further
+	# through each other (A2, test_52).
+	var restored: bool = false
+	if frame_start_x.size() == 2:
+		restored = PushSim.restore_if_tunneled(a.snap, b.snap,
+			int(frame_start_x[0]), int(frame_start_x[1]),
+			offset_a, offset_b, false, false,
+			FLOOR_Y, true, 5.0, ARENA_LEFT, ARENA_RIGHT, 0.6, 0.6, SIM_SCALE)
+	if not restored:
+		PushSim.resolve_pair(a.snap, b.snap, offset_a, offset_b, false, false,
+			FLOOR_Y, true, 5.0, ARENA_LEFT, ARENA_RIGHT, 0.6, 0.6, SIM_SCALE)
 	var left: FighterRuntime = a if a.snap.fixed_position.x < b.snap.fixed_position.x else b
 	var right: FighterRuntime = b if left == a else a
 	PushSim.enforce_max_distance(left.snap, right.snap, 5.0, SIM_SCALE)
@@ -1021,7 +1076,7 @@ func _apply_hit(attacker: FighterRuntime, defender: FighterRuntime,
 		}
 		snap.hit_lock_frames = physics_hitstun
 		snap.fixed_velocity.y = 0
-	hitstop_frames_left = HITSTOP_PHYSICS_FRAMES
+	hitstop_frames_left = hitstop_physics_frames
 	hitstop_exempt = fighters.find(attacker) if projectile else -1
 	events.append({"frame": frame, "seat": attacker.snap.seat, "method": "hit",
 		"blocked": blocking, "damage": 0.0 if blocking else damage})

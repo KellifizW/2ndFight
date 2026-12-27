@@ -34,6 +34,12 @@ func run() -> bool:
 	await await_frames(10)
 	shadow = world.enable_shadow_compare()
 	check(shadow != null, "shadow compare should enable")
+	# A2: drive is on by default; this case measures raw shadow
+	# divergence without write-back correction, so turn drive
+	# off (compare-only) before the segments. Driven behaviour
+	# is test_61; the default itself is test_63.
+	world.disable_pure_drive_mode()
+	check(not shadow.drive_live, "test_60 must run compare-only")
 
 	# Known system: walk.
 	_segment("walk")

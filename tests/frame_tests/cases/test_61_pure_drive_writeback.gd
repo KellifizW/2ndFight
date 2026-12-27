@@ -219,7 +219,7 @@ func run() -> bool:
 	for name in ["walk", "jump", "dash", "reset"]:
 		check(int(results[name].divergence_count) == 0,
 			"driven system %s diverged: %s" % [name, str(results[name].by_field)])
-	for name in ["st_lp", "crouch", "air_attack", "throw", "super"]:
+	for name in ["st_lp", "crouch", "air_attack", "super"]:
 		for field in results[name].by_field:
 			check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
 				"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active",
@@ -227,16 +227,16 @@ func run() -> bool:
 				"p2.hurtbox_x", "p2.hurtbox_y", "p2.hurtbox_active"],
 				"%s unexpected divergence field %s" % [name, field])
 
-	# Driven hit/block: bounded phase caps as test_60
-	# (divergences are measured before write-back correction),
-	# except hp: write-back books pure damage one frame before
-	# the live Area2D hit lands, live then applies damage again
-	# and write-back restores the pure value (2 frames, final
-	# hp asserted exact above).
+	# Driven hit/block/throw: bounded phase caps as test_60
+	# (divergences are measured before write-back correction).
+	# hp: pure books damage one frame before the live hit
+	# lands; since A2 the live path no longer double-applies,
+	# so this is a 1-frame phase difference (final hp asserted
+	# exact above).
 	var phase_caps: Dictionary = {"p2.state": 1, "p2.hp": 2,
 		"p2.hitstun_frames": 1, "p2.blockstun_frames": 1,
 		"p2.is_opponent_proximity": 4, "p2.is_proximity_blocking": 4}
-	for name in ["hit", "block", "proximity"]:
+	for name in ["hit", "block", "proximity", "throw"]:
 		for field in results[name].by_field:
 			if field in phase_caps:
 				check(int(results[name].by_field[field]) <= int(phase_caps[field]),

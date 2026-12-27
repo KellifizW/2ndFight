@@ -416,6 +416,11 @@ func _restore_facing() -> void:
 		p1.force_update_facing_direction()
 	if p2.has_method("force_update_facing_direction"):
 		p2.force_update_facing_direction()
+	# A2 default drive: setup facing must reach the pure sim or
+	# write-back restores the pre-teleport facing (block segment
+	# then reads move_left as forward and never blocks).
+	if world != null and world.get("shadow_compare") != null:
+		world.shadow_compare.sync_live_placement()
 
 
 func _hp(player: Node) -> float:
