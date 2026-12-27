@@ -39,7 +39,7 @@ length = 1.2
 
 [sub_resource type="Animation" id="Animation_nbdmm"]
 resource_name = "623K"
-length = 0.9
+length = 0.7
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kcguo"]
 size = Vector2(120, 270)

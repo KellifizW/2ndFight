@@ -19,6 +19,7 @@ var _anim_option: OptionButton
 var _frame_list: ItemList
 var _preview: Control
 var _status: Label
+var _content: VBoxContainer
 var _play_button: Button
 var _spins: Dictionary = {}  # name -> SpinBox
 var _flip_check: CheckBox
@@ -62,12 +63,22 @@ func _frame_duration(index: int) -> float:
 # --- UI construction -------------------------------------------------------
 
 func _build_ui() -> void:
-	add_theme_constant_override("separation", 6)
+	# Whole dock scrolls: controls below Rotation (flip/body offset/
+	# save) were unreachable when dock height was limited (Wan).
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	add_child(scroll)
+	_content = VBoxContainer.new()
+	_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_content.add_theme_constant_override("separation", 6)
+	scroll.add_child(_content)
 
 	var title := Label.new()
 	title.text = "Frame Data Editor"
 	title.add_theme_font_size_override("font_size", 16)
-	add_child(title)
+	_content.add_child(title)
 
 	_character_option = OptionButton.new()
 	for name: String in CHARACTERS:
@@ -75,15 +86,15 @@ func _build_ui() -> void:
 	_character_option.selected = 2
 	_character_option.item_selected.connect(func(i: int) -> void:
 		_load_character(_character_option.get_item_text(i)))
-	add_child(_character_option)
+	_content.add_child(_character_option)
 
 	_anim_option = OptionButton.new()
 	_anim_option.item_selected.connect(func(i: int) -> void:
 		_load_animation(_anim_option.get_item_text(i)))
-	add_child(_anim_option)
+	_content.add_child(_anim_option)
 
 	_preview = PreviewScript.new()
-	add_child(_preview)
+	_content.add_child(_preview)
 
 	var toggles := HBoxContainer.new()
 	_play_button = Button.new()
@@ -104,13 +115,13 @@ func _build_ui() -> void:
 		_preview.show_boxes = on
 		_preview.refresh())
 	toggles.add_child(_boxes_check)
-	add_child(toggles)
+	_content.add_child(toggles)
 
 	_frame_list = ItemList.new()
 	_frame_list.custom_minimum_size = Vector2(0, 150)
 	_frame_list.set_fixed_icon_size(Vector2i(40, 40))
 	_frame_list.item_selected.connect(func(i: int) -> void: _select_frame(i, true))
-	add_child(_frame_list)
+	_content.add_child(_frame_list)
 
 	_add_spin_row("Scale X", "scale_x", 0.05, 3.0, 0.005)
 	_add_spin_row("Scale Y", "scale_y", 0.05, 3.0, 0.005)
@@ -123,7 +134,7 @@ func _build_ui() -> void:
 	_flip_check = CheckBox.new()
 	_flip_check.text = "Flip H"
 	_flip_check.toggled.connect(func(on: bool) -> void: _apply_edit("flip_h", on))
-	add_child(_flip_check)
+	_content.add_child(_flip_check)
 
 	var buttons := HBoxContainer.new()
 	var save_button := Button.new()
@@ -137,11 +148,11 @@ func _build_ui() -> void:
 		_load_animation(_anim_name)
 		_set_status("Reverted to file on disk."))
 	buttons.add_child(revert_button)
-	add_child(buttons)
+	_content.add_child(buttons)
 
 	_status = Label.new()
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	add_child(_status)
+	_content.add_child(_status)
 
 
 func _add_spin_row(label_text: String, key: String, min_v: float, max_v: float, step: float) -> void:
@@ -169,7 +180,7 @@ func _add_spin_row(label_text: String, key: String, min_v: float, max_v: float, 
 		slider.value = v
 		_on_spin_changed(key, v))
 	_spins[key] = spin
-	add_child(row)
+	_content.add_child(row)
 
 
 # --- Loading / selection ---------------------------------------------------

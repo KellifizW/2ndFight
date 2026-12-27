@@ -57,7 +57,7 @@ func _init() -> void:
 	# Earlier frames unaffected, other animations untouched.
 	var early: Dictionary = editor2.effective_props("623K", 0)
 	_check(absf((early["scale"] as Vector2).x - 0.5) < 0.001, "logic 0 scale unchanged")
-	_check(editor2.total_logic_frames("623K") == 54, "623K total frames unchanged")
+	_check(editor2.total_logic_frames("623K") == 42, "623K total frames unchanged")
 	_check(editor2.boxes_at("623K", 14).size() > 0, "boxes readable at active frame")
 
 	# Revert restores disk state.
