@@ -24,6 +24,18 @@ func start(clip_name: String, json_data: CharacterJsonData, length_clip: String 
 	loop_mode = _loop_mode(json_data, lookup)
 
 
+## Mirror an externally driven pose (C2 snapshot display drive):
+## clip/frame come from the pure snapshot, but length and loop
+## mode must still resolve from JSON or readers such as AI
+## recovery timing see length 0 and collapse (test_58).
+func sync_pose(clip_name: String, frame: float, json_data: CharacterJsonData) -> void:
+	clip = clip_name
+	logic_frame = frame
+	length_logic_frames = _length_logic_frames(json_data, clip_name) \
+		if clip_name != "" else 0.0
+	loop_mode = _loop_mode(json_data, clip_name) if clip_name != "" else "none"
+
+
 func advance(delta_logic_frames: float) -> void:
 	if delta_logic_frames == 0.0:
 		return

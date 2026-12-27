@@ -88,6 +88,7 @@ const CASES: Array = [
 	"res://tests/frame_tests/cases/test_70_woo_623k_body_height.gd",
 	"res://tests/frame_tests/cases/test_71_anim_shadow_compare.gd",
 	"res://tests/frame_tests/cases/test_72_woo_623k_anim_shadow.gd",
+	"res://tests/frame_tests/cases/test_73_woo_vs_dav_golden_trace.gd",
 ]
 
 var _passed: int = 0

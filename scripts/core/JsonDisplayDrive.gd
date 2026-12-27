@@ -114,14 +114,13 @@ func reset_pose() -> void:
 func _drive_stored_pose() -> void:
 	if get_character_json() == null:
 		return
-	combat_clock.clip = display_anim_node
-	combat_clock.logic_frame = float(display_anim_box_frame)
+	combat_clock.sync_pose(display_anim_node,
+		float(display_anim_box_frame), get_character_json())
 	if display_anim_name == "landing":
-		landing_clock.clip = "landing"
-		landing_clock.logic_frame = float(display_anim_frame)
+		landing_clock.sync_pose("landing",
+			float(display_anim_frame), get_character_json())
 	else:
-		landing_clock.clip = ""
-		landing_clock.logic_frame = 0.0
+		landing_clock.sync_pose("", 0.0, get_character_json())
 	json_box_anim = display_anim_node
 	json_box_logic_frame = display_anim_box_frame
 	_drive_sprite(display_anim_clip, display_anim_frame)
