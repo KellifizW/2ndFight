@@ -54,6 +54,28 @@ class_name LiveShadowCompare extends Node
 ## time the flag may still differ for a frame at attack edges;
 ## test_60/61 cap that phase difference.
 ## Animation stays live-driven.
+##
+## AI-compat A3 divergence audit (test_60, 2026-12-27): every
+## remaining divergence is a bounded phase difference, locked by
+## per-field caps in test_60/61 so worsening fails loudly:
+## (1) box centre/active — live boxes are driven from _process
+## (idle, AnimationTree IDLE callback) while pure steps on the
+## physics clock, so pure leads live by exactly one physics
+## frame at each animation transition (entry: live=old pose,
+## pure=new; exit: live=attack pose, pure=idle). Position/state/
+## hp are frame-equal; this disappears when animation becomes
+## pure-driven display (stage C).
+## (2) hit/block booking — live Area2D applies the hit one
+## physics frame after pure resolves it (state/hp/stun timer,
+## 1 frame each, pure first).
+## (3) proximity flags — compare-time phase at attack edges
+## (<=2 frames measured, cap 4); consumption timing matches
+## since A1's falling-edge delay.
+## The audit also found and fixed a true modelling gap: specials
+## other than super/fireball (powerkk/spnk/hdk/dp/100p/214K/
+## 623K/AI variants) were not modelled at all (powerkk segment:
+## 1308 divergences -> 4 box-phase). PureSimCore now runs every
+## special through the generic JSON smd_ start/step/stop.
 
 const EPS: float = 0.0001
 const MAX_RECORDED: int = 200
@@ -83,6 +105,10 @@ var drive_live: bool = false
 var frames_written_back: int = 0
 var divergences: Array = []
 var divergence_count: int = 0
+## Per-field counts for ALL divergences, not just the recorded
+## cap — summary() by_field used to undercount past MAX_RECORDED
+## (A3: powerkk reported 200 recorded of 1308 total).
+var _by_field: Dictionary = {}
 var frames_compared: int = 0
 var segment: String = "live"
 
@@ -148,6 +174,7 @@ func sync_live_placement() -> void:
 func clear_divergences() -> void:
 	divergences.clear()
 	divergence_count = 0
+	_by_field.clear()
 	frames_compared = 0
 
 
@@ -281,6 +308,8 @@ func _compare_seat(seat: String, live: Dictionary, pure: Dictionary,
 func _record(seat: String, field: String, live: Dictionary,
 		pure: Dictionary, inputs: Array) -> void:
 	divergence_count += 1
+	var key: String = "%s.%s" % [seat, field]
+	_by_field[key] = int(_by_field.get(key, 0)) + 1
 	if divergences.size() >= MAX_RECORDED:
 		return
 	divergences.append({
@@ -298,11 +327,9 @@ func _record(seat: String, field: String, live: Dictionary,
 
 ## Compact per-segment summary for tests / PR reports.
 func summary() -> Dictionary:
-	var by_field: Dictionary = {}
+	var by_field: Dictionary = _by_field.duplicate()
 	var first: Dictionary = {}
 	for d in divergences:
-		var key: String = "%s.%s" % [d.seat, d.field]
-		by_field[key] = int(by_field.get(key, 0)) + 1
 		if not first.has(d.segment):
 			first[d.segment] = d
 	return {

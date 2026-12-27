@@ -6,6 +6,18 @@ extends "res://tests/frame_tests/frame_test_case.gd"
 ## centre/active timing (live boxes are idle-driven, so those counts
 ## vary run to run). Super modelling (step 2) includes its opening
 ## freeze profile, so state/position/hp must match frame for frame.
+##
+## AI-compat A3 audit: walk/walk_back/jump/dash/backdash zero;
+## every other segment diverges only on (a) box centre/active
+## one-frame phase at animation transitions (pure leads live;
+## live boxes idle-driven, pure physics-stepped — stage C
+## removes this), (b) hit/block booking one frame late in live
+## Area2D, (c) proximity flag compare-time phase <=2 frames.
+## Caps below lock each class; a new field or a count over cap
+## is a modelling regression, not noise. A3 added walk_back/
+## backdash/powerkk/fireball/dp/crouch_block segments; powerkk
+## exposed unmodelled specials (1308 divergences), now generic
+## in PureSimCore and down to box phase only.
 
 var shadow: Node = null
 var results: Dictionary = {}
@@ -181,7 +193,68 @@ func run() -> bool:
 	await _settle(360)
 	_finish_segment("super")
 
-	for name in ["walk", "jump", "dash"]:
+	# A3 audit segments (previously uncovered systems): walk-back,
+	# backdash, powerkk whiff, fireball hit, dp whiff, crouch block.
+	teleport_x(p1, 640.0)
+	teleport_x(p2, 1200.0)
+	await await_frames(4)
+	_segment("walk_back")
+	await hold("move_left", 24)
+	await _settle(12)
+	_finish_segment("walk_back")
+
+	_segment("backdash")
+	await _settle(60)
+	await tap("move_left")
+	await await_frames(1)
+	Input.action_press("move_left")
+	await await_frames(60)
+	Input.action_release("move_left")
+	await _settle(30)
+	_finish_segment("backdash")
+
+	teleport_x(p1, 300.0)
+	teleport_x(p2, 1200.0)
+	await await_frames(4)
+	_segment("powerkk")
+	await tap("spmove1")
+	await _settle(360)
+	_finish_segment("powerkk")
+
+	teleport_x(p1, 300.0)
+	teleport_x(p2, 1200.0)
+	await await_frames(4)
+	_segment("fireball")
+	await tap("spmove2")
+	await _settle(360)
+	_finish_segment("fireball")
+
+	teleport_x(p1, 300.0)
+	teleport_x(p2, 1200.0)
+	await await_frames(4)
+	_segment("dp")
+	await tap("spmove3")
+	await _settle(360)
+	_finish_segment("dp")
+
+	teleport_x(p1, 550.0)
+	teleport_x(p2, 680.0)
+	await await_frames(4)
+	var hp_before_cblock: float = p2.current_health
+	_segment("crouch_block")
+	Input.action_press("crouch_p2")
+	Input.action_press("move_right_p2")
+	await await_frames(10)
+	await tap("st_mp")
+	await _settle(360)
+	Input.action_release("crouch_p2")
+	Input.action_release("move_right_p2")
+	await _settle(30)
+	_finish_segment("crouch_block")
+	check(is_equal_approx(p2.current_health, hp_before_cblock),
+		"crouch_block segment: p2 hp should not drop, %s -> %s" % [hp_before_cblock, p2.current_health])
+
+	for name in ["walk", "jump", "dash", "walk_back", "backdash"]:
 		check(int(results[name].divergence_count) == 0,
 			"known system %s diverged: %s" % [name, str(results[name].by_field)])
 	# st_lp: state/position/hp must match; only hitbox centre/active
@@ -228,10 +301,30 @@ func run() -> bool:
 			"p2.hitbox_x", "p2.hitbox_y", "p2.hitbox_active",
 			"p2.hurtbox_x", "p2.hurtbox_y", "p2.hurtbox_active"],
 			"throw unexpected divergence field %s" % field)
+	# powerkk/dp (A3 generic specials): state/position/hp must
+	# match; only box centre/active phase may diverge.
+	for name in ["powerkk", "dp"]:
+		check(int(results[name].frames_compared) > 0,
+			"%s segment compared no frames" % name)
+		for field in results[name].by_field:
+			check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
+				"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active"],
+				"%s unexpected divergence field %s" % [name, field])
+	# Box phase cap (A3): measured max is 5 frames for one field
+	# in one segment (dp hitbox_y across its clip transitions);
+	# cap 6 locks the one-frame-per-transition class without
+	# hiding a worsening lag behind a loose allowance.
+	for name in results:
+		for field in results[name].by_field:
+			if field.ends_with("box_x") or field.ends_with("box_y") \
+					or field.ends_with("box_active"):
+				check(int(results[name].by_field[field]) <= 6,
+					"%s box phase divergence %s x%d over cap 6" % [name, field,
+						int(results[name].by_field[field])])
 	var phase_caps: Dictionary = {"p2.state": 1, "p2.hp": 1,
 		"p2.hitstun_frames": 1, "p2.blockstun_frames": 1,
 		"p2.is_opponent_proximity": 4, "p2.is_proximity_blocking": 4}
-	for name in ["hit", "block", "proximity"]:
+	for name in ["hit", "block", "proximity", "fireball", "crouch_block"]:
 		check(int(results[name].frames_compared) > 0,
 			"%s segment compared no frames" % name)
 		for field in results[name].by_field:

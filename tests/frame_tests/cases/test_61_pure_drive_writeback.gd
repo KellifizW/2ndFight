@@ -202,6 +202,25 @@ func run() -> bool:
 	await await_frames(360)
 	_finish_segment("super")
 
+	# Powerkk + dp driven (A3 generic specials): under drive
+	# these used to fight write-back every frame because pure
+	# did not model them; now only box phase may diverge.
+	teleport_x(p1, 300.0)
+	teleport_x(p2, 1200.0)
+	await await_frames(4)
+	_segment("powerkk")
+	await tap("spmove1")
+	await await_frames(360)
+	_finish_segment("powerkk")
+
+	teleport_x(p1, 300.0)
+	teleport_x(p2, 1200.0)
+	await await_frames(4)
+	_segment("dp")
+	await tap("spmove3")
+	await await_frames(360)
+	_finish_segment("dp")
+
 	# Round reset under drive: reset_players teleports live
 	# fighters and must resync the pure sim, or write-back would
 	# undo the reset on the next frame.
@@ -219,7 +238,7 @@ func run() -> bool:
 	for name in ["walk", "jump", "dash", "reset"]:
 		check(int(results[name].divergence_count) == 0,
 			"driven system %s diverged: %s" % [name, str(results[name].by_field)])
-	for name in ["st_lp", "crouch", "air_attack", "super"]:
+	for name in ["st_lp", "crouch", "air_attack", "super", "powerkk", "dp"]:
 		for field in results[name].by_field:
 			check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
 				"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active",
