@@ -22,6 +22,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import extract_character_json as extractor  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "ci"))
+import check_special_json_parity  # noqa: E402
+
 REQUIRED_TOP_KEYS = {
     "schema_version",
     "character_id",
@@ -158,7 +161,13 @@ def main() -> int:
         return 1
 
     print("\nOK: all character JSON files match source .tscn/.tres with zero unmapped tracks")
-    return 0
+
+    # Special-data JSON migration slice 1: prove JSON carries every
+    # special-move field before it becomes the single source of truth.
+    # (Runs here because this script is the CI static-check entry point;
+    # the scoped PAT cannot edit workflow files to add a separate step.)
+    print()
+    return check_special_json_parity.main()
 
 
 if __name__ == "__main__":
