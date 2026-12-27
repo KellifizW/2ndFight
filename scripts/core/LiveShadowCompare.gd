@@ -263,6 +263,15 @@ func _write_back() -> void:
 		live.fixed_velocity = snap.fixed_velocity
 		live.facing_direction = snap.facing_direction
 		live.current_health = snap.current_health
+		# HP display must follow write-back: under drive the live
+		# hit path may never call apply_health_damage (pure books
+		# the hit first, live resolution then sees the defender
+		# already in hitstun and skips), so its healthbar sync
+		# never runs and the bar stayed at full while HP dropped
+		# (Wan's first-hit report, 2026-12-27). The healthbar
+		# setter early-returns when the value is unchanged.
+		if live.has_method("sync_healthbar_display"):
+			live.sync_healthbar_display()
 		for field in STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS:
 			live.set(field, bool(snap.get(field)))
 		for field in COMBAT_INT_FIELDS:

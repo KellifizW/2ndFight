@@ -79,6 +79,7 @@ const CASES: Array = [
 	"res://tests/frame_tests/cases/test_61_pure_drive_writeback.gd",
 	"res://tests/frame_tests/cases/test_62_round_timer_frame_based.gd",
 	"res://tests/frame_tests/cases/test_63_pure_drive_default_on.gd",
+	"res://tests/frame_tests/cases/test_64_first_hit_healthbar.gd",
 ]
 
 var _passed: int = 0
