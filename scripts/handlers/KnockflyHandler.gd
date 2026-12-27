@@ -175,9 +175,7 @@ func reset_layground_with_health_check() -> void:
 			Debug.log("[WAKEUP TIMER] Using fallback: wakeup_timer = 120 frames")
 		
 		Debug.log("[WAKEUP TRIGGERED] wakeup_timer: %d" % movement_node.wakeup_timer)
-		if movement_node.animation_state:
-			movement_node.animation_state.travel("wakeup")
-		Debug.log("[WAKEUP ANIM] animation_state.travel('wakeup') called")
+		# C2: wakeup pose comes from the pure snapshot.
 	else:
 		Debug.log("[WAKEUP FAILED] movement_node: %s, has_wakeup_timer: %s" % [
 			movement_node.name,

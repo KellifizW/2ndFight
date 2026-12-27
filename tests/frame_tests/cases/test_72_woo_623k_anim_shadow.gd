@@ -1,8 +1,10 @@
 extends "res://tests/frame_tests/frame_test_case.gd"
-## AI-compat C1 (WOO): 623K pure anim pose vs live tree.
-## 623K is the move Wan tunes by hand (chroma sheet, body
-## offset, 42f total), so its anim identity/frame agreement
-## is locked separately before C2 makes display follow pure.
+## AI-compat C2 (WOO): 623K display pose follows the pure
+## snapshot exactly, AnimationTree inactive. 623K is the move
+## Wan tunes by hand (chroma sheet, body offset, 42f total),
+## so its anim identity/frame agreement is locked separately.
+## C1 baseline: 99.4% name match, pairs 623K->Walk x1 and
+## Walk->623K x2 (tree travel phase).
 
 func case_characters() -> Array:
 	return ["res://characters/WOO.character.tres",
@@ -27,11 +29,23 @@ func run() -> bool:
 		a.frames, a.name_match, rate, a.clip_match,
 		a.frame_max_diff_nonloop, str(a.frame_diff_hist), str(a.mismatch_pairs)])
 	check(int(a.frames) > 0, "623K compared no anim frames")
-	check(float(a.name_match) / maxf(1.0, float(a.frames)) >= 0.95,
-		"623K anim name agreement below cap 0.95 pairs=%s" % str(a.mismatch_pairs))
-	check(int(a.frame_max_diff_nonloop) <= 12,
-		"623K anim frame max diff %d over cap 12 hist=%s" % [
-			int(a.frame_max_diff_nonloop), str(a.frame_diff_hist)])
+	check(not p1.animation_tree.active and not p2.animation_tree.active,
+		"C2: AnimationTree must stay inactive")
+	check(int(a.name_match) == int(a.frames),
+		"623K anim name match %d/%d pairs=%s" % [
+			int(a.name_match), int(a.frames), str(a.mismatch_pairs)])
+	check(int(a.clip_match) == int(a.frames),
+		"623K anim clip match %d/%d" % [int(a.clip_match), int(a.frames)])
+	check(int(a.frame_max_diff) == 0,
+		"623K anim frame max diff %d hist=%s" % [
+			int(a.frame_max_diff), str(a.frame_diff_hist)])
+	check(int(a.get("box_pose_mismatches", -1)) == 0,
+		"623K box pose mismatches %s first=%s" % [
+			str(a.get("box_pose_mismatches", -1)),
+			str(a.get("box_pose_first", ""))])
+	check(p1.display_anim_name == "Walk" and p1.display_anim_clip == "idle",
+		"display pose should settle Walk/idle, got %s/%s" % [
+			p1.display_anim_name, p1.display_anim_clip])
 	# Snapshot fields themselves: after the move, pure pose is
 	# back to Walk/idle and readable without the scene tree.
 	var snap: PureFighterSnapshot = shadow.sim.fighters[0].snap

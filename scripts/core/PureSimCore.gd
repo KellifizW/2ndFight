@@ -1417,42 +1417,44 @@ func _is_special_anim(rt: FighterRuntime) -> bool:
 	return rt.anim.begins_with("fireball") or rt.anim in ["dp", "super", "100p", "214k", "623k", "powerkk"]
 
 
-## AI-compat C1: publish the pure-derived pose onto the snapshot.
-## Shadow only — display still follows the AnimationTree until C2.
-## Landing is the one place rt.anim deliberately differs from the
-## displayed clip (tree node stays Walk, AnimationPlayer plays
-## landing), so the snapshot reports the landing pose instead:
-## frame counts up as landing_lock_frames counts down.
+## AI-compat C1/C2: publish the pure-derived pose onto the
+## snapshot; since C2 the live display follows it and the
+## AnimationTree is inactive. Landing is the one place rt.anim
+## deliberately differs from the displayed clip (combat identity
+## stays Walk, sprite shows landing), so the snapshot reports
+## the landing sprite pose instead: frame counts up as
+## landing_lock_frames counts down. anim_node / anim_box_frame
+## always carry the combat identity (rt.anim + clock frame)
+## boxes and JSON events resolve with.
 func _sync_snapshot_anim(rt: FighterRuntime) -> void:
 	var snap: PureFighterSnapshot = rt.snap
+	snap.anim_node = rt.anim
+	snap.anim_pos = rt.anim_pos
+	snap.anim_box_frame = int(floor(rt.clock.logic_frame)) \
+			if rt.clock.clip == rt.anim else 0
 	if rt.was_landing or FighterState.is_landing_active(snap):
 		snap.anim_name = "landing"
 		snap.anim_clip = "landing"
 		var total: int = TimeFrames.LANDING_FORCED_LOCK_FRAMES
 		snap.anim_frame = maxi(0, (total - snap.landing_lock_frames) / 2)
-		snap.anim_pos = float(snap.anim_frame) / 60.0
 		snap.anim_blend = 0.0
 		return
 	if rt.anim == "cr_idle" and rt.crouch_entry_frames > 0:
-		# AnimationManager deferred-travels cr_down on crouch
-		# entry; animation_for only reports cr_idle. Mirror the
-		# transition clip (8 logic frames) in the snapshot pose.
+		# Crouch entry shows the cr_down transition clip (8 logic
+		# frames) while animation_for only reports cr_idle.
 		snap.anim_name = "cr_down"
 		snap.anim_clip = "cr_down"
 		snap.anim_frame = (17 - rt.crouch_entry_frames) / 2
-		snap.anim_pos = float(snap.anim_frame) / 60.0
 		snap.anim_blend = 0.0
 		rt.crouch_entry_frames -= 1
 		return
 	snap.anim_name = rt.anim
 	snap.anim_clip = _json_clip_for_node(rt)
-	snap.anim_pos = rt.anim_pos
 	# Frame from the pure CombatClock (same semantics/loop rules
-	# as the live display clock C2 will replace), not anim_pos:
+	# as the live display clock it replaced), not anim_pos:
 	# anim_pos emulates the tree playhead for the golden trace
 	# and resets on Walk blend changes the clock does not.
-	snap.anim_frame = int(floor(rt.clock.logic_frame)) \
-			if rt.clock.clip == rt.anim else 0
+	snap.anim_frame = snap.anim_box_frame
 	snap.anim_blend = rt.blend
 
 

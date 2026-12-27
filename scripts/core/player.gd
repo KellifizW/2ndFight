@@ -78,6 +78,19 @@ var combat_clock: CombatClock:
 	get: return json_display.combat_clock
 var landing_clock: CombatClock:
 	get: return json_display.landing_clock
+# C2 display pose (pure snapshot, applied by LiveShadowCompare).
+var display_anim_name: String:
+	get: return json_display.display_anim_name
+var display_anim_clip: String:
+	get: return json_display.display_anim_clip
+var display_anim_frame: int:
+	get: return json_display.display_anim_frame
+var display_anim_pos: float:
+	get: return json_display.display_anim_pos
+var display_anim_node: String:
+	get: return json_display.display_anim_node
+var display_anim_box_frame: int:
+	get: return json_display.display_anim_box_frame
 
 # 角色唯一 ID（例如 "DAV" 或 "DEN"），用來判斷特殊招式
 var character_id: String:
@@ -148,16 +161,8 @@ func sync_json_sprite_from_animation_state() -> void:
 	json_display.sync_json_sprite_from_animation_state()
 
 
-func _ensure_json_box_driver() -> void:
-	json_display._ensure_json_box_driver()
-
-
 func json_clip_length_seconds(clip_name: String) -> float:
 	return json_display.json_clip_length_seconds(clip_name)
-
-
-func sync_combat_clock(advance: bool) -> void:
-	json_display.sync_combat_clock(advance)
 
 
 func _capture_sprite_rest_pose() -> void:
@@ -167,7 +172,7 @@ func _capture_sprite_rest_pose() -> void:
 func _record_actual_method_event(method_name: String) -> void:
 	actual_method_events.append({
 		"method": method_name,
-		"anim": str(animation_state.get_current_node()) if animation_state else "",
+		"anim": display_anim_name,
 		"physics_frame": Engine.get_physics_frames(),
 	})
 
@@ -177,8 +182,7 @@ func _spawn_fireball() -> void:
 	_record_actual_method_event("_spawn_fireball")
 	# 🟢 【強化除錯】Call Method 觸發時加入詳細信息
 	var debug_seat = seat if seat else "unknown"
-	var anim_player = get_node_or_null("AnimationPlayer")
-	var current_anim = anim_player.current_animation if anim_player else "none"
+	var current_anim = display_anim_name
 	
 	Debug.log("[_spawn_fireball CALLED] Seat=%s | Current animation='%s' | is_spmove=%s | active_move=%s | frame=%d" % [
 		debug_seat,
@@ -198,39 +202,20 @@ func _spawn_fireball() -> void:
 	else:
 		Debug.log("[_spawn_fireball] ⚠️ MoveSet not found or doesn't have execute_fireball_spawn! (Seat=%s)" % debug_seat)
 
-# ── 動畫重置分類（Phase 4 優化）──
-# Stage 2 切片 2：GROUND_ATTACK_ANIMS / AIR_ATTACK_ANIMS 已收攏到
-# FighterState.GROUND_ATTACK_IDS / AIR_ATTACK_IDS（同一份清單，不再各抄一份）。
-const JUMP_ANIMS = ["jump_v", "Jump_V", "Jump_F", "Jump_B"]
-const SPECIAL_ANIMS = ["fireball", "powerkk", "spnk", "dp", "hdk",
-				   "fireballL", "fireballM", "fireballH",
-				   "dpL", "dpM", "dpH",
-				   "214K", "623K"]
+# (C2: animation-finished display resets deleted with the tree drive.)
 
 func _ready() -> void:
 	for a in FighterState.GROUND_ATTACK_IDS + FighterState.AIR_ATTACK_IDS:
 		ATTACK_TABLE[a] = attack_data.get_attack(a)
 	super._ready()
 	world = get_tree().get_first_node_in_group("world")
+	# C2: display follows the pure snapshot pose; the
+	# AnimationTree stays inactive (node kept for C3 deletion)
+	# and AnimationPlayer plays nothing.
 	if animation_tree:
-		animation_tree.animation_finished.connect(_on_animation_tree_finished)
-		animation_tree.active = true
-		animation_state.travel("Walk")
-		_ensure_json_box_driver()
+		animation_tree.active = false
 	_capture_sprite_rest_pose()
 	AttackSoundResolver.apply_json_sounds(self)
-	
-	# Reconnect animation_player to use Player's override
-	if animation_player:
-		# Get all connections
-		var connections = animation_player.animation_finished.get_connections()
-		for connection in connections:
-			# Disconnect all existing connections to avoid duplicates
-			animation_player.animation_finished.disconnect(connection["callable"])
-		# Connect to Player's override
-		animation_player.animation_finished.connect(_on_animation_player_finished)
-		if startup_logs:
-			Debug.log("[PLAYER READY] Connected animation_player.animation_finished to Player's handler | Seat: ", seat)
 	
 	# 🟢 【新增】設置 metadata 讓 FrameBar 可以找到玩家的 seat
 	set_meta("player_seat", seat)
@@ -361,85 +346,6 @@ func _physics_process(delta: float) -> void:
 func _update_animation_state(dir_x: float, crouch_input: bool) -> void:
 	super._update_animation_state(dir_x, crouch_input)
 
-func _on_animation_tree_finished(anim_name: StringName) -> void:
-	if anim_name == "layground" and FighterState.is_layground_active(self):
-		if is_health_depleted():
-			return
-		is_layground = false
-		# Stage 2 切片 8：不再寫 `is_wakeup` —— 下面種入的 `wakeup_timer`
-		# 就是起身狀態本身（`FighterState.is_wakeup_active`）。
-		fixed_velocity = Vector2i.ZERO
-		# Set wakeup timer from JSON clip length (seconds → physics frames via Movement)
-		var wakeup_duration: float = json_clip_length_seconds("wakeup")
-		if wakeup_duration > 0.0:
-			# Stage 1：秒→幀統一經唯一邊界 Movement.seconds_to_frames_nearest
-			wakeup_timer = Movement.seconds_to_frames_nearest(wakeup_duration)
-			Debug.log("[WAKEUP DEBUG] wakeup_duration: %.3fs -> wakeup_timer: %d frames @120 FPS physics" % [wakeup_duration, wakeup_timer])
-		else:
-			wakeup_timer = 60  # 1.0 second = 60 frames @60FPS logic = 120 frames @120 FPS physics
-		animation_state.travel("wakeup")
-
-# Override parent's animation finished handler to use player_anim_resets
-func _on_animation_player_finished(anim_name: String) -> void:
-	"""動畫完成回調（Phase 4 優化：使用分類判斷）"""
-	var seat_str = seat if seat else "?"
-	var is_special_move = move_set and move_set.has_move_id(move_set.get_active_move_name()) if move_set else false
-	var frames_since_last = Engine.get_physics_frames() - last_executed_attack_frame
-	Debug.log("[✓ ANIM_FINISHED] '%s' | Seat: %s | F=%d | is_spmove=%s | is_attacking=%s | since_last=%d physF(%.1f logicF)" % [anim_name, seat_str, Engine.get_physics_frames(), is_special_move, FighterState.is_attacking_active(self), frames_since_last, frames_since_last / 2.0])
-	
-	# Attack/air/special/throw resets are pure-timer authoritative;
-	# animation-finished callbacks must not clear attack state
-	# ahead of the pure clock (parent anim_resets would reset
-	# st_mp attack state). Jump/landing display resets stay live.
-	if anim_name in JUMP_ANIMS:
-		Debug.log("  → Jump reset")
-		_reset_jump_state()
-	elif anim_name == "landing":
-		Debug.log("  → Landing reset")
-		_reset_landing_anim()
-	elif anim_name in FighterState.GROUND_ATTACK_IDS \
-			or anim_name in FighterState.AIR_ATTACK_IDS \
-			or anim_name in SPECIAL_ANIMS \
-			or anim_name in ["throw_enter", "throw_seq"] \
-			or (move_set and move_set.has_move_id(str(anim_name))):
-		Debug.log("  → Pure-drive: reset owned by pure core")
-	else:
-		# 如果不在上述分類中，調用父類方法
-		Debug.log("  → Parent handler")
-		super._on_animation_player_finished(anim_name)
-
-func _reset_jump_state() -> void:
-	"""跳躍動畫結束重置"""
-	# 【重點】如果正在著地期間，不要修改landing狀態
-	if FighterState.is_landing_active(self) and landing_lock_frames > 0:
-		return
-	
-	if is_on_floor():
-		is_jumping = false
-		_enter_landing_state("AIR LANDING DEBUG")
-
-func _reset_landing_anim() -> void:
-	"""著地動畫結束重置"""
-	# 【重點】如果在強制2幀期間，不要重置
-	if _landing_forced_frames < 2:
-		return
-
-	# 【Stage 1 不變量】landing 狀態的唯一權威計時是 TimerHandler 的幀計數器
-	# （每物理幀 -1，歸零時才清 is_landing）。landing 動畫（DAV/DEN 皆 0.2s）
-	# 會在 lock 歸零前幾幀先播完：若在這裡提前清 is_landing，會留下
-	# 「is_landing=false 但 landing_lock_frames>0」的殘留鎖 —— 不只凍結
-	# _update_animation_state（它只看 lock>0），也讓著地時長取決於動畫
-	# wall-clock 而非物理幀。動畫先播完時停在最後一幀，等 TimerHandler
-	# 遞減到 0 時統一收尾（與輸入中斷著地的收尾路徑完全相同）。
-	if FighterState.is_landing_active(self) and landing_lock_frames > 0:
-		Debug.log("[LANDING_ANIM_EARLY_FINISH] lock=%df remains; TimerHandler will finish landing" % landing_lock_frames)
-		return
-
-	# 【重點】landing_lock_frames 由 TimerHandler 統一管理，不在這裡重置
-	has_air_attacked = false
-	var input_data = get_input()
-	_update_animation_state(0, input_data.crouch_pressed)
-
 # ═══════════════════════════════════════════════════════════
 # 取消窗口系統（純 Call Method Track - Option 1）
 # ═══════════════════════════════════════════════════════════
@@ -465,59 +371,6 @@ func get_facing_multiplier() -> float:
 func update_facing_direction() -> void:
 	if is_facing_locked: return
 	super.update_facing_direction()
-
-## 進入著地狀態（Stage 1：統一原本散落在三處的相同 8 行 pattern）。
-##
-## 原本 player.gd 有三段一字不差的複製：空中重置、on-floor 分支、跳躍動畫結束。
-## 任何一處漏改都會造成著地行為不一致 —— 這正是 Stage 1 要消滅的耦合。
-## LandingHandler._handle_normal_landing 另有一份變體（多了 neutral_timer 等重置），
-## 保持獨立，因為它額外負責清 pending_dash_dir 與播放粒子。
-##
-## debug_tag 只影響 log 前綴，不影響行為。
-func _enter_landing_state(debug_tag: String) -> void:
-	var input_data = get_input()
-
-	# 【關鍵修正】與 LandingHandler 一致：著地瞬間若玩家已有輸入，
-	# 直接跳過 landing 動畫與鎖定時間（零硬直）。物理/旗標重置已由呼叫端完成。
-	#
-	# 判定走 Movement.has_actionable_input()（唯一鍵名清單，回傳型別為 bool）。
-	# 原本這裡是一長串 `input_data.get(...) or ...` 並用 `:=` 推導型別，
-	# 但 Dictionary.get() 的靜態型別是 Variant，整條 or 鏈同樣是 Variant，
-	# GDScript 會直接編譯失敗（Cannot infer the type of "has_immediate_input"），
-	# 造成 player.gd 整個腳本載入不了 —— 遊戲一啟動就壞。
-	var has_immediate_input: bool = Movement.has_actionable_input(input_data)
-
-	if has_immediate_input:
-		Debug.log("[%s] input detected at landing — skipping landing state entirely (no stun)" % debug_tag)
-		landing_lock_frames = 0
-		landing_facing_lock = false
-		_landing_checkpoint_executed = false
-		_landing_forced_frames = 0
-		# 【與 LandingHandler 對齊】跳過著地狀態時沒有 landing 動畫結束回呼
-		# （_reset_landing_anim），空中攻擊旗標必須在這裡自行清乾淨，
-		# 否則 has_air_attacked 會殘留到下一次跳躍前，讓 WalkHandler/AttackExecutor
-		# 誤判角色「這一跳已經攻擊過」。
-		is_air_attacking = false
-		has_air_attacked = false
-		# 確保 animation tree 是激活的（可能因上次 landing 被停掉）
-		if animation_tree and not animation_tree.active:
-			animation_tree.active = true
-		# 這一幀不會再由 landing 分支更新動畫，直接把動畫狀態推到輸入對應的狀態，
-		# 避免殘留跳躍動畫一幀。
-		_update_animation_state(int(input_data.get("input_dir", 0)), bool(input_data.get("crouch_pressed", false)))
-		return
-
-	landing_lock_frames = LANDING_FORCED_LOCK_FRAMES
-	landing_facing_lock = false
-	_landing_checkpoint_executed = false
-	_landing_forced_frames = 0
-	# 【面向規則】與 LandingHandler._handle_normal_landing 一致：
-	# 著地「開始」不翻面。cross-up 後的翻面統一由 TimerHandler 在
-	# landing_lock_frames 歸零（著地動畫播完）那一刻執行。
-	# 這裡原本的 force_update_facing_direction() 會繞過所有鎖，
-	# 造成「還沒完成著地就轉身」。
-	Debug.log("[%s] landing lock set | forced lock: %df" % [debug_tag, landing_lock_frames])
-	_update_animation_state(input_data.input_dir, input_data.crouch_pressed)
 
 ## 這一刻是否正處於 hitstop（擊中定格）。
 ## 定格期間角色的「行動層」整段凍結：不得出招、不得推進攻擊移動 / 計時器。

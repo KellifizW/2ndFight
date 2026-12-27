@@ -134,9 +134,7 @@ func _handle_normal_landing(input_data: Dictionary, floor_y: int, delta: float) 
 			movement_node.is_air_attacking = false
 		if "has_air_attacked" in movement_node:
 			movement_node.has_air_attacked = false
-		# 恢復 animation tree（可能因上次 landing 被停掉），讓這一幀的動畫更新正確走到新狀態。
-		if movement_node.animation_tree and not movement_node.animation_tree.active:
-			movement_node.animation_tree.active = true
+		# C2: AnimationTree stays inactive; pose is pure-driven.
 		# 著地特效在輸入中斷 landing 動畫時也要保留。
 		movement_node.spawn_landing_smoke()
 		# 【推擠系統】處理著地時的pushbox碰撞

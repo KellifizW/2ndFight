@@ -296,8 +296,6 @@ func _reset_knockfly() -> void:
 		_update_animation_state(0, false)
 	else:
 		is_knockfly_animation_finished = true
-		if animation_player:
-			animation_player.stop()
 
 func _reset_attack() -> void:
 	is_attacking = false
@@ -376,9 +374,9 @@ func _ready() -> void:
 	timer_handler = TimerHandler.new(self)
 	landing_handler = LandingHandler.new(self)
 	
+	# C2: AnimationTree inactive; display follows pure pose.
 	if animation_tree:
-		animation_tree.active = true
-		animation_state.travel("Walk")
+		animation_tree.active = false
 	
 	if has_node("Pushbox") and $Pushbox.shape is RectangleShape2D:
 		var collision_scale: Vector2 = $Pushbox.scale
@@ -387,7 +385,6 @@ func _ready() -> void:
 	
 	if animation_player:
 		animation_player.speed_scale = 1.0
-		animation_player.animation_finished.connect(_on_animation_player_finished)
 	
 	prev_position = global_position
 	fixed_position = Vector2i(int(global_position.x * (world.SIMULATION_SCALE if world else 1000)), world.FLOOR_Y if world else 200000)
@@ -455,12 +452,12 @@ func _physics_process(delta: float) -> void:
 	
 	post_physics_process(delta)
 
+# C2: AnimationPlayer plays nothing and its finished signal is
+# no longer connected; pure timers own knockfly/layground/
+# wakeup transitions. Kept only as a dead-code marker for C3.
 func _on_animation_player_finished(anim_name: String) -> void:
 	if anim_name in anim_resets:
 		anim_resets[anim_name].call()
-	if anim_name == "cr_down":
-		if animation_state:
-			animation_state.travel("cr_idle")
 
 func is_on_floor() -> bool:
 	return MovementSim.is_on_floor(self, world.FLOOR_Y if world else 200000)

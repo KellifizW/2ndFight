@@ -131,18 +131,28 @@ var move_set: RefCounted = null
 var animation_conditions: Array = []
 var json_box_anim: String = ""
 var json_box_logic_frame: int = 0
-## AI-compat C1: pure-derived animation pose, shadow-compared
-## against the live AnimationTree (display still tree-driven;
-## C2 makes the sprite follow these fields). anim_name is the
-## state-machine node name FighterState.animation_for derives;
-## anim_clip is the JSON clip holding sprite_tracks (Walk blend
-## and case aliases resolved); anim_frame is the logic frame
-## (60 FPS) inside the clip; anim_blend is the Walk blend.
+## AI-compat C1/C2: pure-derived animation pose. Since C2 the
+## live display follows these fields and the AnimationTree is
+## inactive. anim_name is the displayed state name
+## FighterState.animation_for derives (landing / cr_down
+## transition included); anim_clip is the JSON clip holding
+## sprite_tracks (Walk blend and case aliases resolved);
+## anim_frame is the logic frame (60 FPS) inside the clip;
+## anim_blend is the Walk blend. anim_node / anim_box_frame are
+## the combat identity the pure core itself resolves boxes and
+## JSON events with (rt.anim + combat clock): during landing
+## the sprite shows the landing clip while boxes/events stay
+## on Walk, and during the cr_down entry sprite transition
+## boxes/events already use cr_idle. anim_pos is the
+## tree-playhead emulation the golden trace records (frozen at
+## 0 through landing).
 var anim_name: String = "Walk"
 var anim_clip: String = "idle"
 var anim_frame: int = 0
 var anim_pos: float = 0.0
 var anim_blend: float = 0.0
+var anim_node: String = "Walk"
+var anim_box_frame: int = 0
 
 # Display-shell references stay null in the pure core.
 var animation_tree: RefCounted = null

@@ -127,8 +127,8 @@ func run() -> bool:
 	var mismatches: Array = []
 	var compared: int = 0
 	var skipped_known: int = 0
-	# 【1 幀容差】AnimationTree.travel() 是延遲生效的：狀態旗標在第 N 幀改變，
-	# animation_state.get_current_node() 要到第 N+1 幀才反映。因此比對時
+	# 【1 幀容差】狀態旗標由 write-back 寫入、pose 同幀套用，但取樣點
+	# 在物理幀之間，輸入採樣順序仍可令狀態與 pose 差一幀。因此比對時
 	# 只要「當前狀態」或「上一幀狀態」其一符合該動畫即算通過。
 	# 這不會放過真正的分岔 —— 持續超過 1 幀的不一致仍然會失敗。
 	var prev_state: Dictionary = {}
@@ -201,12 +201,6 @@ func _is_known_divergence(fighter: Node) -> bool:
 func _flush_motion_history() -> void:
 	await await_frames(130)
 
-## 目前的動畫節點名（AnimationTree 播放中的狀態；landing 走 AnimationPlayer）
+## 目前的顯示動畫名（C2: pure snapshot pose，landing/cr_down 轉場包含在內）
 func _current_anim(fighter: Node) -> String:
-	if fighter.animation_tree and not fighter.animation_tree.active:
-		# landing 期間 AnimationManager 會關掉 AnimationTree 改用 AnimationPlayer
-		if fighter.animation_player:
-			return str(fighter.animation_player.current_animation)
-	if fighter.animation_state:
-		return str(fighter.animation_state.get_current_node())
-	return ""
+	return fighter.display_anim_name

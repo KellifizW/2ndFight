@@ -1,35 +1,56 @@
 class_name JsonDisplayDrive extends RefCounted
-## JSON display drive adapter (AI-compat B2 slice 2).
+## JSON display drive adapter (AI-compat B2 slice 2, C2 rework).
 ##
-## Extracted verbatim from player.gd: JSON event dispatch, box drive,
-## sprite/VFX drive and the combat/landing clocks. Pure move, behaviour
-## unchanged: call timing, side-effect order and the Player-facing API
-## (wrappers + property forwarding in player.gd) are preserved.
-## Display only; pure drive is the only path (escape hatch retired).
+## AI-compat C2: the display follows the pure snapshot pose.
+## LiveShadowCompare applies each step's pose here
+## (apply_snapshot_pose) before comparing and writing back, so
+## sprite/VFX/boxes switch in the same physics frame the pure
+## state flips; the AnimationTree is inactive and nothing reads
+## its node or playhead (nodes stay in the scenes for C3 to
+## delete). JSON events still dispatch from the player's
+## physics poll, reading the pose stored by the previous
+## write-back: that is exactly the anim/frame the pure core
+## polls at the start of this frame, so live event timing
+## (fireball spawn, cancel window) is unchanged.
+##
+## Pose fields mirror PureFighterSnapshot: display_anim_name /
+## display_anim_clip / display_anim_frame drive the sprite;
+## display_anim_node / display_anim_box_frame are the combat
+## identity boxes and events resolve with (Walk through
+## landing, cr_idle through the cr_down sprite transition).
 
 var player  # Player (untyped: avoids class_name cycle)
 
-# Stage 3 優先 3a：JSON 事件影子調度。
+# Stage 3 優先 3a：JSON 事件調度。
 # shadow_json_events 係 JSON 話應該觸發嘅事件，actual_method_events
-# 係 AnimationPlayer method track 真正觸發嘅事件，frame test 比對兩者。
+# 係真正 dispatch 嘅事件記錄，frame test 比對兩者。
 var _json_event_dispatcher: JsonEventDispatcher = null
 var shadow_json_events: Array = []
 var shadow_debug_last_anim: String = ""
 var shadow_debug_last_frame: float = -1.0
 var shadow_debug_polls: int = 0
-# Boxes 影子（Issue #78）：JSON boxes 與 live .tscn 軌道逐幀比對，只記錄。
+# Boxes 影子（Issue #78）：JSON boxes 與 live CollisionShape2D 逐幀比對，只記錄。
 var _character_json: CharacterJsonData = null
 var box_shadow_mismatches: Array = []
 var box_shadow_checks: int = 0
-## Last JSON box pose written by JsonBoxDriver. Combat overlap reads this
-## snapshot so it matches the CollisionShape2D state Area2D used to flush.
+## Last JSON box pose written. Combat overlap reads this
+## snapshot so it matches the CollisionShape2D state.
 var json_box_anim: String = ""
 var json_box_logic_frame: int = 0
-## JSON combat clock. Events, boxes, sprites, and VFX read this instead of
-## the AnimationTree playhead. AnimationTree remains a display shell.
+## Mirrors of the stored pose for readers that still take a
+## clock (HitResponseHandler contact position). Written only
+## by apply_snapshot_pose; never advanced locally.
 var combat_clock: CombatClock = CombatClock.new()
 var landing_clock: CombatClock = CombatClock.new()
-var _combat_clock_started: bool = false
+## Stored snapshot pose (see header). Defaults are the spawn
+## pose so the first frames render idle before the first step.
+var display_anim_name: String = "Walk"
+var display_anim_clip: String = "idle"
+var display_anim_frame: int = 0
+var display_anim_pos: float = 0.0
+var display_anim_blend: float = 0.0
+var display_anim_node: String = "Walk"
+var display_anim_box_frame: int = 0
 # Scene rest pose for JSON sprite drive. Clips such as air_reset write
 # rotation / flip_h; later clips often omit those tracks, so the drive
 # must restore the rest pose before applying the current clip.
@@ -56,58 +77,88 @@ func _init(owner) -> void:
 	player = owner
 
 
-# ── Stage 3 優先 3a：JSON 事件影子調度 ──
-func _poll_json_event_shadow() -> void:
-	if _json_event_dispatcher == null:
-		var json_data: CharacterJsonData = CharacterJsonData.load_for_character(player.character_id)
-		if json_data == null:
-			return
-		_character_json = json_data
-		_json_event_dispatcher = JsonEventDispatcher.new(json_data)
-	# Match the old playhead sample: apply clip changes first, poll events
-	# on the current logic frame, then advance for the next sample.
-	sync_combat_clock(false)
-	var pose: Dictionary = combat_clock.pose()
-	var anim_name: String = str(pose.get("anim", ""))
-	if anim_name != "":
-		var logic_frame: float = float(pose.get("logic_frame", 0.0))
-		shadow_debug_last_anim = anim_name
-		shadow_debug_last_frame = logic_frame
-		shadow_debug_polls += 1
-		_drive_vfx_for_current_pose()
-		for ev: Dictionary in _json_event_dispatcher.poll(anim_name, logic_frame):
-			ev["physics_frame"] = Engine.get_physics_frames()
-			shadow_json_events.append(ev)
-			# Stage 3 優先 3b：JSON 事件正式 dispatch，method tracks 已刪除。
-			var method_name: String = str(ev.get("method", ""))
-			if method_name != "" and player.has_method(method_name):
-				player.callv(method_name, ev.get("args", []))
-		_drive_sprite_for_current_pose()
-	sync_combat_clock(true)
-
-
-## Boxes follow the AnimationTree pose. The tree uses IDLE callback mode, so
-## this runs from JsonBoxDriver._process after the tree has updated.
 func get_character_json() -> CharacterJsonData:
 	if _character_json == null:
 		_character_json = CharacterJsonData.load_for_character(player.character_id)
 	return _character_json
 
 
+## C2 entry point: store the pure pose and drive sprite, VFX
+## and boxes from it immediately (same physics frame as the
+## pure step, before render).
+func apply_snapshot_pose(snap: PureFighterSnapshot) -> void:
+	display_anim_name = snap.anim_name
+	display_anim_clip = snap.anim_clip
+	display_anim_frame = snap.anim_frame
+	display_anim_pos = snap.anim_pos
+	display_anim_blend = snap.anim_blend
+	display_anim_node = snap.anim_node
+	display_anim_box_frame = snap.anim_box_frame
+	_drive_stored_pose()
+
+
+## Back to the spawn pose (world reset). The next write-back
+## applies the resynced pure pose anyway; this keeps the reset
+## frame itself from showing the pre-reset clip.
+func reset_pose() -> void:
+	display_anim_name = "Walk"
+	display_anim_clip = "idle"
+	display_anim_frame = 0
+	display_anim_pos = 0.0
+	display_anim_blend = 0.0
+	display_anim_node = "Walk"
+	display_anim_box_frame = 0
+	_drive_stored_pose()
+
+
+func _drive_stored_pose() -> void:
+	if get_character_json() == null:
+		return
+	combat_clock.clip = display_anim_node
+	combat_clock.logic_frame = float(display_anim_box_frame)
+	if display_anim_name == "landing":
+		landing_clock.clip = "landing"
+		landing_clock.logic_frame = float(display_anim_frame)
+	else:
+		landing_clock.clip = ""
+		landing_clock.logic_frame = 0.0
+	json_box_anim = display_anim_node
+	json_box_logic_frame = display_anim_box_frame
+	_drive_sprite(display_anim_clip, display_anim_frame)
+	_drive_vfx(display_anim_clip, display_anim_frame)
+	_poll_box_shadow(display_anim_node, display_anim_box_frame)
+
+
+# ── JSON 事件 dispatch（player physics poll，讀上一幀 pose）──
+func _poll_json_event_shadow() -> void:
+	if _json_event_dispatcher == null:
+		var json_data: CharacterJsonData = get_character_json()
+		if json_data == null:
+			return
+		_json_event_dispatcher = JsonEventDispatcher.new(json_data)
+	# Stored pose is end of last frame = the anim/frame the pure
+	# core polls at the start of this frame (see header).
+	shadow_debug_last_anim = display_anim_node
+	shadow_debug_last_frame = float(display_anim_box_frame)
+	shadow_debug_polls += 1
+	for ev: Dictionary in _json_event_dispatcher.poll(
+			display_anim_node, float(display_anim_box_frame)):
+		ev["physics_frame"] = Engine.get_physics_frames()
+		shadow_json_events.append(ev)
+		# Stage 3 優先 3b：JSON 事件正式 dispatch，method tracks 已刪除。
+		var method_name: String = str(ev.get("method", ""))
+		if method_name != "" and player.has_method(method_name):
+			player.callv(method_name, ev.get("args", []))
+
+
+## Re-drive boxes from the stored pose (HitCombat idle flush,
+## test_56). Name kept from the tree era; no tree is read.
 func drive_json_boxes_from_animation_state() -> void:
-	if _character_json == null:
-		_character_json = CharacterJsonData.load_for_character(player.character_id)
-	if _character_json == null:
+	if get_character_json() == null:
 		return
-	sync_combat_clock(false)
-	var pose: Dictionary = combat_clock.pose()
-	var anim_name: String = str(pose.get("anim", ""))
-	if anim_name == "":
-		return
-	var logic_frame: int = int(pose.get("frame", 0))
-	json_box_anim = anim_name
-	json_box_logic_frame = logic_frame
-	_poll_box_shadow(anim_name, logic_frame)
+	json_box_anim = display_anim_node
+	json_box_logic_frame = display_anim_box_frame
+	_poll_box_shadow(display_anim_node, display_anim_box_frame)
 
 
 func _poll_box_shadow(anim_name: String, logic_frame: int) -> void:
@@ -160,69 +211,15 @@ func _drive_box(node: CollisionShape2D, expected: Dictionary) -> void:
 		# enabled, but drop any leftover attack rectangle.
 		node.shape = null
 
-## Apply the JSON sprite for the current combat-clock pose.
-## Hitstop calls this after advance(0) so the flushed hit pose is visible
-## on the same frame the tree freezes.
+
+## Re-apply the stored sprite/VFX pose. Hitstop calls this at
+## freeze start so the defender's hit pose (already applied by
+## write-back) is what stays frozen, jitter aside.
 func sync_json_sprite_from_animation_state() -> void:
-	if _character_json == null:
-		_character_json = CharacterJsonData.load_for_character(player.character_id)
-	if _character_json == null:
+	if get_character_json() == null:
 		return
-	sync_combat_clock(false)
-	_drive_sprite_for_current_pose()
-	_drive_vfx_for_current_pose()
-
-
-func _ensure_json_box_driver() -> void:
-	if player.animation_tree == null or player.has_node("JsonBoxDriver"):
-		return
-	var driver: Node = _JsonBoxDriver.new()
-	driver.name = "JsonBoxDriver"
-	driver.player = player
-	player.add_child(driver)
-	player.move_child(driver, player.animation_tree.get_index() + 1)
-
-
-class _JsonBoxDriver extends Node:
-	var player  # Player (untyped: avoids class_name cycle)
-
-	func _process(_delta: float) -> void:
-		# AnimationTree uses IDLE callback mode, so the pose used by the
-		# golden-trace snapshot is the one written on the idle frame.
-		if player != null:
-			player.sync_combat_clock(false)
-			player.drive_json_boxes_from_animation_state()
-
-
-func _drive_sprite_for_current_pose() -> void:
-	var pose: Dictionary = _sprite_playback_pose()
-	if pose.is_empty():
-		return
-	_drive_sprite(str(pose.get("anim", "")), int(pose.get("frame", 0)))
-	_drive_vfx(str(pose.get("anim", "")), int(pose.get("frame", 0)))
-
-
-## Landing turns AnimationTree off and plays AnimationPlayer directly.
-## Sprite drive must follow the landing clip clock; the inactive tree still
-## reports the previous node (often Walk), which would show idle instead
-## of the landing pose.
-func _sprite_playback_pose() -> Dictionary:
-	var pose: Dictionary = landing_clock.pose() if _landing_display_active() else combat_clock.pose()
-	if str(pose.get("anim", "")) == "":
-		return {}
-	return pose
-
-
-func _landing_display_active() -> bool:
-	return player.animation_tree != null and not player.animation_tree.active \
-		and player.animation_player != null and str(player.animation_player.current_animation) != ""
-
-
-## Clip identity still comes from the display shell. Timing does not.
-func _combat_display_clip() -> String:
-	if player.animation_state == null:
-		return combat_clock.clip
-	return str(player.animation_state.get_current_node())
+	_drive_sprite(display_anim_clip, display_anim_frame)
+	_drive_vfx(display_anim_clip, display_anim_frame)
 
 
 func json_clip_length_seconds(clip_name: String) -> float:
@@ -230,39 +227,6 @@ func json_clip_length_seconds(clip_name: String) -> float:
 	if json_data == null or clip_name == "":
 		return 0.0
 	return json_data.get_animation_length_seconds(clip_name)
-
-
-func sync_combat_clock(advance: bool) -> void:
-	if _character_json == null:
-		_character_json = CharacterJsonData.load_for_character(player.character_id)
-	var clip_name: String = _combat_display_clip()
-	if clip_name != "":
-		if not _combat_clock_started or clip_name != combat_clock.clip:
-			var length_clip: String = _json_clip_for_tree_node(clip_name)
-			combat_clock.start(clip_name, _character_json, length_clip)
-			_combat_clock_started = true
-		elif advance and not player._is_in_hitstop():
-			var ticks: float = float(Engine.physics_ticks_per_second)
-			if ticks <= 0.0:
-				ticks = 120.0
-			combat_clock.advance(60.0 / ticks)
-	_sync_landing_clock(advance)
-
-
-func _sync_landing_clock(advance: bool) -> void:
-	if not _landing_display_active():
-		if landing_clock.clip != "":
-			landing_clock.clip = ""
-			landing_clock.logic_frame = 0.0
-		return
-	var clip_name: String = str(player.animation_player.current_animation)
-	if clip_name != landing_clock.clip:
-		landing_clock.start(clip_name, _character_json, clip_name)
-	elif advance and not player._is_in_hitstop():
-		var ticks: float = float(Engine.physics_ticks_per_second)
-		if ticks <= 0.0:
-			ticks = 120.0
-		landing_clock.advance(60.0 / ticks)
 
 
 func _capture_sprite_rest_pose() -> void:
@@ -301,17 +265,12 @@ func _reset_sprite_pose_for_clip() -> void:
 		sprite_2d.position = _sprite2d_rest_position
 
 
-func _drive_sprite(anim_name: String, logic_frame: int) -> void:
+func _drive_sprite(clip_name: String, logic_frame: int) -> void:
 	if _character_json == null:
 		return
-	# Sprite pose follows the AnimationTree playhead. When hitstop sets
-	# process_mode = DISABLED, that playhead stays put, so the JSON sprite
-	# stays on the frozen frame instead of advancing on its own clock.
-	# Tree node names are not JSON clip names: Walk is a blend of idle /
-	# move_f / move_b, and Dash / Jump_* differ from dash / jump_* only
-	# by case. Looking up the raw node name leaves idle, walk, dash, and
-	# jump sprites frozen on the scene default or the previous attack pose.
-	var clip_name: String = _json_clip_for_tree_node(anim_name)
+	# C2: clip/frame come from the pure snapshot pose (Walk blend
+	# and case aliases already resolved there). During hitstop the
+	# pure pose stops advancing, so the sprite stays frozen.
 	# Reset only when the clip changes. Hitstop jitter writes sprite
 	# offset every frame; wiping it on every drive would cancel the shake.
 	if clip_name != _last_sprite_clip:
@@ -323,21 +282,11 @@ func _drive_sprite(anim_name: String, logic_frame: int) -> void:
 	_apply_sprite_tracks(player.get_node_or_null("Sprite2D"), tracks.get("sprite2d", {}), logic_frame)
 
 
-func _drive_vfx_for_current_pose() -> void:
-	var pose: Dictionary = _sprite_playback_pose()
-	if pose.is_empty():
-		return
-	_drive_vfx(str(pose.get("anim", "")), int(pose.get("frame", 0)))
-
-
-func _drive_vfx(anim_name: String, logic_frame: int) -> void:
-	if _character_json == null:
-		_character_json = CharacterJsonData.load_for_character(player.character_id)
-	if _character_json == null:
+func _drive_vfx(clip_name: String, logic_frame: int) -> void:
+	if get_character_json() == null:
 		return
 	if player.get_node_or_null("spawnfire") == null:
 		return
-	var clip_name: String = _json_clip_for_tree_node(anim_name)
 	_apply_vfx_node("spawnfire/ball", clip_name, logic_frame)
 	_apply_vfx_node("spawnfire/tail", clip_name, logic_frame)
 
@@ -357,36 +306,6 @@ func _apply_vfx_node(node_path: String, clip_name: String, logic_frame: int) -> 
 		node.set("one_shot", bool(props["one_shot"]))
 	if props.has("emitting"):
 		node.set("emitting", bool(props["emitting"]))
-
-
-## Map an AnimationTree state-machine node onto the character JSON clip
-## that actually holds sprite_tracks. Combat / golden-trace still read the
-## tree node name; only the sprite drive needs the clip alias.
-func _json_clip_for_tree_node(tree_node: String) -> String:
-	if tree_node == "Walk":
-		var blend: float = 0.0
-		if player.animation_tree:
-			blend = float(player.animation_tree.get("parameters/Walk/blend_position"))
-		# Blend points sit at -1 / 0 / 1. Scene defaults can be a small
-		# non-zero leftover (DAV/WOO store about -0.16), which is still idle.
-		if blend >= 0.5:
-			return "move_f"
-		if blend <= -0.5:
-			return "move_b"
-		return "idle"
-	match tree_node:
-		"Dash":
-			return "dash"
-		"Backdash":
-			return "backdash"
-		"Jump_F":
-			return "jump_f"
-		"Jump_B":
-			return "jump_b"
-		"Jump_V":
-			return "jump_v"
-		_:
-			return tree_node
 
 
 func _apply_sprite_tracks(node: Node, props: Dictionary, logic_frame: int) -> void:

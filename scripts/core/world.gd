@@ -398,8 +398,8 @@ func _process(delta: float) -> void:
 	fps_label.text = "FPS: %d" % (1.0 / delta)
 	
 	if animation_label and player_a and player_b:
-		var a_anim = player_a.animation_state.get_current_node() if player_a.animation_state else "none"
-		var b_anim = player_b.animation_state.get_current_node() if player_b.animation_state else "none"
+		var a_anim = player_a.display_anim_name
+		var b_anim = player_b.display_anim_name
 		animation_label.text = "Player A: %s, Player B: %s" % [a_anim, b_anim]
 	
 	if not slowmo_triggered and not is_fading_out and is_bgm_enabled and player_a and player_b:
@@ -512,7 +512,7 @@ func _calculate_block_advantage() -> void:
 		elif "block_lock_frames" in blocker and blocker.block_lock_frames <= 0:
 			recovered = true
 		else:
-			var anim = blocker.animation_state.get_current_node() if blocker.animation_state else ""
+			var anim = blocker.display_anim_name
 			recovered = anim not in ["block", "cr_block"]
 		
 		if recovered:
@@ -665,49 +665,17 @@ func reload_physics_params() -> void:
 	
 	Debug.log("✨ 物理參數熱重載完成\n")
 
-func reset_player_animation(player: Node, target_state: String) -> void:
-	var animation_tree = player.get_node_or_null("AnimationTree")
-	var animation_state = animation_tree.get("parameters/playback") if animation_tree else null
+func reset_player_animation(player: Node, _target_state: String) -> void:
+	# C2: display pose reset; AnimationTree stays inactive and
+	# the resynced pure pose applies on the next write-back.
 	var animation_player = player.get_node_or_null("AnimationPlayer")
-	var move_set = player.get_node_or_null("MoveSet")
-	
-	if not animation_tree or not animation_state or not animation_player:
-		Debug.log("Warning: AnimationTree, animation_state, or animation_player not found for %s" % player.name)
-		return
-	
-	animation_player.stop()
-	animation_player.clear_queue()
-	animation_player.speed_scale = 1.0
-	Debug.log("Debug: %s AnimationPlayer stopped and queue cleared at %s ms" % [player.name, Time.get_ticks_msec()])
-	
-	animation_tree.active = false
-	
-	var conditions = {
-		"Walk": target_state == "Walk",
-		"Crouch": target_state == "Crouch",
-		"Dash": false,
-		"Backdash": false,
-		"st_mp": target_state == "st_mp",
-		"Jump_F": target_state == "Jump_F",
-		"Jump_B": target_state == "Jump_B",
-		"Jump_V": target_state == "Jump_V",
-		"hit": target_state == "hit",
-		"knockfly": target_state == "knockfly",
-		"block": target_state == "block",
-		"cr_block": target_state == "cr_block",
-		"powerkk": target_state == "powerkk" and player.character_id == "DAV" and move_set and move_set.is_move_active("powerkk"),
-		"spnk": target_state == "spnk" and player.character_id == "DEN" and move_set and move_set.is_move_active("spnk"),
-		"landing": target_state == "landing"
-	}
-	for condition in conditions:
-		animation_tree.set("parameters/conditions/" + condition, conditions[condition])
-	
-	if target_state == "Walk":
-		animation_tree.set("parameters/Walk/blend_position", 0.0)
-	
-	animation_tree.active = true
-	animation_state.travel(target_state)
-	Debug.log("Debug: %s animation reset to %s at %s ms" % [player.name, target_state, Time.get_ticks_msec()])
+	if animation_player:
+		animation_player.stop()
+		animation_player.clear_queue()
+		animation_player.speed_scale = 1.0
+	if player.get("json_display") != null:
+		player.json_display.reset_pose()
+	Debug.log("Debug: %s display pose reset at %s ms" % [player.name, Time.get_ticks_msec()])
 
 func reset_players() -> void:
 	if not player_a or not player_b:

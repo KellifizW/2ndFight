@@ -17,7 +17,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	# Run after AnimationTree idle + JsonBoxDriver. Area2D then flushed on
+	# C2: boxes already driven from snapshot pose in physics;
 	# the following physics frame, which is what the golden recorder samples.
 	call_deferred("_resolve_combat_frame")
 

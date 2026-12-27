@@ -87,13 +87,13 @@ class_name LiveShadowCompare extends Node
 ## AI-compat A3 divergence audit (test_60, 2026-12-27): every
 ## remaining divergence is a bounded phase difference, locked by
 ## per-field caps in test_60/61 so worsening fails loudly:
-## (1) box centre/active — live boxes are driven from _process
-## (idle, AnimationTree IDLE callback) while pure steps on the
-## physics clock, so pure leads live by exactly one physics
-## frame at each animation transition (entry: live=old pose,
-## pure=new; exit: live=attack pose, pure=idle). Position/state/
-## hp are frame-equal; this disappears when animation becomes
-## pure-driven display (stage C).
+## (1) box centre/active — RESOLVED in C2: display pose is
+## applied from the pure snapshot in the same physics frame
+## (before compare), so box pose divergence is zero and centre
+## divergence is exactly the position adapter lag. Before C2
+## live boxes were idle-driven and pure led by one physics
+## frame at each animation transition (test_60 baseline:
+## hitbox_x exceeded x by 2 per attack segment).
 ## (2) hit/block booking — live Area2D applies the hit one
 ## physics frame after pure resolves it (state/hp/stun timer,
 ## 1 frame each, pure first).
@@ -184,11 +184,15 @@ var frames_compared: int = 0
 ## so the adapter lag cannot silently grow into real drift.
 var max_pos_lag: float = 0.0
 var segment: String = "live"
-## AI-compat C1 anim shadow: pure snapshot anim_name/anim_clip/
-## anim_frame vs the live AnimationTree node + combat/landing
-## clock, counted separately from divergences (display is still
-## tree-driven; C2 flips it). Mismatch pairs keyed
+## AI-compat C1/C2 anim display check: pure snapshot pose vs
+## the live display pose JsonDisplayDrive stored from it.
+## C1 measured tree lag (98.8-100% name agreement, single-frame
+## transition residuals); C2 applies the pose before compare,
+## so agreement must be exact. Mismatch pairs keyed
 ## "segment|seat|pure->live" so test_71 can cap each class.
+## box_pose_mismatches counts live hit/hurt CollisionShape2D
+## local pose vs the JSON box at (anim_node, anim_box_frame):
+## the A3 box phase residual, expected zero since C2.
 var anim_frames_compared: int = 0
 var anim_name_match: int = 0
 var anim_clip_match: int = 0
@@ -200,10 +204,11 @@ var anim_frame_max_diff: int = 0
 ## constant offset, not an error; they are compared circularly
 ## in the histogram and excluded from this cap.
 var anim_frame_max_diff_nonloop: int = 0
+var box_pose_mismatches: int = 0
+var box_pose_first: String = ""
 
 var _world: Node = null
 var _started: bool = false
-var _prev_pure: Dictionary = {}
 
 
 func _init(world: Node = null) -> void:
@@ -252,7 +257,6 @@ func resync() -> void:
 		snap.sync_global_position()
 		snap.prev_position = snap.global_position
 	_started = true
-	_prev_pure.clear()
 
 
 ## Copy live placement (position/velocity/facing) into the pure
@@ -287,14 +291,19 @@ func clear_divergences() -> void:
 	anim_frame_diff_hist.clear()
 	anim_frame_max_diff = 0
 	anim_frame_max_diff_nonloop = 0
+	box_pose_mismatches = 0
+	box_pose_first = ""
 
 
 func _physics_process(_delta: float) -> void:
 	if _world == null or _world.player_a == null or _world.player_b == null:
 		return
 	if not _started:
+		# C2: step in the same frame after the initial resync.
+		# Returning here left the display pose one physics step
+		# behind the old tree playhead for the whole opening
+		# idle segment (golden trace frame 0 anim_pos).
 		resync()
-		return
 	var inputs: Array = [_world.player_a.last_shadow_input.duplicate(),
 		_world.player_b.last_shadow_input.duplicate()]
 	# Input-side live state the pure core cannot derive: AI
@@ -309,8 +318,14 @@ func _physics_process(_delta: float) -> void:
 			int(hitstop_controller.get_hitstop_physics_frames()) - 1)
 	var step_events: Array = sim.step(inputs)
 	frames_compared += 1
+	# C2: apply the pure pose to the live display before
+	# comparing, so sprite/boxes switch in the same physics
+	# frame the pure state flips (rendered state), and the
+	# compare measures that rendered pose.
+	_world.player_a.json_display.apply_snapshot_pose(sim.fighters[0].snap)
+	_world.player_b.json_display.apply_snapshot_pose(sim.fighters[1].snap)
 	var pure: Dictionary = sim.snapshot_row()
-	_normalize_active(pure)
+	_apply_pose_boxes(pure)
 	# State flags come straight from the pure snapshot (not
 	# snapshot_row(), whose golden-trace semantics stay untouched).
 	for i in 2:
@@ -321,13 +336,6 @@ func _physics_process(_delta: float) -> void:
 		for field in COMBAT_INT_FIELDS:
 			pure[seat][field] = int(snap.get(field))
 		pure[seat]["attack_type"] = snap.attack_type
-	# Live boxes are driven at the start of the next player physics
-	# frame, so box fields compare against the previous pure row;
-	# state/position/hp/box centres compare against the current row.
-	if not _prev_pure.is_empty():
-		for seat in ["p1", "p2"]:
-			for field in ["hitbox_active", "hurtbox_active"]:
-				pure[seat][field] = _prev_pure[seat][field]
 	_compare_seat("p1", _live_row(_world.player_a), pure.p1, inputs)
 	_compare_seat("p2", _live_row(_world.player_b), pure.p2, inputs)
 	_compare_anim_shadow("p1", _world.player_a, sim.fighters[0].snap)
@@ -342,23 +350,32 @@ func _physics_process(_delta: float) -> void:
 				_replay_hit_feedback(ev)
 			elif str(ev.get("method", "")) == "fireball_clash":
 				_replay_fireball_clash(ev)
-	_prev_pure = sim.snapshot_row()
-	_normalize_active(_prev_pure)
 
 
-## Pure rows report JSON active; live boxes also require a shape
-## (the JSON box driver disables shapeless boxes). Normalize pure
-## active to the live definition without changing snapshot_row(),
-## whose golden-trace semantics stay untouched.
-func _normalize_active(row: Dictionary) -> void:
+## C2 compare-row boxes: centre/active from the snapshot pose
+## (anim_node + anim_box_frame at the pure origin), matching
+## what apply_snapshot_pose just drove onto the live shapes.
+## snapshot_row() itself keeps golden-trace box semantics
+## (rt.anim at the raw clock frame) untouched. Active uses the
+## live definition: JSON active with a real rectangle (the box
+## driver disables shapeless boxes).
+func _apply_pose_boxes(row: Dictionary) -> void:
 	for i in 2:
 		var rt: PureSimCore.FighterRuntime = sim.fighters[i]
+		var snap: PureFighterSnapshot = rt.snap
 		var seat: String = "p1" if i == 0 else "p2"
 		for box_name in ["hitbox", "hurtbox"]:
-			var raw: Dictionary = rt.json.get_box_at_frame(rt.anim, box_name,
-				int(floor(rt.clock.logic_frame)))
+			var raw: Dictionary = rt.json.get_box_at_frame(
+				snap.anim_node, box_name, snap.anim_box_frame)
+			var world_box: Dictionary = HitSim.make_world_box(
+				snap.global_position, snap.facing_direction,
+				raw.get("position", Vector2.ZERO),
+				raw.get("size", Vector2.ZERO),
+				bool(raw.get("active", false)))
 			row[seat][box_name + "_active"] = bool(raw.get("active", false)) \
 				and raw.get("size", Vector2.ZERO) != Vector2.ZERO
+			row[seat][box_name + "_x"] = float(world_box.center.x)
+			row[seat][box_name + "_y"] = float(world_box.center.y)
 
 
 ## Step 3 write-back: pure snapshot wins for the fields the shadow
@@ -384,11 +401,6 @@ func _write_back() -> void:
 		# setter early-returns when the value is unchanged.
 		if live.has_method("sync_healthbar_display"):
 			live.sync_healthbar_display()
-		var flags_before: Array = []
-		for field in STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS:
-			flags_before.append(bool(live.get(field)))
-		var facing_before: float = live.facing_direction
-		var landing_lock_before: int = live.landing_lock_frames
 		# B1 slice 3 shell side effects, detected as pure
 		# transitions against the live (last frame pure) state
 		# before write-back overwrites it. The retired live
@@ -406,8 +418,6 @@ func _write_back() -> void:
 			and (live.is_jumping or live.air_hit_backjump_timer > 0) \
 			and not snap.is_knockfly and not snap.is_layground \
 			and sim.fighters[i].spmove_name == ""
-		var woke_up: bool = live.is_layground and not snap.is_layground \
-			and snap.wakeup_timer > 0
 		# B1 slice 4 attack transitions (pure vs last-frame live).
 		var rt: PureSimCore.FighterRuntime = sim.fighters[i]
 		var prev_attack_type: String = str(live.attack_type)
@@ -463,33 +473,9 @@ func _write_back() -> void:
 		if jump_started and live.has_method("spawn_vjump_smoke"):
 			live.spawn_vjump_smoke()
 		if landed and live.has_method("spawn_landing_smoke"):
-			if live.animation_tree and not live.animation_tree.active:
-				live.animation_tree.active = true
 			live.spawn_landing_smoke()
-		if woke_up and live.animation_state:
-			live.animation_state.travel("wakeup")
-		# B1 slices 2-3: live stance/movement sampling is retired,
-		# so the fighter's in-physics animation update read last
-		# frame's pure flags and animation travel lagged (slice 2:
-		# block two frames late, golden trace frames 591-598).
-		# When write-back changes any state/combat flag or facing,
-		# refresh the animation target now — display following
-		# pure state, the stage-C direction — so travel is queued
-		# in the same physics frame the pure state changed.
-		var flags_after: Array = []
-		for field in STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS:
-			flags_after.append(bool(live.get(field)))
-		if (flags_before != flags_after
-				or facing_before != live.facing_direction
-				or prev_attack_type != snap.attack_type
-				or special_started
-				or (landing_lock_before > 0
-					and live.landing_lock_frames <= 0)) \
-				and live.has_method("_update_animation_state"):
-			var inp: Dictionary = live.last_shadow_input
-			live._update_animation_state(
-				int(inp.get("input_dir", 0)),
-				bool(inp.get("crouch_pressed", false)))
+		# C2: no animation refresh/travel here — the snapshot
+		# pose was applied before compare this frame.
 		live.global_position = Vector2(
 			float(snap.fixed_position.x) / 1000.0,
 			float(snap.fixed_position.y) / 1000.0)
@@ -570,8 +556,7 @@ func _replay_attack_start(live: Node, attack_name: String) -> void:
 		AttackSoundResolver.play_whoosh_sound(live, attack_name)
 		AttackSoundResolver.play_attack_grunt(live, attack_name,
 			live.attack_grunt_chance)
-	if live.animation_state:
-		live.animation_state.travel(attack_name)
+	# C2: no travel; snapshot pose already shows the attack.
 	if live.player_controller \
 			and live.player_controller.has_method("consume_button_input"):
 		if is_throw:
@@ -591,12 +576,7 @@ func _replay_special_start(live: Node, move_name: String) -> void:
 		move_data = live.move_set.move_library[move_name]
 	if move_data != null:
 		live.current_damage = move_data.damage
-	if live.animation_state:
-		if str(live.animation_state.get_current_node()) == move_name \
-				and live.animation_player:
-			live.animation_player.play(move_name)
-		else:
-			live.animation_state.travel(move_name)
+	# C2: no travel/play; snapshot pose already shows the move.
 	if move_data != null and move_data.is_freeze and live.move_set:
 		live.move_set.freeze_game(live.move_set.super_freeze_time)
 	if move_data != null:
@@ -623,8 +603,6 @@ func _replay_special_end(live: Node) -> void:
 	if ai_behavior and ai_behavior.has_method(
 			"clear_special_move_commitment"):
 		ai_behavior.clear_special_move_commitment()
-	if live.animation_player:
-		live.animation_player.stop()
 
 
 ## B1 slice 6: shell side effects of a pure-booked hit, in the
@@ -663,15 +641,8 @@ func _replay_hit_feedback(ev: Dictionary) -> void:
 			if move_damage >= 8.0 else "HurtGruntPlayer"
 		if not AttackSoundResolver.play(defender, hurt_name):
 			AttackSoundResolver.play(defender, "HurtGruntPlayer")
-	# take_hit queued the hit/block animation travel explicitly;
-	# write-back only refreshes on flag changes and a plain hit
-	# changes no flag (hitstun is a timer), so queue it here or
-	# the freeze flush finds no travel and the defender stays in
-	# idle through hitstop (test_37).
-	if defender.has_method("_update_animation_state"):
-		var dinp: Dictionary = defender.last_shadow_input
-		defender._update_animation_state(0,
-			bool(dinp.get("crouch_pressed", false)))
+	# C2: defender hit/block pose was applied from the snapshot
+	# before compare; the hitstop freeze flush re-applies it.
 	var slowmo: Node = _world.get_node_or_null("SlowMoController")
 	if slowmo != null and slowmo.has_method("request_hit_freeze"):
 		# Projectile hitstop freezes only the defender (pure
@@ -700,57 +671,51 @@ func _replay_fireball_clash(ev: Dictionary) -> void:
 			fb._apply_fireball_clash(contact)
 
 
-## C1: one seat's pure pose vs live display pose. Live name is
-## the tree node, except landing (tree inactive, AnimationPlayer
-## plays landing — same special case JsonDisplayDrive handles).
-## Frame compares only when names match; a name mismatch is
-## classified by pair instead of polluting the frame histogram.
+## C2: one seat's pure pose vs the live display pose stored
+## from it, plus live box shapes vs the JSON pose boxes. Both
+## must be exact; any mismatch is a display-drive bug, not a
+## phase difference (C1's tree-lag residuals are gone).
 func _compare_anim_shadow(seat: String, live: Node,
 		snap: PureFighterSnapshot) -> void:
-	if live == null or snap == null:
+	if live == null or snap == null or live.json_display == null:
 		return
-	var live_name: String = ""
-	var live_frame: int = 0
-	var landing: bool = live.animation_tree != null \
-			and not live.animation_tree.active \
-			and live.animation_player != null \
-			and str(live.animation_player.current_animation) == "landing"
-	if landing:
-		live_name = "landing"
-		live_frame = int(floor(live.landing_clock.logic_frame))
-	elif live.animation_state != null:
-		live_name = str(live.animation_state.get_current_node())
-		live_frame = int(floor(live.combat_clock.logic_frame))
-	if live_name == "":
-		return
+	var disp: JsonDisplayDrive = live.json_display
 	anim_frames_compared += 1
-	var live_clip: String = live_name
-	if live.json_display != null:
-		live_clip = live.json_display._json_clip_for_tree_node(live_name)
-	if snap.anim_clip == live_clip:
+	if snap.anim_clip == disp.display_anim_clip:
 		anim_clip_match += 1
-	if snap.anim_name == live_name:
+	if snap.anim_name == disp.display_anim_name:
 		anim_name_match += 1
-		var diff: int = snap.anim_frame - live_frame
-		var loop_mode: String = "none"
-		var clip_len: int = 0
-		if live.json_display != null:
-			var json_data: CharacterJsonData = live.json_display.get_character_json()
-			if json_data != null:
-				loop_mode = str(json_data.get_animation(live_clip).get("loop_mode", "none"))
-				clip_len = json_data.get_animation_length_logic_frames(live_clip)
-		if loop_mode != "none" and clip_len > 0:
-			diff = ((diff % clip_len) + clip_len) % clip_len
-			if diff > clip_len / 2:
-				diff -= clip_len
-		else:
-			anim_frame_max_diff_nonloop = maxi(
-				anim_frame_max_diff_nonloop, absi(diff))
+		var diff: int = snap.anim_frame - disp.display_anim_frame
 		anim_frame_diff_hist[diff] = int(anim_frame_diff_hist.get(diff, 0)) + 1
 		anim_frame_max_diff = maxi(anim_frame_max_diff, absi(diff))
+		anim_frame_max_diff_nonloop = maxi(
+			anim_frame_max_diff_nonloop, absi(diff))
 	else:
-		var key: String = "%s|%s|%s->%s" % [segment, seat, snap.anim_name, live_name]
+		var key: String = "%s|%s|%s->%s" % [segment, seat, snap.anim_name, disp.display_anim_name]
 		anim_mismatch_pairs[key] = int(anim_mismatch_pairs.get(key, 0)) + 1
+	# Box pose: live shape local position/disabled vs JSON box
+	# at the combat identity. Position is written even while
+	# disabled (golden-trace semantics), so compare always.
+	var json_data: CharacterJsonData = disp.get_character_json()
+	if json_data == null:
+		return
+	for box_name in ["hitbox", "hurtbox"]:
+		var path: String = "Hitbox/HitShape" if box_name == "hitbox" else "Hurtbox/HurtShape"
+		var shape: CollisionShape2D = live.get_node_or_null(path) as CollisionShape2D
+		if shape == null:
+			continue
+		var expected: Dictionary = json_data.get_box_at_frame(
+			snap.anim_node, box_name, snap.anim_box_frame)
+		var exp_pos: Vector2 = expected.get("position", Vector2.ZERO)
+		var exp_active: bool = bool(expected.get("active", false))
+		if shape.position.distance_to(exp_pos) > 0.01 \
+				or (not shape.disabled) != exp_active:
+			box_pose_mismatches += 1
+			if box_pose_first == "":
+				box_pose_first = "%s|%s|%s@%d pos %s vs %s disabled %s vs active %s" % [
+					segment, seat, snap.anim_node, snap.anim_box_frame,
+					str(shape.position), str(exp_pos),
+					str(shape.disabled), str(exp_active)]
 
 
 func anim_shadow_summary() -> Dictionary:
@@ -762,6 +727,8 @@ func anim_shadow_summary() -> Dictionary:
 		"frame_diff_hist": anim_frame_diff_hist.duplicate(),
 		"frame_max_diff": anim_frame_max_diff,
 		"frame_max_diff_nonloop": anim_frame_max_diff_nonloop,
+		"box_pose_mismatches": box_pose_mismatches,
+		"box_pose_first": box_pose_first,
 	}
 
 
@@ -842,4 +809,6 @@ func summary() -> Dictionary:
 		"recorded": divergences.size(),
 		"by_field": by_field,
 		"first_by_segment": first,
+		"box_pose_mismatches": box_pose_mismatches,
+		"box_pose_first": box_pose_first,
 	}

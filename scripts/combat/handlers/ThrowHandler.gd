@@ -293,8 +293,6 @@ func lock_opponent(opponent: Node) -> void:
 					player_node.attack_duration_timer = 60
 			else:
 				player_node.attack_duration_timer = 60
-		if player_node.animation_state:
-			player_node.animation_state.travel("throw_seq")
 	
 	# 啟動逃脫窗口
 	_start_escape_window()
@@ -377,8 +375,6 @@ func release_opponent() -> void:
 	grabbed_opponent.just_thrown = true
 	
 	# 播放 knockfly 動畫
-	if grabbed_opponent.animation_state:
-		grabbed_opponent.animation_state.travel("knockfly")
 	
 	if debug_enabled:
 		Debug.log("[ThrowHandler] Opponent released | damage: %.1f | hitstun: %d physics frames | velocity: %s" % [
@@ -494,10 +490,6 @@ func _execute_escape() -> void:
 		player_node.fixed_velocity.x = int(-push_distance * facing * 0.5)  # 攻擊者微小後退
 	
 	# 播放逃脫動畫（回到 idle 或自訂逃脫動畫）
-	if grabbed_opponent.animation_state:
-		grabbed_opponent.animation_state.travel("idle")
-	if player_node.animation_state:
-		player_node.animation_state.travel("idle")
 	
 	# 清理狀態
 	_cleanup_opponent_state()
@@ -794,10 +786,6 @@ func handle_mutual_throw_collision(opponent: Node) -> void:
 	VFXImpact.spawn_vfx(world_node, "block", midpoint, player_node.facing_direction)
 	
 	# ── 重置雙方動畫到 idle ──
-	if player_node.animation_state:
-		player_node.animation_state.travel("idle")
-	if "animation_state" in opponent and opponent.animation_state:
-		opponent.animation_state.travel("idle")
 	
 	if debug_enabled:
 		Debug.log("[THROW ESCAPE] Done | %s → idle | %s → idle" % [player_node.name, opponent.name])

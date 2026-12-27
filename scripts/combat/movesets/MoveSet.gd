@@ -345,7 +345,7 @@ func _start_special(move_name: String) -> void:
 		parent.fixed_velocity = Vector2i.ZERO
 		current_move_state.initial_speed = 0.0
 	
-	# Play animation via AnimationTree state machine (same as normal attacks)
+	# C2: display pose is pure-driven; no animation play here.
 	var seat_str = parent.seat if "seat" in parent else "?"
 	var json_length: float = 0.0
 	if parent != null and parent.has_method("json_clip_length_seconds"):
@@ -364,28 +364,9 @@ func _start_special(move_name: String) -> void:
 	else:
 		Debug.log("[MoveSet._start_special] ⚠️  WARNING: Animation '%s' not found! (Seat: %s)" % [move_name, seat_str])
 	
-	# Use AnimationTree.travel() (prevents dual playback with AnimationPlayer)
-	# parent is Movement which has animation_state
-	if parent and "animation_state" in parent:
-		var current_anim_state: String = parent.animation_state.get_current_node() if parent.animation_state else "(unknown)"
-		Debug.log("[MoveSet._start_special] 🎬 Playing '%s' | Current AnimTree state: '%s' | Seat: %s" % [move_name, current_anim_state, seat_str])
-		
-		# 🟢 強制重置：如果已經在同一招式狀態，需要直接通過AnimationPlayer強制重啟
-		if current_anim_state == move_name:
-			Debug.log("  ⚠️  Already in '%s' state! Forcing reset via AnimationPlayer..." % move_name)
-			# 直接用 AnimationPlayer.play() 強制重新開始動畫（這會重置播放位置到第0幀）
-			if animation_player:
-				animation_player.play(move_name)
-				Debug.log("  ✓ AnimationPlayer.play('%s') called - animation restarted from frame 0" % move_name)
-		else:
-			# 正常情況：使用 travel()
-			parent.animation_state.travel(move_name)
-			Debug.log("  ✓ AnimTree travel() called | New state: '%s'" % move_name)
-	else:
-		Debug.log("[MoveSet._start_special] Fallback: Playing via AnimationPlayer.play(): %s" % move_name)
-		if animation_player:
-			animation_player.play(move_name)
-	
+	# C2: no travel/play; display follows the pure snapshot pose
+	# (direct start_* also starts the pure special below).
+
 	# Freeze if needed
 	if move_data.is_freeze:
 		freeze_game(super_freeze_time)
@@ -537,8 +518,8 @@ func freeze_game(duration: float) -> void:
 	tween.tween_callback(resume_after_freeze)
 
 func resume_after_freeze() -> void:
-	if animation_player and animation_player.current_animation == "super":
-		animation_player.play()
+	# C2: AnimationPlayer plays nothing; super pose is pure-driven.
+	pass
 
 # ============================================================
 # STOP ALL SPECIAL MOVES
@@ -565,7 +546,6 @@ func stop_special_move() -> void:
 	is_special_moving = false
 	is_spmove_animation_playing = false
 	
-	animation_player.stop()
 	
 	if "is_facing_locked" in parent:
 		parent.is_facing_locked = false
