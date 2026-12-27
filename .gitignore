@@ -10,3 +10,12 @@ build/
 # Python bytecode caches (ci/*.py are run directly, never imported as a package)
 __pycache__/
 *.pyc
+
+# Root Web export artifacts (AI-compat F2): CI deploy-web.yml generates
+# build/web/ and deploys that to GitHub Pages; never commit export copies.
+/2ndFight.html
+/2ndFight.js
+/2ndFight.wasm
+/2ndFight.pck
+/2ndFight.audio.worklet.js
+/2ndFight.audio.position.worklet.js

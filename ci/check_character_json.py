@@ -25,6 +25,7 @@ import extract_character_json as extractor  # noqa: E402
 sys.path.insert(0, str(ROOT / "ci"))
 import check_special_json_parity  # noqa: E402
 import check_uid_consistency  # noqa: E402
+import check_repo_slim  # noqa: E402
 
 REQUIRED_TOP_KEYS = {
     "schema_version",
@@ -167,7 +168,14 @@ def main() -> int:
     # UID consistency (AI-compat F1): script .gd.uid sidecars and
     # ext_resource path/UID pairs. Same CI-entry-point reason as above.
     print()
-    return check_uid_consistency.main()
+    rc = check_uid_consistency.main()
+    if rc != 0:
+        return rc
+
+    # Repo slim (AI-compat F2): no committed Web export artifacts,
+    # fonts allowlist. Same CI-entry-point reason as above.
+    print()
+    return check_repo_slim.main()
 
 
 if __name__ == "__main__":
