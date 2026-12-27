@@ -1106,28 +1106,17 @@ func _apply_gravity(delta: float, world: Node, gravity: float) -> void:
 # ============================================================
 
 func _on_spmove_animation_finished(anim_name: String) -> void:
-	# 【除錯】記錄動畫完成時的狀態（幫助診斷過早 stop 問題）
+	# Pure drive is the only path: special-move end is pure-timer
+	# authoritative (is_spmove/is_special_moving mirrored at
+	# write-back, AI commitment clear replayed there). The live
+	# stop_special_move() this handler used to call only fought
+	# write-back within the frame; keep the diagnostic log.
 	if anim_name in move_library or anim_name in ["dp", "dpM", "dpH", "dpL"]:
 		Debug.log("[ANIM_FINISHED_SPMOVE] '%s' | is_spmove=%s | anim_playing=%s | timer=%d | char=%s" % [
 			anim_name, is_spmove, is_spmove_animation_playing,
 			current_move_state.timer if current_move_state else -1,
 			parent.character_id if parent and "character_id" in parent else "?"])
-	if is_spmove_animation_playing and anim_name in move_library:
-		# 升空招：動畫播完但人還在空中 → 不結束特殊狀態、不解除 is_special_moving。
-		# 否則 is_jumping 會把動畫鎖打開並切成 Jump_*（與 Player 動畫結束路徑一致）。
-		if _should_defer_stop_while_airborne():
-			Debug.log("[ANIM_FINISHED_SPMOVE] defer stop — caster still airborne on '%s'" % anim_name)
-			return
 
-		is_spmove_animation_playing = false
-		if "is_special_moving" in parent:
-			parent.is_special_moving = false
-		
-		if current_move_state.timer > 0:
-			return
-		
-		stop_special_move()
-		parent.force_update_facing_direction()
 
 func _on_hit_detected(_target: String, _stun: float, is_blocked: bool, _was_stun: bool) -> void:
 	# Hit detection for penetrable moves
