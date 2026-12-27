@@ -7,22 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://b6poq4uxqguy5" path="res://assets/Davis2.png" id="4_0wmxw"]
 [ext_resource type="PackedScene" uid="uid://c6auncdpwmjdd" path="res://scenes/vfx/spawnfire.tscn" id="6_rnech"]
 [ext_resource type="Script" uid="uid://dk761pkdpjnrd" path="res://ai/ai_behavior.gd" id="7_t485y"]
-[ext_resource type="Script" uid="uid://fkgk8qof7034" path="res://scripts/combat/movesets/DAVMoveSet.gd" id="8_7kano"]
+[ext_resource type="Script" uid="uid://bmebjawj7dimx" path="res://scripts/combat/movesets/MoveSet.gd" id="8_7kano"]
 [ext_resource type="Script" uid="uid://c1uv7ba3h5bo2" path="res://scripts/input/PlayerController.gd" id="8_hshs3"]
-[ext_resource type="Script" uid="uid://tld6w015ripa" path="res://data/SpecialMoveData.gd" id="9_0wmxw"]
 [ext_resource type="Script" uid="uid://cdns34piysikv" path="res://scripts/input/InputManager.gd" id="9_sbsnw"]
-[ext_resource type="Script" uid="uid://um826wha4t60" path="res://data/HitPhaseData.gd" id="10_7kano"]
 
-[ext_resource type="Resource" path="res://data/specials/dav_powerkk.tres" id="34_powerkk"]
-[ext_resource type="Resource" path="res://data/specials/dav_super.tres" id="35_super"]
-[ext_resource type="Resource" path="res://data/specials/dav_dp.tres" id="36_dp"]
-[ext_resource type="Resource" path="res://data/specials/dav_100p.tres" id="37_100p"]
-[ext_resource type="Resource" path="res://data/specials/dav_dpL.tres" id="38_dpl"]
-[ext_resource type="Resource" path="res://data/specials/dav_dpM.tres" id="39_dpm"]
-[ext_resource type="Resource" path="res://data/specials/dav_dpH.tres" id="40_dph"]
-[ext_resource type="Resource" path="res://data/specials/dav_fireballL.tres" id="41_fireballl"]
-[ext_resource type="Resource" path="res://data/specials/dav_fireballM.tres" id="42_fireballm"]
-[ext_resource type="Resource" path="res://data/specials/dav_fireballH.tres" id="43_fireballh"]
 [sub_resource type="Resource" id="Resource_7kano"]
 script = ExtResource("3_0wmxw")
 throw_damage = 10.0
@@ -735,16 +723,6 @@ speed_scale = 0.8
 
 [node name="MoveSet" type="Node" parent="." unique_id=1579431232]
 script = ExtResource("8_7kano")
-smd_powerkk = ExtResource("34_powerkk")
-smd_dpL = ExtResource("38_dpl")
-smd_dpM = ExtResource("39_dpm")
-smd_dpH = ExtResource("40_dph")
-smd_fireballL = ExtResource("41_fireballl")
-smd_fireballM = ExtResource("42_fireballm")
-smd_fireballH = ExtResource("43_fireballh")
-smd_100p = ExtResource("37_100p")
-smd_super = ExtResource("35_super")
-smd_dp = ExtResource("36_dp")
 
 [node name="AIBehavior" type="Node" parent="." unique_id=895161870]
 script = ExtResource("7_t485y")

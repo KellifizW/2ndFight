@@ -1,10 +1,10 @@
 extends "res://tests/frame_tests/frame_test_case.gd"
-## Stage 3 slice 1: DEN fireball reads its external SpecialMoveData resource.
+## DEN fireball values come from the character JSON specials.
 ##
-## The scene used to embed a partial smd_fireball resource.  The embedded value
-## won over data/specials/den_fireball.tres, so editing the .tres silently had no
-## effect.  The slice preserves the effective embedded values while making the
-## .tres resource the runtime source.
+## History: scene-embedded smd_fireball once shadowed the .tres;
+## slice 1 proved JSON carried every effective field, slice 2
+## deleted the .tres files and MoveSet subclasses. The JSON entry
+## is now the single source Wan (plugin) and AI both edit.
 
 func run() -> bool:
 	await await_frames(10)
@@ -28,10 +28,13 @@ func run() -> bool:
 	check(move.is_projectile, "DEN fireball 應維持 projectile 行為")
 	check(move.sound_type == "FireballCallPlayer", "DEN fireball 音效節點名稱不可改變")
 
-	var source = ms.get_special_move_resource("fireball")
-	check(source != null, "DEN fireball 應保留其 SpecialMoveData source reference")
-	if source != null:
-		check(source.resource_path.ends_with("data/specials/den_fireball.tres"),
-			"DEN fireball source 應為 data/specials/den_fireball.tres，實為 %s" % source.resource_path)
+	var json = p2.get_character_json()
+	check(json != null, "DEN character JSON 應可載入")
+	if json != null:
+		var entry: Dictionary = json.data.get("moves", {}).get("specials", {}).get("smd_fireball", {})
+		check(entry.get("source_kind") == "json",
+			"DEN fireball source_kind 應為 json，實為 %s" % entry.get("source_kind"))
+		check(abs(float(entry.get("data", {}).get("damage", -1.0)) - 8.0) < 0.001,
+			"DEN fireball JSON damage 應為 8.0")
 
 	return not has_failures()

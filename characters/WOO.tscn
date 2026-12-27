@@ -7,15 +7,10 @@
 [ext_resource type="Script" uid="uid://c4qqdmb1sci8y" path="res://data/ThrowData.gd" id="3_mpuaf"]
 [ext_resource type="Texture2D" uid="uid://b6poq4uxqguy5" path="res://assets/Davis2.png" id="4_n8wgw"]
 [ext_resource type="Script" uid="uid://dk761pkdpjnrd" path="res://ai/ai_behavior.gd" id="7_nbdmm"]
-[ext_resource type="Script" uid="uid://um826wha4t60" path="res://data/HitPhaseData.gd" id="8_6t1g5"]
 [ext_resource type="Script" uid="uid://c1uv7ba3h5bo2" path="res://scripts/input/PlayerController.gd" id="8_o64jn"]
-[ext_resource type="Script" uid="uid://tld6w015ripa" path="res://data/SpecialMoveData.gd" id="9_061tp"]
 [ext_resource type="Script" uid="uid://cdns34piysikv" path="res://scripts/input/InputManager.gd" id="9_pid0y"]
-[ext_resource type="Script" uid="uid://v0wq4gdgy5o5" path="res://scripts/combat/movesets/WOOMoveSet.gd" id="34_wooms"]
-[ext_resource type="Resource" path="res://data/specials/woo_fireball.tres" id="35_woofb"]
+[ext_resource type="Script" uid="uid://bmebjawj7dimx" path="res://scripts/combat/movesets/MoveSet.gd" id="34_wooms"]
 
-[ext_resource type="Resource" path="res://data/specials/woo_214K.tres" id="36_214k"]
-[ext_resource type="Resource" path="res://data/specials/woo_623K.tres" id="37_623k"]
 [sub_resource type="Resource" id="Resource_0738e"]
 script = ExtResource("2_pid0y")
 metadata/_custom_type_script = "uid://biahbprhmtfti"
@@ -652,9 +647,6 @@ debug_color = Color(0.62189, 0.533606, 0, 0.42)
 
 [node name="MoveSet" type="Node" parent="." unique_id=865844842]
 script = ExtResource("34_wooms")
-smd_214K = ExtResource("36_214k")
-smd_623K = ExtResource("37_623k")
-smd_fireball = ExtResource("35_woofb")
 
 [node name="AIBehavior" type="Node" parent="." unique_id=914807502]
 script = ExtResource("7_nbdmm")

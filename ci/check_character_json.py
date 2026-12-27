@@ -3,7 +3,7 @@
 
 Checks:
   1. Re-running tools/extract_character_json.py produces byte-identical JSON
-     (zero drift between .tscn/.tres and data/json/*.json).
+     (zero drift between .tscn and data/json/*.json (specials preserved as JSON truth)).
   2. JSON contains no unresolved Godot parser markers (__raw__, __ref__, __type__).
   3. Every AnimationLibrary entry in DAV.tscn / DEN.tscn / WOO.tscn is present.
   4. Schema version, fps_basis, defaults, sounds, sprites, animations, moves exist.
@@ -123,16 +123,13 @@ def check_character(spec: dict[str, str]) -> tuple[list[str], set[str]]:
         for fr in sp_anim.get("frames", []):
             _check_asset_exists(fr.get("texture"), missing_assets)
 
-    # Count specials source routing
+    # Specials are JSON-truth since slice 2 (no .tres routing left).
     specials = data.get("moves", {}).get("specials", {})
-    embedded = sum(1 for v in specials.values() if v.get("source_kind") == "embedded")
-    external = sum(1 for v in specials.values() if v.get("source_kind") == "external")
-    fallback = sum(1 for v in specials.values() if v.get("source_kind") == "fallback")
     print(
         f"  {spec['id']}: {len(json_anims)} anims, "
         f"{len(data.get('sprites', {}))} sprite anims, "
         f"{len(data.get('sounds', {}))} sounds, "
-        f"specials(ext={external}, emb={embedded}, fb={fallback})"
+        f"specials(json={len(specials)})"
     )
 
     return errors, missing_assets
@@ -160,12 +157,13 @@ def main() -> int:
             print(f"  - {e}")
         return 1
 
-    print("\nOK: all character JSON files match source .tscn/.tres with zero unmapped tracks")
+    print("\nOK: all character JSON files match source .tscn with zero unmapped tracks")
 
-    # Special-data JSON migration slice 1: prove JSON carries every
-    # special-move field before it becomes the single source of truth.
-    # (Runs here because this script is the CI static-check entry point;
-    # the scoped PAT cannot edit workflow files to add a separate step.)
+    # Special-data JSON schema/integrity: JSON moves.specials is the
+    # single source of truth since slice 2 deleted the .tres files
+    # and MoveSet subclasses. (Runs here because this script is the
+    # CI static-check entry point; the scoped PAT cannot edit
+    # workflow files to add a separate step.)
     print()
     return check_special_json_parity.main()
 

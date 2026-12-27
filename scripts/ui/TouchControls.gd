@@ -6,9 +6,9 @@
 ##           以 Input.action_press / action_release 模擬 Player A 的鍵盤輸入。
 ##           InputSampler 再把這份 Godot Input 狀態收成與鍵盤相同的 InputFrame。
 ##   - 右下：4 個圓形快速招式按鈕 SPM1～SPM4，
-##           直接呼叫 Player A 的 MoveSet 出招（與鍵盤 spmove1/2/3 + super 對應）。
+##           經 world.request_pure_special 直入純核心出招（與鍵盤 spmove1/2/3 + super 對應）。
 ##
-## 快速招式對應（與 PlayerController.resolve_attack_type / MoveSet._handle_input 一致）：
+## 快速招式對應（與 PlayerController.resolve_attack_type 一致）：
 ##   SPM1：DAV=powerkk、DEN=spnk、WOO=214K
 ##   SPM2：fireball（DAV / DEN / WOO）
 ##   SPM3：DAV=dp、DEN=hdk、WOO=623K
@@ -111,31 +111,52 @@ func _on_skill_pressed(slot: int) -> void:
 	if ms == null:
 		return
 
+	# Resolve the quick-skill slot to a special-move name, then route
+	# straight into the pure core via world.request_pure_special —
+	# the same authoritative path normal input takes. The live
+	# MoveSet.start_* shell (animation/sound/freeze side effects)
+	# is replayed by LiveShadowCompare on the pure start
+	# transition, exactly as for keyboard/AI specials. Guards
+	# (attacking / in-special / dash commitment / active fireball)
+	# live in PureSimCore.start_special_external.
+	var move_name: String = ""
 	match slot:
 		1:
 			match pa.character_id:
 				"DAV":
-					ms.start_powerkk()
+					move_name = "powerkk"
 				"DEN":
-					ms.start_spnk()
+					move_name = "spnk"
 				"WOO":
-					ms.start_214K()
+					move_name = "214K"
 		2:
-			# DAV/DEN/WOO 皆有火球（投射物場景由 ResourcePreloader 依角色提供）。
+			# DAV/DEN/WOO 皆有火球；generic 名由 pure 解析 variant
+			# （DAV fireballL/M/H，預設 M，與 MoveSet.start_fireball 一致）。
 			if pa.character_id in ["DAV", "DEN", "WOO"]:
-				ms.start_fireball()
+				move_name = "fireball"
 		3:
 			match pa.character_id:
 				"DAV":
-					ms.start_dp()
+					# 與 MoveSet.start_dp 一致：按拳強度揀 dp variant。
+					var input_mgr = pa.get_node_or_null("InputManager")
+					var strength = input_mgr._get_punch_strength() if input_mgr else "M"
+					for variant in ["dp" + strength, "dpM", "dpH", "dpL", "dp"]:
+						if ms.has_move_id(variant):
+							move_name = variant
+							break
 				"DEN":
-					ms.start_hdk()
+					move_name = "hdk"
 				"WOO":
-					ms.start_623K()
+					move_name = "623K"
 		4:
 			# super 目前只有 DAV 註冊在 move_library。
 			if ms.has_move_id("super"):
-				ms.start_super()
+				move_name = "super"
+	if move_name == "":
+		return
+	var world = get_tree().get_first_node_in_group("world") if get_tree() else null
+	if world and world.has_method("request_pure_special"):
+		world.request_pure_special(pa, move_name)
 
 # ── 左下：虛擬十字鍵（上/下/左/右）────────────────────────────
 func _build_dpad() -> void:

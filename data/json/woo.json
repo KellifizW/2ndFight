@@ -17729,7 +17729,7 @@
     "normals_source": "res://data/woo_attack_data.tres",
     "specials": {
       "smd_214K": {
-        "active_source": "res://data/specials/woo_214K.tres",
+        "active_source": "res://data/json/woo.json",
         "data": {
           "acceleration_curve": 0,
           "acceleration_ratio": 0.0,
@@ -17796,11 +17796,10 @@
           "stationary_ratio": 0.0,
           "trajectory_delay_frames": 0
         },
-        "fallback_path": "res://data/specials/woo_214K.tres",
-        "source_kind": "external"
+        "source_kind": "json"
       },
       "smd_623K": {
-        "active_source": "res://data/specials/woo_623K.tres",
+        "active_source": "res://data/json/woo.json",
         "data": {
           "acceleration_curve": 3,
           "acceleration_ratio": 0.0052,
@@ -17833,11 +17832,10 @@
           "stationary_ratio": 0.1048,
           "trajectory_delay_frames": 0
         },
-        "fallback_path": "res://data/specials/woo_623K.tres",
-        "source_kind": "external"
+        "source_kind": "json"
       },
       "smd_fireball": {
-        "active_source": "res://data/specials/woo_fireball.tres",
+        "active_source": "res://data/json/woo.json",
         "data": {
           "acceleration_curve": 0,
           "acceleration_ratio": 0.0,
@@ -17870,8 +17868,7 @@
           "stationary_ratio": 0.0,
           "trajectory_delay_frames": 0
         },
-        "fallback_path": "res://data/specials/woo_fireball.tres",
-        "source_kind": "external"
+        "source_kind": "json"
       }
     },
     "throws": {

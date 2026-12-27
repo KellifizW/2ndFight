@@ -24,7 +24,7 @@ func run() -> bool:
 	if ms == null:
 		return false
 
-	# ── 1. Move library 應註冊 WOO fireball（讀取 data/specials/woo_fireball.tres）──
+	# ── 1. Move library 應註冊 WOO fireball（讀取 woo.json moves.specials）──
 	var move = ms.get_move_data_for_character("fireball", "WOO")
 	check(move != null, "WOO fireball 應該存在於 move_library")
 	if move == null:
@@ -40,11 +40,14 @@ func run() -> bool:
 	check(move.sound_type == "FireballCallPlayer", "WOO fireball 音效節點名稱不可改變")
 	check(abs(move.projectile_speed - 800.0) < 0.001, "WOO fireball 投射物速度應為 800.0，實為 %s" % move.projectile_speed)
 
-	var source = ms.get_special_move_resource("fireball")
-	check(source != null, "WOO fireball 應保留其 SpecialMoveData source reference")
-	if source != null:
-		check(source.resource_path.ends_with("data/specials/woo_fireball.tres"),
-			"WOO fireball source 應為 data/specials/woo_fireball.tres，實為 %s" % source.resource_path)
+	var json = p1.get_character_json()
+	check(json != null, "WOO character JSON 應可載入")
+	if json != null:
+		var entry: Dictionary = json.data.get("moves", {}).get("specials", {}).get("smd_fireball", {})
+		check(entry.get("source_kind") == "json",
+			"WOO fireball source_kind 應為 json，實為 %s" % entry.get("source_kind"))
+		check(abs(float(entry.get("data", {}).get("damage", -1.0)) - 10.0) < 0.001,
+			"WOO fireball JSON damage 應為 10.0")
 
 	# ── 2. ResourcePreloader 應提供 WOO_fireball.tscn ─────────────────────────
 	var preloader = world.get_node_or_null("ResourcePreloader")
