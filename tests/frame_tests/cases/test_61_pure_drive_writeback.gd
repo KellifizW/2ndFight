@@ -8,7 +8,8 @@ extends "res://tests/frame_tests/frame_test_case.gd"
 ## must be recorded as a divergence and then corrected by write-back.
 ##
 ## Slice 4: write-back also covers combat timers/flags, proven by
-## driven hit/block segments.
+## driven hit/block segments. Slice 5: being-thrown/knockfly/
+## layground join write-back, proven by the driven throw segment.
 ## Slice 3: write-back also covers the modelled FighterState.resolve
 ## flags + attack_type (compared every frame, so any flag
 ## divergence fails the segment allowances below), and a deliberate
@@ -136,12 +137,35 @@ func run() -> bool:
 	check(is_equal_approx(p2.current_health, hp_before_block),
 		"driven block: p2 hp should not drop, %s -> %s" % [hp_before_block, p2.current_health])
 
+	# Throw, driven (slice 5): st_lp+st_lk at 80px; pure
+	# authoritative for being-thrown/knockfly/layground.
+	# Teleport+resync same frame, as with hit above.
+	teleport_x(p1, 600.0)
+	teleport_x(p2, 680.0)
+	_segment("throw")
+	await await_frames(4)
+	var hp_before_throw: float = p2.current_health
+	Input.action_press("st_lp")
+	Input.action_press("st_lk")
+	await await_frames(1)
+	Input.action_release("st_lp")
+	Input.action_release("st_lk")
+	await await_frames(720)
+	_finish_segment("throw")
+	check(p2.current_health < hp_before_throw,
+		"driven throw: p2 should have taken throw damage, hp=%s" % p2.current_health)
+	check(not p2.is_knockfly and not p2.is_layground and not p2.is_being_thrown,
+		"driven throw: p2 should have recovered by segment end")
+
 	# Super (freeze, travel, caster jump), driven. Earlier local
 	# runs showed a p1.x travel divergence (live 612.101 vs pure
 	# 610.819) in the shadow-only segment; under write-back any
 	# such drift is measured before correction and cannot
 	# accumulate, and state/position/hp must still match.
+	teleport_x(p1, 300.0)
+	teleport_x(p2, 1200.0)
 	_segment("super")
+	await await_frames(4)
 	await tap("super")
 	await await_frames(360)
 	_finish_segment("super")
@@ -163,7 +187,7 @@ func run() -> bool:
 	for name in ["walk", "jump", "dash", "reset"]:
 		check(int(results[name].divergence_count) == 0,
 			"driven system %s diverged: %s" % [name, str(results[name].by_field)])
-	for name in ["st_lp", "crouch", "air_attack", "super"]:
+	for name in ["st_lp", "crouch", "air_attack", "throw", "super"]:
 		for field in results[name].by_field:
 			check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
 				"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active",
