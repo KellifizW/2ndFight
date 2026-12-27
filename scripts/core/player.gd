@@ -1,5 +1,19 @@
 class_name Player extends Fighter
 
+# AI-compat B2 adapter inventory (2026-12-27, 1415 lines at B1 end):
+# - Adapter (keep): input sampling (get_input), JSON display drive
+#   (boxes/sprite/VFX/combat clock), animation-finished display resets,
+#   facing display, fireball spawn event, handler wiring.
+# - Escape-hatch only (PURE_DRIVE=0, delete when hatch retires):
+#   _physics_process attack orchestration branches, _execute_attack,
+#   reset_attack/air/special_state, stop_attack, cancel-window writes,
+#   wakeup/attack tail timers. Drive path never calls these; pure core
+#   owns the state and LiveShadowCompare mirrors it back.
+# - Hatch retirement is the last B2 slice: delete the above plus the
+#   PURE_DRIVE=0 branches in HitCombat/PushManager/Movement together,
+#   after drive-path tests cover the same segments. Until then the
+#   hatch stays a complete old shell; do not half-delete it.
+
 signal hit_detected(target: String, stun_duration: float, is_blocked: bool, was_in_stun: bool)
 
 @export var character_data: CharacterData      # 在角色場景中拖入對應的 .character.tres
@@ -129,7 +143,6 @@ var special_input_data: Dictionary = {
 func reset_attack_state() -> void:
 	# 【FIX】記錄上次執行的攻擊及其幀數，用於防止同幀重複執行
 	if attack_type != "none" and attack_type != "":
-		var frames_elapsed = Engine.get_physics_frames() - last_executed_attack_frame
 		last_executed_attack = attack_type
 		last_executed_attack_frame = Engine.get_physics_frames()
 	
@@ -142,18 +155,6 @@ func reset_attack_state() -> void:
 	if attack_movement_handler:
 		attack_movement_handler.stop_movement()
 	update_facing_direction()
-	# 获取当前真实的输入状态，保持蹲状态
-	var input_data = get_input()
-	_update_animation_state(0, input_data.crouch_pressed)
-
-func reset_landing_state() -> void:
-	# 【重點】如果在強制2幀期間，不要重置
-	if self._landing_forced_frames < 2:
-		return
-	
-	self.landing_lock_frames = 0
-	self.landing_facing_lock = false
-	self.update_facing_direction()
 	# 获取当前真实的输入状态，保持蹲状态
 	var input_data = get_input()
 	_update_animation_state(0, input_data.crouch_pressed)
@@ -605,12 +606,6 @@ const SPECIAL_ANIMS = ["fireball", "powerkk", "spnk", "dp", "hdk",
 				   "214K", "623K"]
 
 # ── 輸入輔助函數（取代 3 處重複的 6-button OR 檢查）──────────────────────────
-static func _has_any_input(d: Dictionary) -> bool:
-	return d.input_dir != 0 or d.crouch_pressed or d.jump_pressed \
-		or d.st_lp_pressed or d.st_mp_pressed or d.st_hp_pressed \
-		or d.st_lk_pressed or d.st_mk_pressed or d.st_hk_pressed \
-		or d.spm1_pressed or d.spm2_pressed or d.dp_pressed
-
 static func _has_attack_input(d: Dictionary) -> bool:
 	return d.st_lp_pressed or d.st_mp_pressed or d.st_hp_pressed \
 		or d.st_lk_pressed or d.st_mk_pressed or d.st_hk_pressed \
@@ -723,14 +718,6 @@ func get_input() -> Dictionary:
 		var sample: Dictionary = InputSampler.sample_device(seat)
 		data.super_pressed = bool(sample.get("super_key_held", false))
 		data.merge(special_input_data, true)
-
-		# 【NEW】Check for throw interrupt: if throw buffered while attacking regular move, cancel it
-		# This handles the case where throw is detected AFTER st_lk started in the same frame
-		if data.get("throw_pressed", false) and not FighterState.is_throw_in_progress(self):
-			Debug.log("[THROW INTERRUPT] Frame=%d Seat=%s | Throw detected while attacking '%s', will interrupt" % [
-				Engine.get_physics_frames(), seat, attack_type
-			])
-			# Don't return yet - let Player decide in attack logic
 
 		return _record_shadow_input(InputFrame.from_dict(data).to_dict())
 	return _record_shadow_input(default_input.duplicate())
@@ -848,16 +835,7 @@ func _physics_process(delta: float) -> void:
 			stop_attack()
 
 	# 在取消判定之後才清空按鈕輸入，避免影響特殊招檢測
-	# 【DEBUG ATTACK LOCK】追蹤攻擊輸入清除的原因
-	var _has_any_atk_input_pre_block = _has_attack_input(input_data)
 	if not _drive and FighterState.is_attacking_active(self) and animation_state.get_current_node() in FighterState.GROUND_ATTACK_IDS:
-		if _has_any_atk_input_pre_block and not is_ai_controlled:
-			var frames_held = Engine.get_physics_frames() - last_executed_attack_frame
-			Debug.log("[LOCK_TRACE:IS_ATTACKING] F=%d Seat=%s | is_attacking=true anim_node='%s' attack_type='%s' | Input cleared (lock_frame=%d, held=%d physF=%.1f logicF)" % [
-				Engine.get_physics_frames(), seat,
-				animation_state.get_current_node(), attack_type,
-				last_executed_attack_frame, frames_held, frames_held / 2.0
-			])
 		input_data.st_lp_pressed = false
 		input_data.st_mp_pressed = false
 		input_data.st_hp_pressed = false
@@ -870,39 +848,17 @@ func _physics_process(delta: float) -> void:
 	# DP 會跳起來，導致 is_valid_ground_state=false，如果檢查該條件就會跳過 process_move
 	# 結果：timer 永遠不倒數，動畫無法自然完成，導致狀態永遠鎖定
 	
-	# DEBUG: Log AI special move input reception
-	var has_special_input = input_data.get("spm2_pressed", false) or input_data.get("spm1_pressed", false) or input_data.get("dp_pressed", false)
-	if is_ai_controlled and Engine.get_physics_frames() % 30 == 0 and has_special_input:
-		Debug.log("[Player INPUT] Frame=%d Seat=%s spm2=%s spm1=%s dp=%s ground_state=%s" % [
-			Engine.get_physics_frames(), seat, 
-			input_data.get("spm2_pressed", false),
-			input_data.get("spm1_pressed", false),
-			input_data.get("dp_pressed", false),
-			is_valid_ground_state
-		])
-	
 	if not _drive and move_set and move_set.is_spmove:
 		# 特殊招式中：無條件呼叫 process_move
-		if is_ai_controlled and Engine.get_physics_frames() % 30 == 0 and has_special_input:
-			Debug.log("[Player PROCESS_MOVE] Frame=%d Seat=%s calling process_move(delta, input_data, true)" % [Engine.get_physics_frames(), seat])
 		if move_set.process_move(delta, input_data, true):
 			return
 	elif not _drive and move_set:
-		if is_ai_controlled and Engine.get_physics_frames() % 30 == 0 and has_special_input:
-			Debug.log("[Player PROCESS_MOVE] Frame=%d Seat=%s calling process_move(delta, input_data, %s)" % [Engine.get_physics_frames(), seat, is_valid_ground_state])
 		if move_set.process_move(delta, input_data, is_valid_ground_state):
 			return
 
 	# 檢查取消窗口是否開啟
 	var is_cancel_open = not _drive and cancel_window_handler and cancel_window_handler.is_window_open
-	var _has_any_atk_input_post_block = _has_attack_input(input_data)
 	if is_cancel_open:
-		if _has_any_atk_input_post_block and not is_ai_controlled:
-			var frames_held = Engine.get_physics_frames() - last_executed_attack_frame
-			Debug.log("[LOCK_TRACE:CANCEL_OPEN] F=%d Seat=%s | cancel_window OPEN | attack_type='%s' | Input cleared (lock_frame=%d, held=%d physF=%.1f logicF)" % [
-				Engine.get_physics_frames(), seat, attack_type,
-				last_executed_attack_frame, frames_held, frames_held / 2.0
-			])
 		input_data.st_lp_pressed = false
 		input_data.st_mp_pressed = false
 		input_data.st_hp_pressed = false
@@ -913,24 +869,6 @@ func _physics_process(delta: float) -> void:
 	# ── 地面攻擊執行（使用 AttackExecutor Handler）──
 	var has_ground_attack_input := _has_attack_input(input_data)
 	
-	# 【DEBUG LOCK TRACE】當輸入通過所有清除保護後，追蹤最終狀態
-	if not is_ai_controlled and (input_data.get("st_lp_pressed", false) or input_data.get("st_mp_pressed", false) or input_data.get("st_hp_pressed", false) or input_data.get("st_lk_pressed", false) or input_data.get("st_mk_pressed", false) or input_data.get("st_hk_pressed", false) or input_data.get("throw_pressed", false)):
-		var frames_held = Engine.get_physics_frames() - last_executed_attack_frame
-		Debug.log("[LOCK_TRACE:REACHED_EXEC] F=%d Seat=%s | st_lp=%s is_valid=%s is_attacking=%s anim='%s' | since_last: %d physF=%.1f logicF" % [
-			Engine.get_physics_frames(), seat,
-			input_data.get("st_lp_pressed", false), is_valid_ground_state, FighterState.is_attacking_active(self),
-			animation_state.get_current_node() if animation_state else "N/A",
-			frames_held, frames_held / 2.0
-		])
-	elif not is_ai_controlled and has_ground_attack_input and not is_valid_ground_state:
-		var frames_held2 = Engine.get_physics_frames() - last_executed_attack_frame
-		var land_lock_val = landing_lock_frames if "landing_lock_frames" in self else -1
-		Debug.log("[LOCK_TRACE:INVALID_STATE] F=%d Seat=%s | Input blocked by is_valid_ground_state=false | is_attacking=%s is_dashing=%s is_landing=%s land_lock=%df | since_last: %d physF=%.1f logicF" % [
-			Engine.get_physics_frames(), seat,
-			FighterState.is_attacking_active(self), FighterState.is_dashing_active(self), FighterState.is_landing_active(self), land_lock_val,
-			frames_held2, frames_held2 / 2.0
-		])
-
 	# 【著地攻擊取消】著地動畫可被攻擊指令取消（強制2幀後）
 	if not _drive and has_ground_attack_input and FighterState.is_landing_active(self) and _landing_forced_frames >= 2:
 		landing_lock_frames = 0
@@ -979,12 +917,6 @@ func _physics_process(delta: float) -> void:
 	if not (landing_lock_frames > 0):
 		_update_animation_state(input_data.input_dir, input_data.crouch_pressed)
 
-	# Stage 2 切片 2：`_was_in_hitstop` 已刪除（死旗標）。
-	# 它唯一的讀取點是一段 hitstop 邊緣偵測：進入 hitstop 的那一幀讀取
-	# animation_player.current_animation / current_animation_position 存進兩個
-	# **從未被使用**的區域變數，離開 hitstop 的那一幀則是 `pass`。
-	# 兩個分支都是空操作，所以整段連同旗標一起移除，行為一幀不變。
-
 	# 🟢 【回歸修復】起身（wakeup）計時器倒數。
 	# 這段在 hitstop 解耦那一版被連同舊的 _update_animation_state 呼叫一起刪掉了，
 	# 但全代碼再也沒有第二個地方遞減 wakeup_timer —— 結果角色被擊倒起身後
@@ -1009,37 +941,9 @@ func _physics_process(delta: float) -> void:
 		if attack_duration_timer <= 0:
 			reset_attack_state()
 
-# ── Stage 2 切片 5：`_physics_process_jump` 已刪除（死路徑，零呼叫點）──────
-#
-# 這是 JumpHandler 引入之前的跳躍入口。JumpHandler 接管後所有跳躍都走
-# JumpHandler.handle_jump（守衛早已收攏到 FighterState.can_jump，切片 3），
-# 本函式此後從未被任何 .gd / .tscn 呼叫 —— 與切片 2 移除的 fighter.gd 舊
-# 攻擊入口同類的「第二入口殘骸」（plan §9 死代碼清單第一列）。
-# 它的守衛比 can_jump **更寬鬆**（漏掉 not is_crouching / not is_landing /
-# not is_being_thrown / not is_special_moving / jump_delay_timer <= 0
-# 五項）—— 正是切片 3 要消滅的「各入口各擋一半」分歧抄本。README / plan
-# 原寫「改讀 resolve()」，但對零呼叫點的函式，改寫守衛只是對不可達代碼的
-# 化妝；刪除是唯一有意義的處理：那個 bool 讀點直接不存在了。
-# 唯一副作用 consume_button_input("jump") 不需要補償：InputBuffer 對
-# 未消耗的輸入有 30 幀自動過期（InputBuffer._expire_old_inputs），
-# 跳躍輸入不會因少了這個消費點而永久殘留。
-
-# ── Stage 2 切片 6：`_compute_target_state()` 覆寫已刪除（動畫鏈第二份抄本）──
-#
-# 這個覆寫原本攔截 layground / knockfly / wakeup / hit / spmove / blocking /
-# landing / 空中八段，其餘 `super` 交還 AnimationManager —— 而 AnimationManager
-# 把**同樣八段**又寫了一次（順序還不同：is_air_hit_backjump 在最前、is_hit 在
-# layground 之前）。因為所有角色場景掛的都是本檔，AnimationManager 的那八段
-# 實機上永遠跑不到，兩份抄本從來沒被同步過也沒人發現 —— 這正是 Stage 2 想
-# 消滅的「同一條優先序有兩份定義」。
-#
-# 現在唯一定義在 FighterState.animation_for()，內容 = 兩份合成後**實際生效**
-# 的順序（本檔頭段 + AnimationManager 尾段），逐值等價：
-#   - ci/verify_animation_chain.py 窮舉 18,874,368 組合，0 分岔
-#   - test_40 引擎內 600 幀逐幀比對（對照組為舊表達式原樣重寫）
-# 刪除覆寫後呼叫鏈為 Movement._compute_target_state → AnimationManager
-# → FighterState.animation_for，只剩一條路。
-
+# Stage 2 切片 5/6：死路徑 _physics_process_jump 與動畫鏈第二份抄本
+# _compute_target_state 覆寫已刪除（見 git 歷史）；動畫唯一定義在
+# FighterState.animation_for()。
 func _update_animation_state(dir_x: float, crouch_input: bool) -> void:
 	super._update_animation_state(dir_x, crouch_input)
 
