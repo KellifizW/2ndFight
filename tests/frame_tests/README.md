@@ -8,10 +8,19 @@
 
 ```bash
 # 需要 Godot 4.7.x CLI（在 PATH 或用 GODOT_BIN 指定）
-bash tests/frame_tests/run_frame_tests.sh
-# 等同:
-godot --headless --fixed-fps 120 --path . -s res://tests/frame_tests/run_tests.gd
+bash tests/frame_tests/run_frame_tests.sh              # fast tier（CI 預設，14 用例）
+bash tests/frame_tests/run_frame_tests.sh --tier=full  # 全套（78 用例）
+FRAME_TEST_TIER=full bash tests/frame_tests/run_frame_tests.sh
+bash tests/frame_tests/run_frame_tests.sh --case=test_48
+# 直接跑 runner 唔加 --tier 預設 full:
+godot --headless --fixed-fps 120 --path . -s res://tests/frame_tests/run_tests.gd -- --tier=fast
 ```
+
+分層（F3）：fast = 5 條 golden trace（48/59/73/74/75）+ 核心行為
+（01/05/06/46/63/64/67）+ AI 縮減（58 snapshot、77 異常規則合成測試）；
+full = `run_tests.gd` CASES 全部，含 AI 長跑 gate（79）。CI 既有
+frame-tests job 經 `run_frame_tests.sh` 跑 fast，唔使改 workflow；
+合併前或改核心邏輯時本地跑 full。
 
 退出碼: `0` = 全部通過，`1` = 有失敗，`2` = 載入/環境錯誤。
 
@@ -90,7 +99,7 @@ godot --headless --fixed-fps 120 --path . -s res://tests/frame_tests/run_tests.g
 
 1. 在 `cases/` 建 `test_NN_描述.gd`，明確 `extends "res://tests/frame_tests/frame_test_case.gd"`，實作 `run() -> bool`。
 2. 把路徑加進 `run_tests.gd` 的 `CASES` 陣列（維持編號順序）。
-3. 跑 `bash tests/frame_tests/run_frame_tests.sh` 確認全綠。
+3. 跑 `bash tests/frame_tests/run_frame_tests.sh --tier=full` 確認全綠；新用例屬核心/golden/AI 規則先入 fast tier（`FAST_CASES`）。
 
 重新產生 golden trace（會先跑兩次並要求逐幀一致）：
 
