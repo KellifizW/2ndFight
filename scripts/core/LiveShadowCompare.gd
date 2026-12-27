@@ -40,9 +40,18 @@ class_name LiveShadowCompare extends Node
 ## snapshot; stance flags are write-back authoritative, and
 ## within-frame live consumers read last frame's pure stance,
 ## which matches the one-frame hit/block booking lag).
-## Remaining live writes, in planned deletion order: Movement
-## handler chain (timer/landing/dash/walk/jump/knockfly/
-## gravity/facing), player.gd attack orchestration
+## B1 slice 3 retired the Movement handler chain (timer/landing/
+## dash/walk/jump/knockfly/gravity/facing) under pure drive:
+## PureSimCore runs the same handlers on the snapshot, the
+## MOVEMENT_* fields below joined write-back so live timers/flags
+## stay pure-authoritative, and shell side effects (dash/landing/
+## jump smoke, dash sound, wakeup travel) replay from pure
+## transitions in _write_back. Live integrate remains as adapter
+## motion from the write-back velocity; compare-time x/y/state
+## therefore lag pure by the within-frame velocity change on
+## transition frames (test_61 caps), while the rendered state is
+## the write-back state. Remaining live writes, in planned
+## deletion order: player.gd attack orchestration
 ## (AttackExecutor/cancel/MoveSet/ThrowHandler), PushManager,
 ## HitCombat melee/fireball resolution (hit signals/VFX/sound
 ## still hang off it).
@@ -111,6 +120,24 @@ const COMBAT_FLAG_FIELDS: Array = ["is_crouch_blocking",
 	"is_being_thrown", "is_proximity_blocking",
 	"is_opponent_proximity"]
 const COMBAT_INT_FIELDS: Array = ["hitstun_frames", "blockstun_frames"]
+## Movement-chain fields (B1 slice 3): written by the retired live
+## timer/landing/dash/walk/jump/knockfly/gravity handlers, modelled
+## by PureSimCore running the same handlers on the snapshot.
+## Written back in drive mode (not compared: at compare time live
+## holds last frame's pure values by design). was_crouching_last_
+## frame / was_in_air / prev_position stay live display bookkeeping.
+const MOVEMENT_INT_FIELDS: Array = ["neutral_timer", "pending_dash_dir",
+	"last_input_dir", "dash_timer", "jump_delay_timer",
+	"landing_lock_frames", "_landing_forced_frames", "layground_timer",
+	"wakeup_timer", "knockfly_frames", "knockfly_duration_frames",
+	"air_hit_backjump_timer", "floor_snap_immunity_timer",
+	"hit_lock_frames", "block_lock_frames"]
+const MOVEMENT_FLOAT_FIELDS: Array = ["dash_initial_speed",
+	"dash_total_time", "jump_dir", "knockfly_velocity_x"]
+const MOVEMENT_BOOL_FIELDS: Array = ["just_jumped",
+	"landing_facing_lock", "_landing_checkpoint_executed",
+	"is_knockfly_animation_finished", "just_thrown",
+	"is_immune_to_floor_snap", "was_hit_while_crouching"]
 
 var sim: PureSimCore = null
 ## Step 3: write pure state back to live after comparing. The
@@ -125,6 +152,12 @@ var divergence_count: int = 0
 ## (A3: powerkk reported 200 recorded of 1308 total).
 var _by_field: Dictionary = {}
 var frames_compared: int = 0
+## Largest |live-pure| position lag (px) seen at compare time.
+## B1 slice 3: under drive live integrates from last frame's
+## write-back velocity, so compare-time position lags pure by
+## the within-frame velocity change; test_61 caps this magnitude
+## so the adapter lag cannot silently grow into real drift.
+var max_pos_lag: float = 0.0
 var segment: String = "live"
 
 var _world: Node = null
@@ -160,6 +193,12 @@ func resync() -> void:
 			snap.set(field, bool(live.get(field)))
 		for field in COMBAT_INT_FIELDS:
 			snap.set(field, int(live.get(field)))
+		for field in MOVEMENT_INT_FIELDS:
+			snap.set(field, int(live.get(field)))
+		for field in MOVEMENT_FLOAT_FIELDS:
+			snap.set(field, float(live.get(field)))
+		for field in MOVEMENT_BOOL_FIELDS:
+			snap.set(field, bool(live.get(field)))
 		snap.attack_type = str(live.get("attack_type"))
 		snap.sync_global_position()
 		snap.prev_position = snap.global_position
@@ -191,6 +230,7 @@ func clear_divergences() -> void:
 	divergence_count = 0
 	_by_field.clear()
 	frames_compared = 0
+	max_pos_lag = 0.0
 
 
 func _physics_process(_delta: float) -> void:
@@ -278,23 +318,74 @@ func _write_back() -> void:
 		# setter early-returns when the value is unchanged.
 		if live.has_method("sync_healthbar_display"):
 			live.sync_healthbar_display()
-		var stance_before: Array = [live.is_holding_back,
-			live.is_crouch_blocking, live.is_proximity_blocking]
+		var flags_before: Array = []
+		for field in STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS:
+			flags_before.append(bool(live.get(field)))
+		var facing_before: float = live.facing_direction
+		# B1 slice 3 shell side effects, detected as pure
+		# transitions against the live (last frame pure) state
+		# before write-back overwrites it. The retired live
+		# handlers spawned these from within Movement; replaying
+		# here keeps them in the same physics frame pure starts
+		# the action, before render.
+		var dash_started: bool = not live.is_dashing and snap.is_dashing
+		var backdash_started: bool = not live.is_backdashing \
+			and snap.is_backdashing
+		var jump_started: bool = live.jump_delay_timer <= 0 \
+			and snap.jump_delay_timer > 0
+		var floor_y: int = _world.FLOOR_Y if _world else 200000
+		var landed: bool = live.fixed_position.y < floor_y \
+			and snap.fixed_position.y >= floor_y \
+			and (live.is_jumping or live.air_hit_backjump_timer > 0) \
+			and not snap.is_knockfly and not snap.is_layground \
+			and sim.fighters[i].spmove_name == ""
+		var woke_up: bool = live.is_layground and not snap.is_layground \
+			and snap.wakeup_timer > 0
 		for field in STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS:
 			live.set(field, bool(snap.get(field)))
 		for field in COMBAT_INT_FIELDS:
 			live.set(field, int(snap.get(field)))
+		for field in MOVEMENT_INT_FIELDS:
+			live.set(field, int(snap.get(field)))
+		for field in MOVEMENT_FLOAT_FIELDS:
+			live.set(field, float(snap.get(field)))
+		for field in MOVEMENT_BOOL_FIELDS:
+			live.set(field, bool(snap.get(field)))
 		live.attack_type = snap.attack_type
-		# B1 slice 2: live stance sampling is retired, so the
-		# fighter's in-physics animation update read last frame's
-		# stance and the block animation travelled two frames
-		# late (golden trace frames 591-598). When write-back
-		# changes the stance, refresh the animation target now —
-		# display following pure state, the stage-C direction —
-		# so travel is queued in the same physics frame the pure
-		# stance changed, as it was when live sampled it.
-		if stance_before != [live.is_holding_back,
-				live.is_crouch_blocking, live.is_proximity_blocking] \
+		# Facing display sync (retired FacingHandler.set_facing
+		# wrote these alongside facing_direction).
+		live.scale.x = signf(snap.facing_direction)
+		live.scale.y = 1.0
+		if live.sprite:
+			live.sprite.scale.x = 1.0
+		live.rotation_degrees = 0.0
+		if dash_started and live.has_method("spawn_dash_smoke"):
+			live.spawn_dash_smoke()
+			live.play_dash_sound(false)
+		if backdash_started and live.has_method("spawn_bdash_smoke"):
+			live.spawn_bdash_smoke()
+			live.play_dash_sound(true)
+		if jump_started and live.has_method("spawn_vjump_smoke"):
+			live.spawn_vjump_smoke()
+		if landed and live.has_method("spawn_landing_smoke"):
+			if live.animation_tree and not live.animation_tree.active:
+				live.animation_tree.active = true
+			live.spawn_landing_smoke()
+		if woke_up and live.animation_state:
+			live.animation_state.travel("wakeup")
+		# B1 slices 2-3: live stance/movement sampling is retired,
+		# so the fighter's in-physics animation update read last
+		# frame's pure flags and animation travel lagged (slice 2:
+		# block two frames late, golden trace frames 591-598).
+		# When write-back changes any state/combat flag or facing,
+		# refresh the animation target now — display following
+		# pure state, the stage-C direction — so travel is queued
+		# in the same physics frame the pure state changed.
+		var flags_after: Array = []
+		for field in STATE_FLAG_FIELDS + COMBAT_FLAG_FIELDS:
+			flags_after.append(bool(live.get(field)))
+		if (flags_before != flags_after
+				or facing_before != live.facing_direction) \
 				and live.has_method("_update_animation_state"):
 			var inp: Dictionary = live.last_shadow_input
 			live._update_animation_state(
@@ -349,6 +440,9 @@ func _compare_seat(seat: String, live: Dictionary, pure: Dictionary,
 func _record(seat: String, field: String, live: Dictionary,
 		pure: Dictionary, inputs: Array) -> void:
 	divergence_count += 1
+	if field in ["x", "y"]:
+		max_pos_lag = maxf(max_pos_lag,
+			absf(float(live[field]) - float(pure[field])))
 	var key: String = "%s.%s" % [seat, field]
 	_by_field[key] = int(_by_field.get(key, 0)) + 1
 	if divergences.size() >= MAX_RECORDED:
@@ -375,6 +469,7 @@ func summary() -> Dictionary:
 			first[d.segment] = d
 	return {
 		"frames_compared": frames_compared,
+		"max_pos_lag": max_pos_lag,
 		"divergence_count": divergence_count,
 		"recorded": divergences.size(),
 		"by_field": by_field,
