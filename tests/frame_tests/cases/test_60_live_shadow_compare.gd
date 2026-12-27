@@ -84,6 +84,35 @@ func run() -> bool:
 	await _settle(180)
 	_finish_segment("air_attack")
 
+	# Hit (slice 4): st_mp connects at 130px (test_05 geometry);
+	# hitstun/knockback/hp must match frame for frame.
+	teleport_x(p1, 550.0)
+	teleport_x(p2, 680.0)
+	await await_frames(4)
+	_segment("hit")
+	await tap("st_mp")
+	await _settle(360)
+	_finish_segment("hit")
+	check(p2.current_health < 100.0,
+		"hit segment: p2 should have taken damage, hp=%s" % p2.current_health)
+
+	# Block (slice 4): p2 holds back, st_mp is blocked;
+	# blockstun/proximity stance must match, hp unchanged.
+	teleport_x(p1, 550.0)
+	teleport_x(p2, 680.0)
+	await await_frames(4)
+	var hp_before_block: float = p2.current_health
+	_segment("block")
+	Input.action_press("move_right_p2")
+	await await_frames(10)
+	await tap("st_mp")
+	await _settle(360)
+	Input.action_release("move_right_p2")
+	await _settle(30)
+	_finish_segment("block")
+	check(is_equal_approx(p2.current_health, hp_before_block),
+		"block segment: p2 hp should not drop, %s -> %s" % [hp_before_block, p2.current_health])
+
 	# Super (freeze, travel, caster jump, airborne-extended end).
 	_segment("super")
 	await tap("super")
@@ -118,4 +147,27 @@ func run() -> bool:
 		check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
 			"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active"],
 			"super unexpected divergence field %s" % field)
+	# hit/block (combat modelled, slice 4): position and combat
+	# timers/flags must match, modulo bounded phase lag: live
+	# applies a hit via Area2D one frame after pure resolves it
+	# (state/hp/stun-timer, 1 frame each) and live proximity
+	# overlap lags pure by 1-3 frames at the edges. Box timing
+	# may diverge as in the other attack segments.
+	var phase_caps: Dictionary = {"p2.state": 1, "p2.hp": 1,
+		"p2.hitstun_frames": 1, "p2.blockstun_frames": 1,
+		"p2.is_opponent_proximity": 4, "p2.is_proximity_blocking": 4}
+	for name in ["hit", "block"]:
+		check(int(results[name].frames_compared) > 0,
+			"%s segment compared no frames" % name)
+		for field in results[name].by_field:
+			if field in phase_caps:
+				check(int(results[name].by_field[field]) <= int(phase_caps[field]),
+					"%s phase divergence %s x%d over cap %d" % [name, field,
+						int(results[name].by_field[field]), int(phase_caps[field])])
+			else:
+				check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
+					"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active",
+					"p2.hitbox_x", "p2.hitbox_y", "p2.hitbox_active",
+					"p2.hurtbox_x", "p2.hurtbox_y", "p2.hurtbox_active"],
+					"%s unexpected divergence field %s" % [name, field])
 	return not has_failures()
