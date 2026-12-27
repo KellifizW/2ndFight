@@ -4,7 +4,15 @@ extends SceneTree
 ## 執行方式（在 repo 根目錄）:
 ##   godot --headless --path . -s res://tests/frame_tests/run_tests.gd
 ## 或:
-##   bash tests/frame_tests/run_frame_tests.sh
+##   bash tests/frame_tests/run_frame_tests.sh          # fast tier (CI default)
+##   bash tests/frame_tests/run_frame_tests.sh --tier=full
+##   godot ... -s res://tests/frame_tests/run_tests.gd -- --tier=fast
+##   godot ... -s res://tests/frame_tests/run_tests.gd -- --case=test_48
+##
+## Tiers (AI-compat F3):
+## - fast: golden traces + core behaviour + AI anomaly rules. CI runs this
+##   via run_frame_tests.sh so PR feedback stays quick.
+## - full: every case in CASES (default when run directly without --tier).
 ##
 ## 退出碼: 0 = 全部通過, 1 = 有用例失敗（含 world 載入失敗的環境錯誤）
 ##
@@ -96,6 +104,29 @@ const CASES: Array = [
 	"res://tests/frame_tests/cases/test_78_mutual_throw_escape.gd",
 	"res://tests/frame_tests/cases/test_79_ai_longrun_ci_gate.gd",
 ]
+## Fast tier: the cases that catch behaviour drift earliest.
+## - Golden traces: 48 (DAV/DEN), 59 (pure core), 73 (WOO/DAV),
+##   74 (super), 75 (throw/block/air)
+## - Core: 01 spawn, 05 hit, 06 block, 46 JSON parity, 63 pure-drive
+##   only path, 64 healthbar, 67 fireball clash
+## - AI reduced: 58 AI snapshot, 77 anomaly rules (synthetic, no
+##   long-run; the 10-match gate test_79 stays in full)
+const FAST_CASES: Array = [
+	"res://tests/frame_tests/cases/test_01_world_spawn.gd",
+	"res://tests/frame_tests/cases/test_05_hit_damage_hitstun.gd",
+	"res://tests/frame_tests/cases/test_06_block_no_damage.gd",
+	"res://tests/frame_tests/cases/test_46_character_json_runtime_parity.gd",
+	"res://tests/frame_tests/cases/test_48_golden_trace.gd",
+	"res://tests/frame_tests/cases/test_58_ai_snapshot_without_healthbar_or_animation_player.gd",
+	"res://tests/frame_tests/cases/test_59_pure_core_golden_trace.gd",
+	"res://tests/frame_tests/cases/test_63_pure_drive_default_on.gd",
+	"res://tests/frame_tests/cases/test_64_first_hit_healthbar.gd",
+	"res://tests/frame_tests/cases/test_67_fireball_clash.gd",
+	"res://tests/frame_tests/cases/test_73_woo_vs_dav_golden_trace.gd",
+	"res://tests/frame_tests/cases/test_74_dav_super_golden_trace.gd",
+	"res://tests/frame_tests/cases/test_75_throw_block_air_golden_trace.gd",
+	"res://tests/frame_tests/cases/test_77_ai_anomaly_rules.gd",
+]
 
 var _passed: int = 0
 var _failed: int = 0
@@ -113,12 +144,23 @@ func _run_all() -> void:
 	print("======================================================================")
 
 	var filter: String = ""
+	var tier: String = "full"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--case="):
 			filter = arg.trim_prefix("--case=")
-	for path in CASES:
+		elif arg.begins_with("--tier="):
+			tier = arg.trim_prefix("--tier=")
+	if tier != "fast" and tier != "full":
+		print("ERROR: unknown --tier=%s (expected fast or full)" % tier)
+		quit(2)
+		return
+	var selected: Array = FAST_CASES if tier == "fast" else CASES
+	print(" tier: %s (%d cases)" % [tier, selected.size()])
+	var ran: int = 0
+	for path in selected:
 		if filter != "" and not path.contains(filter):
 			continue
+		ran += 1
 		var script: Script = load(path)
 		if script == null:
 			_failed += 1
@@ -169,7 +211,7 @@ func _run_all() -> void:
 
 	print("")
 	print("======================================================================")
-	print(" RESULT: %d passed, %d failed, %d total" % [_passed, _failed, CASES.size()])
+	print(" RESULT: %d passed, %d failed, %d total (tier=%s)" % [_passed, _failed, ran, tier])
 	if _failed > 0:
 		print(" Failed:")
 		for name in _failed_names:
@@ -179,7 +221,7 @@ func _run_all() -> void:
 	# 摘要也送一份到 annotations，讓 job 頁面直接看得到「哪幾個掛了」。
 	if _failed > 0 and OS.get_environment("GITHUB_ACTIONS") == "true":
 		print("::error title=frame tests: %d/%d failed::%s" % [
-			_failed, CASES.size(), ", ".join(_failed_names)])
+			_failed, ran, ", ".join(_failed_names)])
 
 	# 收尾：釋放測試期間手動補上的 autoload 替身並等待 queue_free 生效，
 	# 降低 Godot 結束時的節點/資源洩漏警告（不影響任何測試結果）。
