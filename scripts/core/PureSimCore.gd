@@ -1305,9 +1305,30 @@ func _spawn_fireball(rt: FighterRuntime) -> void:
 
 func _resolve_fireballs() -> void:
 	for fb in fireballs:
+		if fb.active:
+			fb.x += fb.speed * fb.direction * DELTA * _time_scale
+	# Opposing projectiles cancel each other out (same rule as
+	# live fireball.gd resolve_json_box_combat clash; no strength
+	# tiers are defined in the data, so any opposing pair trades).
+	# Pure had no clash at all: both kept flying and booked hits
+	# on the fighters behind the clash point (test_67).
+	for i in fireballs.size():
+		var a = fireballs[i]
+		if not a.active:
+			continue
+		for j in range(i + 1, fireballs.size()):
+			var b = fireballs[j]
+			if not b.active or b.owner == a.owner:
+				continue
+			if HitSim.overlaps(a.hit_box(), b.hit_box()):
+				a.active = false
+				b.active = false
+				events.append({"frame": frame, "seat": a.owner.snap.seat,
+					"method": "fireball_clash"})
+				break
+	for fb in fireballs:
 		if not fb.active:
 			continue
-		fb.x += fb.speed * fb.direction * DELTA * _time_scale
 		var defender: FighterRuntime = fighters[1] if fb.owner == fighters[0] else fighters[0]
 		var overlapping: bool = HitSim.any_overlap([fb.hit_box()], _hurt_boxes(defender))
 		var was: bool = fb.was_overlapping

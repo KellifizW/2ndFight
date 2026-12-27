@@ -219,9 +219,19 @@ func resolve_json_box_combat(combat: Node, p1: Node, p2: Node, fireballs: Array)
 			continue
 		if not bool(other.get("is_active")):
 			continue
+		if other.get("fireball_owner") == fireball_owner:
+			continue
 		var other_hit: CollisionShape2D = other.get_node_or_null("Hitbox/HitShape") as CollisionShape2D
 		if HitSim.overlaps(hurt_box, combat.shape_world_box(other_hit)):
-			_apply_fireball_clash(other.global_position)
+			# Cancel BOTH projectiles. Resolving only self left the
+			# other active: when its turn came, this one was already
+			# inactive and skipped by the is_active check above, so
+			# it flew through the clash in ball_idle and hit the
+			# fighter behind (Wan report 2026-12-27, test_67).
+			var other_pos: Vector2 = other.global_position
+			if other.has_method("_apply_fireball_clash"):
+				other._apply_fireball_clash(global_position)
+			_apply_fireball_clash(other_pos)
 			return
 
 	for target in [p1, p2]:
