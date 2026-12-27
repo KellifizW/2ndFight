@@ -1,7 +1,7 @@
 [gd_resource type="Texture3DRD" script_class="GPUNoiseTexture3D" load_steps=3 format=3 uid="uid://dd16j77yslrf5"]
 
-[ext_resource type="Script" path="res://addons/gpu_noise_texture/gpu_noise_texture_3d.gd" id="1_5ekhj"]
-[ext_resource type="RDShaderFile" uid="uid://dv2xgend232nn" path="res://addons/gpu_noise_texture/examples/shaders/psrdnoise_3d.glsl" id="2_toum6"]
+[ext_resource type="Script" path="res://addons/addons/gpu_noise_texture/gpu_noise_texture_3d.gd" id="1_5ekhj"]
+[ext_resource type="RDShaderFile" uid="uid://dv2xgend232nn" path="res://addons/addons/gpu_noise_texture/examples/shaders/psrdnoise_3d.glsl" id="2_toum6"]
 
 [resource]
 script = ExtResource("1_5ekhj")
