@@ -8,16 +8,16 @@ extends RefCounted
 ## the decision layers draw from) so a run is reproducible:
 ## same seed + same code = same result.
 ##
-## Run via tests/ai_longrun_harness.gd. Anomaly candidates are
-## recorded, not asserted: E2 turns them into rules. Hard
-## failures here are only non-finite state / HP increasing /
-## leaving the arena, which no match should ever produce.
+## Run via tests/ai_longrun_harness.gd. Every frame is fed
+## to tests/ai_anomaly_rules.gd (E2): hard failures are
+## states no legitimate match can produce; anomalies are
+## pathological-over-time behaviour (stuck state, idle
+## stall, no-damage stretch, infinite combo), recorded
+## with rule ids, not asserted here.
 
 const MAX_FRAMES: int = 7200 # 60 s at 120 physics FPS
 const CHARACTERS: Array = ["DAV", "DEN", "WOO"]
 const SEEDS: Array = [11, 101, 2027]
-const STUCK_STATE_FRAMES: int = 1200 # 10 s in one state
-const NO_DAMAGE_FRAMES: int = 3600 # 30 s with no HP change
 
 var FS: GDScript
 var max_frames: int = MAX_FRAMES
@@ -44,12 +44,9 @@ func _run_match(char_a: String, char_b: String, seed_value: int) -> Dictionary:
 	seed(seed_value)
 	var sim: RefCounted = load("res://scripts/core/PureSimCore.gd").new(char_a, char_b)
 	var ais: Array = [_make_ai(sim, 0), _make_ai(sim, 1)]
-	var hard_failures: Array = []
-	var anomalies: Array = []
+	var rules: RefCounted = load(
+		"res://tests/ai_anomaly_rules.gd").new()
 	var prev_hp: Array = [100.0, 100.0]
-	var last_damage_frame: int = 0
-	var state_streak: Array = [0, 0]
-	var last_state: Array = ["", ""]
 	var hits: Array = [0, 0]
 	var frames: int = 0
 	var ko_frame: int = -1
@@ -70,37 +67,22 @@ func _run_match(char_a: String, char_b: String, seed_value: int) -> Dictionary:
 			input["is_ai_controlled"] = true
 			inputs.append(_input(input))
 		sim.step(inputs)
+		var seats: Array = []
 		for seat_i in 2:
 			var snap: RefCounted = sim.fighters[seat_i].snap
-			var x: float = float(snap.fixed_position.x) / 1000.0
-			var y: float = float(snap.fixed_position.y) / 1000.0
-			if is_nan(x) or is_inf(x) or is_nan(y) or is_inf(y) \
-					or is_nan(snap.current_health):
-				hard_failures.append("frame %d seat %d non-finite state" % [frame, seat_i])
-			if x < -50.0 or x > 1650.0 or y < -200.0 or y > 650.0:
-				hard_failures.append("frame %d seat %d out of arena (%.1f, %.1f)" % [
-					frame, seat_i, x, y])
-			if snap.current_health > prev_hp[seat_i] + 0.0001:
-				hard_failures.append("frame %d seat %d hp increased %.2f -> %.2f" % [
-					frame, seat_i, prev_hp[seat_i], snap.current_health])
+			seats.append({
+				"x": float(snap.fixed_position.x) / 1000.0,
+				"y": float(snap.fixed_position.y) / 1000.0,
+				"hp": snap.current_health,
+				"state": FS.state_name(FS.resolve(snap)),
+			})
 			if snap.current_health < prev_hp[seat_i] - 0.0001:
 				hits[1 - seat_i] += 1
-				last_damage_frame = frame
 			prev_hp[seat_i] = snap.current_health
-			var state: String = FS.state_name(FS.resolve(snap))
-			if state == last_state[seat_i]:
-				state_streak[seat_i] += 1
-				if state_streak[seat_i] == STUCK_STATE_FRAMES:
-					anomalies.append("seat %d stuck in state %s for %d frames (from frame %d)" % [
-						seat_i, state, STUCK_STATE_FRAMES, frame - STUCK_STATE_FRAMES])
-			else:
-				last_state[seat_i] = state
-				state_streak[seat_i] = 0
+		rules.observe(frame, seats)
 		if prev_hp[0] <= 0.0 or prev_hp[1] <= 0.0:
 			ko_frame = frame
 			break
-	if ko_frame < 0 and frames - last_damage_frame >= NO_DAMAGE_FRAMES:
-		anomalies.append("no damage for final %d frames" % (frames - last_damage_frame))
 	var winner: String = "draw/timeout"
 	if prev_hp[0] <= 0.0 and prev_hp[1] > 0.0:
 		winner = char_b
@@ -116,8 +98,10 @@ func _run_match(char_a: String, char_b: String, seed_value: int) -> Dictionary:
 		"winner": winner,
 		"hp": [prev_hp[0], prev_hp[1]],
 		"hits_landed": hits,
-		"anomalies": anomalies,
-		"hard_failures": hard_failures,
+		"anomalies": rules.anomaly_strings(),
+		"anomaly_rules": rules.anomaly_rule_ids(),
+		"hard_failures": rules.hard_failure_strings(),
+		"stats": rules.stats,
 	}
 
 

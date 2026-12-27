@@ -5,7 +5,8 @@ extends "res://tests/frame_tests/frame_test_case.gd"
 ## Known anomaly locked as detected, not hidden: WOO vs WOO
 ## seeds 101/2027 mutual-throw into both seats stuck THROWING
 ## with no damage (mutual-throw is unmodelled in the pure
-## core); E2 turns anomaly candidates into rules.
+## core); E2 rules (tests/ai_anomaly_rules.gd, test_77)
+## must keep flagging it as stuck_state.
 
 
 func run() -> bool:
@@ -29,7 +30,8 @@ func run() -> bool:
 	check(woo_result.hard_failures.is_empty(),
 		"WOO mirror hard failures: %s" % str(woo_result.hard_failures))
 	var woo_match: Dictionary = woo_result.matches[0]
-	check(not woo_match.anomalies.is_empty(),
-		"WOO mirror mutual-throw anomaly no longer detected; "
+	check("stuck_state" in woo_match.anomaly_rules,
+		"WOO mirror mutual-throw not flagged stuck_state (%s); "
+		% str(woo_match.anomalies)
 		+ "if mutual-throw was modelled, update this test and E2 rules")
 	return not has_failures()
