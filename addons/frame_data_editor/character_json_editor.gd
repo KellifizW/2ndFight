@@ -76,6 +76,7 @@ func effective_props(anim_name: String, logic_frame: int) -> Dictionary:
 		"offset": _vec2(defaults.get("offset", [0, -50])),
 		"rotation": float(defaults.get("rotation", 0.0)),
 		"flip_h": bool(defaults.get("flip_h", false)),
+		"body_offset": _vec2(defaults.get("body_offset", [0, 0])),
 	}
 	var tracks: Dictionary = get_animation(anim_name).get("sprite_tracks", {}).get("animated_sprite", {})
 	for prop: String in result.keys():
@@ -89,7 +90,7 @@ func effective_props(anim_name: String, logic_frame: int) -> Dictionary:
 			else:
 				break
 		if found:
-			if prop == "scale" or prop == "offset":
+			if prop == "scale" or prop == "offset" or prop == "body_offset":
 				result[prop] = _vec2(chosen)
 			elif prop == "rotation":
 				result[prop] = float(chosen)
@@ -123,7 +124,9 @@ func boxes_at(anim_name: String, logic_frame: int) -> Array:
 
 
 ## Upsert one prop key at logic_frame in the file text. Value is Vector2
-## (scale/offset), float (rotation) or bool (flip_h).
+## (scale/offset/body_offset), float (rotation) or bool (flip_h).
+## body_offset is whole-character display displacement in game px,
+## applied to the sprite node position on top of the physics body.
 func set_prop(anim_name: String, prop: String, logic_frame: int, value: Variant) -> Error:
 	var new_text := _upsert_key_text(text, anim_name, prop, logic_frame, value)
 	if new_text.is_empty():

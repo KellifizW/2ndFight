@@ -1166,8 +1166,10 @@ def preserve_json_events(data: dict[str, Any], spec: dict[str, Any]) -> dict[str
             old_anim = existing_data.get("animations", {}).get(anim_name, {})
             if not anim.get("sprite_timeline") and old_anim.get("sprite_timeline"):
                 anim["sprite_timeline"] = old_anim["sprite_timeline"]
-            sprite_tracks = anim.get("sprite_tracks") or {}
-            if not any(sprite_tracks.values()) and old_anim.get("sprite_tracks"):
+            # JSON sprite_tracks are truth even when the scene still
+            # carries stale tracks (frame_data_editor edits body_offset
+            # etc. directly in JSON; extraction must not overwrite).
+            if old_anim.get("sprite_tracks"):
                 anim["sprite_tracks"] = old_anim["sprite_tracks"]
             # VFX switch: DAV spawnfire tracks deleted, JSON vfx_tracks are truth.
             if not anim.get("vfx_tracks") and old_anim.get("vfx_tracks"):

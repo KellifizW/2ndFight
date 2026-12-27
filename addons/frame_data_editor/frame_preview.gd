@@ -3,7 +3,8 @@ extends Control
 ## Preview canvas: current sprite frame on a ground line, idle ghost for
 ## size/position comparison, and hitbox/hurtbox overlays from JSON boxes.
 ## Game coordinates: origin at character position, +y down. The sprite is
-## drawn centred at origin + offset * scale, matching AnimatedSprite2D.
+## drawn centred at origin + body_offset + offset * scale.
+## Body marker stays at the physics origin so display/body mismatch is visible.
 
 var texture: Texture2D
 var region: Rect2 = Rect2()
@@ -34,9 +35,11 @@ func _draw() -> void:
 	# Ground line: idle feet sit about 148 game px below origin.
 	var ground_y := origin.y + 148.0 * zoom
 	draw_line(Vector2(0, ground_y), Vector2(size.x, ground_y), Color(0.45, 0.8, 0.45), 1.5)
-	# Origin crosshair.
-	draw_line(origin + Vector2(-8, 0), origin + Vector2(8, 0), Color(1, 1, 1, 0.5))
-	draw_line(origin + Vector2(0, -8), origin + Vector2(0, 8), Color(1, 1, 1, 0.5))
+	# Physics body marker (origin): sprite may be displaced by body_offset.
+	draw_circle(origin, 4.0, Color(1, 0.85, 0.2, 0.95))
+	draw_line(origin + Vector2(-10, 0), origin + Vector2(10, 0), Color(1, 0.85, 0.2, 0.8))
+	draw_line(origin + Vector2(0, -10), origin + Vector2(0, 10), Color(1, 0.85, 0.2, 0.8))
+	draw_string(get_theme_default_font(), origin + Vector2(12, -8), "BODY", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1, 0.85, 0.2))
 
 	if show_ghost and ghost_texture:
 		_draw_sprite(ghost_texture, ghost_region, ghost_props, origin, zoom, Color(1, 1, 1, 0.35))
@@ -65,7 +68,12 @@ func _draw_sprite(tex: Texture2D, reg: Rect2, p: Dictionary, origin: Vector2, zo
 	var rotation: float = float(p.get("rotation", 0.0))
 	var flip: bool = bool(p.get("flip_h", false))
 	var dest_size := reg.size * scale * zoom
-	var centre := origin + offset * scale * zoom
+	var body_offset: Vector2 = p.get("body_offset", Vector2.ZERO)
+	var centre := origin + (body_offset + offset * scale) * zoom
 	draw_set_transform(centre, rotation, Vector2(-1, 1) if flip else Vector2.ONE)
 	draw_texture_rect_region(tex, Rect2(-dest_size * 0.5, dest_size), reg, modulate)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if modulate.a > 0.9:
+		var foot := centre + Vector2(0, dest_size.y * 0.5)
+		draw_line(foot + Vector2(-18, 0), foot + Vector2(18, 0), Color(0.35, 0.9, 1, 0.9), 2.0)
+		draw_string(get_theme_default_font(), foot + Vector2(20, 4), "FOOT", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0.35, 0.9, 1))

@@ -1,6 +1,6 @@
 # Frame Data Editor (Godot plugin)
 
-喺 Godot 編輯器入面微調 sprite 幀數值（scale / offset / rotation / flip），
+喺 Godot 編輯器入面微調 sprite 幀數值（scale / offset / body offset / rotation / flip），
 存檔寫返 `data/json/{dav,den,woo}.json`。JSON 仍然係單一真相來源，
 plugin 只係編輯介面，唔改遊戲運行 code，export 唔受影響。
 
@@ -17,7 +17,12 @@ Project → Project Settings → Plugins 確認 "Frame Data Editor" 已勾選。
    （睇大小同腳底位置銜接），紅框 hitbox、綠框 hurtbox。
 3. 下面清單逐幀揀（logic 幀 + sprite 縮圖），或者撳 **▶ Play**
    按遊戲幀時長循環播放成招。
-4. 用 slider 或數值欄改 Scale X/Y、Offset X/Y、Rotation、Flip H，
+4. 用 slider 或數值欄改 Scale X/Y、Offset X/Y、Body Offset X/Y、
+   Rotation、Flip H。Body Offset 係成個角色顯示位置（game px，
+   正 Y 向下），用嚟修正本體同動畫高度脫節（例如 623K 著地段）；
+   預覽黃色 BODY 標記係物理本體原點，藍色 FOOT 線係 sprite 腳底，
+   兩者同地面線對照就睇得出有無浮起/沉地。Body Offset 只改顯示，
+   唔改物理判定同 boxes。
    預覽即時更新。改邊一幀，就喺嗰幀嘅 logic frame 寫入/更新
    `sprite_tracks` key；之後嘅幀沿用新值直到下一個 key，
    所以想只改一幀，記得喺下一幀再 set 返原值。

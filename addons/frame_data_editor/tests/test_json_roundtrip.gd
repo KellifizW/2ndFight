@@ -36,6 +36,7 @@ func _init() -> void:
 	_check(editor.set_prop("623K", "offset", 14, Vector2(5, 25)) == OK, "set offset")
 	_check(editor.set_prop("623K", "scale", 14, Vector2(0.53, 0.53)) == OK, "set scale (insert key)")
 	_check(editor.set_prop("623K", "flip_h", 14, true) == OK, "set flip_h (insert prop)")
+	_check(editor.set_prop("623K", "body_offset", 26, Vector2(3, 40)) == OK, "set body_offset")
 	_check(editor.save() == OK, "save")
 
 	# Diff must stay tiny: only the edited lines change.
@@ -51,6 +52,8 @@ func _init() -> void:
 	_check((after["offset"] as Vector2) == Vector2(5, 25), "offset round-trip")
 	_check(absf((after["scale"] as Vector2).x - 0.53) < 0.001, "scale round-trip")
 	_check(bool(after["flip_h"]) == true, "flip_h round-trip")
+	var body_after: Dictionary = editor2.effective_props("623K", 26)
+	_check((body_after["body_offset"] as Vector2) == Vector2(3, 40), "body_offset round-trip")
 	# Earlier frames unaffected, other animations untouched.
 	var early: Dictionary = editor2.effective_props("623K", 0)
 	_check(absf((early["scale"] as Vector2).x - 0.5) < 0.001, "logic 0 scale unchanged")
