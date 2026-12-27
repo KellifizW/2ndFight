@@ -20,12 +20,29 @@ class_name LiveShadowCompare extends Node
 ## drift cannot accumulate, while live logic keeps running as the
 ## display/adapter shell. Off by default; enable via world export
 ## `enable_pure_drive` or PURE_DRIVE=1.
+##
+## Step 3 slice 3 (state-flag write-back): the comparison also
+## covers the FighterState.resolve input flags PureSimCore models
+## (STATE_FLAG_FIELDS + attack_type), and drive mode writes them
+## back too, so pure is authoritative for state as well as
+## position/health. Animation stays live-driven (display only).
+## Flags owned by systems with no driven segment yet (hitstun /
+## blockstun timers, knockfly, layground, being-thrown, proximity
+## block stance) are deliberately not written back until those
+## systems are modelled and segmented like walk/jump/dash/crouch/
+## air/super were.
 
 const EPS: float = 0.0001
 const MAX_RECORDED: int = 200
 const NUMERIC_FIELDS: Array = ["x", "y", "hp", "hitbox_x", "hitbox_y",
 	"hurtbox_x", "hurtbox_y"]
 const BOOL_FIELDS: Array = ["hitbox_active", "hurtbox_active"]
+## FighterState.resolve input flags modelled by PureSimCore and
+## proven frame-equal in the test_60/61 segments. Compared every
+## frame; written back in drive mode.
+const STATE_FLAG_FIELDS: Array = ["is_crouching", "is_dashing",
+	"is_backdashing", "is_jumping", "is_attacking",
+	"is_air_attacking", "has_air_attacked"]
 
 var sim: PureSimCore = null
 ## Step 3: write pure position/velocity/facing/health back to live
@@ -66,6 +83,9 @@ func resync() -> void:
 		snap.facing_direction = live.facing_direction
 		snap.scale.x = live.facing_direction
 		snap.current_health = live.current_health
+		for field in STATE_FLAG_FIELDS:
+			snap.set(field, bool(live.get(field)))
+		snap.attack_type = str(live.get("attack_type"))
 		snap.sync_global_position()
 		snap.prev_position = snap.global_position
 	_started = true
@@ -90,6 +110,14 @@ func _physics_process(_delta: float) -> void:
 	frames_compared += 1
 	var pure: Dictionary = sim.snapshot_row()
 	_normalize_active(pure)
+	# State flags come straight from the pure snapshot (not
+	# snapshot_row(), whose golden-trace semantics stay untouched).
+	for i in 2:
+		var snap: PureFighterSnapshot = sim.fighters[i].snap
+		var seat: String = "p1" if i == 0 else "p2"
+		for field in STATE_FLAG_FIELDS:
+			pure[seat][field] = bool(snap.get(field))
+		pure[seat]["attack_type"] = snap.attack_type
 	# Live boxes are driven at the start of the next player physics
 	# frame, so box fields compare against the previous pure row;
 	# state/position/hp/box centres compare against the current row.
@@ -122,8 +150,10 @@ func _normalize_active(row: Dictionary) -> void:
 
 ## Step 3 write-back: pure snapshot wins for the fields the shadow
 ## comparison already proves equal (position, facing, health) plus
-## velocity, so the next live frame starts from pure state. State
-## flags/animation stay live-driven until later slices move them.
+## velocity, so the next live frame starts from pure state. Slice 3
+## adds the modelled FighterState.resolve flags + attack_type, so
+## FighterState.resolve(live) is pure-driven; animation stays
+## live-driven display until a later slice moves it.
 func _write_back() -> void:
 	for i in 2:
 		var live: Node = _world.player_a if i == 0 else _world.player_b
@@ -132,6 +162,9 @@ func _write_back() -> void:
 		live.fixed_velocity = snap.fixed_velocity
 		live.facing_direction = snap.facing_direction
 		live.current_health = snap.current_health
+		for field in STATE_FLAG_FIELDS:
+			live.set(field, bool(snap.get(field)))
+		live.attack_type = snap.attack_type
 		live.global_position = Vector2(
 			float(snap.fixed_position.x) / 1000.0,
 			float(snap.fixed_position.y) / 1000.0)
@@ -141,7 +174,7 @@ func _write_back() -> void:
 func _live_row(player: Node) -> Dictionary:
 	var hit: CollisionShape2D = player.get_node_or_null("Hitbox/HitShape")
 	var hurt: CollisionShape2D = player.get_node_or_null("Hurtbox/HurtShape")
-	return {
+	var row: Dictionary = {
 		"x": float(player.fixed_position.x) / 1000.0,
 		"y": float(player.fixed_position.y) / 1000.0,
 		"state": FighterState.state_name(FighterState.resolve(player)),
@@ -153,13 +186,19 @@ func _live_row(player: Node) -> Dictionary:
 		"hurtbox_x": hurt.global_position.x if hurt else 0.0,
 		"hurtbox_y": hurt.global_position.y if hurt else 0.0,
 	}
+	for field in STATE_FLAG_FIELDS:
+		row[field] = bool(player.get(field))
+	row["attack_type"] = str(player.get("attack_type"))
+	return row
 
 
 func _compare_seat(seat: String, live: Dictionary, pure: Dictionary,
 		inputs: Array) -> void:
 	if str(live.state) != str(pure.state):
 		_record(seat, "state", live, pure, inputs)
-	for field in BOOL_FIELDS:
+	if str(live.attack_type) != str(pure.attack_type):
+		_record(seat, "attack_type", live, pure, inputs)
+	for field in BOOL_FIELDS + STATE_FLAG_FIELDS:
 		if bool(live[field]) != bool(pure[field]):
 			_record(seat, field, live, pure, inputs)
 	for field in NUMERIC_FIELDS:
