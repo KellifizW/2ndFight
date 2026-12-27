@@ -131,6 +131,18 @@ var move_set: RefCounted = null
 var animation_conditions: Array = []
 var json_box_anim: String = ""
 var json_box_logic_frame: int = 0
+## AI-compat C1: pure-derived animation pose, shadow-compared
+## against the live AnimationTree (display still tree-driven;
+## C2 makes the sprite follow these fields). anim_name is the
+## state-machine node name FighterState.animation_for derives;
+## anim_clip is the JSON clip holding sprite_tracks (Walk blend
+## and case aliases resolved); anim_frame is the logic frame
+## (60 FPS) inside the clip; anim_blend is the Walk blend.
+var anim_name: String = "Walk"
+var anim_clip: String = "idle"
+var anim_frame: int = 0
+var anim_pos: float = 0.0
+var anim_blend: float = 0.0
 
 # Display-shell references stay null in the pure core.
 var animation_tree: RefCounted = null

@@ -184,6 +184,22 @@ var frames_compared: int = 0
 ## so the adapter lag cannot silently grow into real drift.
 var max_pos_lag: float = 0.0
 var segment: String = "live"
+## AI-compat C1 anim shadow: pure snapshot anim_name/anim_clip/
+## anim_frame vs the live AnimationTree node + combat/landing
+## clock, counted separately from divergences (display is still
+## tree-driven; C2 flips it). Mismatch pairs keyed
+## "segment|seat|pure->live" so test_71 can cap each class.
+var anim_frames_compared: int = 0
+var anim_name_match: int = 0
+var anim_clip_match: int = 0
+var anim_mismatch_pairs: Dictionary = {}
+var anim_frame_diff_hist: Dictionary = {}
+var anim_frame_max_diff: int = 0
+## Non-loop clips only: loop clips (idle/walk/cr_idle) carry an
+## arbitrary phase from before resync, so their raw diff is a
+## constant offset, not an error; they are compared circularly
+## in the histogram and excluded from this cap.
+var anim_frame_max_diff_nonloop: int = 0
 
 var _world: Node = null
 var _started: bool = false
@@ -264,6 +280,13 @@ func clear_divergences() -> void:
 	_by_field.clear()
 	frames_compared = 0
 	max_pos_lag = 0.0
+	anim_frames_compared = 0
+	anim_name_match = 0
+	anim_clip_match = 0
+	anim_mismatch_pairs.clear()
+	anim_frame_diff_hist.clear()
+	anim_frame_max_diff = 0
+	anim_frame_max_diff_nonloop = 0
 
 
 func _physics_process(_delta: float) -> void:
@@ -307,6 +330,8 @@ func _physics_process(_delta: float) -> void:
 				pure[seat][field] = _prev_pure[seat][field]
 	_compare_seat("p1", _live_row(_world.player_a), pure.p1, inputs)
 	_compare_seat("p2", _live_row(_world.player_b), pure.p2, inputs)
+	_compare_anim_shadow("p1", _world.player_a, sim.fighters[0].snap)
+	_compare_anim_shadow("p2", _world.player_b, sim.fighters[1].snap)
 	if drive_live:
 		_write_back()
 		# B1 slice 6: hit feedback replays after write-back so
@@ -673,6 +698,71 @@ func _replay_fireball_clash(ev: Dictionary) -> void:
 		if fb != null and is_instance_valid(fb) and fb.is_active \
 				and fb.has_method("_apply_fireball_clash"):
 			fb._apply_fireball_clash(contact)
+
+
+## C1: one seat's pure pose vs live display pose. Live name is
+## the tree node, except landing (tree inactive, AnimationPlayer
+## plays landing — same special case JsonDisplayDrive handles).
+## Frame compares only when names match; a name mismatch is
+## classified by pair instead of polluting the frame histogram.
+func _compare_anim_shadow(seat: String, live: Node,
+		snap: PureFighterSnapshot) -> void:
+	if live == null or snap == null:
+		return
+	var live_name: String = ""
+	var live_frame: int = 0
+	var landing: bool = live.animation_tree != null \
+			and not live.animation_tree.active \
+			and live.animation_player != null \
+			and str(live.animation_player.current_animation) == "landing"
+	if landing:
+		live_name = "landing"
+		live_frame = int(floor(live.landing_clock.logic_frame))
+	elif live.animation_state != null:
+		live_name = str(live.animation_state.get_current_node())
+		live_frame = int(floor(live.combat_clock.logic_frame))
+	if live_name == "":
+		return
+	anim_frames_compared += 1
+	var live_clip: String = live_name
+	if live.json_display != null:
+		live_clip = live.json_display._json_clip_for_tree_node(live_name)
+	if snap.anim_clip == live_clip:
+		anim_clip_match += 1
+	if snap.anim_name == live_name:
+		anim_name_match += 1
+		var diff: int = snap.anim_frame - live_frame
+		var loop_mode: String = "none"
+		var clip_len: int = 0
+		if live.json_display != null:
+			var json_data: CharacterJsonData = live.json_display.get_character_json()
+			if json_data != null:
+				loop_mode = str(json_data.get_animation(live_clip).get("loop_mode", "none"))
+				clip_len = json_data.get_animation_length_logic_frames(live_clip)
+		if loop_mode != "none" and clip_len > 0:
+			diff = ((diff % clip_len) + clip_len) % clip_len
+			if diff > clip_len / 2:
+				diff -= clip_len
+		else:
+			anim_frame_max_diff_nonloop = maxi(
+				anim_frame_max_diff_nonloop, absi(diff))
+		anim_frame_diff_hist[diff] = int(anim_frame_diff_hist.get(diff, 0)) + 1
+		anim_frame_max_diff = maxi(anim_frame_max_diff, absi(diff))
+	else:
+		var key: String = "%s|%s|%s->%s" % [segment, seat, snap.anim_name, live_name]
+		anim_mismatch_pairs[key] = int(anim_mismatch_pairs.get(key, 0)) + 1
+
+
+func anim_shadow_summary() -> Dictionary:
+	return {
+		"frames": anim_frames_compared,
+		"name_match": anim_name_match,
+		"clip_match": anim_clip_match,
+		"mismatch_pairs": anim_mismatch_pairs.duplicate(),
+		"frame_diff_hist": anim_frame_diff_hist.duplicate(),
+		"frame_max_diff": anim_frame_max_diff,
+		"frame_max_diff_nonloop": anim_frame_max_diff_nonloop,
+	}
 
 
 func _live_row(player: Node) -> Dictionary:
