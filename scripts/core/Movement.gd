@@ -433,7 +433,23 @@ func _physics_process(delta: float) -> void:
 				expected_time, frame_time, 1.0 / max(frame_time, 0.0001)
 			])
 	
-	blocking_handler.handle_blocking(input_dir, is_special_moving)
+	# AI-compat B1 slice 2: live blocking-stance sampling is
+	# retired under pure drive. PureSimCore runs the same
+	# BlockingHandler on the snapshot (same input, same order
+	# before landing/dash/walk), and is_holding_back /
+	# is_crouch_blocking / is_proximity_blocking are write-back
+	# authoritative, so the live write only fought write-back
+	# within the frame. Within-frame live consumers (walk
+	# proximity stop, take_hit block decision, animation
+	# resolve) now read last frame's pure stance; hit/block
+	# booking already lagged pure by one frame (A3), so
+	# take_hit's block decision now matches the pure booking
+	# frame instead of re-sampling a newer input. It still runs
+	# with PURE_DRIVE=0, keeping the escape hatch a complete
+	# old shell; deleting the handler call outright waits until
+	# the hatch itself is retired (stage B end).
+	if not _pure_drive_active():
+		blocking_handler.handle_blocking(input_dir, is_special_moving)
 	
 	# 【關鍵修復】著地處理必須在 dash 之前，以清除 dash 相關狀態
 	# 否則著地時的輸入會触發遺留的 pending_dash_dir
@@ -568,6 +584,11 @@ func _reset_layground_with_health_check() -> void:
 	knockfly_handler.reset_layground_with_health_check()
 
 
+func _pure_drive_active() -> bool:
+	return world != null and world.has_method("pure_drive_active") \
+		and world.pure_drive_active()
+
+
 func apply_health_damage(damage: float) -> float:
 	# A2 default drive: PureSimCore already booked this damage
 	# and write-back set current_health to the pure value. The
@@ -575,8 +596,7 @@ func apply_health_damage(damage: float) -> float:
 	# subtracting again would double-apply for one frame (and
 	# could transiently cross 0 and trigger KO slow-mo) before
 	# write-back restores it. HP is pure-authoritative.
-	if world != null and world.has_method("pure_drive_active") \
-			and world.pure_drive_active():
+	if _pure_drive_active():
 		sync_healthbar_display()
 		return current_health
 	current_health = RoundSim.apply_damage(current_health, damage, max_health)
