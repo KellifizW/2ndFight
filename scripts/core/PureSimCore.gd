@@ -109,6 +109,7 @@ class FighterRuntime:
 	var spmove_initial_speed: float = 0.0
 	var throw_phase: String = "none"
 	var throw_hold_start: int = -1
+	var throw_start_frame: int = -1
 	var handlers: Dictionary = {}
 	var melee_was_overlapping: bool = false
 	var melee_hit_applied: bool = false
@@ -786,8 +787,13 @@ func _attack_step(rt: FighterRuntime, opp: FighterRuntime, inp: Dictionary) -> v
 			snap.is_attacking = true
 			snap.attack_type = "throw_enter"
 			snap.attack_duration_timer = _clip_physics_frames(rt, "throw_enter")
+			if snap.attack_duration_timer <= 0:
+				# WOO has no throw_enter clip yet (E2 finding):
+				# default to DAV/DEN timing so startup can end.
+				snap.attack_duration_timer = 60
 			snap.fixed_velocity.x = 0
 			rt.throw_phase = "startup"
+			rt.throw_start_frame = frame
 			return
 	# AttackExecutor.BUTTON_PRIORITY (heavy > medium > light). The
 	# prefix comes from stance: jump_mp in the air, cr_lp while
@@ -915,7 +921,15 @@ func _throw_step(rt: FighterRuntime, opp: FighterRuntime, _inp: Dictionary) -> v
 				rt.throw_phase = "none"
 				return
 			if _throw_boxes_overlap(rt, opp) and FighterState.can_be_thrown(opp.snap):
-				_lock_throw(rt, opp)
+				# Mutual throw (E2): live ThrowHandler design is
+				# throw escape when both are in startup — neither
+				# grabs, both reset with corner-push knockback.
+				# Without this both seats ping-pong re-locking and
+				# stick in THROWING forever (E1 WOO mirror).
+				if opp.throw_phase == "startup":
+					_throw_escape(rt, opp)
+				else:
+					_lock_throw(rt, opp)
 		"hold":
 			var throw_data: Dictionary = rt.json.get_throw_data()
 			var hold_physics: int = int(throw_data.get("hold_duration_frames", 30)) * 2
@@ -935,9 +949,28 @@ func _throw_step(rt: FighterRuntime, opp: FighterRuntime, _inp: Dictionary) -> v
 				opp.snap.is_being_thrown = false
 
 
+func _throw_escape(rt: FighterRuntime, opp: FighterRuntime) -> void:
+	for fighter in [rt, opp]:
+		var data: Dictionary = fighter.json.get_throw_data()
+		var escape_frames: int = int(data.get("throw_escape_knockback_frames", 20))
+		var escape_distance: float = float(data.get("throw_escape_knockback_distance", 50.0))
+		fighter.throw_phase = "none"
+		fighter.snap.is_attacking = false
+		fighter.snap.attack_type = "none"
+		fighter.snap.attack_duration_timer = 0
+		fighter.snap.is_being_thrown = false
+		fighter.snap.corner_push_velocity = _required_knockback_velocity(
+			int(escape_distance * SIM_SCALE), escape_frames)
+		fighter.snap.corner_push_frames = escape_frames
+		fighter.snap.initial_corner_push_frames = escape_frames
+	events.append({"frame": frame, "seat": rt.snap.seat,
+		"method": "throw_escape"})
+
+
 func _lock_throw(rt: FighterRuntime, opp: FighterRuntime) -> void:
 	rt.throw_phase = "hold"
 	rt.throw_hold_start = frame
+	opp.throw_phase = "none"
 	opp.snap.is_being_thrown = true
 	opp.snap.is_attacking = false
 	opp.snap.is_proximity_blocking = false
@@ -972,13 +1005,29 @@ func _throw_boxes_overlap(a: FighterRuntime, b: FighterRuntime) -> bool:
 	# Grab check runs after the combat clock advance in the live shell.
 	var raw: Dictionary = a.json.get_box_at_frame(a.anim, "throw_hit",
 		int(floor(a.clock.logic_frame - 0.5)))
+	if a.json.get_animation("throw_enter").is_empty():
+		# Missing throw clip (WOO): mirror DAV/DEN throw_hit
+		# (logic 3-6 active, pos 50,0 size 100x300) by elapsed
+		# startup frames so the grab can still resolve/escape.
+		var elapsed: int = frame - a.throw_start_frame
+		if a.throw_phase == "startup" and elapsed >= 6 and elapsed <= 12:
+			raw = {"position": Vector2(50, 0), "size": Vector2(100, 300),
+				"active": true}
 	var hit: Dictionary = HitSim.make_world_box(a.snap.global_position,
 		a.snap.facing_direction, raw.get("position", Vector2.ZERO),
 		raw.get("size", Vector2.ZERO), bool(raw.get("active", false)))
 	if not HitSim.is_hittable(hit):
 		return false
+	var opp_boxes: Array = [_world_box(b, "throw_hit"),
+		_world_box(b, "throw_hurt")]
+	if not HitSim.is_hittable(opp_boxes[0]) \
+			and not HitSim.is_hittable(opp_boxes[1]):
+		# Missing throw clips (WOO): body-sized hurt fallback.
+		opp_boxes = [HitSim.make_world_box(b.snap.global_position,
+			b.snap.facing_direction, Vector2.ZERO,
+			Vector2(100, 300), true)]
 	return HitSim.any_overlap([hit, _world_box(a, "throw_hurt")],
-		[_world_box(b, "throw_hit"), _world_box(b, "throw_hurt")])
+		opp_boxes)
 
 
 func _world_box(rt: FighterRuntime, box_name: String) -> Dictionary:
