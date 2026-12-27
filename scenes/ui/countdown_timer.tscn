@@ -29,4 +29,3 @@ theme_override_constants/outline_size = 16
 theme_override_font_sizes/normal_font_size = 64
 bbcode_enabled = true
 
-[node name="CountdownTimer" type="Timer" parent="."]

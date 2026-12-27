@@ -96,7 +96,7 @@ var frame_counter: FrameCounter = null
 var is_fading_out: bool = false
 var is_bgm_enabled: bool = true
 var _bgm_started: bool = false
-## Round timer and HP helpers. Timer units stay wall-clock seconds.
+## Round timer and HP helpers. Countdown is frame-based (step 5).
 var round_sim: RoundSim = RoundSim.new()
 
 func _ready() -> void:

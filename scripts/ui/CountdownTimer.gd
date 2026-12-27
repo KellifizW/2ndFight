@@ -4,7 +4,6 @@ extends Control
 var last_tens: int = -1           # 用來偵測十位數變化
 
 @onready var label: RichTextLabel = $CountdownLabel
-@onready var timer: Timer = $CountdownTimer
 
 signal countdown_finished  # 倒數結束訊號（供其他系統使用）
 
@@ -19,26 +18,26 @@ func bind_round_sim(sim: RoundSim) -> void:
 	update_display()
 
 func _ready() -> void:
-	update_display()
-	timer.timeout.connect(_on_timer_timeout)
-	timer.start()
-
-func _on_timer_timeout() -> void:
-	# Wall-clock seconds. RoundSim owns the countdown; this node only displays it.
-	if round_sim != null:
-		var finished: bool = round_sim.tick_second()
+	# Unbound fallback (standalone scene): own a RoundSim so the
+	# frame countdown still runs; world bind replaces it.
+	if round_sim == null:
+		round_sim = RoundSim.new()
+		total_time = round_sim.total_seconds
 		remaining_time = round_sim.remaining_seconds
-		if finished:
-			timer.stop()
-			countdown_finished.emit()
-	else:
-		remaining_time -= 1
-		if remaining_time < 0:
-			remaining_time = 0
-			timer.stop()
-			countdown_finished.emit()  # 發送訊號給其他節點（如勝負判定）
-	
 	update_display()
+
+func _physics_process(_delta: float) -> void:
+	# Frame-based countdown (step 5): RoundSim owns the clock and
+	# advances one physics frame per tick; this node only displays
+	# the derived seconds. No wall-clock Timer node.
+	if round_sim == null or round_sim.timer_finished:
+		return
+	var finished: bool = round_sim.tick_frame()
+	if round_sim.remaining_seconds != remaining_time:
+		remaining_time = round_sim.remaining_seconds
+		update_display()
+	if finished:
+		countdown_finished.emit()  # 發送訊號給其他節點（如勝負判定）
 
 func update_display() -> void:
 	# 特殊處理：時間到底（00）時完全靜止顯示金黃色 00
