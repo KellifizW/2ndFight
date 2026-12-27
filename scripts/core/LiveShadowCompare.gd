@@ -517,7 +517,23 @@ func _replay_attack_start(live: Node, attack_name: String) -> void:
 	elif live.ATTACK_TABLE.has(attack_name):
 		live.current_damage = live.ATTACK_TABLE[attack_name].damage
 	live.debug_attack_execution_count += 1
-	live.attack_start_frame = Engine.get_physics_frames()
+	# attack_start_frame must use the FrameCounter clock, exactly
+	# like live Player._execute_attack did: world advantage math
+	# subtracts it from hit_frame, which is a FrameCounter frame.
+	# Engine.get_physics_frames() never pauses, while FrameCounter
+	# pauses through hitstop (and resets per round), so mixing
+	# clocks skewed displayed advantage by ~19 physics frames
+	# (~9-10 logic frames) more after every hit (Wan, 2026-12-27:
+	# heavy-attack advantage display far off). test_65 locks this.
+	# Phase: this replay runs at physics priority 1000, after
+	# FrameCounter has already counted the current frame; live
+	# _execute_attack recorded before that count. The -1 aligns
+	# the phase so start+duration lands on the measured recovery
+	# frame (without it hit advantage reads 1 logic frame low).
+	if _world != null and _world.frame_counter != null:
+		live.attack_start_frame = _world.frame_counter.get_current_frame() - 1
+	else:
+		live.attack_start_frame = -1
 	live.last_executed_attack = attack_name
 	live.last_executed_attack_frame = Engine.get_physics_frames()
 	if not is_throw:
