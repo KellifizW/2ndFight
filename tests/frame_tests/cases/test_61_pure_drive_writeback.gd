@@ -6,6 +6,11 @@ extends "res://tests/frame_tests/frame_test_case.gd"
 ## the live players so pure is authoritative for those fields and
 ## drift cannot accumulate. A deliberate live-position perturbation
 ## must be recorded as a divergence and then corrected by write-back.
+##
+## Slice 3: write-back also covers the modelled FighterState.resolve
+## flags + attack_type (compared every frame, so any flag
+## divergence fails the segment allowances below), and a deliberate
+## live flag perturbation must likewise be recorded and corrected.
 
 var shadow: Node = null
 var results: Dictionary = {}
@@ -32,6 +37,12 @@ func _finish_segment(name: String) -> void:
 			"%s seat %d live position != pure after write-back" % [name, i])
 		check(is_equal_approx(live.current_health, snap.current_health),
 			"%s seat %d live health != pure after write-back" % [name, i])
+		# Slice 3: state flags + attack_type are pure-authoritative.
+		for field in LiveShadowCompare.STATE_FLAG_FIELDS:
+			check(bool(live.get(field)) == bool(snap.get(field)),
+				"%s seat %d live %s != pure after write-back" % [name, i, field])
+		check(str(live.get("attack_type")) == snap.attack_type,
+			"%s seat %d live attack_type != pure after write-back" % [name, i])
 
 
 func run() -> bool:
@@ -132,4 +143,18 @@ func run() -> bool:
 		"perturbation was not recorded as a divergence")
 	check(p1.fixed_position == shadow.sim.fighters[0].snap.fixed_position,
 		"write-back did not correct perturbed live position")
+
+	# Flag perturbation (slice 3): flip a live state flag pure does
+	# not have; the next comparison must record it, and write-back
+	# must restore the pure flag. has_air_attacked is only cleared
+	# live on landing/reset, so grounded idle will not mask it.
+	_segment("perturb_flag")
+	await await_frames(10)
+	before = shadow.divergence_count
+	p1.has_air_attacked = true
+	await await_frames(3)
+	check(shadow.divergence_count > before,
+		"flag perturbation was not recorded as a divergence")
+	check(p1.has_air_attacked == shadow.sim.fighters[0].snap.has_air_attacked,
+		"write-back did not correct perturbed live flag")
 	return not has_failures()

@@ -559,7 +559,9 @@ func _start_super(rt: FighterRuntime) -> void:
 	snap.move_set.current_move_state.total_duration = float(duration_physics)
 	snap.is_facing_locked = true
 	snap.is_attacking = false
-	snap.attack_type = "none"
+	# MoveSet._start_special writes parent.attack_type = move_name;
+	# the player tail clears it next frame (see _attack_step).
+	snap.attack_type = "super"
 	rt.cancel_open = false
 	rt.spmove_name = "super"
 	rt.spmove_data = data
@@ -589,6 +591,12 @@ func _start_super(rt: FighterRuntime) -> void:
 func _attack_step(rt: FighterRuntime, opp: FighterRuntime, inp: Dictionary) -> void:
 	var snap: PureFighterSnapshot = rt.snap
 	if snap.move_set.is_spmove:
+		# Player._physics_process tail: while a special runs, the
+		# normal-attack flags stay cleared. This is what makes the
+		# attack_type = move_name written by _start_special visible
+		# for exactly one frame (the start frame) in live play.
+		snap.is_attacking = false
+		snap.attack_type = "none"
 		return
 	# MoveSet._handle_input order: super first. Guards mirror
 	# process_move (on floor, dash commitment) and _start_special
@@ -672,7 +680,10 @@ func _start_spmove(rt: FighterRuntime, move_name: String) -> void:
 	rt.spmove_name = move_name
 	rt.spmove_timer = _clip_physics_frames(rt, move_name)
 	rt.snap.is_attacking = false
-	rt.snap.attack_type = "none"
+	# MoveSet._start_special: parent.attack_type = move_name for the
+	# start frame; cleared next frame by the player tail mirror in
+	# _attack_step.
+	rt.snap.attack_type = move_name
 	rt.snap.fixed_velocity.x = 0
 	rt.cancel_open = false
 
