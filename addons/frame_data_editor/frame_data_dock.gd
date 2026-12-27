@@ -6,6 +6,43 @@ extends VBoxContainer
 
 const JsonEditor := preload("res://addons/frame_data_editor/character_json_editor.gd")
 const PreviewScript := preload("res://addons/frame_data_editor/frame_preview.gd")
+const CurvePreviewScript := preload("res://addons/frame_data_editor/special_curve_preview.gd")
+
+# Special fields: [field, label, min, max, step, advanced]
+# JSON moves.specials is the single source of truth (no .tres anymore).
+const SPECIAL_FIELDS: Array = [
+	["caster_jump_enabled", "Caster Jump", 0, 1, 1, false],
+	["caster_jump_delay_frames", "Jump Delay (f)", 0, 60, 1, false],
+	["caster_jump_vertical_speed", "Jump Speed Y", -4000, 0, 10, false],
+	["caster_jump_gravity", "Jump Gravity", 0, 20000000, 100000, false],
+	["duration_frames", "Duration (f)", 1, 300, 1, false],
+	["movement_duration_frames", "Movement Dur (f)", 0, 300, 1, false],
+	["move_distance", "Move Distance", 0, 1000, 1, false],
+	["damage", "Damage", 0, 200, 1, false],
+	["hitstun_frames", "Hitstun (f)", 0, 120, 1, false],
+	["blockstun_frames", "Blockstun (f)", 0, 120, 1, false],
+	["knockback", "Knockback", 0, 1000, 10, false],
+	["acceleration_curve", "Accel Curve 0-3", 0, 3, 1, true],
+	["stationary_ratio", "Stationary Ratio", 0, 1, 0.01, true],
+	["acceleration_ratio", "Accel Ratio", 0, 1, 0.01, true],
+	["deceleration_ratio", "Decel Ratio", 0, 1, 0.01, true],
+	["gravity", "Gravity (fallback)", 0, 20000000, 100000, true],
+	["trajectory_delay_frames", "Trajectory Delay (f)", 0, 60, 1, true],
+	["is_projectile", "Is Projectile", 0, 1, 1, true],
+	["projectile_speed", "Projectile Speed", 0, 3000, 10, true],
+	["is_multi_hit", "Is Multi Hit", 0, 1, 1, true],
+	["is_freeze", "Is Freeze", 0, 1, 1, true],
+	["penetrable", "Penetrable", 0, 1, 1, true],
+	["knockfly_force_enable", "Knockfly Force", 0, 1, 1, true],
+	["knockfly_horizontal_speed", "Knockfly Speed X", 0, 6000, 50, true],
+	["knockfly_vertical_speed", "Knockfly Speed Y", -4000, 0, 10, true],
+	["knockfly_gravity", "Knockfly Gravity", 0, 20000000, 100000, true],
+]
+const SPECIAL_BOOL_FIELDS := ["caster_jump_enabled", "is_projectile",
+	"is_multi_hit", "is_freeze", "penetrable", "knockfly_force_enable"]
+const SPECIAL_INT_FIELDS := ["caster_jump_delay_frames", "duration_frames",
+	"movement_duration_frames", "hitstun_frames", "blockstun_frames",
+	"acceleration_curve", "trajectory_delay_frames"]
 
 const CHARACTERS := {
 	"DAV": "res://data/json/dav.json",
@@ -23,6 +60,11 @@ var _content: VBoxContainer
 var _play_button: Button
 var _spins: Dictionary = {}  # name -> SpinBox
 var _flip_check: CheckBox
+var _special_option: OptionButton
+var _curve_preview: Control
+var _special_fields_box: VBoxContainer
+var _advanced_box: VBoxContainer
+var _special_name: String = ""
 var _ghost_check: CheckBox
 var _boxes_check: CheckBox
 
@@ -136,6 +178,33 @@ func _build_ui() -> void:
 	_flip_check.toggled.connect(func(on: bool) -> void: _apply_edit("flip_h", on))
 	_content.add_child(_flip_check)
 
+	_content.add_child(HSeparator.new())
+	var special_title := Label.new()
+	special_title.text = "Special Move (JSON moves.specials)"
+	special_title.add_theme_font_size_override("font_size", 14)
+	_content.add_child(special_title)
+	_special_option = OptionButton.new()
+	_special_option.item_selected.connect(func(i: int) -> void:
+		_load_special(_special_option.get_item_text(i)))
+	_content.add_child(_special_option)
+	_curve_preview = CurvePreviewScript.new()
+	_content.add_child(_curve_preview)
+	var curve_hint := Label.new()
+	curve_hint.text = "黃線=本體高度，藍線=移動距離；紅帶=active。曲線對動畫分段睇對唔對齊。"
+	curve_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_content.add_child(curve_hint)
+	_special_fields_box = VBoxContainer.new()
+	_content.add_child(_special_fields_box)
+	var advanced_check := CheckBox.new()
+	advanced_check.text = "進階欄位"
+	advanced_check.toggled.connect(func(on: bool) -> void:
+		_advanced_box.visible = on)
+	_content.add_child(advanced_check)
+	_advanced_box = VBoxContainer.new()
+	_advanced_box.visible = false
+	_content.add_child(_advanced_box)
+	_build_special_fields()
+
 	var buttons := HBoxContainer.new()
 	var save_button := Button.new()
 	save_button.text = "💾 Save JSON"
@@ -146,6 +215,7 @@ func _build_ui() -> void:
 	revert_button.pressed.connect(func() -> void:
 		_editor.revert()
 		_load_animation(_anim_name)
+		_load_special(_special_name)
 		_set_status("Reverted to file on disk."))
 	buttons.add_child(revert_button)
 	_content.add_child(buttons)
@@ -199,6 +269,14 @@ func _load_character(char_name: String) -> void:
 	var idx: int = _editor.animation_names().find(preferred)
 	_anim_option.selected = maxi(0, idx)
 	_load_animation(_anim_option.get_item_text(_anim_option.selected))
+	_special_option.clear()
+	for special_name: String in _editor.special_names():
+		_special_option.add_item(special_name)
+	var sp_preferred := "smd_623K" if char_name == "WOO" else ""
+	var sp_idx: int = _editor.special_names().find(sp_preferred)
+	_special_option.selected = maxi(0, sp_idx)
+	if _special_option.item_count > 0:
+		_load_special(_special_option.get_item_text(_special_option.selected))
 	_set_status("Loaded %s — %d animations." % [CHARACTERS[char_name], _anim_option.item_count])
 
 
@@ -347,3 +425,95 @@ func _save() -> void:
 func _set_status(message: String) -> void:
 	if _status:
 		_status.text = message
+
+
+# --- Special move editing --------------------------------------------------
+# Edits write straight into JSON moves.specials.<name>.data via targeted
+# text replacement; Save/Revert above cover sprite + special together.
+
+func _build_special_fields() -> void:
+	for spec: Array in SPECIAL_FIELDS:
+		var field: String = spec[0]
+		var parent_box: VBoxContainer = _advanced_box if bool(spec[5]) else _special_fields_box
+		if SPECIAL_BOOL_FIELDS.has(field):
+			var check := CheckBox.new()
+			check.text = str(spec[1])
+			check.toggled.connect(func(on: bool) -> void:
+				_apply_special_edit(field, on))
+			parent_box.add_child(check)
+			_spins["special:" + field] = check
+		else:
+			_add_special_spin_row(parent_box, str(spec[1]), field,
+				float(spec[2]), float(spec[3]), float(spec[4]))
+
+
+func _add_special_spin_row(parent_box: VBoxContainer, label_text: String,
+		field: String, min_v: float, max_v: float, step: float) -> void:
+	var row := HBoxContainer.new()
+	var label := Label.new()
+	label.text = label_text
+	label.custom_minimum_size = Vector2(130, 0)
+	row.add_child(label)
+	var slider := HSlider.new()
+	slider.min_value = min_v
+	slider.max_value = max_v
+	slider.step = step
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(slider)
+	var spin := SpinBox.new()
+	spin.min_value = min_v
+	spin.max_value = max_v
+	spin.step = step
+	spin.custom_minimum_size = Vector2(96, 0)
+	row.add_child(spin)
+	slider.value_changed.connect(func(v: float) -> void:
+		if not _updating_ui:
+			spin.value = v)
+	spin.value_changed.connect(func(v: float) -> void:
+		slider.value = v
+		if SPECIAL_INT_FIELDS.has(field):
+			_apply_special_edit(field, int(round(v)))
+		else:
+			_apply_special_edit(field, v))
+	_spins["special:" + field] = spin
+	parent_box.add_child(row)
+
+
+func _load_special(special_name: String) -> void:
+	if special_name.is_empty():
+		return
+	_special_name = special_name
+	_updating_ui = true
+	var data: Dictionary = _editor.get_special(special_name)
+	for spec: Array in SPECIAL_FIELDS:
+		var field: String = spec[0]
+		var control: Variant = _spins.get("special:" + field)
+		if control == null:
+			continue
+		if SPECIAL_BOOL_FIELDS.has(field):
+			(control as CheckBox).button_pressed = bool(data.get(field, false))
+		else:
+			(control as SpinBox).value = float(data.get(field, 0.0))
+	_updating_ui = false
+	_refresh_curve()
+
+
+func _refresh_curve() -> void:
+	_curve_preview.special = _editor.get_special(_special_name)
+	# Matching animation for startup/active/recovery bands: move_id
+	# usually equals the animation name (623K, 214K, dp...).
+	var move_id := str(_editor.get_special(_special_name).get("move_id", ""))
+	var anim: Dictionary = _editor.get_animation(move_id)
+	_curve_preview.summary = anim.get("frame_summary", {})
+	_curve_preview.refresh()
+
+
+func _apply_special_edit(field: String, value: Variant) -> void:
+	if _updating_ui or _special_name.is_empty():
+		return
+	var err: Error = _editor.set_special_field(_special_name, field, value)
+	if err != OK:
+		_set_status("Special edit failed (error %d) — field %s" % [err, field])
+		return
+	_refresh_curve()
+	_set_status("Unsaved: %s %s = %s" % [_special_name, field, str(value)])

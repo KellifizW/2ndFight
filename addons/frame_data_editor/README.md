@@ -31,6 +31,30 @@ Project → Project Settings → Plugins 確認 "Frame Data Editor" 已勾選。
    `user://frame_data_editor_backups/`。
 6. **↩ Revert** 放棄未存檔嘅改動，回復到磁碟上嘅版本。
 
+## Special 招式參數編輯
+
+Dock 下半部 **「Special Move」** 區直接編輯 JSON `moves.specials`
+（16 招，JSON 係唯一真相來源，無 .tres）。揀招之後：
+
+- **曲線預覽**：黃線係本體高度、藍線係移動距離，底色分段係
+  startup（藍）/ active（紅）/ recovery（綠），標住 apex 高度同
+  落地幀。改參數曲線即時更新，睇本體曲線同動畫分段對唔對齊。
+- **常用欄位**：Caster Jump 開關、Jump Delay、Jump Speed Y、
+  Jump Gravity、Duration、Movement Duration、Move Distance、
+  Damage、Hitstun、Blockstun、Knockback，slider 或數值欄改。
+- **進階欄位**（勾選展開）：加速曲線同三段 ratio、projectile、
+  knockfly 等其餘欄位。
+- 存檔同上面一樣：💾 Save JSON 定點改寫，只改郁過嘅數值，
+  diff 好細；Revert 一併回復 sprite 同 special 改動。
+
+### 範例：調 WOO 623K 跳躍曲線
+
+揀 WOO → Special 揀 `smd_623K`。想早啲起跳就減 Jump Delay
+（現時 10 幀）；想飛高啲就 Jump Speed Y 更負（現時 -1500）
+或減 Jump Gravity（現時 8000000）；睇黃線 apex 同落地幀係咪
+對齊 active 紅帶（14–16 幀）同著地動畫段，調到啱撳 Save JSON。
+改完重新運行遊戲生效。
+
 ## 注意
 
 - 改完存檔後，遊戲要重新運行先見到效果（JSON 喺開局時載入）。

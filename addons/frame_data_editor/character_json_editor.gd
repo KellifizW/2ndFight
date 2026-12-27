@@ -141,6 +141,71 @@ func set_prop(anim_name: String, prop: String, logic_frame: int, value: Variant)
 	return OK
 
 
+## --- Special move data (moves.specials.<name>.data) -------------------
+## JSON is the single source of truth for specials (slice 2 deleted the
+## .tres files); the plugin edits these fields directly in the JSON.
+
+func special_names() -> Array:
+	var names: Array = (data.get("moves", {}) as Dictionary).get("specials", {}).keys()
+	names.sort()
+	return names
+
+
+func get_special(special_name: String) -> Dictionary:
+	var entry: Dictionary = (data.get("moves", {}) as Dictionary).get("specials", {}).get(special_name, {})
+	return entry.get("data", {})
+
+
+## Targeted text replacement of one scalar field inside
+## moves.specials.<special>.data; every other byte stays untouched.
+func set_special_field(special_name: String, field: String, value: Variant) -> Error:
+	var moves_idx := _find_key(text, "moves", 0)
+	if moves_idx == -1:
+		return ERR_INVALID_DATA
+	var specials_idx := _find_key(text, "specials", moves_idx)
+	if specials_idx == -1:
+		return ERR_INVALID_DATA
+	var special_idx := _find_key(text, special_name, specials_idx)
+	if special_idx == -1:
+		return ERR_INVALID_DATA
+	var data_idx := _find_key(text, "data", special_idx)
+	if data_idx == -1:
+		return ERR_INVALID_DATA
+	var obj_open := text.find("{", data_idx)
+	if obj_open == -1:
+		return ERR_INVALID_DATA
+	var obj_close := _match_bracket(text, obj_open)
+	if obj_close == -1:
+		return ERR_INVALID_DATA
+	var field_idx := _find_key(text, field, obj_open)
+	if field_idx == -1 or field_idx > obj_close:
+		return ERR_INVALID_DATA
+	var v_start := field_idx
+	while v_start < text.length() and text[v_start] in " \t\n":
+		v_start += 1
+	if text[v_start] in "[{\"":
+		return ERR_INVALID_DATA  # only scalar fields are editable here
+	var v_end := v_start
+	while v_end < text.length() and text[v_end] not in ",\n}":
+		v_end += 1
+	var formatted: String
+	if value is bool:
+		formatted = "true" if value else "false"
+	elif value is int:
+		formatted = str(value)
+	else:
+		formatted = _format_number(float(value))
+	var new_text := text.left(v_start) + formatted + text.substr(v_end)
+	if new_text != text:
+		var parsed: Variant = JSON.parse_string(new_text)
+		if typeof(parsed) != TYPE_DICTIONARY:
+			return ERR_PARSE_ERROR
+		text = new_text
+		data = parsed
+		dirty = true
+	return OK
+
+
 func save() -> Error:
 	# Backup the previous on-disk version under user:// before overwriting.
 	var backup_dir := "user://frame_data_editor_backups"
@@ -179,7 +244,7 @@ static func _vec2(v: Variant) -> Vector2:
 # byte untouched.
 
 static func _format_number(v: float) -> String:
-	if is_equal_approx(v, roundf(v)) and absf(v) < 100000.0:
+	if is_equal_approx(v, roundf(v)) and absf(v) < 100000000.0:
 		return str(int(roundf(v)))
 	var s := "%.6f" % v
 	while s.ends_with("0"):
