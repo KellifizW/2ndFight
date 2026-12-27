@@ -29,11 +29,13 @@ class_name LiveShadowCompare extends Node
 ## Step 3 slice 4 (combat write-back): hit/block segments prove
 ## the stun timers and holding-back/crouch block stance
 ## frame-equal (modulo the live Area2D one-frame hit-application
-## lag), so they join drive write-back. Knockfly/layground/
-## being-thrown and the proximity flags are compared every frame
-## but not written back yet: no driven segment exercises the
-## former, and live proximity (Area2D overlap) lags pure by
-## 1-3 frames at the edges. Animation stays live-driven.
+## lag), so they join drive write-back.
+## Step 3 slice 5 (throw write-back): the throw segment proves
+## being-thrown/knockfly/layground frame-equal (only hitbox
+## centre timing diverges), so they join drive write-back too.
+## Only the proximity flags stay compare-only: live proximity
+## (Area2D overlap) lags pure by 1-3 frames at the edges.
+## Animation stays live-driven.
 
 const EPS: float = 0.0001
 const MAX_RECORDED: int = 200
@@ -50,11 +52,11 @@ const STATE_FLAG_FIELDS: Array = ["is_crouching", "is_dashing",
 ## in the test_60/61 hit/block segments (slice 4). Compared every
 ## frame; written back in drive mode.
 const COMBAT_FLAG_FIELDS: Array = ["is_crouch_blocking",
-	"is_holding_back"]
+	"is_holding_back", "is_knockfly", "is_layground",
+	"is_being_thrown"]
 const COMBAT_INT_FIELDS: Array = ["hitstun_frames", "blockstun_frames"]
 ## Compared every frame, never written back (see header).
-const COMBAT_COMPARE_ONLY_FIELDS: Array = ["is_knockfly",
-	"is_layground", "is_being_thrown", "is_proximity_blocking",
+const COMBAT_COMPARE_ONLY_FIELDS: Array = ["is_proximity_blocking",
 	"is_opponent_proximity"]
 
 var sim: PureSimCore = null

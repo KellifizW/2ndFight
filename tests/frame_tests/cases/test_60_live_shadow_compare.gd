@@ -113,7 +113,31 @@ func run() -> bool:
 	check(is_equal_approx(p2.current_health, hp_before_block),
 		"block segment: p2 hp should not drop, %s -> %s" % [hp_before_block, p2.current_health])
 
+	# Throw (slice 5): st_lp+st_lk at 80px (golden-trace geometry);
+	# being-thrown/knockfly/layground must match frame for frame.
+	teleport_x(p1, 600.0)
+	teleport_x(p2, 680.0)
+	await await_frames(4)
+	var hp_before_throw: float = p2.current_health
+	_segment("throw")
+	Input.action_press("st_lp")
+	Input.action_press("st_lk")
+	await await_frames(1)
+	Input.action_release("st_lp")
+	Input.action_release("st_lk")
+	await _settle(720)
+	_finish_segment("throw")
+	check(p2.current_health < hp_before_throw,
+		"throw segment: p2 should have taken throw damage, hp=%s" % p2.current_health)
+	check(not p2.is_knockfly and not p2.is_layground and not p2.is_being_thrown,
+		"throw segment: p2 should have recovered by segment end")
+
 	# Super (freeze, travel, caster jump, airborne-extended end).
+	# Teleport apart first: the throw leaves p2 in super range,
+	# and this segment measures the whiff travel, not a hit.
+	teleport_x(p1, 300.0)
+	teleport_x(p2, 1200.0)
+	await await_frames(4)
 	_segment("super")
 	await tap("super")
 	await _settle(360)
@@ -153,6 +177,17 @@ func run() -> bool:
 	# (state/hp/stun-timer, 1 frame each) and live proximity
 	# overlap lags pure by 1-3 frames at the edges. Box timing
 	# may diverge as in the other attack segments.
+	# throw (slice 5): being-thrown/knockfly/layground, state,
+	# position and hp must match; only box centre timing may
+	# diverge, as in the other attack segments.
+	check(int(results.throw.frames_compared) > 0,
+		"throw segment compared no frames")
+	for field in results.throw.by_field:
+		check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
+			"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active",
+			"p2.hitbox_x", "p2.hitbox_y", "p2.hitbox_active",
+			"p2.hurtbox_x", "p2.hurtbox_y", "p2.hurtbox_active"],
+			"throw unexpected divergence field %s" % field)
 	var phase_caps: Dictionary = {"p2.state": 1, "p2.hp": 1,
 		"p2.hitstun_frames": 1, "p2.blockstun_frames": 1,
 		"p2.is_opponent_proximity": 4, "p2.is_proximity_blocking": 4}
