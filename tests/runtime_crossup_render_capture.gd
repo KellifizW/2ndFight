@@ -46,7 +46,7 @@ func _run() -> void:
 	for i in range(360):
 		await physics_frame
 		await process_frame
-		var current_anim: String = dav.animation_state.get_current_node() if dav.animation_state else "none"
+		var current_anim: String = dav.display_anim_name
 		if _is_landing_active(dav, current_anim) and not saved_landing:
 			saved_landing = true
 			_save_viewport(LANDING_CAPTURE)
@@ -61,7 +61,7 @@ func _run() -> void:
 	_save_viewport(FINAL_CAPTURE)
 	print("[RENDER_CAPTURE_FINAL] landing_saved=%s %s landing_path=%s final_path=%s" % [
 		saved_landing,
-		_snapshot(dav, opponent, dav.animation_state.get_current_node() if dav.animation_state else "none"),
+		_snapshot(dav, opponent, dav.display_anim_name),
 		LANDING_CAPTURE,
 		FINAL_CAPTURE,
 	])
@@ -77,8 +77,8 @@ func _snapshot(player: Node, opponent: Node, anim: String) -> String:
 	var sprite_offset: Vector2 = animated_sprite.offset if animated_sprite else Vector2.ZERO
 	var sprite_anim: String = str(animated_sprite.animation) if animated_sprite else "none"
 	var sprite_frame: int = animated_sprite.frame if animated_sprite else -1
-	var player_anim: String = player.animation_player.current_animation if player.animation_player else ""
-	var tree_active: bool = player.animation_tree.active if player.animation_tree else false
+	var player_anim: String = player.display_anim_clip
+	var tree_active: bool = player.has_node("AnimationTree")
 	var canvas_transform: Transform2D = player.get_viewport().get_canvas_transform()
 	var player_screen: Vector2 = canvas_transform * player.global_position
 	var opponent_screen: Vector2 = canvas_transform * opponent.global_position
@@ -113,5 +113,5 @@ func _sprite_global_x_sign(player: Node) -> float:
 	return sign(animated_sprite.global_transform.x.x)
 
 func _is_landing_active(player: Node, current_anim: String) -> bool:
-	var player_anim: String = player.animation_player.current_animation if player.animation_player else ""
+	var player_anim: String = player.display_anim_clip
 	return current_anim == "landing" or player_anim == "landing" or FighterState.is_landing_active(player)

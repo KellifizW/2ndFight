@@ -155,9 +155,6 @@ var anim_node: String = "Walk"
 var anim_box_frame: int = 0
 
 # Display-shell references stay null in the pure core.
-var animation_tree: RefCounted = null
-var animation_state: RefCounted = null
-var animation_player: RefCounted = null
 var sprite: RefCounted = null
 var healthbar: RefCounted = null
 
@@ -245,10 +242,6 @@ func play_dash_sound(_is_backdash: bool) -> void:
 
 
 func update_hitbox_position() -> void:
-	pass
-
-
-func _update_animation_state(_dir_x: float, _crouch_input: bool) -> void:
 	pass
 
 

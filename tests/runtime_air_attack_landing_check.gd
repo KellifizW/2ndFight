@@ -24,7 +24,7 @@ func _run() -> void:
 		quit(1)
 		return
 
-	print("[AIR_TEST] start anim=%s on_floor=%s" % [player.animation_state.get_current_node(), player.is_on_floor()])
+	print("[AIR_TEST] start anim=%s on_floor=%s" % [player.display_anim_name, player.is_on_floor()])
 	Input.action_press("jump")
 	for i in range(6):
 		await physics_frame
@@ -46,7 +46,7 @@ func _run() -> void:
 		if landed_frame != -1 and Engine.get_physics_frames() - landed_frame > 80:
 			break
 
-	var anim = player.animation_state.get_current_node() if player.animation_state else "none"
+	var anim = player.display_anim_name
 	print("[AIR_TEST_RESULT] landed_frame=%d anim=%s is_landing=%s landing_lock=%df is_jumping=%s is_air_attacking=%s has_air_attacked=%s is_attacking=%s attack_type=%s" % [
 		landed_frame,
 		anim,
@@ -68,7 +68,7 @@ func _run() -> void:
 	for i in range(3):
 		await physics_frame
 
-	var action_anim = player.animation_state.get_current_node() if player.animation_state else "none"
+	var action_anim = player.display_anim_name
 	var can_act = player.is_attacking and player.attack_type == "st_lp"
 	print("[AIR_TEST_ACTION] anim=%s can_act=%s is_attacking=%s attack_type=%s" % [
 		action_anim,

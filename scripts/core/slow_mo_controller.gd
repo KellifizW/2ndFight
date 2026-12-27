@@ -220,28 +220,17 @@ func unregister_player(player: Node) -> void:
 			return
 		Debug.log("[SLOWMO] 取消註冊玩家：%s" % player.name)
 
-func _sync_player_animations(speed_scale: float) -> void:
+func _sync_player_animations(_speed_scale: float) -> void:
 	"""同步所有註冊玩家的動畫速度"""
 	# 如果沒有註冊的玩家，自動查找場景中的所有玩家
 	if affected_players.is_empty():
 		var players = get_tree().get_nodes_in_group("players")
 		for player in players:
-			if player.has_node("AnimationPlayer"):
-				affected_players.append(player)
+			affected_players.append(player)
 	
 	# 設置所有玩家的動畫速度
 	for player in affected_players:
 		if not is_instance_valid(player):
 			continue
 		
-		if player.has_node("AnimationPlayer"):
-			var anim_player = player.get_node("AnimationPlayer")
-			anim_player.speed_scale = speed_scale
-			
-			if Engine.is_editor_hint():
-				continue
-			
-			if speed_scale < 1.0:
-				pass
-			else:
-				pass
+		# C3: pose is pure-driven; slow-mo scales physics/input only.

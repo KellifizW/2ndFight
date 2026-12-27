@@ -33,17 +33,11 @@ func run() -> bool:
 	check(hitstop_controller != null and hitstop_controller.hitstop_frames > 0,
 		"HitStopController should have a positive frame duration")
 
-	# C2: AnimationTree 全程 inactive；AnimationPlayer.speed_scale=0
-	# 覆蓋直接播放，pose 本體由 pure core 停推定格。
+	# C3: no AnimationTree/AnimationPlayer nodes; pose freeze is
+	# pure-core stop + AnimatedSprite2D speed_scale=0.
 	for fighter in [p1, p2]:
-		check(fighter.animation_player != null,
-			"%s should have an AnimationPlayer" % fighter.name)
-		check(abs(fighter.animation_player.speed_scale) < 0.01,
-			"%s AnimationPlayer.speed_scale should be 0 during hitstop, got %s"
-			% [fighter.name, fighter.animation_player.speed_scale])
-		check(fighter.animation_tree != null and not fighter.animation_tree.active,
-			"%s AnimationTree should stay inactive during hitstop (C2)"
-			% fighter.name)
+		check(not fighter.has_node("AnimationTree") and not fighter.has_node("AnimationPlayer"),
+			"%s should have no AnimationTree/AnimationPlayer (C3)" % fighter.name)
 
 	# ── 受擊者：hitstop 期間就必須「已進入並停在」受擊動畫第 0 格 ──
 	# 【角色分工】p1 = player_a（DAV）按 st_mp 出招 → 攻擊者；
@@ -90,23 +84,10 @@ func run() -> bool:
 	if not hitstop_ended:
 		return not has_failures()
 
-	check(abs(p1.animation_player.speed_scale - 1.0) < 0.01,
-		"Attacker AnimationPlayer should be restored after hitstop, got %s"
-		% [p1.animation_player.speed_scale])
-	check(abs(p2.animation_player.speed_scale - 1.0) < 0.01,
-		"Defender AnimationPlayer should be restored after hitstop, got %s begins=%d finishes=%d cancels=%d is_active=%s hit_slowmo=%s att=%s"
-		% [p2.animation_player.speed_scale,
-			hitstop_controller.debug_begin_count if hitstop_controller else -1,
-			hitstop_controller.debug_finish_count if hitstop_controller else -1,
-			hitstop_controller.debug_cancel_count if hitstop_controller else -1,
-			hitstop_controller.is_active if hitstop_controller else "null",
-			slowmo.is_hit_slowmo if slowmo else "null",
-			p1.animation_player.speed_scale if p1.animation_player else "null"])
 
-	# ── 結束後：AnimationTree 仍然 inactive（不得被還原邏輯啟用）──
 	for fighter in [p1, p2]:
-		check(not fighter.animation_tree.active,
-			"%s AnimationTree should stay inactive after hitstop (C2)" % fighter.name)
+		check(not fighter.has_node("AnimationTree"),
+			"%s AnimationTree must stay deleted after hitstop (C3)" % fighter.name)
 
 	# ── 結束後：受擊動畫從凍結點開始播放（格數推進）──
 	# hitstun 還有約 28 物理幀，動畫 0.05s 換一格：20 幀窗口內必然推進。

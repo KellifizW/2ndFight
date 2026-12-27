@@ -140,15 +140,14 @@ func _check_live_fighter(fighter: Node, data: CharacterJsonData, char_id: String
 	check(data != null, "%s JSON data 不應為 null" % char_id)
 	if fighter == null or data == null:
 		return
-	var anim_player: AnimationPlayer = fighter.get_node_or_null("AnimationPlayer") as AnimationPlayer
-	check(anim_player != null, "%s live fighter 應有 AnimationPlayer" % char_id)
-	if anim_player != null:
-		check(anim_player.has_animation("st_hp"), "%s live AnimationPlayer 應有 st_hp" % char_id)
-		if anim_player.has_animation("st_hp"):
-			var live_frames: int = int(round(anim_player.get_animation("st_hp").length * 60.0))
-			check(live_frames == data.get_animation_length_logic_frames("st_hp"),
-				"%s st_hp live 動畫長度 %d 幀應與 JSON %d 幀一致" % [
-					char_id, live_frames, data.get_animation_length_logic_frames("st_hp")])
+	# C3: no AnimationPlayer; JSON length is the truth and the
+	# live fighter resolves it through json_clip_length_seconds.
+	check(not fighter.has_node("AnimationPlayer") and not fighter.has_node("AnimationTree"),
+		"%s live fighter 應無 AnimationPlayer/AnimationTree (C3)" % char_id)
+	var live_frames: int = int(round(float(fighter.json_clip_length_seconds("st_hp")) * 60.0))
+	check(live_frames == data.get_animation_length_logic_frames("st_hp"),
+		"%s st_hp live JSON 長度 %d 幀應與 JSON %d 幀一致" % [
+			char_id, live_frames, data.get_animation_length_logic_frames("st_hp")])
 	var grunt: AudioStreamPlayer = fighter.get_node_or_null("AttackGrunt_h1") as AudioStreamPlayer
 	check(grunt != null and grunt.stream != null, "%s live AttackGrunt_h1 應有 stream" % char_id)
 	if grunt != null and grunt.stream != null:

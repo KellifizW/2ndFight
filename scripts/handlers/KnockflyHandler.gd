@@ -134,7 +134,6 @@ func _enter_layground(reason: String = "unknown") -> void:
 	var layground_frames = TimeFrames.seconds_to_frames_nearest(movement_node.layground_duration) if "layground_duration" in movement_node else 24
 	movement_node.layground_timer = layground_frames
 	Debug.log("[LAYGROUND INIT] duration: %.3fs → timer: %d frames" % [movement_node.layground_duration, layground_frames])
-	movement_node._update_animation_state(0, false)
 
 func reset_layground_with_health_check() -> void:
 	if movement_node.has_method("is_health_depleted") and movement_node.is_health_depleted():
@@ -182,4 +181,3 @@ func reset_layground_with_health_check() -> void:
 			"wakeup_timer" in movement_node
 		])
 	
-	movement_node._update_animation_state(0, false)

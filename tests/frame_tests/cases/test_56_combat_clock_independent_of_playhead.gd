@@ -21,7 +21,8 @@ func run() -> bool:
 	if not started:
 		return not has_failures()
 
-	check(not p1.animation_tree.active and not p2.animation_tree.active,
+	check(not p1.has_node("AnimationTree") and not p2.has_node("AnimationTree")
+		and not p1.has_node("AnimationPlayer") and not p2.has_node("AnimationPlayer"),
 		"C2: AnimationTree must stay inactive")
 	var frozen_box_frame: int = int(p1.json_box_logic_frame)
 

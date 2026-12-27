@@ -1078,6 +1078,11 @@ def preserve_json_events(data: dict[str, Any], spec: dict[str, Any]) -> dict[str
             existing_data = json.loads(existing_path.read_text(encoding="utf-8"))
         except (ValueError, OSError):
             existing_data = {}
+        # C3: AnimationPlayer/AnimationTree deleted from scenes;
+        # animations (lengths, boxes, events, sprite tracks) are
+        # JSON truth and preserved whole.
+        if not data["animations"] and existing_data.get("animations"):
+            data["animations"] = existing_data["animations"]
         for anim_name, anim in data["animations"].items():
             if not anim.get("events"):
                 old_events = (

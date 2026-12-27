@@ -144,7 +144,6 @@ var is_spmove_animation_playing: bool = false
 
 @onready var parent = get_parent()
 @onready var hitbox = parent.get_node("Hitbox/HitShape") if parent.has_node("Hitbox/HitShape") else null
-@onready var animation_player = parent.get_node("AnimationPlayer") if parent.has_node("AnimationPlayer") else null
 @onready var sprite = parent.get_node("Sprite2D") if parent.has_node("Sprite2D") else null
 
 func _ready() -> void:
@@ -153,11 +152,9 @@ func _ready() -> void:
 	# 【初始化物理 FPS】
 	PHYSICS_FPS = Engine.physics_ticks_per_second
 	
-	if not parent or not hitbox or not animation_player or not sprite:
+	if not parent or not hitbox or not sprite:
 		push_warning("MoveSet initialization failed: missing required nodes")
 	
-	if animation_player and not animation_player.animation_finished.is_connected(_on_spmove_animation_finished):
-		animation_player.animation_finished.connect(_on_spmove_animation_finished)
 	
 	if parent.has_signal("hit_detected"):
 		parent.hit_detected.connect(_on_hit_detected)
@@ -410,12 +407,11 @@ func start_dp() -> void:
 	var input_mgr = parent.get_node_or_null("InputManager")
 	var strength = input_mgr._get_punch_strength() if input_mgr else "M"
 	var candidates = ["dp" + strength, "dpM", "dpH", "dpL", "dp"]
-	var anim_player = parent.get_node_or_null("AnimationPlayer")
 	var chosen = ""
-	# First pass: find a variant in move_library that also has an animation
+	# First pass: find a variant in move_library that also has a JSON clip
 	for variant in candidates:
 		if move_library.has(variant):
-			if anim_player and anim_player.has_animation(variant):
+			if parent.has_method("json_clip_length_seconds") and float(parent.json_clip_length_seconds(variant)) > 0.0:
 				chosen = variant
 				break
 	# Second pass: any variant in move_library (animation may be generic)
@@ -475,8 +471,8 @@ func start_fireball() -> void:
 	var chosen = ""
 	for variant in candidates:
 		if move_library.has(variant):
-			# Prefer variants with a real animation over generic "fireball"
-			if parent.get_node_or_null("AnimationPlayer") and parent.get_node("AnimationPlayer").has_animation(variant):
+			# Prefer variants with a real JSON clip over generic "fireball"
+			if parent.has_method("json_clip_length_seconds") and float(parent.json_clip_length_seconds(variant)) > 0.0:
 				chosen = variant
 				break
 	if chosen == "":
@@ -662,18 +658,6 @@ func execute_fireball_spawn() -> void:
 # ============================================================
 # UTILITY FUNCTIONS
 # ============================================================
-
-func _on_spmove_animation_finished(anim_name: String) -> void:
-	# Pure drive is the only path: special-move end is pure-timer
-	# authoritative (is_spmove/is_special_moving mirrored at
-	# write-back, AI commitment clear replayed there). The live
-	# stop_special_move() this handler used to call only fought
-	# write-back within the frame; keep the diagnostic log.
-	if anim_name in move_library or anim_name in ["dp", "dpM", "dpH", "dpL"]:
-		Debug.log("[ANIM_FINISHED_SPMOVE] '%s' | is_spmove=%s | anim_playing=%s | timer=%d | char=%s" % [
-			anim_name, is_spmove, is_spmove_animation_playing,
-			current_move_state.timer if current_move_state else -1,
-			parent.character_id if parent and "character_id" in parent else "?"])
 
 
 func _on_hit_detected(_target: String, _stun: float, is_blocked: bool, _was_stun: bool) -> void:

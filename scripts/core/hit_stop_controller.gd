@@ -59,12 +59,8 @@ var hitstop_duration_readout: String = "":
 @export var freeze_attacker: bool = true
 ## 受擊者動畫是否要定格
 @export var freeze_defender: bool = true
-## 是否將 AnimationPlayer 的 speed_scale 設為 0（覆蓋繞過 AnimationTree 的直接播放）
-@export var freeze_animation_player: bool = true
 ## 是否將 AnimatedSprite2D 的 speed_scale 設為 0（若角色直接使用 AnimatedSprite2D）
 @export var freeze_animated_sprite: bool = true
-## C2 後 AnimationTree 已停用，此開關保留俾場景相容、無作用。
-@export var freeze_animation_tree: bool = true
 
 # ═══════════════════════════════════════════════════════════════════
 # 視覺微震動（Visual Jitter）
@@ -269,13 +265,11 @@ func reset() -> void:
 
 func _register_actor(node: Node, freeze_animation: bool, jitter: bool, flush_pose: bool = false) -> void:
 	debug_register_calls += 1
-	var anim_player = node.get_node_or_null("AnimationPlayer") as AnimationPlayer
 	var anim_sprite = node.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
 	var sprite = node.get_node_or_null("Sprite2D") as Sprite2D
 
 	# 先快照原本的動畫速度 / 狀態，再凍結動畫。快照必須在改動之前取得，
 	# 否則 hitstop 結束時會把 speed_scale 還原成 0。
-	var anim_player_speed: float = anim_player.speed_scale if anim_player else 1.0
 	var anim_sprite_speed: float = anim_sprite.speed_scale if anim_sprite else 1.0
 	var anim_sprite_frame: int = anim_sprite.frame if anim_sprite else 0
 	var anim_sprite_offset: Vector2 = anim_sprite.offset if anim_sprite else Vector2.ZERO
@@ -286,10 +280,6 @@ func _register_actor(node: Node, freeze_animation: bool, jitter: bool, flush_pos
 	var sprite_rotation: float = sprite.rotation_degrees if sprite else 0.0
 
 	# 凍結直接播放速度（C2: pose 本體由 pure core 停推定格）。
-	if freeze_animation and freeze_animation_player and anim_player:
-		# 覆蓋繞過 AnimationTree、直接用 AnimationPlayer 播放的場合（例如 landing）。
-		# 只凍結「可見播放速度」，讓 hitstop 結束時能從凍結點無縫繼續。
-		anim_player.speed_scale = 0.0
 	if freeze_animation and freeze_animated_sprite and anim_sprite:
 		# Godot 4 的 AnimatedSprite2D 沒有 `playing` 屬性（Godot 3 遺留），
 		# 凍結動畫請用 speed_scale = 0；恢復時再還原原本的 speed_scale。
@@ -300,10 +290,8 @@ func _register_actor(node: Node, freeze_animation: bool, jitter: bool, flush_pos
 		"freeze": freeze_animation,
 		"jitter": jitter,
 		"flush_pose": flush_pose,
-		"anim_player": anim_player,
 		"anim_sprite": anim_sprite,
 		"sprite": sprite,
-		"anim_player_speed": anim_player_speed,
 		"anim_sprite_speed": anim_sprite_speed,
 		"anim_sprite_frame": anim_sprite_frame,
 		"anim_sprite_offset": anim_sprite_offset,
@@ -426,12 +414,8 @@ func _restore_all_players_defaults() -> void:
 func _restore_actor_defaults(player: Node) -> void:
 	if not is_instance_valid(player):
 		return
-	var anim_player := player.get_node_or_null("AnimationPlayer") as AnimationPlayer
 	var anim_sprite := player.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
 	var sprite := player.get_node_or_null("Sprite2D") as Sprite2D
-	if anim_player:
-		anim_player.speed_scale = 1.0
-	# C2: AnimationTree stays inactive; nothing to restore.
 	if anim_sprite:
 		anim_sprite.speed_scale = 1.0
 		_restore_jitter_baseline(anim_sprite)
@@ -455,13 +439,9 @@ func _restore_jitter_baseline(node: Node2D) -> void:
 
 func _restore_entries() -> void:
 	for entry in _entries:
-		var anim_player = entry.get("anim_player") as AnimationPlayer
 		var anim_sprite = entry.get("anim_sprite") as AnimatedSprite2D
 		var sprite = entry.get("sprite") as Sprite2D
 
-		if anim_player:
-			# hitstop 期間速度被設為 0，結束時還原原本的播放速度。
-			anim_player.speed_scale = float(entry.get("anim_player_speed", 1.0))
 		# 【只還原我們動過的東西】speed_scale 與震動用的 offset / rotation。
 		# 舊版連 `frame` / `position` 也一併還原 —— 但那兩個是動畫軌道在寫的，
 		# 快照又是在「沖洗受擊姿勢之前」取的，於是 hitstop 結束的那一幀會把

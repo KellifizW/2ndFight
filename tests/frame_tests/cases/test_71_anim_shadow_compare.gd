@@ -112,7 +112,8 @@ func run() -> bool:
 	await await_frames(720)
 	_finish_segment("throw")
 
-	check(not p1.animation_tree.active and not p2.animation_tree.active,
+	check(not p1.has_node("AnimationTree") and not p2.has_node("AnimationTree")
+		and not p1.has_node("AnimationPlayer") and not p2.has_node("AnimationPlayer"),
 		"C2: AnimationTree must stay inactive")
 	# Exact caps: pose is applied from the snapshot before
 	# compare, so any mismatch is a display-drive bug.

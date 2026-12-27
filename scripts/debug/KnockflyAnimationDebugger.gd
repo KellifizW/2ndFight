@@ -50,10 +50,7 @@ func _check_player_state(player: Node, name: String) -> void:
 	#  讓 `ci/verify_wakeup_fold.py` 的「執行期不得再有此識別字」普查能維持嚴格）。
 	var wakeup_active: bool = wakeup_timer > 0
 	
-	var curr_anim: String = ""
-	if "animation_state" in player and player.animation_state:
-		var travel_path = player.animation_state.states.travel_path if "states" in player.animation_state else []
-		curr_anim = travel_path[-1] if travel_path.size() > 0 else "unknown"
+	var curr_anim: String = player.display_anim_name if "display_anim_name" in player else ""
 	
 	# ── Detect state transitions ──
 	if is_knockfly and not _last_knockfly_state:

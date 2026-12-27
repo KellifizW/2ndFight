@@ -44,7 +44,7 @@ func _run() -> void:
 	await process_frame
 	var after_landing_handler := _snapshot(dav, opponent)
 
-	var current_anim: String = dav.animation_state.get_current_node() if dav.animation_state else "none"
+	var current_anim: String = dav.display_anim_name
 	var sprite = dav.get_node_or_null("AnimatedSprite2D")
 	var sprite_anim: String = str(sprite.animation) if sprite else "none"
 	# 【面向規則】著地鎖期間**維持**跳躍時的面向（+1）；翻面要等 landing 動畫
@@ -59,12 +59,12 @@ func _run() -> void:
 	quit(0 if passed else 1)
 
 func _snapshot(player: Node, opponent: Node) -> String:
-	var anim: String = player.animation_state.get_current_node() if player.animation_state else "none"
+	var anim: String = player.display_anim_name
 	var sprite = player.get_node_or_null("AnimatedSprite2D")
 	var sprite_anim: String = str(sprite.animation) if sprite else "none"
 	var sprite_frame: int = sprite.frame if sprite else -1
-	var player_anim: String = player.animation_player.current_animation if player.animation_player else "none"
-	var tree_active: bool = player.animation_tree.active if player.animation_tree else false
+	var player_anim: String = player.display_anim_clip
+	var tree_active: bool = player.has_node("AnimationTree")
 	return "frame=%d state=%s player_anim=%s tree_active=%s sprite=%s:%d x=%.1f opp=%.1f on_floor=%s jumping=%s landing=%s lock=%df facelock=%s facing=%.1f scale=%.1f has_start=%s" % [
 		Engine.get_physics_frames(),
 		anim,
@@ -81,5 +81,5 @@ func _snapshot(player: Node, opponent: Node) -> String:
 		player.landing_facing_lock,
 		player.facing_direction,
 		player.scale.x,
-		player.animation_state.has_method("start") if player.animation_state else false,
+		player.has_node("AnimationTree"),
 	]

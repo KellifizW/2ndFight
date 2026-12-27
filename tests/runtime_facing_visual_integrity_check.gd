@@ -52,7 +52,7 @@ func _run() -> void:
 	var first_wrong_snapshot := ""
 	for i in range(320):
 		await physics_frame
-		var current_anim = dav.animation_state.get_current_node() if dav.animation_state else "none"
+		var current_anim = dav.display_anim_name
 		if _is_landing_active(dav, current_anim):
 			saw_landing = true
 		if dav.is_on_floor() and landed_frame == -1 and Engine.get_physics_frames() > 20:
@@ -81,7 +81,7 @@ func _run() -> void:
 		passed,
 		saw_landing,
 		first_wrong_frame,
-		_snapshot(dav, opponent, expected_final, dav.animation_state.get_current_node() if dav.animation_state else "none", final_sprite_sign),
+		_snapshot(dav, opponent, expected_final, dav.display_anim_name, final_sprite_sign),
 		first_wrong_snapshot,
 	])
 
@@ -94,7 +94,7 @@ func _sprite_global_x_sign(player: Node) -> float:
 	return sign(animated_sprite.global_transform.x.x)
 
 func _is_landing_active(player: Node, current_anim: String) -> bool:
-	var player_anim: String = player.animation_player.current_animation if player.animation_player else ""
+	var player_anim: String = player.display_anim_clip
 	return current_anim == "landing" or player_anim == "landing" or FighterState.is_landing_active(player)
 
 func _snapshot(player: Node, opponent: Node, expected_facing: float, anim: String, sprite_sign: float) -> String:
