@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3 uid="uid://dryiixi6gahae"]
 
-[ext_resource type="Script" uid="uid://ctumfgo0afw5" path="res://AttackData.gd" id="1_tf5sc"]
+[ext_resource type="Script" uid="uid://ccjfweg28wskh" path="res://data/AttackData.gd" id="1_tf5sc"]
 
 [resource]
 script = ExtResource("1_tf5sc")

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://cksm3px6ek3dc"]
 
-[ext_resource type="Script" uid="uid://nuvwtbjlv22r" path="res://ui/InputHistoryDisplay.gd" id="1_pdxoq"]
+[ext_resource type="Script" uid="uid://bod4liv8txskr" path="res://scripts/ui/InputHistoryDisplay.gd" id="1_pdxoq"]
 
 [node name="InputHistoryDisplay" type="VBoxContainer"]
 custom_minimum_size = Vector2(200, 0)

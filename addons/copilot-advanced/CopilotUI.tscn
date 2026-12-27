@@ -1,14 +1,14 @@
 [gd_scene load_steps=12 format=3 uid="uid://rv5dl08lcb8e"]
 
-[ext_resource type="Script" uid="uid://b81eyjsixilbv" path="res://addons/copilot-advanced/Copilot.gd" id="1_pq1gj"]
+[ext_resource type="Script" uid="uid://dgtvra4gw6f3s" path="res://addons/copilot-advanced/Copilot.gd" id="1_pq1gj"]
 [ext_resource type="Material" uid="uid://cccmbprav6vgu" path="res://addons/copilot-advanced/small_icon.tres" id="2_gdw4j"]
-[ext_resource type="Script" uid="uid://dsjpmklb6juib" path="res://addons/copilot-advanced/LmStudioCompletion.gd" id="3_loa2x"]
+[ext_resource type="Script" uid="uid://b0yk88rrseso" path="res://addons/copilot-advanced/LmStudioCompletion.gd" id="3_loa2x"]
 [ext_resource type="Material" uid="uid://bl1rtf743e4l3" path="res://addons/copilot-advanced/large_icon.tres" id="3_xn70b"]
 [ext_resource type="Texture2D" uid="uid://dgko4rse8ssdn" path="res://addons/copilot-advanced/asset/refresh.png" id="4_sh1u6"]
 [ext_resource type="Texture2D" uid="uid://bglmfig6w4833" path="res://addons/copilot-advanced/asset/Check.png" id="5_446lv"]
 [ext_resource type="Theme" uid="uid://b8ev0etxsbepm" path="res://addons/copilot-advanced/asset/BotTheme.tres" id="6_n0bkr"]
-[ext_resource type="Script" uid="uid://c4w7is8s0l81m" path="res://addons/copilot-advanced/OllamaCompletion.gd" id="7_84eej"]
-[ext_resource type="Script" uid="uid://b0klth4o6ymok" path="res://addons/copilot-advanced/GeminiCompletion.gd" id="8_urx8c"]
+[ext_resource type="Script" uid="uid://cw3u5ka5x8qko" path="res://addons/copilot-advanced/OllamaCompletion.gd" id="7_84eej"]
+[ext_resource type="Script" uid="uid://c3atprlr15umx" path="res://addons/copilot-advanced/GeminiCompletion.gd" id="8_urx8c"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f4c1j"]
 bg_color = Color(0.152941, 0.152941, 0.152941, 0.623529)

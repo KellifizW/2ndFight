@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dsnvnd8yxiin5" path="res://scenes/ui/FrameBar.tscn" id="7_wse8f"]
 [ext_resource type="Script" uid="uid://cydy3y7rrkibl" path="res://scripts/core/PushManager.gd" id="9_ioo17"]
 [ext_resource type="FontFile" uid="uid://cjo5rtwoiiaa4" path="res://assets/fonts/Super Wonder.ttf" id="10_qx3nc"]
-[ext_resource type="Script" uid="uid://difd2h2ijxtjl" path="res://scripts/debug/InputBufferDebug.gd" id="12_cbp6q"]
+[ext_resource type="Script" uid="uid://dwvd2qyhn0p916auej" path="res://scripts/debug/InputBufferDebug.gd" id="12_cbp6q"]
 [ext_resource type="Script" uid="uid://4ckupm30y5q3" path="res://scripts/ui/HitboxDebugDisplay.gd" id="13_26xuy"]
 [ext_resource type="PackedScene" uid="uid://cqrn1wwdo20e6" path="res://scenes/ui/InputHistoryDisplayIcon.tscn" id="15_wukud"]
 [ext_resource type="PackedScene" uid="uid://c5l4a1b0wwbtl" path="res://scenes/ui/countdown_timer.tscn" id="16_2u3nc"]
