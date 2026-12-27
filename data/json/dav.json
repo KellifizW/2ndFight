@@ -21299,7 +21299,7 @@
     "normals_source": "res://data/p1_attack_data.tres",
     "specials": {
       "smd_100p": {
-        "active_source": "res://data/specials/dav_100p.tres",
+        "active_source": "res://data/json/dav.json",
         "data": {
           "acceleration_curve": 0,
           "acceleration_ratio": 0.0,
@@ -21377,19 +21377,18 @@
           "stationary_ratio": 0.0,
           "trajectory_delay_frames": 0
         },
-        "fallback_path": "res://data/specials/dav_100p.tres",
-        "source_kind": "external"
+        "source_kind": "json"
       },
       "smd_dp": {
-        "active_source": "res://data/specials/dav_dp.tres",
+        "active_source": "res://data/json/dav.json",
         "data": {
           "acceleration_curve": "none",
           "acceleration_ratio": 0.0,
           "blockstun_frames": 23,
-          "caster_jump_delay_frames": 0,
+          "caster_jump_delay_frames": 4,
           "caster_jump_enabled": false,
           "caster_jump_gravity": 0.0,
-          "caster_jump_vertical_speed": 0.0,
+          "caster_jump_vertical_speed": -2100.0,
           "character_requirement": "DAV",
           "damage": 5.0,
           "deceleration_ratio": 0.0,
@@ -21400,8 +21399,6 @@
           "is_freeze": false,
           "is_multi_hit": false,
           "is_projectile": false,
-          "jump_delay_frames": 4,
-          "jump_speed": -2100.0,
           "knockback": 100.0,
           "knockfly_force_enable": false,
           "knockfly_gravity": 10000000.0,
@@ -21416,11 +21413,10 @@
           "stationary_ratio": 0.0,
           "trajectory_delay_frames": 0
         },
-        "fallback_path": "res://data/specials/dav_dp.tres",
-        "source_kind": "external"
+        "source_kind": "json"
       },
       "smd_dpH": {
-        "active_source": "res://data/specials/dav_dpH.tres",
+        "active_source": "res://data/json/dav.json",
         "data": {
           "acceleration_curve": 0,
           "acceleration_ratio": 0.0,
@@ -21453,11 +21449,10 @@
           "stationary_ratio": 0.0,
           "trajectory_delay_frames": 0
         },
-        "fallback_path": "res://data/specials/dav_dpH.tres",
-        "source_kind": "external"
+        "source_kind": "json"
       },
       "smd_dpL": {
-        "active_source": "res://data/specials/dav_dpL.tres",
+        "active_source": "res://data/json/dav.json",
         "data": {
           "acceleration_curve": 0,
           "acceleration_ratio": 0.0,
@@ -21490,11 +21485,10 @@
           "stationary_ratio": 0.0,
           "trajectory_delay_frames": 0
         },
-        "fallback_path": "res://data/specials/dav_dpL.tres",
-        "source_kind": "external"
+        "source_kind": "json"
       },
       "smd_dpM": {
-        "active_source": "res://data/specials/dav_dpM.tres",
+        "active_source": "res://data/json/dav.json",
         "data": {
           "acceleration_curve": 0,
           "acceleration_ratio": 0.0,
@@ -21527,11 +21521,10 @@
           "stationary_ratio": 0.0,
           "trajectory_delay_frames": 0
         },
-        "fallback_path": "res://data/specials/dav_dpM.tres",
-        "source_kind": "external"
+        "source_kind": "json"
       },
       "smd_fireballH": {
-        "active_source": "res://data/specials/dav_fireballH.tres",
+        "active_source": "res://data/json/dav.json",
         "data": {
           "acceleration_curve": 0,
           "acceleration_ratio": 0.0,
@@ -21564,11 +21557,10 @@
           "stationary_ratio": 0.0,
           "trajectory_delay_frames": 0
         },
-        "fallback_path": "res://data/specials/dav_fireballH.tres",
-        "source_kind": "external"
+        "source_kind": "json"
       },
       "smd_fireballL": {
-        "active_source": "res://data/specials/dav_fireballL.tres",
+        "active_source": "res://data/json/dav.json",
         "data": {
           "acceleration_curve": 0,
           "acceleration_ratio": 0.0,
@@ -21601,11 +21593,10 @@
           "stationary_ratio": 0.0,
           "trajectory_delay_frames": 0
         },
-        "fallback_path": "res://data/specials/dav_fireballL.tres",
-        "source_kind": "external"
+        "source_kind": "json"
       },
       "smd_fireballM": {
-        "active_source": "res://data/specials/dav_fireballM.tres",
+        "active_source": "res://data/json/dav.json",
         "data": {
           "acceleration_curve": 0,
           "acceleration_ratio": 0.0,
@@ -21638,11 +21629,10 @@
           "stationary_ratio": 0.0,
           "trajectory_delay_frames": 0
         },
-        "fallback_path": "res://data/specials/dav_fireballM.tres",
-        "source_kind": "external"
+        "source_kind": "json"
       },
       "smd_powerkk": {
-        "active_source": "res://data/specials/dav_powerkk.tres",
+        "active_source": "res://data/json/dav.json",
         "data": {
           "acceleration_curve": 2,
           "acceleration_ratio": 0.0,
@@ -21675,19 +21665,18 @@
           "stationary_ratio": 0.0,
           "trajectory_delay_frames": 100
         },
-        "fallback_path": "res://data/specials/dav_powerkk.tres",
-        "source_kind": "external"
+        "source_kind": "json"
       },
       "smd_super": {
-        "active_source": "res://data/specials/dav_super.tres",
+        "active_source": "res://data/json/dav.json",
         "data": {
           "acceleration_curve": "none",
           "acceleration_ratio": 0.0,
           "blockstun_frames": 18,
-          "caster_jump_delay_frames": 0,
+          "caster_jump_delay_frames": 54,
           "caster_jump_enabled": false,
           "caster_jump_gravity": 0.0,
-          "caster_jump_vertical_speed": 0.0,
+          "caster_jump_vertical_speed": -210.0,
           "character_requirement": "DAV",
           "damage": 5.0,
           "deceleration_ratio": 0.0,
@@ -21698,8 +21687,6 @@
           "is_freeze": true,
           "is_multi_hit": false,
           "is_projectile": false,
-          "jump_delay_frames": 54,
-          "jump_speed": -210.0,
           "knockback": 200.0,
           "knockfly_force_enable": false,
           "knockfly_gravity": 0.0,
@@ -21714,8 +21701,7 @@
           "stationary_ratio": 0.0,
           "trajectory_delay_frames": 0
         },
-        "fallback_path": "res://data/specials/dav_super.tres",
-        "source_kind": "external"
+        "source_kind": "json"
       }
     },
     "throws": {

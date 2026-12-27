@@ -1,7 +1,7 @@
 extends Area2D
 
 var speed: float = 800.0          # 預設速度（DAV）
-# Combat values — set by MoveSet.execute_fireball_spawn() from .tres data
+# Combat values — set by MoveSet.execute_fireball_spawn() from JSON special data
 # Using stored values avoids fragile runtime lookups at hit time
 var hit_damage: float = 10.0
 var hit_hitstun: int = 18
@@ -126,15 +126,7 @@ func _apply_data_from_moveset() -> void:
 	var move_set = fireball_owner.move_set if "move_set" in fireball_owner else null
 	if not move_set:
 		return
-	# 優先從 SpecialMoveData .tres 讀取（用戶在 Inspector 編輯的戰鬥值）
-	if move_set.has_method("get_special_move_resource"):
-		var smd: Resource = move_set.get_special_move_resource(special_move_id)
-		if smd != null:
-			var ps: float = smd.get("projectile_speed")
-			if ps > 0.0:
-				speed = ps
-			return
-	# Fallback: 使用 MoveData wrapper
+	# MoveData is built from the character JSON specials (single source).
 	if move_set.has_method("get_move_data_for_character"):
 		var fireball_move = move_set.get_move_data_for_character(special_move_id, owner_character_id)
 		if fireball_move and fireball_move.projectile_speed > 0.0:
@@ -164,16 +156,7 @@ func _get_fireball_params_from_moveset() -> Dictionary:
 	if not move_set.has_method("get_move_data_for_character"):
 		return params
 	
-	# 優先從 SpecialMoveData .tres 讀取（用戶在 Inspector 編輯的寫真數據）
-	if move_set.has_method("get_special_move_resource"):
-		var smd: Resource = move_set.get_special_move_resource(special_move_id)
-		if smd != null:
-			params["damage"] = smd.get("damage")
-			params["knockback"] = smd.get("knockback")
-			params["hitstun"] = smd.get("hitstun_frames")
-			params["blockstun"] = smd.get("blockstun_frames")
-			return params
-	# Fallback: 使用 MoveData wrapper
+	# MoveData is built from the character JSON specials (single source).
 	var fireball_move = move_set.get_move_data_for_character(special_move_id, owner_character_id)
 	if fireball_move:
 		params["damage"] = fireball_move.damage

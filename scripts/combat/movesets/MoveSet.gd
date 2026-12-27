@@ -126,15 +126,16 @@ class MoveState:
 
 var move_library: Dictionary = {}
 var current_move_state: MoveState = MoveState.new()
-# Stores loaded SpecialMoveData .tres resources keyed by move_id
-# These are the source-of-truth that users edit in the Godot Inspector
-var special_resources: Dictionary = {}
+# Special-move data source of truth: data/json/<character>.json
+# moves.specials (slice 2 of the special-data JSON migration; the
+# .tres files and per-character MoveSet subclasses are deleted).
+# Wan edits it through the frame_data_editor plugin, AI edits the
+# JSON directly — same place, no second copy to drift.
 
 @export var fireball_y_offset: float = -40.0
 @export var fireball_x_offset: float = 40.0
 @export var super_freeze_time: float = 0.3
-# 📌 招式資料欄位由各角色的子類別腳本（DAVMoveSet / DENMoveSet）管理，
-#    在各角色的 .tscn 中把 MoveSet 節點的 Script 設為對應的子類別即可。
+# 📌 招式資料由角色 JSON 管理（見上）；三個角色場景共用本腳本。
 
 # Global state flags
 var is_spmove: bool = false
@@ -167,105 +168,79 @@ func _ready() -> void:
 	if fireball_player: fireball_player.volume_db = 0.0
 
 # ============================================================
-# RESOURCE HELPERS — SpecialMoveData → MoveData conversion
+# JSON SPECIAL DATA -> MoveData
 # ============================================================
 
-## 將 SpecialMoveData resource 轉換為 MoveData，並快取至 special_resources
-func _smd_to_move_data(res: Resource) -> MoveData:
-	var mid: String = res.get("move_id")
-	special_resources[mid] = res
-	# 將 AccelerationCurve enum 轉換為字符串
-	const CURVE_NAMES = ["none", "accelerate", "decelerate", "three_phase"]
-	var curve_int: int = res.get("acceleration_curve") if "acceleration_curve" in res else 0
-	var curve_str: String = CURVE_NAMES[clamp(curve_int, 0, CURVE_NAMES.size() - 1)]
-	
-	# 🔴 讀取 hit_phases（多段招式）
-	var hit_phases = res.get("hit_phases") if "hit_phases" in res else []
-	var is_multi_hit = res.get("is_multi_hit") if "is_multi_hit" in res else false
-	if is_multi_hit and hit_phases.size() > 0:
-		Debug.log("[_smd_to_move_data] ✓ Multi-hit detected for '%s': %d phases loaded" % [mid, hit_phases.size()])
-		# 🔴 詳細診斷：顯示每個phase的內容
-		for i in hit_phases.size():
-			var hp = hit_phases[i]
-			if hp:
-				Debug.log("    [Phase%d] frame=%d, damage=%.1f, hitstun=%d, blockstun=%d, knockback=%.1f" % [
-					i, hp.frame, hp.damage, hp.hitstun, hp.blockstun, hp.knockback
-				])
-			else:
-				Debug.log("    [Phase%d] NULL!" % i)
-	elif is_multi_hit and hit_phases.size() == 0:
-		Debug.log("[_smd_to_move_data] ⚠️  Multi-hit flagged for '%s' but hit_phases is empty!" % mid)
-	
+## Convert one JSON moves.specials entry (the single source of
+## truth) into the MoveData wrapper the live shell mirrors read.
+## Field mapping is exactly what _smd_to_move_data did from the
+## .tres resources, including caster_jump_gravity winning over
+## the legacy gravity field when set.
+func _json_to_move_data(data: Dictionary) -> MoveData:
+	var curve_raw: Variant = data.get("acceleration_curve", 0)
+	var curve_str: String
+	if curve_raw is String:
+		curve_str = curve_raw
+	else:
+		const CURVE_NAMES = ["none", "accelerate", "decelerate", "three_phase"]
+		curve_str = CURVE_NAMES[clampi(int(curve_raw), 0, CURVE_NAMES.size() - 1)]
+	var caster_gravity: float = float(data.get("caster_jump_gravity", 0.0))
 	var md = MoveData.new(
-		mid,
-		res.get("character_requirement"),
-		res.get("damage"),
-		res.get("knockback"),
-		float(res.get("duration_frames")),
-		res.get("move_distance"),
-		float(res.get("caster_jump_delay_frames")),
-		float(res.get("caster_jump_vertical_speed")),
-		res.get("is_freeze"),
-		res.get("is_projectile"),
-		# 優先使用 caster_jump_gravity（新字段），退而使用舊 gravity 字段
-		(res.get("caster_jump_gravity") if ("caster_jump_gravity" in res and res.get("caster_jump_gravity") > 0.0) else res.get("gravity")),
-		res.get("sound_type"),
-		res.get("penetrable"),
+		str(data.get("move_id", "")),
+		str(data.get("character_requirement", "*")),
+		float(data.get("damage", 0.0)),
+		float(data.get("knockback", 0.0)),
+		float(data.get("duration_frames", 0)),
+		float(data.get("move_distance", 0.0)),
+		float(data.get("caster_jump_delay_frames", 0)),
+		float(data.get("caster_jump_vertical_speed", 0.0)),
+		bool(data.get("is_freeze", false)),
+		bool(data.get("is_projectile", false)),
+		caster_gravity if caster_gravity > 0.0 else float(data.get("gravity", 0.0)),
+		str(data.get("sound_type", "special")),
+		bool(data.get("penetrable", false)),
 		curve_str,
-		res.get("stationary_ratio") if "stationary_ratio" in res else 0.0,
-		res.get("acceleration_ratio") if "acceleration_ratio" in res else 0.0,
-		res.get("deceleration_ratio") if "deceleration_ratio" in res else 0.0,
-		res.get("knockfly_gravity") if "knockfly_gravity" in res else 0.0,
-		res.get("knockfly_vertical_speed") if "knockfly_vertical_speed" in res else 0.0,
-		res.get("knockfly_horizontal_speed") if "knockfly_horizontal_speed" in res else 0.0,
-		res.get("hitstun_frames") if "hitstun_frames" in res else 18,
-		res.get("blockstun_frames") if "blockstun_frames" in res else 10,
-		is_multi_hit,  # 🔴 傳遞 is_multi_hit
-		hit_phases  # 🔴 傳遞 hit_phases
+		float(data.get("stationary_ratio", 0.0)),
+		float(data.get("acceleration_ratio", 0.0)),
+		float(data.get("deceleration_ratio", 0.0)),
+		float(data.get("knockfly_gravity", 0.0)),
+		float(data.get("knockfly_vertical_speed", 0.0)),
+		float(data.get("knockfly_horizontal_speed", 0.0)),
+		int(data.get("hitstun_frames", 18)),
+		int(data.get("blockstun_frames", 10)),
+		bool(data.get("is_multi_hit", false)),
+		data.get("hit_phases", [])
 	)
-	if "projectile_speed" in res:
-		md.projectile_speed = res.get("projectile_speed")
-	if "knockfly_force_enable" in res:
-		md.knockfly_force_enable = res.get("knockfly_force_enable")
-	# 出招者升空旗標：Inspector 勾選 caster_jump_enabled，或舊資料有 jump_speed/jump_delay
-	if "caster_jump_enabled" in res:
-		md.caster_jump_enabled = bool(res.get("caster_jump_enabled"))
-	elif md.jump_speed != 0.0 or md.jump_delay > 0.0:
-		md.caster_jump_enabled = true
-	return md
-
-## export_var 優先；若為 null 則從 fallback_path 載入
-## 若 export_var 的 move_id 為空，自動從 fallback_path 檔名推導（如 dav_dpM.tres → dpM）
-func _load_smd(export_var, fallback_path: String) -> MoveData:
-	var res: Resource = export_var if export_var != null else load(fallback_path)
-	if res == null:
-		push_warning("[MoveSet] 無法載入招式資料: %s" % fallback_path)
-		return null
-	if not ("move_id" in res):
-		push_warning("[MoveSet] Resource 缺少 move_id 屬性: %s" % fallback_path)
-		return null
-	# ✅ 自動從 fallback_path 推導 move_id（Inspector 里不填也能正常運作）
-	if res.get("move_id") == "" and fallback_path != "":
-		var fname: String = fallback_path.get_file().get_basename()  # e.g. "dav_dpM"
-		var sep: int = fname.rfind("_")
-		var inferred_id: String = fname.substr(sep + 1) if sep >= 0 else fname
-		res.set("move_id", inferred_id)
-		push_warning("[MoveSet] move_id 未設定—自動推導為 '%s'（建議從 Inspector 輸入）" % inferred_id)
-	if res.get("move_id") == "":
-		push_warning("[MoveSet] 無法推導 move_id，跳過此招式: %s" % fallback_path)
-		return null
-	var md = _smd_to_move_data(res)
-	var src = "(Inspector)" if export_var != null else fallback_path.get_file()
-	Debug.log("[MoveSet] ✓ %s  '%s'  dmg=%.1f hitstun=%d" % [src, md.name, md.damage, md.hitstun])
+	md.projectile_speed = float(data.get("projectile_speed", 0.0))
+	md.knockfly_force_enable = bool(data.get("knockfly_force_enable", false))
+	md.caster_jump_enabled = bool(data.get("caster_jump_enabled", false))
 	return md
 
 func _initialize_move_library() -> void:
-	# 基礎通用後備（火球）。各角色子類別調用 super() 後會自動得到此條目。
+	# Generic fireball fallback (DAV resolves fireballL/M/H; the
+	# generic entry keeps start_fireball's candidate list working
+	# exactly as the old base-class registration did). DEN/WOO
+	# JSON smd_fireball overwrites it below.
 	move_library["fireball"] = MoveData.new(
 		"fireball", "*", 10.0, 80.0, 18.0, 0.0, 0.0, 0.0, false, true, 0.0, "fireball", true, "none", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 24, 14
 	)
 	move_library["fireball"].projectile_speed = 800.0
-	# 子類別（DAVMoveSet / DENMoveSet）在 super() 之後加入各自的招式
+	var json: CharacterJsonData = null
+	if parent != null and parent.has_method("get_character_json"):
+		json = parent.get_character_json()
+	if json == null and parent != null and "character_id" in parent:
+		json = CharacterJsonData.load_for_character(str(parent.character_id))
+	if json == null:
+		push_warning("[MoveSet] character JSON unavailable; special library is fallback-only")
+		return
+	var specials: Dictionary = json.data.get("moves", {}).get("specials", {})
+	for export_name in specials.keys():
+		var data: Dictionary = json.get_special_move(str(export_name))
+		if data.is_empty():
+			continue
+		var md: MoveData = _json_to_move_data(data)
+		if md.name != "":
+			move_library[md.name] = md
 
 # ============================================================
 # START SPECIAL MOVE (Generic, handles ALL moves)
@@ -640,335 +615,6 @@ func stop_special_move() -> void:
 	# 重設move狀態
 	current_move_state.reset()
 
-# ============================================================
-# UNIFIED MOVE PROCESSING
-# ============================================================
-
-func process_move(delta: float, input_data: Dictionary, is_valid_state: bool) -> bool:
-	var world = get_tree().get_first_node_in_group("world")
-	if not world:
-		push_warning("World node missing")
-		return false
-	
-	# 🔴 【特殊招式 jump 保護】出招者升空招（caster_jump_enabled 或 jump_speed≠0）
-	# 即使被擊中也要執行 jump 邏輯；不再硬編碼只看 jump_delay > 0
-	if is_spmove and current_move_state.active_move and current_move_state.active_move.is_caster_airborne_move():
-		# 只在尚未跳躍時才記錄日誌，避免每幀狂刷
-		if not current_move_state.has_jumped:
-			var _move_name_log = current_move_state.active_move.name
-			var _seat_log = parent.seat if "seat" in parent else "?"
-			Debug.log("[DP_PROCESS_JUMP_CALLED] %s: %s | jump_delay=%.2f | jump_timer=%d | caster_jump=%s" % [
-				_seat_log, _move_name_log, current_move_state.active_move.jump_delay, current_move_state.jump_timer,
-				current_move_state.active_move.caster_jump_enabled
-			])
-		_process_jump(delta, world, current_move_state.active_move)
-	
-	# 如果被擊中或被擊飛，停止其他處理
-	if FighterState.is_hit_active(parent) or FighterState.is_knockfly_active(parent):
-		if is_spmove: stop_special_move()
-		return false
-	
-	# 🔴 【FIX】Special move input should NOT be blocked by landing lock
-	# Landing lock (is_landing=true) is primarily to prevent normal attacks during landing
-	# But special moves (spm2_pressed, dp_pressed, spm1_pressed, super_pressed) should still be allowed
-	# Check if there's any special move input that should bypass landing lock
-	var has_special_move_input = (input_data.get("spm2_pressed", false) or 
-								input_data.get("spm1_pressed", false) or 
-								input_data.get("spm3_pressed", false) or 
-								input_data.get("dp_pressed", false) or 
-								input_data.get("super_pressed", false) or
-								input_data.get("sp214k_pressed", false) or
-								input_data.get("sp623k_pressed", false))
-	
-	# 【衝刺承諾】dash / backdash 視同普通攻擊的不可取消段：發動後必須跑完
-	# 全程，期間不得經由這條「特殊招式繞過 landing lock」的旁路出招。
-	# is_valid_state（= can_start_ground_attack）本來就擋 dash，但這條旁路
-	# 沒有 —— 導致衝刺途中可以直接取消成火球 / DP / 超必殺。
-	var is_dash_committed: bool = FighterState.is_dashing_active(parent) or FighterState.is_backdashing_active(parent)
-	var can_process_special_input = has_special_move_input and parent.is_on_floor() \
-			and not is_dash_committed
-	
-	if not is_valid_state and not can_process_special_input:
-		# DEBUG: Track why input is rejected (for AI)
-		if parent.is_ai_controlled and Engine.get_physics_frames() % 30 == 0 and has_special_move_input:
-			Debug.log("[MoveSet.process_move REJECT] Frame=%d | is_valid_state=%s can_process_special=%s on_floor=%s" % [
-				Engine.get_physics_frames(), is_valid_state, can_process_special_input, parent.is_on_floor()
-			])
-		return false
-	
-	# Input triggers
-	if _handle_input(input_data, world):
-		return true
-	
-	# If no active move, nothing to process
-	if not is_spmove or current_move_state.active_move == null:
-		return false
-	
-	var move = current_move_state.active_move
-	
-	# Handle projectile spawning
-	if move.is_projectile:
-		_process_projectile_spawn(delta, world)
-	
-	# Handle jump logic
-	# 🔴 NOTE: Jump logic已在 process_move() 開始時執行（在is_hit檢查之前）
-	# 此處已移除重複調用
-	
-	# 【重要】重力現在由 GravitySystem 統一管理，在 Movement._handle_gravity() 中應用
-	# 此處不再重複應用重力，避免計算重複
-	# if move.gravity > 0:
-	#	_apply_gravity(delta, world, move.gravity)
-	
-	# Update velocity based on acceleration curve
-	if move.acceleration_curve != "none" and current_move_state.total_duration > 0:
-		# 🔴 【關鍵修復】elapsed_ratio 現在正確地基於幀數計算（不混亂秒數和幀數）
-		var elapsed_frames = current_move_state.total_duration - current_move_state.timer
-		var elapsed_ratio = elapsed_frames / current_move_state.total_duration
-		
-		if move.acceleration_curve == "accelerate":
-			# Quadratic acceleration: speed increases from 0 to max
-			var speed_multiplier = elapsed_ratio * elapsed_ratio
-			parent.fixed_velocity.x = int(current_move_state.initial_speed * speed_multiplier)
-		elif move.acceleration_curve == "decelerate":
-			# Quadratic deceleration: speed decreases from max to 0
-			var remaining_ratio = current_move_state.timer / current_move_state.total_duration
-			var speed_multiplier = remaining_ratio * remaining_ratio
-			parent.fixed_velocity.x = int(current_move_state.initial_speed * speed_multiplier)
-		elif move.acceleration_curve == "three_phase":
-			# Three-phase movement: stationary → acceleration → deceleration
-			var stat_end = move.stationary_ratio
-			var accel_end = stat_end + move.acceleration_ratio
-			var decel_end = accel_end + move.deceleration_ratio
-			
-			if elapsed_ratio < stat_end:
-				# Phase 1: Stationary (不動)
-				parent.fixed_velocity.x = 0
-			elif elapsed_ratio < accel_end:
-				# Phase 2: Explosive burst with immediate max speed then deceleration (瞬間爆發最高速然後減速)
-				var phase_progress = (elapsed_ratio - stat_end) / move.acceleration_ratio
-				# Start at max speed and decelerate throughout
-				var remaining = 1.0 - phase_progress
-				var speed_multiplier = remaining * remaining  # Quadratic deceleration from max
-				parent.fixed_velocity.x = int(current_move_state.initial_speed * (1.0 + speed_multiplier) * 3.5)
-			elif elapsed_ratio < decel_end:
-				# Phase 3: Deceleration (減速)
-				var phase_progress = (elapsed_ratio - accel_end) / move.deceleration_ratio
-				var remaining = 1.0 - phase_progress
-				var speed_multiplier = remaining * remaining  # Quadratic deceleration
-				parent.fixed_velocity.x = int(current_move_state.initial_speed * speed_multiplier * 2.0)
-			else:
-				# Safety: should not reach here
-				parent.fixed_velocity.x = 0
-	
-	# Update position
-	parent.fixed_position.x += int(parent.fixed_velocity.x * delta)
-	parent.global_position = world.to_scaled_vector2(parent.fixed_position)
-	
-	# Update timer (FRAME-BASED)
-	current_move_state.timer -= 1
-	
-	# Check if move is finished
-	if current_move_state.timer <= 0:
-		# 升空招：timer 結束但人還在空中 → 延長招式狀態，鎖定招式動畫直到落地。
-		# 否則 is_spmove 一清掉，is_jumping 會立刻把動畫切成 Jump_*（WOO 623K 的 bug）。
-		if _should_defer_stop_while_airborne():
-			current_move_state.timer = 1  # 維持 is_spmove，下一幀再檢查落地
-			Debug.log("[SPMOVE_AIR_EXTEND] %s: '%s' timer ended but still airborne — keep special until landing" % [
-				parent.seat if "seat" in parent else "?",
-				move.name if move else "?"
-			])
-		else:
-			stop_special_move()
-	
-	return true
-
-func _handle_input(input_data: Dictionary, _world: Node) -> bool:
-	var controller = parent.get_node_or_null("PlayerController")
-	
-	# 🔴 【新增】Check for AI-specific special move variant request
-	# This allows AI to directly request fireballL/M/H, dpL/M/H, etc. without motion input detection
-	var ai_variant = input_data.get("ai_special_variant", "")
-	if ai_variant != "":
-		if ai_variant.begins_with("fireball"):
-			# AI requesting specific fireball variant (L/M/H)
-			if not FighterState.is_attacking_active(parent) and not is_spmove:
-				if controller:
-					controller.consume_button_input("fireball")
-					controller.consume_button_input("st_mp")
-				start_fireball_variant(ai_variant)
-				return true
-		elif ai_variant.begins_with("dp"):
-			# AI requesting specific DP variant (L/M/H)
-			if not FighterState.is_attacking_active(parent) and not is_spmove:
-				if controller:
-					for dp_key in ["dp", "dpL", "dpM", "dpH"]:
-						controller.consume_button_input(dp_key)
-					controller.consume_button_input("st_lp")
-					controller.consume_button_input("st_mp")
-					controller.consume_button_input("st_hp")
-				start_dp_variant(ai_variant)
-				return true
-		elif ai_variant == "powerkk":
-			if not FighterState.is_attacking_active(parent) and not is_spmove:
-				if controller:
-					controller.consume_button_input("powerkk")
-					controller.consume_button_input("st_mp")
-				start_powerkk()
-				return true
-		elif ai_variant == "100p":
-			if parent.character_id == "DAV" and not FighterState.is_attacking_active(parent) and not is_spmove:
-				if controller:
-					controller.consume_button_input("100p")
-					controller.consume_button_input("st_mk")
-				start_100p()
-				return true
-		elif ai_variant == "spnk":
-			if not FighterState.is_attacking_active(parent) and not is_spmove:
-				if controller:
-					controller.consume_button_input("spnk")
-					controller.consume_button_input("st_mk")
-				start_spnk()
-				return true
-		elif ai_variant == "hdk":
-			if not FighterState.is_attacking_active(parent) and not is_spmove:
-				if controller:
-					controller.consume_button_input("hdk")
-					controller.consume_button_input("st_mk")
-				start_hdk()
-				return true
-		elif ai_variant == "214K" or ai_variant == "623K":
-			# 🔴 【WOO 新招】AI 直接請求 214K / 623K（不需手動輸入方向）
-			if not FighterState.is_attacking_active(parent) and not is_spmove:
-				if controller:
-					controller.consume_button_input(ai_variant)
-					# 消耗觸發用的腳按鈕（任意輕/中/重腳皆可觸發）
-					controller.consume_button_input("st_lk")
-					controller.consume_button_input("st_mk")
-					controller.consume_button_input("st_hk")
-				if ai_variant == "214K":
-					start_214K()
-				else:
-					start_623K()
-				return true
-	
-	if input_data.get("super_pressed", false) and not FighterState.is_attacking_active(parent) and not is_spmove:
-		# Consume the buffered input
-		if controller and controller.has_method("consume_button_input"):
-			controller.consume_button_input("super")
-		start_super()
-		return true
-	
-	if input_data.get("dp_pressed", false) and not FighterState.is_attacking_active(parent) and not is_spmove:
-		# Consume buffered DP — input may have been recorded as dpM/dpH/dpL/dp
-		if controller and controller.has_method("consume_button_input"):
-			for dp_key in ["dp", "dpL", "dpM", "dpH"]:
-				controller.consume_button_input(dp_key)
-			controller.consume_button_input("st_lp")
-			controller.consume_button_input("st_mp")
-			controller.consume_button_input("st_hp")
-		start_dp()
-		return true
-	
-	# 🔴 【WOO 新招】623K（623 + 任意輕/中/重腳）— WOO 專屬
-	if input_data.get("sp623k_pressed", false) and not FighterState.is_attacking_active(parent) and not is_spmove:
-		if controller and controller.has_method("consume_button_input"):
-			controller.consume_button_input("623K")  # 消耗招式緩衝
-			# 同時消耗觸發按鈕（任意腳），避免又觸發普通踢擊
-			controller.consume_button_input("st_lk")
-			controller.consume_button_input("st_mk")
-			controller.consume_button_input("st_hk")
-		start_623K()
-		return true
-	
-	# 🔴 【WOO 新招】214K（214 + 任意輕/中/重腳）— WOO 專屬
-	if input_data.get("sp214k_pressed", false) and not FighterState.is_attacking_active(parent) and not is_spmove:
-		if controller and controller.has_method("consume_button_input"):
-			controller.consume_button_input("214K")  # 消耗招式緩衝
-			controller.consume_button_input("st_lk")
-			controller.consume_button_input("st_mk")
-			controller.consume_button_input("st_hk")
-		start_214K()
-		return true
-	
-	if input_data.get("spm2_pressed", false) and not FighterState.is_attacking_active(parent) and not is_spmove:
-		# 【DEBUG】詳細追蹤 spm2 執行
-		Debug.log("[MoveSet._handle_input] Frame=%d | %s spm2_pressed=true → start_fireball()" % [
-			Engine.get_physics_frames(), parent.name
-		])
-		# Consume buffered fireball (detected by motion input)
-		if controller and controller.has_method("consume_button_input"):
-			controller.consume_button_input("fireball")  # Consume the special move buffer
-			controller.consume_button_input("st_mp")  # Also consume trigger button
-		start_fireball()
-		return true
-
-	var _fireball_btns := {"L": "st_lp", "M": "st_mp", "H": "st_hp"}
-	for v in ["L", "M", "H"]:
-		if input_data.get("fireball%s_pressed" % v, false) and not FighterState.is_attacking_active(parent) and not is_spmove:
-			if controller and controller.has_method("consume_button_input"):
-				controller.consume_button_input("fireball" + v)
-				controller.consume_button_input(_fireball_btns[v])
-			start_fireball_variant("fireball" + v)
-			return true
-	
-	# 🔴 【新增 100p 處理】Multi-hit punch (DAV only)
-	if input_data.get("100p_pressed", false) and parent.character_id == "DAV" and not FighterState.is_attacking_active(parent) and not is_spmove:
-		Debug.log("[MoveSet._handle_input] ✓ 100p_pressed detected! Calling start_100p() | Seat: %s" % parent.seat)
-		if controller and controller.has_method("consume_button_input"):
-			controller.consume_button_input("100p")  # Consume the special move buffer
-			controller.consume_button_input("st_mk")  # Also consume trigger button
-		start_100p()
-		return true
-	
-	if input_data.get("spm1_pressed", false) and not FighterState.is_attacking_active(parent) and not is_spmove:
-		# Consume appropriate buffered special move
-		if controller and controller.has_method("consume_button_input"):
-			if parent.character_id == "DAV":
-				controller.consume_button_input("powerkk")  # Consume the special move buffer
-				controller.consume_button_input("st_mp")  # Also consume trigger button
-			elif parent.character_id == "DEN":
-				controller.consume_button_input("spnk")  # Consume the special move buffer
-				controller.consume_button_input("st_mk")  # Also consume trigger button
-			elif parent.character_id == "WOO":
-				# 🔴 【WOO 一鍵招式】spmove1 快捷鍵 → 214K（214 + 任意腳）
-				controller.consume_button_input("214K")
-				controller.consume_button_input("st_lk")
-				controller.consume_button_input("st_mk")
-				controller.consume_button_input("st_hk")
-		
-		if parent.character_id == "DAV":
-			start_powerkk()
-		elif parent.character_id == "DEN":
-			start_spnk()
-		elif parent.character_id == "WOO":
-			start_214K()
-		return true
-	
-	if input_data.get("spm3_pressed", false) and parent.character_id in ["DEN", "WOO"] and not FighterState.is_attacking_active(parent) and not is_spmove:
-		if controller and controller.has_method("consume_button_input"):
-			if parent.character_id == "DEN":
-				# Consume buffered HDK
-				controller.consume_button_input("hdk")  # Consume the special move buffer
-				controller.consume_button_input("st_mk")  # Also consume trigger button
-			elif parent.character_id == "WOO":
-				# 🔴 【WOO 一鍵招式】spmove3 快捷鍵 → 623K（623 + 任意腳）
-				controller.consume_button_input("623K")
-				controller.consume_button_input("st_lk")
-				controller.consume_button_input("st_mk")
-				controller.consume_button_input("st_hk")
-		if parent.character_id == "DEN":
-			start_hdk()
-		elif parent.character_id == "WOO":
-			start_623K()
-		return true
-	
-	return false
-
-func _process_projectile_spawn(_delta: float, _world: Node) -> void:
-	# Projectile spawning is now handled via AnimationPlayer Call Method
-	# This function is deprecated and can be removed after animation setup
-	pass
-
 func execute_fireball_spawn() -> void:
 	# 🔴 防護：檢查基本條件和激活狀態
 	if not is_spmove:
@@ -1010,35 +656,22 @@ func execute_fireball_spawn() -> void:
 	fb.fireball_owner = parent
 	fb.global_position = parent.global_position + Vector2(fireball_x_offset * parent.facing_direction, fireball_y_offset)
 	
-	# 讀取速度和戰鬥屬性：優先使用 SpecialMoveData .tres
-	var smd = get_special_move_resource(active_move_name)
-	if smd != null:
-		var ps: float = smd.get("projectile_speed")
-		fb.speed = ps if ps > 0.0 else 800.0
-		fb.hit_damage = smd.get("damage")
-		fb.hit_hitstun = smd.get("hitstun_frames")
-		fb.hit_blockstun = smd.get("blockstun_frames")
-		fb.hit_knockback = smd.get("knockback")
+	# 速度和戰鬥屬性來自 JSON 建構的 MoveData（單一真相來源）。
+	var md = move_library.get(active_move_name, null)
+	if md:
+		fb.speed = md.projectile_speed if md.projectile_speed > 0.0 else 800.0
+		fb.hit_damage = md.damage
+		fb.hit_hitstun = md.hitstun
+		fb.hit_blockstun = md.blockstun
+		fb.hit_knockback = md.knockback
 		Debug.log("[Fireball SPAWN] %s variant=%s speed=%.0f dmg=%.1f hitstun=%d blkstun=%d (Seat=%s)" % [
 			parent.name, active_move_name, fb.speed, fb.hit_damage, fb.hit_hitstun, fb.hit_blockstun, parent.seat
 		])
 	else:
-		# Fallback: MoveData wrapper
-		var md = move_library.get(active_move_name, null)
-		if md:
-			fb.speed = md.projectile_speed if md.projectile_speed > 0.0 else 800.0
-			fb.hit_damage = md.damage
-			fb.hit_hitstun = md.hitstun
-			fb.hit_blockstun = md.blockstun
-			fb.hit_knockback = md.knockback
-			Debug.log("[Fireball SPAWN FALLBACK] %s variant=%s speed=%.0f dmg=%.1f hitstun=%d (Seat=%s)" % [
-				parent.name, active_move_name, fb.speed, fb.hit_damage, fb.hit_hitstun, parent.seat
-			])
-		else:
-			push_error("[MoveSet] execute_fireball_spawn: no data for '%s' (Seat=%s)" % [active_move_name, parent.seat])
-			fb.queue_free()
-			return
-	
+		push_error("[MoveSet] execute_fireball_spawn: no data for '%s' (Seat=%s)" % [active_move_name, parent.seat])
+		fb.queue_free()
+		return
+
 	fb.special_move_id = active_move_name
 	get_tree().current_scene.add_child(fb)
 	parent.active_fireball = fb
@@ -1046,61 +679,6 @@ func execute_fireball_spawn() -> void:
 		parent.seat, active_move_name, parent.name, fb.speed, fb.global_position.x, fb.global_position.y
 	])
 
-func _process_jump(_delta: float, world: Node, move: MoveData) -> void:
-	# 🔴 FIX: stop decrementing once jump has fired — prevents timer running to -∞
-	if not current_move_state.has_jumped:
-		current_move_state.jump_timer -= 1
-	
-	# Jump 條件：計時到期 + 尚未跳過
-	var timer_ready = current_move_state.jump_timer <= 0
-	var not_jumped_yet = not current_move_state.has_jumped
-	
-	var move_name = move.name if move else "unknown"
-	var seat = parent.seat if "seat" in parent else "?"
-	
-	if timer_ready and not_jumped_yet:
-		# ✅ jump_speed是邏輯值，乘以SIMULATION_SCALE得到固定點速度
-		var scale = world.SIMULATION_SCALE if world else 1000
-		parent.fixed_velocity.y = int(move.jump_speed * scale)
-		parent.fixed_position.y = world.FLOOR_Y - 1 if world else 199999
-		parent.is_jumping = true
-		# 升空瞬間也設 just_jumped，避免同幀 GravityHandler / LandingHandler 把速度清零
-		if "just_jumped" in parent:
-			parent.just_jumped = true
-		current_move_state.has_jumped = true
-		Debug.log("[DP_JUMP_TRIGGERED] %s: %s | velocity.y=%d | is_on_floor=%s | caster_jump=%s" % [
-			seat, move_name, parent.fixed_velocity.y, parent.is_on_floor(),
-			move.caster_jump_enabled if move else false
-		])
-	elif timer_ready and current_move_state.has_jumped:
-		pass  # Already jumped
-	elif current_move_state.jump_timer > 0 and not current_move_state.has_jumped:
-		pass  # Waiting for jump timer
-
-## 升空招 timer 結束後、人還在空中時，暫緩 stop_special_move。
-func _should_defer_stop_while_airborne() -> bool:
-	if not current_move_state or not current_move_state.active_move:
-		return false
-	if not current_move_state.active_move.is_caster_airborne_move():
-		return false
-	if not current_move_state.has_jumped:
-		return false
-	# 已落地則可正常結束
-	if parent.has_method("is_on_floor") and parent.is_on_floor():
-		return false
-	var world = get_tree().get_first_node_in_group("world") if get_tree() else null
-	var floor_y = world.FLOOR_Y if world else 200000
-	if "fixed_position" in parent and parent.fixed_position.y >= floor_y and parent.fixed_velocity.y >= 0:
-		return false
-	return true
-
-func _apply_gravity(delta: float, world: Node, gravity: float) -> void:
-	if parent.fixed_position.y < world.FLOOR_Y:
-		parent.fixed_velocity.y += int(gravity * delta)
-		if parent.fixed_position.y >= world.FLOOR_Y:
-			parent.fixed_position.y = world.FLOOR_Y
-			parent.fixed_velocity.y = 0
-			parent.is_jumping = false
 # ============================================================
 # UTILITY FUNCTIONS
 # ============================================================
@@ -1170,8 +748,3 @@ func has_move_id(move_id: String) -> bool:
 func get_move_data_for_character(move_id: String, _character_id: String) -> MoveData:
 	return move_library.get(move_id, null)
 
-## Returns the SpecialMoveData resource for the given move_id, or null.
-## Use this to read projectile_speed, damage, hitstun_frames etc. that the
-## user may have edited in the Godot Inspector.
-func get_special_move_resource(move_id: String) -> Resource:
-	return special_resources.get(move_id, null)

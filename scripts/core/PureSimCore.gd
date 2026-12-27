@@ -587,16 +587,28 @@ func _stop_special(rt: FighterRuntime) -> void:
 ## _start_special push_errors and does nothing), so input routing
 ## can fall through exactly like live.
 ## External special entry (B1 slice 4): direct MoveSet.start_*
-## calls (TouchControls, tests) bypass input routing; under
-## pure drive they must start the special in pure too, or
-## write-back mirror would clear the live special next frame.
-## Live-side guards (attacking/dash/character) already ran in
-## MoveSet._start_special before this is called.
+## calls (tests) and TouchControls quick-skill buttons bypass
+## input routing; under pure drive they must start the special
+## in pure too, or write-back mirror would clear the live
+## special next frame. Guards mirror MoveSet._start_special
+## (attacking / already in a special / dash commitment), since
+## TouchControls now routes here directly without the live
+## shell running first; character requirement is checked in
+## _start_special from the JSON data.
 func start_special_external(seat_index: int, move_name: String) -> bool:
 	if seat_index < 0 or seat_index > 1:
 		return false
-	return _start_special(fighters[seat_index], move_name)
-
+	var rt: FighterRuntime = fighters[seat_index]
+	if FighterState.is_attacking_active(rt.snap) or rt.snap.move_set.is_spmove:
+		return false
+	if FighterState.is_dashing_active(rt.snap) \
+			or FighterState.is_backdashing_active(rt.snap):
+		return false
+	if move_name.begins_with("fireball"):
+		for fb in fireballs:
+			if fb.active and fb.owner == rt:
+				return false
+	return _start_special(rt, move_name)
 
 func _start_special(rt: FighterRuntime, move_name: String) -> bool:
 	var snap: PureFighterSnapshot = rt.snap
@@ -631,18 +643,14 @@ func _start_special(rt: FighterRuntime, move_name: String) -> bool:
 	snap.move_set.active_move_name = move_name
 	var active := PureActiveMove.new()
 	active.name = move_name
-	# _smd_to_move_data: caster_jump_gravity wins when set, else
-	# the legacy gravity field; jump delay/speed likewise prefer
-	# the caster_* fields (super still carries the legacy pair).
+	# caster_jump_gravity wins when set, else the gravity field.
+	# (Legacy jump_delay_frames/jump_speed were migrated into the
+	# caster_* fields in slice 2; JSON is the single source.)
 	var caster_gravity: float = float(data.get("caster_jump_gravity", 0.0))
 	active.gravity = caster_gravity if caster_gravity > 0.0 \
 		else float(data.get("gravity", 0.0))
 	active.jump_speed = float(data.get("caster_jump_vertical_speed", 0.0))
-	if active.jump_speed == 0.0:
-		active.jump_speed = float(data.get("jump_speed", 0.0))
 	active.jump_delay = float(data.get("caster_jump_delay_frames", 0))
-	if active.jump_delay == 0.0:
-		active.jump_delay = float(data.get("jump_delay_frames", 0))
 	active.caster_jump_enabled = bool(data.get("caster_jump_enabled", false))
 	active.penetrable = bool(data.get("penetrable", false))
 	snap.move_set.current_move_state.active_move = active

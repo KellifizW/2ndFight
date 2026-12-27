@@ -1,5 +1,5 @@
 # 🔧 多段Hit參數驗證腳本
-# 確保DAVMoveSet中的多段招式參數正確加載和應用
+# 確保 JSON specials 中的多段招式參數正確加載和應用
 
 extends Node
 

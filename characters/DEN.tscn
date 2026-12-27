@@ -5,16 +5,11 @@
 [ext_resource type="SpriteFrames" uid="uid://5q7cfeoprqup" path="res://assets/sprite_frames/player2.tres" id="3_4lg2u"]
 [ext_resource type="Script" uid="uid://c4qqdmb1sci8y" path="res://data/ThrowData.gd" id="3_jo7nc"]
 [ext_resource type="Texture2D" uid="uid://bmg0ytsusin8c" path="res://assets/Dennis2.png" id="4_a1vnf"]
-[ext_resource type="Script" uid="uid://ccvbblak3coev" path="res://scripts/combat/movesets/DENMoveSet.gd" id="7_jo7nc"]
+[ext_resource type="Script" uid="uid://bmebjawj7dimx" path="res://scripts/combat/movesets/MoveSet.gd" id="7_jo7nc"]
 [ext_resource type="Script" uid="uid://dk761pkdpjnrd" path="res://ai/ai_behavior.gd" id="7_wv6ou"]
 [ext_resource type="Script" uid="uid://c1uv7ba3h5bo2" path="res://scripts/input/PlayerController.gd" id="8_808jx"]
-[ext_resource type="Script" uid="uid://um826wha4t60" path="res://data/HitPhaseData.gd" id="8_wv6ou"]
-[ext_resource type="Script" uid="uid://tld6w015ripa" path="res://data/SpecialMoveData.gd" id="9_808jx"]
 [ext_resource type="Script" uid="uid://cdns34piysikv" path="res://scripts/input/InputManager.gd" id="9_mhb1e"]
-[ext_resource type="Resource" path="res://data/specials/den_fireball.tres" id="35_den_fireball"]
 
-[ext_resource type="Resource" path="res://data/specials/den_spnk.tres" id="36_spnk"]
-[ext_resource type="Resource" path="res://data/specials/den_hdk.tres" id="37_hdk"]
 [sub_resource type="Resource" id="Resource_4lg2u"]
 script = ExtResource("3_jo7nc")
 throw_damage = 10.0
@@ -647,9 +642,6 @@ debug_color = Color(0.56078434, 0.45490196, 0.8509804, 0.05490196)
 
 [node name="MoveSet" type="Node" parent="." unique_id=1469632824]
 script = ExtResource("7_jo7nc")
-smd_spnk = ExtResource("36_spnk")
-smd_hdk = ExtResource("37_hdk")
-smd_fireball = ExtResource("35_den_fireball")
 
 [node name="AIBehavior" type="Node" parent="." unique_id=1013836967]
 script = ExtResource("7_wv6ou")

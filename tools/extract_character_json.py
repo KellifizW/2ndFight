@@ -4,8 +4,13 @@
 Reads:
   - characters/DAV.tscn, characters/DEN.tscn, characters/WOO.tscn
   - their referenced SpriteFrames (.tres)
-  - their referenced AttackData (.tres), ThrowData (embedded or .tres),
-    and SpecialMoveData (both scene-assigned smd_* and fallback .tres)
+  - their referenced AttackData (.tres) and ThrowData (embedded or .tres)
+
+Special-move data (moves.specials) is NOT extracted: since slice 2 of
+the special-data JSON migration, data/json/<character>.json is the
+single source of truth for specials (the data/specials/*.tres files
+and per-character MoveSet subclasses are deleted). Existing JSON
+specials are preserved verbatim, like events/boxes/sprite_tracks.
 
 Writes deterministic, sorted-key JSON files to:
   - data/json/dav.json
@@ -39,19 +44,16 @@ CHARACTER_SPECS = [
     {
         "id": "DAV",
         "scene": "characters/DAV.tscn",
-        "moveset_script": "scripts/combat/movesets/DAVMoveSet.gd",
         "output": "data/json/dav.json",
     },
     {
         "id": "DEN",
         "scene": "characters/DEN.tscn",
-        "moveset_script": "scripts/combat/movesets/DENMoveSet.gd",
         "output": "data/json/den.json",
     },
     {
         "id": "WOO",
         "scene": "characters/WOO.tscn",
-        "moveset_script": "scripts/combat/movesets/WOOMoveSet.gd",
         "output": "data/json/woo.json",
     },
 ]
@@ -976,8 +978,9 @@ def extract_animations(
     return out
 
 
-def extract_moves(doc: dict[str, Any], moveset_script_path: Path) -> dict[str, Any]:
-    """Extract normals, throws, and specials with explicit source routing metadata."""
+def extract_moves(doc: dict[str, Any]) -> dict[str, Any]:
+    """Extract normals and throws. Specials stay empty here and are
+    preserved from the existing JSON (JSON is their source of truth)."""
     moves: dict[str, Any] = {
         "normals_source": None,
         "normals": {},
@@ -1012,61 +1015,6 @@ def extract_moves(doc: dict[str, Any], moveset_script_path: Path) -> dict[str, A
                 thr_doc = parse_godot_file(thr_file)
                 moves["throws"] = _clean_props(thr_doc["resource"], thr_doc)
 
-    # Parse MoveSet fallback paths from script
-    script_text = moveset_script_path.read_text(encoding="utf-8")
-    load_re = re.compile(r'_load_smd\(\s*(smd_[A-Za-z0-9_]+)\s*,\s*"([^"]+)"\s*\)')
-    pair_re = re.compile(r'\[\s*(smd_[A-Za-z0-9_]+)\s*,\s*"([^"]+)"\s*\]')
-    fallbacks: dict[str, str] = {}
-    for pat in (load_re, pair_re):
-        for m in pat.finditer(script_text):
-            fallbacks[m.group(1)] = m.group(2)
-
-    # Find MoveSet node assignments
-    ms_props: dict[str, Any] = {}
-    for node in doc["nodes"]:
-        if node["__attrs__"].get("name") == "MoveSet":
-            ms_props = node["__props__"]
-            break
-
-    for export_name in sorted(fallbacks.keys()):
-        fallback_path = fallbacks[export_name]
-        assigned = ms_props.get(export_name)
-        entry: dict[str, Any] = {"fallback_path": fallback_path}
-
-        if _is_ref(assigned, "ExtResource"):
-            ext_path = _resolve_ref(assigned, doc)
-            entry["source_kind"] = "external"
-            entry["active_source"] = ext_path
-            tres_file = ROOT / ext_path.removeprefix("res://")
-            if tres_file.is_file():
-                tres_doc = parse_godot_file(tres_file)
-                entry["data"] = _clean_props(tres_doc["resource"], tres_doc)
-        elif _is_ref(assigned, "SubResource"):
-            sub = doc["sub_resources"].get(assigned["id"])
-            entry["source_kind"] = "embedded"
-            entry["active_source"] = f"embedded:{assigned['id']}"
-            if sub:
-                entry["data"] = _clean_props(sub["__props__"], doc)
-            # Also capture fallback data when different so drift is visible
-            fb_file = ROOT / fallback_path.removeprefix("res://")
-            if fb_file.is_file():
-                fb_doc = parse_godot_file(fb_file)
-                fb_clean = _clean_props(fb_doc["resource"], fb_doc)
-                if entry.get("data") != fb_clean:
-                    entry["differs_from_fallback"] = True
-                    entry["fallback_data"] = fb_clean
-                else:
-                    entry["differs_from_fallback"] = False
-        else:
-            entry["source_kind"] = "fallback"
-            entry["active_source"] = fallback_path
-            fb_file = ROOT / fallback_path.removeprefix("res://")
-            if fb_file.is_file():
-                fb_doc = parse_godot_file(fb_file)
-                entry["data"] = _clean_props(fb_doc["resource"], fb_doc)
-
-        moves["specials"][export_name] = entry
-
     return moves
 
 
@@ -1097,7 +1045,7 @@ def extract_character(spec: dict[str, str]) -> dict[str, Any]:
     defaults = extract_defaults(doc, shapes)
     sounds = extract_sounds(doc)
     animations = extract_animations(doc, defaults, shapes, sprites)
-    moves = extract_moves(doc, ROOT / spec["moveset_script"])
+    moves = extract_moves(doc)
 
     return {
         "schema_version": SCHEMA_VERSION,
@@ -1174,6 +1122,11 @@ def preserve_json_events(data: dict[str, Any], spec: dict[str, Any]) -> dict[str
             # VFX switch: DAV spawnfire tracks deleted, JSON vfx_tracks are truth.
             if not anim.get("vfx_tracks") and old_anim.get("vfx_tracks"):
                 anim["vfx_tracks"] = old_anim["vfx_tracks"]
+        # Specials switch (slice 2): moves.specials JSON is truth;
+        # extraction no longer reads .tres / MoveSet subclasses.
+        old_specials = existing_data.get("moves", {}).get("specials", {})
+        if old_specials:
+            data["moves"]["specials"] = old_specials
         # Sound switch: scene players no longer carry stream/volume/pitch.
         old_sounds = existing_data.get("sounds", {})
         extracted_sounds = data.get("sounds") or {}
@@ -1226,7 +1179,7 @@ def main() -> int:
             )
 
     if drifts:
-        print("\nERROR: Character JSON out of sync with .tscn/.tres sources:")
+        print("\nERROR: Character JSON out of sync with .tscn sources (specials are JSON-truth and preserved):")
         for d in drifts:
             print(f"  - {d}")
         print("Run: python3 tools/extract_character_json.py")
