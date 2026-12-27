@@ -11,7 +11,10 @@ extends "res://tests/frame_tests/frame_test_case.gd"
 ## driven hit/block segments. Slice 5: being-thrown/knockfly/
 ## layground join write-back, proven by the driven throw segment.
 ## Slice 6 (A1): proximity flags join write-back, proven by the
-## driven proximity-whiff segment.
+## driven proximity-whiff segment. B1 slice 3: live movement
+## handler chain retired under drive; movement timers/flags join
+## write-back, compare-time position/state lag is capped adapter
+## lag (see allowance block below).
 ## Slice 3: write-back also covers the modelled FighterState.resolve
 ## flags + attack_type (compared every frame, so any flag
 ## divergence fails the segment allowances below), and a deliberate
@@ -30,8 +33,9 @@ func _segment(name: String) -> void:
 func _finish_segment(name: String) -> void:
 	var s: Dictionary = shadow.summary()
 	results[name] = s
-	print("  DRIVE %-12s frames=%d divergences=%d by_field=%s" % [
-		name, s.frames_compared, s.divergence_count, str(s.by_field)])
+	print("  DRIVE %-12s frames=%d divergences=%d max_pos_lag=%.3f by_field=%s" % [
+		name, s.frames_compared, s.divergence_count, s.max_pos_lag,
+		str(s.by_field)])
 	if s.first_by_segment.has(name):
 		print("    first: %s" % str(s.first_by_segment[name]))
 	# After write-back, live position/health equal the pure snapshot.
@@ -54,6 +58,17 @@ func _finish_segment(name: String) -> void:
 				"%s seat %d live %s != pure after write-back" % [name, i, field])
 		check(str(live.get("attack_type")) == snap.attack_type,
 			"%s seat %d live attack_type != pure after write-back" % [name, i])
+		# B1 slice 3: movement-chain timers/flags pure-authoritative.
+		for field in LiveShadowCompare.MOVEMENT_INT_FIELDS:
+			check(int(live.get(field)) == int(snap.get(field)),
+				"%s seat %d live %s != pure after write-back" % [name, i, field])
+		for field in LiveShadowCompare.MOVEMENT_FLOAT_FIELDS:
+			check(is_equal_approx(float(live.get(field)),
+				float(snap.get(field))),
+				"%s seat %d live %s != pure after write-back" % [name, i, field])
+		for field in LiveShadowCompare.MOVEMENT_BOOL_FIELDS:
+			check(bool(live.get(field)) == bool(snap.get(field)),
+				"%s seat %d live %s != pure after write-back" % [name, i, field])
 
 
 func run() -> bool:
@@ -235,46 +250,60 @@ func run() -> bool:
 		"reset positions not held under drive: p1=%s p2=%s" % [px(p1), px(p2)])
 
 	check(shadow.frames_written_back > 0, "write-back never ran")
-	for name in ["walk", "jump", "dash", "reset"]:
-		check(int(results[name].divergence_count) == 0,
-			"driven system %s diverged: %s" % [name, str(results[name].by_field)])
-	for name in ["st_lp", "crouch", "air_attack", "super", "powerkk", "dp"]:
+	# B1 slice 3: the live movement handler chain is retired under
+	# drive, so at compare time live holds last frame's pure state
+	# integrated with last frame's velocity. Compare-time x/y/box
+	# divergence on velocity-change frames (gravity, dash decay,
+	# knockback decay) and one transition frame per state/flag
+	# edge are therefore expected adapter lag, not drift: the
+	# rendered/end-of-frame state is write-back exact (asserted in
+	# _finish_segment for position/hp/flags/movement timers), and
+	# test_60 shadow mode still proves pure == old shell strictly.
+	# Lock the lag magnitude (measured max 39.9px, jump velocity
+	# step) and transition counts so real drift fails loudly.
+	var lag_fields: Array = ["p1.x", "p1.y", "p2.x", "p2.y",
+		"p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
+		"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active",
+		"p2.hitbox_x", "p2.hitbox_y", "p2.hitbox_active",
+		"p2.hurtbox_x", "p2.hurtbox_y", "p2.hurtbox_active"]
+	var transition_caps: Dictionary = {"p1.state": 6, "p2.state": 12,
+		"p1.is_jumping": 2, "p2.is_jumping": 2,
+		"p1.is_dashing": 2, "p1.is_backdashing": 2,
+		"p2.is_dashing": 2, "p2.is_backdashing": 2,
+		"p1.is_attacking": 4, "p2.is_attacking": 4,
+		"p1.attack_type": 6, "p2.attack_type": 6,
+		"p2.is_being_thrown": 6, "p2.is_knockfly": 4,
+		"p2.is_layground": 4}
+	for name in results:
+		check(float(results[name].max_pos_lag) <= 45.0,
+			"driven %s max_pos_lag %.3f over cap 45" % [
+				name, float(results[name].max_pos_lag)])
 		for field in results[name].by_field:
-			check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
-				"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active",
-				"p2.hitbox_x", "p2.hitbox_y", "p2.hitbox_active",
-				"p2.hurtbox_x", "p2.hurtbox_y", "p2.hurtbox_active"],
-				"%s unexpected divergence field %s" % [name, field])
-
-	# Driven hit/block/throw: bounded phase caps as test_60
-	# (divergences are measured before write-back correction).
-	# hp: pure books damage one frame before the live hit
-	# lands; since A2 the live path no longer double-applies,
-	# so this is a 1-frame phase difference (final hp asserted
-	# exact above).
-	# B1 slice 2: live blocking-stance sampling is retired
-	# under drive, so live stance flags hold last frame's pure
-	# write-back at compare time — one phase frame at stance
-	# entry and one at exit (is_holding_back/is_crouch_blocking
-	# <= 2, state resolve follows the same two edges, and the
-	# walk proximity-stop reads the lagged stance for one frame
-	# so p2.x may differ before write-back corrects it).
-	var phase_caps: Dictionary = {"p2.state": 2, "p2.hp": 2,
-		"p2.hitstun_frames": 1, "p2.blockstun_frames": 1,
-		"p2.is_holding_back": 2, "p2.is_crouch_blocking": 2,
-		"p2.x": 2,
-		"p2.is_opponent_proximity": 4, "p2.is_proximity_blocking": 4}
-	for name in ["hit", "block", "proximity", "throw"]:
-		for field in results[name].by_field:
-			if field in phase_caps:
-				check(int(results[name].by_field[field]) <= int(phase_caps[field]),
-					"driven %s phase divergence %s x%d over cap %d" % [name, field,
-						int(results[name].by_field[field]), int(phase_caps[field])])
+			if field in lag_fields:
+				continue
+			if field in transition_caps:
+				check(int(results[name].by_field[field])
+					<= int(transition_caps[field]),
+					"driven %s transition divergence %s x%d over cap %d" % [
+						name, field, int(results[name].by_field[field]),
+						int(transition_caps[field])])
+			elif name in ["hit", "block", "proximity", "throw"]:
+				# Combat booking phase caps stay strict: hp/stun/
+				# proximity are pure-booked one frame before the
+				# live Area2D path (A3), stance edges lag one
+				# frame each way (B1 slice 2).
+				var phase_caps: Dictionary = {"p2.hp": 2,
+					"p2.hitstun_frames": 1, "p2.blockstun_frames": 1,
+					"p2.is_holding_back": 2, "p2.is_crouch_blocking": 2,
+					"p2.is_opponent_proximity": 4,
+					"p2.is_proximity_blocking": 4}
+				check(field in phase_caps
+					and int(results[name].by_field[field])
+						<= int(phase_caps[field]),
+					"driven %s unexpected/over-cap divergence %s x%d" % [
+						name, field, int(results[name].by_field[field])])
 			else:
-				check(field in ["p1.hitbox_x", "p1.hitbox_y", "p1.hitbox_active",
-					"p1.hurtbox_x", "p1.hurtbox_y", "p1.hurtbox_active",
-					"p2.hitbox_x", "p2.hitbox_y", "p2.hitbox_active",
-					"p2.hurtbox_x", "p2.hurtbox_y", "p2.hurtbox_active"],
+				check(false,
 					"driven %s unexpected divergence field %s" % [name, field])
 
 	# Perturbation: shove live p1 50px; the next comparison must

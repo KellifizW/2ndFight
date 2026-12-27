@@ -422,7 +422,23 @@ func _physics_process(delta: float) -> void:
 	# （AnimationManager 用它決定要不要 travel 到 cr_down）。
 	was_crouching_last_frame = (is_on_floor() and crouch_pressed and not FighterState.is_blocking_active(self))
 	
-	timer_handler.handle_timers(delta)
+	# AI-compat B1 slice 3: the whole live movement handler chain
+	# (timer/landing/dash/walk/jump/knockfly/gravity, plus the AI
+	# direct-dash branch and the tail facing/timer writes below) is
+	# retired under pure drive. PureSimCore runs the same handlers
+	# on the snapshot in the same order; every field they write is
+	# write-back authoritative (LiveShadowCompare MOVEMENT_* fields),
+	# and shell side effects (dash/landing/jump smoke, dash sound,
+	# wakeup travel) are replayed from pure transitions at
+	# write-back. Within-frame live consumers read last frame's
+	# pure state, as with slices 1-2. Live integrate stays: it is
+	# adapter motion from the write-back velocity, corrected to
+	# the pure position at write-back before render. The chain
+	# still runs with PURE_DRIVE=0 (complete old shell); deleting
+	# the calls outright waits for the hatch to retire (B end).
+	var _drive: bool = _pure_drive_active()
+	if not _drive:
+		timer_handler.handle_timers(delta)
 	
 	# 【遊戲速度監視】每 120 物理幀輸出一次時間檢查點
 	if get_physics_process_delta_time() > 0:
@@ -448,12 +464,13 @@ func _physics_process(delta: float) -> void:
 	# with PURE_DRIVE=0, keeping the escape hatch a complete
 	# old shell; deleting the handler call outright waits until
 	# the hatch itself is retired (stage B end).
-	if not _pure_drive_active():
+	if not _drive:
 		blocking_handler.handle_blocking(input_dir, is_special_moving)
 	
 	# 【關鍵修復】著地處理必須在 dash 之前，以清除 dash 相關狀態
 	# 否則著地時的輸入會触發遺留的 pending_dash_dir
-	landing_handler.handle_landing(input_data, floor_y, delta)
+	if not _drive:
+		landing_handler.handle_landing(input_data, floor_y, delta)
 	
 	# 🔴 【FIX】Check for AI direct dash request (dash_pressed flag)
 	# AI cannot simulate complex double-tap pattern, so we allow direct trigger
@@ -467,7 +484,7 @@ func _physics_process(delta: float) -> void:
 	# 兩條 AI 路徑與人類雙擊路徑（DashHandler 內部同樣呼叫 can_dash）現在讀同一份
 	# 定義，蹲下時 AI 後衝被正確擋下。這是切片 3 披露的刻意行為修正，由 test_35 釘住。
 	var _ai_can_dash: bool = FighterState.can_dash(self, is_special_moving)
-	if (has_dash_pressed or has_backdash_pressed) and _ai_can_dash:
+	if not _drive and (has_dash_pressed or has_backdash_pressed) and _ai_can_dash:
 		var ai_dash_started: String = MovementSim.try_ai_dash(
 			self, input_dir, scale_factor, is_special_moving, has_dash_pressed, has_backdash_pressed
 		)
@@ -480,12 +497,14 @@ func _physics_process(delta: float) -> void:
 	else:
 		# Normal double-tap dash detection. Also the fall-through when an AI
 		# dash flag is set but can_dash is false, matching the old if/elif/else.
-		dash_handler.handle_dash(input_dir, scale_factor, is_special_moving)
+		if not _drive:
+			dash_handler.handle_dash(input_dir, scale_factor, is_special_moving)
 	
-	walk_handler.handle_walk(input_dir, scale_factor, is_special_moving)
-	jump_handler.handle_jump(jump_pressed, input_dir, scale_factor, floor_y, is_special_moving)
-	knockfly_handler.handle_knockfly_layground(delta, floor_y)
-	gravity_handler.handle_gravity(delta, move_set)
+	if not _drive:
+		walk_handler.handle_walk(input_dir, scale_factor, is_special_moving)
+		jump_handler.handle_jump(jump_pressed, input_dir, scale_factor, floor_y, is_special_moving)
+		knockfly_handler.handle_knockfly_layground(delta, floor_y)
+		gravity_handler.handle_gravity(delta, move_set)
 	
 	MovementSim.integrate(self, delta)
 	
@@ -503,10 +522,10 @@ func _physics_process(delta: float) -> void:
 			is_on_floor()
 		])
 	
-	if just_jumped and fixed_velocity.y > 0:
+	if not _drive and just_jumped and fixed_velocity.y > 0:
 		just_jumped = false
 	
-	if floor_snap_immunity_timer > 0:
+	if not _drive and floor_snap_immunity_timer > 0:
 		# 🔴 【關鍵修復】floor_snap_immunity_timer 是幀數，需轉换為幀數逅減 跟頭（不是 delta）
 		floor_snap_immunity_timer -= 1
 		if floor_snap_immunity_timer <= 0:
@@ -514,11 +533,12 @@ func _physics_process(delta: float) -> void:
 	
 	var is_landing_state: bool = FighterState.is_landing_active(self)
 	if not (FighterState.is_attacking_active(self) or landing_facing_lock or is_landing_state):
-		update_facing_direction()
-	if is_on_floor() and was_in_air and not is_landing_state and not is_special_moving and not FighterState.is_jumping_active(self) and not landing_facing_lock:
+		if not _drive:
+			update_facing_direction()
+	if not _drive and is_on_floor() and was_in_air and not is_landing_state and not is_special_moving and not FighterState.is_jumping_active(self) and not landing_facing_lock:
 		update_facing_direction()
 	was_in_air = not is_on_floor()
-	if is_on_floor() and prev_position.x != global_position.x and not is_special_moving and not is_landing_state and not FighterState.is_jumping_active(self) and not landing_facing_lock:
+	if not _drive and is_on_floor() and prev_position.x != global_position.x and not is_special_moving and not is_landing_state and not FighterState.is_jumping_active(self) and not landing_facing_lock:
 		update_facing_direction()
 	
 	prev_position = global_position
