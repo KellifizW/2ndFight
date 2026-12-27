@@ -1,9 +1,9 @@
 extends SceneTree
 ## AI-compat E1/E2: pure-core AI-vs-AI long-run harness.
 ## Run: godot --headless --path . --script res://tests/ai_longrun_harness.gd
-## Exit code 0 = no hard failures (E2 anomalies are
-## reported with rule ids, not fatal; E3 wires this into
-## CI and decides how known anomalies are handled).
+## Exit code 0 = E3 CI gate passes (no hard failures, no
+## anomaly outside tests/ai_longrun_ci_gate.gd expected
+## list). CI runs the reduced scale as frame test_79.
 
 
 func _initialize() -> void:
@@ -62,4 +62,8 @@ func _main() -> void:
 		print("  MAX %s=%s" % [key, str(maxima[key])])
 	for failure in result.hard_failures:
 		print("  HARD_FAILURE ", failure)
-	quit(0 if result.hard_failures.is_empty() else 1)
+	var gate_failures: Array = load(
+		"res://tests/ai_longrun_ci_gate.gd").evaluate(result.matches)
+	for failure in gate_failures:
+		print("  GATE_FAILURE ", failure)
+	quit(0 if gate_failures.is_empty() else 1)
