@@ -1,7 +1,7 @@
 @tool
 extends VBoxContainer
 ## Frame Data dock: pick character -> animation -> frame, tweak
-## scale/offset/rotation/flip with live preview, save back to JSON.
+## scale/offset/body_offset/rotation/flip with live preview, save to JSON.
 ## Edits upsert a sprite_tracks key at the frame's logic_frame.
 
 const JsonEditor := preload("res://addons/frame_data_editor/character_json_editor.gd")
@@ -116,6 +116,8 @@ func _build_ui() -> void:
 	_add_spin_row("Scale Y", "scale_y", 0.05, 3.0, 0.005)
 	_add_spin_row("Offset X", "offset_x", -400.0, 400.0, 1.0)
 	_add_spin_row("Offset Y", "offset_y", -400.0, 400.0, 1.0)
+	_add_spin_row("Body Offset X", "body_offset_x", -400.0, 400.0, 1.0)
+	_add_spin_row("Body Offset Y", "body_offset_y", -400.0, 400.0, 1.0)
 	_add_spin_row("Rotation°", "rotation_deg", -180.0, 180.0, 0.5)
 
 	_flip_check = CheckBox.new()
@@ -275,6 +277,9 @@ func _refresh_controls() -> void:
 	(_spins["scale_y"] as SpinBox).value = scale.y
 	(_spins["offset_x"] as SpinBox).value = offset.x
 	(_spins["offset_y"] as SpinBox).value = offset.y
+	var body_offset: Vector2 = props.get("body_offset", Vector2.ZERO)
+	(_spins["body_offset_x"] as SpinBox).value = body_offset.x
+	(_spins["body_offset_y"] as SpinBox).value = body_offset.y
 	(_spins["rotation_deg"] as SpinBox).value = rad_to_deg(float(props["rotation"]))
 	_flip_check.button_pressed = bool(props["flip_h"])
 	_updating_ui = false
@@ -295,6 +300,10 @@ func _on_spin_changed(key: String, value: float) -> void:
 			_apply_edit("offset", Vector2(value, (props["offset"] as Vector2).y))
 		"offset_y":
 			_apply_edit("offset", Vector2((props["offset"] as Vector2).x, value))
+		"body_offset_x":
+			_apply_edit("body_offset", Vector2(value, (props.get("body_offset", Vector2.ZERO) as Vector2).y))
+		"body_offset_y":
+			_apply_edit("body_offset", Vector2((props.get("body_offset", Vector2.ZERO) as Vector2).x, value))
 		"rotation_deg":
 			_apply_edit("rotation", deg_to_rad(value))
 

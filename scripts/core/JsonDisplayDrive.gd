@@ -36,8 +36,10 @@ var _combat_clock_started: bool = false
 var _sprite_rest_captured: bool = false
 var _anim_sprite_rest_scale: Vector2 = Vector2.ONE
 var _anim_sprite_rest_offset: Vector2 = Vector2.ZERO
+var _anim_sprite_rest_position: Vector2 = Vector2.ZERO
 var _sprite2d_rest_scale: Vector2 = Vector2.ONE
 var _sprite2d_rest_offset: Vector2 = Vector2.ZERO
+var _sprite2d_rest_position: Vector2 = Vector2.ZERO
 var _last_sprite_clip: String = ""
 const BOX_NODE_PATHS: Dictionary = {
 	"hitbox": "Hitbox/HitShape",
@@ -270,10 +272,12 @@ func _capture_sprite_rest_pose() -> void:
 	if anim_sprite:
 		_anim_sprite_rest_scale = anim_sprite.scale
 		_anim_sprite_rest_offset = anim_sprite.offset
+		_anim_sprite_rest_position = anim_sprite.position
 	var sprite_2d: Node = player.get_node_or_null("Sprite2D")
 	if sprite_2d:
 		_sprite2d_rest_scale = sprite_2d.scale
 		_sprite2d_rest_offset = sprite_2d.offset
+		_sprite2d_rest_position = sprite_2d.position
 	_sprite_rest_captured = true
 
 
@@ -286,6 +290,7 @@ func _reset_sprite_pose_for_clip() -> void:
 		anim_sprite.flip_v = false
 		anim_sprite.scale = _anim_sprite_rest_scale
 		anim_sprite.offset = _anim_sprite_rest_offset
+		anim_sprite.position = _anim_sprite_rest_position
 	var sprite_2d: Node = player.get_node_or_null("Sprite2D")
 	if sprite_2d:
 		sprite_2d.rotation = 0.0
@@ -293,6 +298,7 @@ func _reset_sprite_pose_for_clip() -> void:
 		sprite_2d.flip_v = false
 		sprite_2d.scale = _sprite2d_rest_scale
 		sprite_2d.offset = _sprite2d_rest_offset
+		sprite_2d.position = _sprite2d_rest_position
 
 
 func _drive_sprite(anim_name: String, logic_frame: int) -> void:
@@ -397,6 +403,15 @@ func _apply_sprite_tracks(node: Node, props: Dictionary, logic_frame: int) -> vo
 			else:
 				break
 		if not found:
+			continue
+		if prop == "body_offset":
+			# Whole-character display displacement in game px (edited
+			# via frame_data_editor Body Offset): sprite node position
+			# on top of the physics body. Boxes/physics unchanged.
+			if chosen is Array and (chosen as Array).size() == 2:
+				var rest: Vector2 = _anim_sprite_rest_position \
+					if node.name == "AnimatedSprite2D" else _sprite2d_rest_position
+				node.set("position", rest + Vector2(float(chosen[0]), float(chosen[1])))
 			continue
 		if chosen is Array and (chosen as Array).size() == 2:
 			var arr: Array = chosen as Array
