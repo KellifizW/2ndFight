@@ -42,7 +42,10 @@ func _ready() -> void:
 		# 場景反轉邏輯（與 Movement.gd 一致）
 		scale.x = direction
 		scale.y = 1
-		sprite.scale.x = 1.0
+		# Keep the scene-authored sprite scale magnitude (FIREN's
+		# visible sprite is 0.42); facing comes from the root flip.
+		# Legacy DAV/WOO sprites are hidden, so this is a no-op there.
+		sprite.scale.x = abs(sprite.scale.x)
 		# DEN 的 offset 調整（假設你原本有針對 P2 調整）
 		if owner_character_id == "DEN":
 			sprite.offset.x = abs(sprite.offset.x)

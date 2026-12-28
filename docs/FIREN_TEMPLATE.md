@@ -17,7 +17,7 @@ Firen 係第 4 個可選角色。呢個模版嘅目的係**先接通全部管線
 | 立繪/頭像 | `assets/cover/firen1.png`（全身立繪）、`assets/cover/mini_char/firen1.png`（頭像） |
 | 遊戲內 sprite | `assets/HD_Firen/firen_idle.png`（定稿圖去白底裁切，400×682） |
 | 一鍵招路由 | `PureSimCore` / `PlayerController` / `TouchControls`：SPM1→214K、SPM3→623K、SPM2→fireball（同 WOO） |
-| 投射物 | `ResourcePreloader` FIREN → 暫用 `WOO_fireball.tscn` |
+| 投射物 | `scenes/projectiles/FIREN_fireball.tscn`（專屬場景，見下「火球」） |
 | AI | `ai/HitboxCache` KNOWN_CHARACTERS 已加 FIREN；AI 行為通用，唔使專屬邏輯 |
 | 編輯器 | `addons/frame_data_editor` 角色清單已加 FIREN（可微調 firen.json） |
 | CI | `ci/check_character_json.py`（extractor parity）、`ci/check_special_json_parity.py`（FIREN specials） |
@@ -36,9 +36,7 @@ Firen 係第 4 個可選角色。呢個模版嘅目的係**先接通全部管線
 2. **動畫 sprite**：所有動畫每一幀都係同一張定稿立繪
    （`firen_idle.png`），角色會以靜態姿勢滑動。真 sprite sheet
    入嚟時換 `FIREN.tres` 幀貼圖 + `firen.json` sprite_timeline。
-3. **投射物場景**：fireball 暫用 WOO 嘅場景同外觀，
-   要整 `scenes/projectiles/FIREN_fireball.tscn` 再改
-   `ResourcePreloader`。
+3. ~~投射物場景~~：已完成（見下「火球」）。
 4. **音效**：sounds 複製 WOO（grunt/whoosh 等），未有 Firen 專屬聲。
 5. **Super**：Firen 未有 super（同 WOO/DEN 一樣未註冊 super special）。
 6. **AI 長跑名單**：`tests/ai_longrun_driver.gd` 預設
@@ -47,6 +45,26 @@ Firen 係第 4 個可選角色。呢個模版嘅目的係**先接通全部管線
    hard failure。真招式完成後再加入預設名單跑全 matchup。
 7. **平衡/體型**：pushbox/hurtbox、行速、跳躍等全部跟 WOO，
    未按 Firen 設定調整。
+
+## 火球（Firen 專屬，建議數據等 Wan 調）
+
+- 數據（`data/json/firen.json` `smd_fireball`，JSON 唯一真相）：
+  damage 12 / projectile_speed 700 / hitstun 26 / blockstun 16 /
+  knockback 100。對照 WOO 10/800/24/14/80、DAV 6、DEN 8——
+  Firen 定位係重但慢。**呢啲係建議值，Wan 直接改 JSON 或用
+  frame_data_editor 微調。**
+- 出招：SPM2 / QCF+P，動畫 48 邏輯幀、第 16 幀生成投射物
+  （startup 16 / recovery 32，同 WOO）。**TODO：出招姿勢仍係
+  靜態立繪佔位**，真 sprite sheet 入嚟時換 `FIREN.tres` +
+  `firen.json` sprite_timeline。
+- 投射物：`FIREN_fireball.tscn`，行為跟現有系統（pure core
+  結算命中/防禦/相殺，相殺無強度分級；live 場景只做呈現）。
+  外觀：生成圖（白黃核心 + 紅橙拖尾，4 幀飛行 + 4 幀命中爆發，
+  `assets/vfx/firen_fireball_sheet.png`）+ additive glow +
+  ember 粒子拖尾/爆發（`assets/vfx/firen_ember.png`）；
+  發射/命中音效暫用現有 fireball 聲（pitch 0.9/0.95）。
+- 測試：`test_81_firen_fireball`（fast tier）驗數據、發射、
+  命中扣 12、vs DAV 相殺唔扣血。
 
 ## 手測要點
 

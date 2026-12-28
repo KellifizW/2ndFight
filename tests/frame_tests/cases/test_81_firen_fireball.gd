@@ -1,0 +1,131 @@
+extends "res://tests/frame_tests/frame_test_case.gd"
+## Firen fireball（專屬投射物場景 + 建議數據，等 Wan 調）：
+## - firen.json smd_fireball：damage 12 / speed 700 / hitstun 26 /
+##   blockstun 16 / knockback 100（比 WOO 10/800/24/14/80 重但慢；
+##   DAV 6、DEN 8）。出招動畫暫佔位立繪（48 邏輯幀、第 16 幀生成）。
+## - ResourcePreloader 提供 FIREN_fireball.tscn（唔再借 WOO 場景）。
+## - 發射 → 飛行 → 命中扣 12 血；同 DAV 火球相殺，雙方唔扣血。
+
+func case_characters() -> Array:
+	return ["res://characters/FIREN.character.tres",
+		"res://characters/DAV.character.tres"]
+
+
+func run() -> bool:
+	await await_frames(10)
+	check(p1.character_id == "FIREN", "P1 應為 FIREN，實為 %s" % p1.character_id)
+
+	# ── 1. 數據（JSON 唯一真相）──────────────────────────────────────
+	var ms = p1.move_set
+	check(ms != null, "P1 MoveSet 節點不存在")
+	if ms == null:
+		return false
+	var move = ms.get_move_data_for_character("fireball", "FIREN")
+	check(move != null, "Firen fireball 應該存在於 move_library")
+	if move == null:
+		return false
+	check(abs(move.damage - 12.0) < 0.001, "Firen fireball 傷害應為 12.0，實為 %s" % move.damage)
+	check(abs(move.projectile_speed - 700.0) < 0.001,
+		"Firen fireball 速度應為 700.0，實為 %s" % move.projectile_speed)
+	check(move.hitstun == 26, "Firen fireball hitstun 應為 26，實為 %d" % move.hitstun)
+	check(move.blockstun == 16, "Firen fireball blockstun 應為 16，實為 %d" % move.blockstun)
+	check(abs(move.knockback - 100.0) < 0.001,
+		"Firen fireball knockback 應為 100.0，實為 %s" % move.knockback)
+	check(move.is_projectile, "Firen fireball 應維持 projectile 行為")
+
+	var preloader = world.get_node_or_null("ResourcePreloader")
+	check(preloader != null, "World 應建立 ResourcePreloader")
+	if preloader != null:
+		var scene = preloader.get_fireball_scene("FIREN")
+		check(scene != null and str(scene.resource_path).ends_with(
+			"scenes/projectiles/FIREN_fireball.tscn"),
+			"Firen 投射物場景應為 FIREN_fireball.tscn，實為 %s"
+			% (scene.resource_path if scene != null else "null"))
+
+	# ── 2. 發射 + 飛行 + 命中扣血 ────────────────────────────────────
+	teleport_x(p1, 400.0)
+	teleport_x(p2, 1000.0)
+	await await_frames(5)
+	ms.start_fireball()
+	var spawned: bool = await wait_until(
+		func() -> bool:
+			return p1.active_fireball != null and is_instance_valid(p1.active_fireball),
+		180)
+	check(spawned, "Firen fireball 應該生成投射物")
+	if not spawned:
+		return false
+	var fb = p1.active_fireball
+	check(fb.scene_file_path.ends_with("FIREN_fireball.tscn"),
+		"生成的投射物應為 FIREN_fireball.tscn，實為 %s" % fb.scene_file_path)
+	check(fb.owner_character_id == "FIREN",
+		"投射物 owner_character_id 應為 FIREN，實為 %s" % fb.owner_character_id)
+	check(abs(fb.speed - 700.0) < 0.001, "投射物速度應為 700，實為 %s" % fb.speed)
+	check(fb.sprite != null and fb.sprite.visible,
+		"Firen 火球 sprite 應可見（唔係 WOO 隱藏 sprite 佔位）")
+	if fb.sprite != null and fb.sprite.texture != null:
+		check(str(fb.sprite.texture.resource_path).ends_with("firen_fireball_sheet.png"),
+			"火球貼圖應為 firen_fireball_sheet.png，實為 %s"
+			% fb.sprite.texture.resource_path)
+	check(fb.animation_player.current_animation == "fireball/ball_idle",
+		"飛行應播 ball_idle，實為 %s" % fb.animation_player.current_animation)
+	var x0: float = fb.global_position.x
+	await await_frames(20)
+	if is_instance_valid(fb):
+		check(fb.global_position.x > x0 + 40.0,
+			"火球應向右飛行（%.1f -> %.1f）" % [x0, fb.global_position.x])
+
+	var landed: bool = await wait_until(
+		func() -> bool: return p2.current_health < 100.0, 600)
+	check(landed, "Firen 火球應打中 P2，hp=%.1f" % p2.current_health)
+	check(abs(p2.current_health - 88.0) < 0.001,
+		"命中應扣 12 血（100 -> 88），實為 %.1f" % p2.current_health)
+
+	# ── 3. 相殺：Firen vs DAV 火球 ───────────────────────────────────
+	await wait_until(
+		func() -> bool:
+			return not p1.move_set.is_spmove and not p2.move_set.is_spmove \
+				and p1.active_fireball == null and p2.active_fireball == null \
+				and p1.hitstun_frames == 0 and p2.hitstun_frames == 0,
+		600)
+	teleport_x(p1, 500.0)
+	teleport_x(p2, 1100.0)
+	await await_frames(5)
+	var hp1: float = p1.current_health
+	var hp2: float = p2.current_health
+	print("[test_81] pre-clash p1 spmove=%s fb=%s hp=%.1f | p2 spmove=%s fb=%s hp=%.1f hitstun=%s" % [
+		p1.move_set.is_spmove, p1.active_fireball, hp1,
+		p2.move_set.is_spmove, p2.active_fireball, hp2, p2.hitstun_frames])
+	p1.move_set.start_fireball()
+	p2.move_set.start_fireball()
+	print("[test_81] post-start p1 spmove=%s p2 spmove=%s" % [
+		p1.move_set.is_spmove, p2.move_set.is_spmove])
+	var both: bool = await wait_until(
+		func() -> bool:
+			return p1.active_fireball != null and is_instance_valid(p1.active_fireball) \
+				and p2.active_fireball != null and is_instance_valid(p2.active_fireball),
+		180)
+	check(both, "相殺測試：兩邊火球都應生成")
+	if not both:
+		return false
+	var fb1 = p1.active_fireball
+	var fb2 = p2.active_fireball
+	var clashed: bool = false
+	for i in 600:
+		await await_frames(1)
+		if not is_instance_valid(fb1) or not is_instance_valid(fb2):
+			clashed = true
+			break
+		if not fb1.is_active and not fb2.is_active:
+			clashed = true
+			break
+		if p1.current_health < hp1 or p2.current_health < hp2:
+			break
+		if fb1.global_position.x > fb2.global_position.x + 40.0:
+			break
+	check(clashed, "Firen 同 DAV 火球應相殺（雙方 inactive）")
+	await await_frames(120)
+	check(p1.current_health == hp1 and p2.current_health == hp2,
+		"相殺唔應扣血，hp %.1f/%.1f（之前 %.1f/%.1f）"
+		% [p1.current_health, p2.current_health, hp1, hp2])
+
+	return not has_failures()
