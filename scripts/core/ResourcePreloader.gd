@@ -20,6 +20,7 @@ const VFX_DASH_SMOKE: PackedScene = preload("res://assets/vfx/vfx.tscn")
 const FIREBALL_DAV: PackedScene = preload("res://scenes/projectiles/DAV_fireball.tscn")
 const FIREBALL_DEN: PackedScene = preload("res://scenes/projectiles/DEN_fireball.tscn")
 const FIREBALL_WOO: PackedScene = preload("res://scenes/projectiles/WOO_fireball.tscn")
+const FIREBALL_FIREN: PackedScene = preload("res://scenes/projectiles/FIREN_fireball.tscn")
 
 # 資源映射（用於接口查詢/測試）
 var preloaded_resources: Dictionary = {
@@ -29,7 +30,8 @@ var preloaded_resources: Dictionary = {
 	"vfx_dash_smoke": VFX_DASH_SMOKE,
 	"fireball_DAV": FIREBALL_DAV,
 	"fireball_DEN": FIREBALL_DEN,
-	"fireball_WOO": FIREBALL_WOO
+	"fireball_WOO": FIREBALL_WOO,
+	"fireball_FIREN": FIREBALL_FIREN
 }
 
 var _warmup_instances: Array[Node] = []
@@ -58,6 +60,7 @@ func _warmup_resources() -> void:
 	_warmup_scene("Fireball", "DAV", FIREBALL_DAV)
 	_warmup_scene("Fireball", "DEN", FIREBALL_DEN)
 	_warmup_scene("Fireball", "WOO", FIREBALL_WOO)
+	_warmup_scene("Fireball", "FIREN", FIREBALL_FIREN)
 
 	_schedule_warmup_cleanup()
 
@@ -193,8 +196,7 @@ func get_fireball_scene(character_id: String) -> PackedScene:
 	elif character_id == "WOO":
 		return FIREBALL_WOO
 	elif character_id == "FIREN":
-		# TODO(Firen): own projectile scene; placeholder reuses WOO's.
-		return FIREBALL_WOO
+		return FIREBALL_FIREN
 	else:
 		push_error("[ResourcePreloadManager] 未知的角色 ID: %s" % character_id)
 		return null

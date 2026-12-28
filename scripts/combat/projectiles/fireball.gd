@@ -17,8 +17,8 @@ var owner_character_id: String = "DAV"  # 現在使用 character_id 而不是舊
 var fireball_owner: Node = null           # 發射者的 Player 實例（避免打到自己）
 var special_move_id: String = "fireball"
 
-@onready var sprite = $Sprite2D
-@onready var animation_player = $AnimationPlayer
+@onready var sprite = get_node_or_null("Sprite2D")
+@onready var animation_player = get_node_or_null("AnimationPlayer")
 @onready var hitbox = $Hitbox
 @onready var hurtbox = $Hurtbox
 @onready var prox_shape = $Proximitybox/ProxShape
@@ -36,20 +36,19 @@ func _ready() -> void:
 	
 	_apply_data_from_moveset()
 	
-	if sprite == null:
-		push_error("Error: Sprite2D node not found in Fireball!")
-	else:
-		# 場景反轉邏輯（與 Movement.gd 一致）
-		scale.x = direction
-		scale.y = 1
-		sprite.scale.x = 1.0
+	# Sprite2D is optional: pure-particle projectiles (Firen) have none.
+	scale.x = direction
+	scale.y = 1
+	if sprite != null:
+		# Keep the scene-authored sprite scale magnitude (FIREN's
+		# visible sprite is 0.42); facing comes from the root flip.
+		# Legacy DAV/WOO sprites are hidden, so this is a no-op there.
+		sprite.scale.x = abs(sprite.scale.x)
 		# DEN 的 offset 調整（假設你原本有針對 P2 調整）
 		if owner_character_id == "DEN":
 			sprite.offset.x = abs(sprite.offset.x)
 	
-	if animation_player == null:
-		push_error("Error: AnimationPlayer node not found in Fireball!")
-	else:
+	if animation_player != null:
 		animation_player.play("fireball/ball_idle")
 		if not animation_player.animation_finished.is_connected(_on_animation_finished):
 			animation_player.animation_finished.connect(_on_animation_finished)
@@ -93,7 +92,7 @@ func _physics_process(delta: float) -> void:
 			# 完成穿透，停止移動並播放衝擊動畫
 			# 🟢 粒子特效已在 _on_hitbox_area_entered() 立即播放，此處不再重複
 			is_penetrating = false
-			animation_player.play("fireball/ball_impact")
+			_play_impact()
 	
 	# 超出鏡頭可見範圍自動銷毀（基於實際鏡頭位置動態檢測）
 	var camera = get_viewport().get_camera_2d()
@@ -246,7 +245,20 @@ func _apply_fireball_clash(other_pos: Vector2) -> void:
 			var vfx = vfx_scene.instantiate()
 			vfx.global_position = vfx_position
 			get_tree().current_scene.add_child(vfx)
-	animation_player.play("fireball/ball_impact")
+	_play_impact()
+
+
+func _play_impact() -> void:
+	# Stop flame-body particles; burst particles already fired.
+	for node_name in ["Core", "InnerCore", "Glow"]:
+		var p = get_node_or_null(node_name)
+		if p:
+			p.emitting = false
+	if animation_player:
+		animation_player.play("fireball/ball_impact")
+	else:
+		# Pure-particle projectile: free after burst lifetime.
+		get_tree().create_timer(0.85).timeout.connect(queue_free)
 
 
 func _on_animation_finished(anim_name: String) -> void:
