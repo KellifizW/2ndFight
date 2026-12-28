@@ -7,7 +7,7 @@
 shader_type canvas_item;
 render_mode blend_mix;
 
-uniform float opacity : hint_range(0.0, 1.0) = 0.98;
+uniform float opacity : hint_range(0.0, 1.0) = 0.72;
 uniform float scroll_speed : hint_range(0.0, 6.0) = 1.6;
 uniform float hole_amount : hint_range(0.0, 1.5) = 0.8;
 uniform vec2 quad_min = vec2(-340.0, -58.0);
@@ -67,8 +67,14 @@ void fragment() {
 	// noise; root stays solid black.
 	float holes = (n - 0.5) * hole_amount * (1.05 - uv.x)
 			+ (n2 - 0.5) * hole_amount * 0.35;
-	float field = body + holes - (1.0 - uv.x) * 0.22;
-	float a = smoothstep(-0.10, 0.22, field);
+	// Irregular wispy breakup: noise displaces profile so tail is
+	// not a hard tapered cylinder; density fades root->tip and
+	// centre->edge, tip fully transparent (Wan: no solid cigarette).
+	float wisp = (fbm(np * 0.7 + vec2(3.7, 1.3)) - 0.5) * 0.55 * (1.15 - uv.x);
+	float field = body + holes + wisp - (1.0 - uv.x) * 0.30;
+	float density = smoothstep(-0.20, 0.34, field);
+	float axial = mix(0.08, 1.0, smoothstep(0.0, 0.65, uv.x));
+	float a = density * axial;
 	a *= smoothstep(0.0, 0.04, uv.x);
 	a *= 1.0 - smoothstep(0.92, 1.0, d);
 
@@ -89,6 +95,6 @@ void fragment() {
 	float rim = smoothstep(-0.20, -0.04, field)
 			* (1.0 - smoothstep(0.04, 0.22, field));
 	col = mix(col, vec3(1.0, 0.40, 0.07), rim * 0.5);
-	a = max(a, rim * 0.9);
+	a = max(a, rim * 0.45 * axial);
 	COLOR = vec4(col, a * opacity);
 }

@@ -11,7 +11,8 @@
 shader_type canvas_item;
 render_mode blend_add;
 
-uniform float intensity : hint_range(0.0, 3.0) = 1.12;
+uniform float intensity : hint_range(0.0, 3.0) = 1.55;
+uniform float max_alpha : hint_range(0.0, 1.0) = 0.90;
 uniform float scroll_speed : hint_range(0.0, 6.0) = 1.25;
 uniform vec2 noise_scale = vec2(2.3, 1.8);
 uniform float erosion : hint_range(0.0, 1.5) = 0.38;
@@ -86,13 +87,18 @@ void fragment() {
 	// (near-circular once node scale is applied); noise only
 	// churns texture inside the rim, erosion kept small so the
 	// circular outline stays intact.
-	vec2 ep = (uv - vec2(0.66, 0.5)) * vec2(1.22, 1.95);
-	float body = 0.56 - length(ep);
+	vec2 ep = (uv - vec2(0.66, 0.5)) * vec2(1.55, 1.08);
+	float body = 0.52 - length(ep);
 
 	float field = body * 1.25
 			+ (n - 0.5) * erosion * 0.30
 			+ (n2 - 0.5) * erosion * 0.14;
-	float a = smoothstep(-0.18, 0.30, field);
+	// Density alpha (Wan 2026-12-28: solid cigarette look): never
+	// saturate. Core densest, rim translucent, noise carves see-through
+	// lacy holes so the stage shows through the flame.
+	float density = smoothstep(-0.22, 0.38, field);
+	float lace = smoothstep(0.28, 0.78, n * 0.65 + n2 * 0.35);
+	float a = density * mix(0.55, 1.0, lace) * max_alpha;
 	// Never clip against the quad: fade every edge out first.
 	a *= 1.0 - smoothstep(0.9, 1.0, uv.x);
 	a *= smoothstep(0.0, 0.05, uv.x);
@@ -109,5 +115,5 @@ void fragment() {
 			+ (0.52 - core_dist) * 0.95
 			+ (n - 0.5) * 0.42 + (n2 - 0.5) * 0.18, 0.0, 1.28);
 	float flicker = 0.97 + 0.03 * sin(t * 23.0) * sin(t * 11.3);
-	COLOR = vec4(heat_ramp(heat) * intensity * flicker, a);
+	COLOR = vec4(heat_ramp(heat) * intensity * flicker * (0.35 + 0.65 * density), a);
 }

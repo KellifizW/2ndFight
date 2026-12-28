@@ -61,10 +61,10 @@ extends "res://scripts/combat/projectiles/fireball.gd"
 
 @export_group("Firen particle tuning")
 ## Shader-mesh head brightness / noise scroll (churn speed).
-@export var head_intensity: float = 1.12
+@export var head_intensity: float = 1.55
 @export var head_scroll_speed: float = 1.25
 ## Main jet particle count / lifetime / head source radius.
-@export var core_amount: int = 34
+@export var core_amount: int = 16
 @export var core_lifetime: float = 0.32
 @export var core_radius: float = 24.0
 ## Backward jet speed range (px/s); higher = longer flame.
@@ -81,11 +81,11 @@ extends "res://scripts/combat/projectiles/fireball.gd"
 @export var trail_amount: int = 34
 @export var trail_lifetime: float = 0.42
 @export var sparks_amount: int = 36
-@export var glow_amount: int = 26
+@export var glow_amount: int = 12
 @export var burst_amount: int = 80
 ## Black tail opacity / erosion-hole strength.
-@export var black_tail_opacity: float = 0.98
-@export var black_tail_holes: float = 0.8
+@export var black_tail_opacity: float = 0.72
+@export var black_tail_holes: float = 1.1
 
 
 func _ready() -> void:

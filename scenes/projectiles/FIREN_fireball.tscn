@@ -14,7 +14,8 @@ blend_mode = 1
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_head"]
 resource_local_to_scene = true
 shader = ExtResource("6_headshader")
-shader_parameter/intensity = 1.12
+shader_parameter/intensity = 1.55
+shader_parameter/max_alpha = 0.90
 shader_parameter/scroll_speed = 1.25
 shader_parameter/noise_scale = Vector2(2.3, 1.8)
 shader_parameter/erosion = 0.38
@@ -37,9 +38,9 @@ shader_parameter/scroll_speed = 0.25
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blacktail"]
 resource_local_to_scene = true
 shader = ExtResource("9_blacktail")
-shader_parameter/opacity = 0.98
+shader_parameter/opacity = 0.72
 shader_parameter/scroll_speed = 1.6
-shader_parameter/hole_amount = 0.8
+shader_parameter/hole_amount = 1.1
 
 [sub_resource type="Gradient" id="Gradient_dot"]
 offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
@@ -100,14 +101,14 @@ gradient = SubResource("Gradient_glow")
 
 [sub_resource type="Gradient" id="Gradient_smoke"]
 offsets = PackedFloat32Array(0, 0.25, 0.65, 1)
-colors = PackedColorArray(0.16, 0.12, 0.10, 0, 0.15, 0.11, 0.09, 0.72, 0.17, 0.13, 0.11, 0.5, 0.19, 0.15, 0.13, 0)
+colors = PackedColorArray(0.16, 0.12, 0.10, 0, 0.15, 0.11, 0.09, 0.38, 0.17, 0.13, 0.11, 0.26, 0.19, 0.15, 0.13, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_smoke"]
 gradient = SubResource("Gradient_smoke")
 
 [sub_resource type="Gradient" id="Gradient_headsmoke_back"]
 offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
-colors = PackedColorArray(0.18, 0.14, 0.12, 0, 0.17, 0.13, 0.11, 0.55, 0.19, 0.15, 0.13, 0.36, 0.21, 0.17, 0.15, 0)
+colors = PackedColorArray(0.18, 0.14, 0.12, 0, 0.17, 0.13, 0.11, 0.265, 0.19, 0.15, 0.13, 0.18, 0.21, 0.17, 0.15, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_headsmoke_back"]
 gradient = SubResource("Gradient_headsmoke_back")
