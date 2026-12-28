@@ -63,8 +63,8 @@ func run() -> bool:
 	# Pure-particle VFX: no sprite sheet, no AnimationPlayer.
 	check(fb.sprite == null, "Firen 火球應無 Sprite2D（純粒子）")
 	check(fb.animation_player == null, "Firen 火球應無 AnimationPlayer（純粒子）")
-	for node_name in ["Smoke", "HeadSmokeBack", "Glow", "TongueTop",
-			"TongueBottom", "Core", "InnerCore", "HeadLick", "Sparks",
+	for node_name in ["Smoke", "HeadSmokeBack", "Glow",
+			"Core", "InnerCore", "Sparks",
 			"HeadSmokeFront", "run", "hit", "hitexp", "hitsmoke"]:
 		var pn = fb.get_node_or_null(node_name)
 		check(pn is GPUParticles2D, "應有 GPUParticles2D 節點 %s" % node_name)

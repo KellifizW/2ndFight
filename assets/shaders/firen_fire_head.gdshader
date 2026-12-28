@@ -14,8 +14,8 @@ render_mode blend_add;
 uniform float intensity : hint_range(0.0, 3.0) = 1.0;
 uniform float scroll_speed : hint_range(0.0, 6.0) = 1.7;
 uniform vec2 noise_scale = vec2(3.8, 2.8);
-uniform float erosion : hint_range(0.0, 1.5) = 0.85;
-uniform float tail_fork : hint_range(0.0, 1.5) = 0.4;
+uniform float erosion : hint_range(0.0, 1.5) = 0.6;
+uniform float tail_fork : hint_range(0.0, 1.5) = 0.0; // unused: round head, no fork
 // Head quad bounds in local px (must match the Polygon2D in
 // FIREN_fireball.tscn). UV is derived from VERTEX because a
 // texture-less Polygon2D does not feed its uv array to shaders.
@@ -81,20 +81,17 @@ void fragment() {
 	float n2 = fbm(np * 2.9 - vec2(t * scroll_speed * 0.8, t * 0.35));
 
 	float d = abs(uv.y - 0.5) * 2.0;
-	// Silhouette (Wan 2026-12-28 upload): round near-spherical
-	// head with a semicircular nose, flame tongues licking back
-	// into the black tail. Ellipse head + tapered tongue field.
-	vec2 ep = (uv - vec2(0.7, 0.5)) * vec2(1.5, 2.05);
-	float round_head = 0.54 - length(ep);
-	float profile = 0.1 + 0.62 * smoothstep(0.0, 0.55, uv.x);
-	profile *= 1.0 - smoothstep(0.86, 1.0, uv.x) * 0.55;
-	float tongues = profile - d;
-	float body = max(round_head, tongues * 0.82);
+	// Silhouette (Wan 2026-12-28 correction): ONE round head.
+	// No forked tongues, no three-prong shape. A single ellipse
+	// (near-circular once node scale is applied); noise only
+	// churns texture inside the rim, erosion kept small so the
+	// circular outline stays intact.
+	vec2 ep = (uv - vec2(0.68, 0.5)) * vec2(1.35, 2.0);
+	float body = 0.55 - length(ep);
 
-	float field = body * 1.2
-			+ (n - 0.5) * erosion
-			+ (n2 - 0.5) * erosion * 0.45
-			- (1.0 - uv.x) * tail_fork;
+	float field = body * 1.35
+			+ (n - 0.5) * erosion * 0.35
+			+ (n2 - 0.5) * erosion * 0.18;
 	float a = smoothstep(-0.1, 0.24, field);
 	// Never clip against the quad: fade every edge out first.
 	a *= 1.0 - smoothstep(0.9, 1.0, uv.x);

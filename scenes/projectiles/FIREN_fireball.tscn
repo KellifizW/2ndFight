@@ -482,28 +482,6 @@ visibility_rect = Rect2(-340, -200, 680, 400)
 texture = SubResource("GradientTexture2D_tongue")
 process_material = SubResource("ParticleProcessMaterial_glow")
 
-[node name="TongueTop" type="GPUParticles2D" parent="."]
-material = SubResource("ShaderMaterial_erode_add")
-z_index = -1
-position = Vector2(18, -30)
-amount = 56
-lifetime = 0.28
-fixed_fps = 60
-visibility_rect = Rect2(-340, -200, 680, 400)
-texture = SubResource("GradientTexture2D_tongue")
-process_material = SubResource("ParticleProcessMaterial_tongue_top")
-
-[node name="TongueBottom" type="GPUParticles2D" parent="."]
-material = SubResource("ShaderMaterial_erode_add")
-z_index = -1
-position = Vector2(18, 30)
-amount = 56
-lifetime = 0.28
-fixed_fps = 60
-visibility_rect = Rect2(-340, -200, 680, 400)
-texture = SubResource("GradientTexture2D_tongue")
-process_material = SubResource("ParticleProcessMaterial_tongue_bottom")
-
 [node name="Core" type="GPUParticles2D" parent="."]
 material = SubResource("ShaderMaterial_erode_add")
 position = Vector2(28, 0)
@@ -518,7 +496,7 @@ process_material = SubResource("ParticleProcessMaterial_core")
 material = SubResource("ShaderMaterial_head")
 z_index = 1
 position = Vector2(20, 0)
-scale = Vector2(0.95, 1.55)
+scale = Vector2(0.82, 1.45)
 polygon = PackedVector2Array(-140, -68, -112, -68, -84, -68, -54, -68, -24, -68, 6, -68, 32, -68, 54, -68, 75, -68, 75, 68, 54, 68, 32, 68, 6, 68, -24, 68, -54, 68, -84, 68, -112, 68, -140, 68)
 uv = PackedVector2Array(0.0000, 0.0, 0.1302, 0.0, 0.2605, 0.0, 0.4000, 0.0, 0.5395, 0.0, 0.6791, 0.0, 0.8000, 0.0, 0.9023, 0.0, 1.0000, 0.0, 1.0000, 1.0, 0.9023, 1.0, 0.8000, 1.0, 0.6791, 1.0, 0.5395, 1.0, 0.4000, 1.0, 0.2605, 1.0, 0.1302, 1.0, 0.0000, 1.0)
 
@@ -532,17 +510,6 @@ fixed_fps = 60
 visibility_rect = Rect2(-340, -200, 680, 400)
 texture = SubResource("GradientTexture2D_tongue")
 process_material = SubResource("ParticleProcessMaterial_inner")
-
-[node name="HeadLick" type="GPUParticles2D" parent="."]
-material = SubResource("ShaderMaterial_erode_add")
-z_index = 2
-position = Vector2(52, 0)
-amount = 18
-lifetime = 0.16
-fixed_fps = 60
-visibility_rect = Rect2(-340, -200, 680, 400)
-texture = SubResource("GradientTexture2D_tongue")
-process_material = SubResource("ParticleProcessMaterial_headlick")
 
 [node name="Sparks" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_add")
