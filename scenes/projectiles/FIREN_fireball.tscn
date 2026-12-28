@@ -15,11 +15,13 @@ blend_mode = 1
 resource_local_to_scene = true
 shader = ExtResource("6_headshader")
 shader_parameter/intensity = 1.55
-shader_parameter/max_alpha = 0.90
+shader_parameter/max_alpha = 0.98
 shader_parameter/scroll_speed = 1.25
 shader_parameter/noise_scale = Vector2(2.3, 1.8)
 shader_parameter/erosion = 0.38
 shader_parameter/tail_fork = 0.0
+shader_parameter/quad_min = Vector2(-84, -84)
+shader_parameter/quad_size = Vector2(168, 168)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_erode_add"]
 resource_local_to_scene = true
@@ -480,27 +482,26 @@ amount = 22
 lifetime = 0.42
 fixed_fps = 60
 visibility_rect = Rect2(-340, -200, 680, 400)
-texture = SubResource("GradientTexture2D_tongue")
+texture = SubResource("GradientTexture2D_dot")
 process_material = SubResource("ParticleProcessMaterial_glow")
 
 [node name="Core" type="GPUParticles2D" parent="."]
 material = SubResource("ShaderMaterial_erode_add")
 z_index = 5
-position = Vector2(28, 0)
-amount = 110
+position = Vector2(22, 0)
+amount = 42
 lifetime = 0.32
 fixed_fps = 60
 visibility_rect = Rect2(-340, -200, 680, 400)
-texture = SubResource("GradientTexture2D_tongue")
+texture = SubResource("GradientTexture2D_dot")
 process_material = SubResource("ParticleProcessMaterial_core")
 
 [node name="Head" type="Polygon2D" parent="."]
 material = SubResource("ShaderMaterial_head")
 z_index = 6
 position = Vector2(16, 0)
-scale = Vector2(1.0, 1.45)
-polygon = PackedVector2Array(-140, -68, -112, -68, -84, -68, -54, -68, -24, -68, 6, -68, 32, -68, 54, -68, 75, -68, 75, 68, 54, 68, 32, 68, 6, 68, -24, 68, -54, 68, -84, 68, -112, 68, -140, 68)
-uv = PackedVector2Array(0.0000, 0.0, 0.1302, 0.0, 0.2605, 0.0, 0.4000, 0.0, 0.5395, 0.0, 0.6791, 0.0, 0.8000, 0.0, 0.9023, 0.0, 1.0000, 0.0, 1.0000, 1.0, 0.9023, 1.0, 0.8000, 1.0, 0.6791, 1.0, 0.5395, 1.0, 0.4000, 1.0, 0.2605, 1.0, 0.1302, 1.0, 0.0000, 1.0)
+polygon = PackedVector2Array(-84, -84, -42, -84, 0, -84, 42, -84, 84, -84, 84, 84, 42, 84, 0, 84, -42, 84, -84, 84)
+uv = PackedVector2Array(0.0, 0.0, 0.25, 0.0, 0.5, 0.0, 0.75, 0.0, 1.0, 0.0, 1.0, 1.0, 0.75, 1.0, 0.5, 1.0, 0.25, 1.0, 0.0, 1.0)
 
 [node name="InnerCore" type="GPUParticles2D" parent="."]
 material = SubResource("ShaderMaterial_erode_add")
@@ -510,7 +511,7 @@ amount = 10
 lifetime = 0.2
 fixed_fps = 60
 visibility_rect = Rect2(-340, -200, 680, 400)
-texture = SubResource("GradientTexture2D_tongue")
+texture = SubResource("GradientTexture2D_dot")
 process_material = SubResource("ParticleProcessMaterial_inner")
 
 [node name="Sparks" type="GPUParticles2D" parent="."]

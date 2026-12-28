@@ -73,9 +73,10 @@ func run() -> bool:
 		check(core.emitting, "Core 粒子飛行中應 emitting")
 		check(core.texture is GradientTexture2D,
 			"粒子貼圖應為程序化 GradientTexture2D，唔係圖片資產")
-		# Yoga-Flame jet: elongated tongue texture, not a round dot.
-		check(core.texture.width >= core.texture.height * 2,
-			"Core 粒子貼圖應橫向拉長（%dx%d）" % [core.texture.width, core.texture.height])
+		# Wan 2026-12-28: round head — round dot texture, no
+		# elongated tongue streaks flattening the silhouette.
+		check(core.texture.width == core.texture.height,
+			"Core 粒子貼圖應為圓形（%dx%d）" % [core.texture.width, core.texture.height])
 		var cmat = core.process_material as ParticleProcessMaterial
 		check(cmat != null and cmat.direction.x < -0.9 and cmat.spread <= 20.0,
 			"Core 應係窄錐向後噴射（dir=%s spread=%.0f）" % [cmat.direction, cmat.spread])
@@ -98,8 +99,15 @@ func run() -> bool:
 				"%s z_index 應高過舞台背景 (-1)，實為 %d" % [child.name, child.z_index])
 	if head and black_tail:
 		check(black_tail.z_index < head.z_index, "BlackTail 應喺 Head 後面")
-		check(head.scale.x >= 1.0 and head.scale.y >= 1.4,
-			"Head 應放大接近參考圖比例，實為 %s" % head.scale)
+		# True circle: square quad, uniform scale (no Y stretch),
+		# solid head alpha near 1 (Wan: head not too transparent).
+		check(head.scale.x == head.scale.y,
+			"Head 應等比 scale 保持圓形，實為 %s" % head.scale)
+		var hmat = head.material as ShaderMaterial
+		check(hmat.get_shader_parameter("max_alpha") >= 0.95,
+			"Head max_alpha 應近 1 實淨，實為 %s" % hmat.get_shader_parameter("max_alpha"))
+		check(hmat.get_shader_parameter("quad_size").x == hmat.get_shader_parameter("quad_size").y,
+			"Head quad 應正方形，實為 %s" % hmat.get_shader_parameter("quad_size"))
 	var sparks = fb.get_node_or_null("Sparks")
 	if sparks:
 		check(not sparks.local_coords, "Sparks 應留喺世界座標（local_coords=false）")

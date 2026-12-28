@@ -12,7 +12,7 @@ shader_type canvas_item;
 render_mode blend_add;
 
 uniform float intensity : hint_range(0.0, 3.0) = 1.55;
-uniform float max_alpha : hint_range(0.0, 1.0) = 0.90;
+uniform float max_alpha : hint_range(0.0, 1.0) = 0.98;
 uniform float scroll_speed : hint_range(0.0, 6.0) = 1.25;
 uniform vec2 noise_scale = vec2(2.3, 1.8);
 uniform float erosion : hint_range(0.0, 1.5) = 0.38;
@@ -20,8 +20,8 @@ uniform float tail_fork : hint_range(0.0, 1.5) = 0.0; // unused: round head, no 
 // Head quad bounds in local px (must match the Polygon2D in
 // FIREN_fireball.tscn). UV is derived from VERTEX because a
 // texture-less Polygon2D does not feed its uv array to shaders.
-uniform vec2 quad_min = vec2(-140.0, -68.0);
-uniform vec2 quad_size = vec2(215.0, 136.0);
+uniform vec2 quad_min = vec2(-84.0, -84.0);
+uniform vec2 quad_size = vec2(168.0, 168.0);
 
 varying vec2 head_uv;
 
@@ -87,18 +87,23 @@ void fragment() {
 	// (near-circular once node scale is applied); noise only
 	// churns texture inside the rim, erosion kept small so the
 	// circular outline stays intact.
-	vec2 ep = (uv - vec2(0.66, 0.5)) * vec2(1.55, 1.08);
-	float body = 0.52 - length(ep);
+	// TRUE CIRCLE in pixel space (Wan 2026-12-28: still not round).
+	// Isotropic distance, square quad, no node Y-scale: head bbox
+	// width == height by construction.
+	vec2 px = quad_min + uv * quad_size;
+	float body = (76.0 - length(px - vec2(6.0, 0.0))) / 76.0;
 
-	float field = body * 1.25
-			+ (n - 0.5) * erosion * 0.30
-			+ (n2 - 0.5) * erosion * 0.14;
+	float field = body
+			+ (n - 0.5) * erosion * 0.16
+			+ (n2 - 0.5) * erosion * 0.07;
 	// Density alpha (Wan 2026-12-28: solid cigarette look): never
 	// saturate. Core densest, rim translucent, noise carves see-through
 	// lacy holes so the stage shows through the flame.
-	float density = smoothstep(-0.22, 0.38, field);
+	// Solid head (Wan: head not too transparent): near-opaque core,
+	// alpha only falls at the rim; translucency lives in the tail.
+	float density = smoothstep(-0.10, 0.16, field);
 	float lace = smoothstep(0.28, 0.78, n * 0.65 + n2 * 0.35);
-	float a = density * mix(0.55, 1.0, lace) * max_alpha;
+	float a = density * mix(0.88, 1.0, lace) * max_alpha;
 	// Never clip against the quad: fade every edge out first.
 	a *= 1.0 - smoothstep(0.9, 1.0, uv.x);
 	a *= smoothstep(0.0, 0.05, uv.x);
@@ -110,10 +115,10 @@ void fragment() {
 	// holes, not a solid white blob.
 	// White-hot core sits inside the round head (reference: white
 	// centre-left of head, orange textured rim, tongues cooling).
-	float core_dist = length((uv - vec2(0.64, 0.5)) * vec2(1.85, 1.30));
+	float core_dist = length(px - vec2(2.0, 0.0)) / 76.0;
 	float heat = clamp(0.52 + field * 0.55
-			+ (0.52 - core_dist) * 0.95
+			+ (0.62 - core_dist) * 0.95
 			+ (n - 0.5) * 0.42 + (n2 - 0.5) * 0.18, 0.0, 1.28);
 	float flicker = 0.97 + 0.03 * sin(t * 23.0) * sin(t * 11.3);
-	COLOR = vec4(heat_ramp(heat) * intensity * flicker * (0.35 + 0.65 * density), a);
+	COLOR = vec4(heat_ramp(heat) * intensity * flicker * (0.75 + 0.25 * density), a);
 }
