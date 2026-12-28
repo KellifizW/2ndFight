@@ -63,7 +63,8 @@ func run() -> bool:
 	# Pure-particle VFX: no sprite sheet, no AnimationPlayer.
 	check(fb.sprite == null, "Firen 火球應無 Sprite2D（純粒子）")
 	check(fb.animation_player == null, "Firen 火球應無 AnimationPlayer（純粒子）")
-	for node_name in ["Glow", "Core", "InnerCore", "run", "hit", "hitexp"]:
+	for node_name in ["Smoke", "Glow", "TongueTop", "TongueBottom", "Core",
+			"InnerCore", "HeadLick", "run", "hit", "hitexp"]:
 		var pn = fb.get_node_or_null(node_name)
 		check(pn is GPUParticles2D, "應有 GPUParticles2D 節點 %s" % node_name)
 	var core = fb.get_node_or_null("Core")
@@ -71,6 +72,15 @@ func run() -> bool:
 		check(core.emitting, "Core 粒子飛行中應 emitting")
 		check(core.texture is GradientTexture2D,
 			"粒子貼圖應為程序化 GradientTexture2D，唔係圖片資產")
+		# Yoga-Flame jet: elongated tongue texture, not a round dot.
+		check(core.texture.width >= core.texture.height * 2,
+			"Core 粒子貼圖應橫向拉長（%dx%d）" % [core.texture.width, core.texture.height])
+		var cmat = core.process_material as ParticleProcessMaterial
+		check(cmat != null and cmat.direction.x < -0.9 and cmat.spread <= 20.0,
+			"Core 應係窄錐向後噴射（dir=%s spread=%.0f）" % [cmat.direction, cmat.spread])
+	var smoke = fb.get_node_or_null("Smoke")
+	if smoke:
+		check(not smoke.local_coords, "Smoke 應留喺世界座標（local_coords=false）")
 	var x0: float = fb.global_position.x
 	await await_frames(20)
 	if is_instance_valid(fb):

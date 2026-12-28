@@ -59,12 +59,17 @@ Firen 係第 4 個可選角色。呢個模版嘅目的係**先接通全部管線
   `firen.json` sprite_timeline。
 - 投射物：`FIREN_fireball.tscn`，行為跟現有系統（pure core
   結算命中/防禦/相殺，相殺無強度分級；live 場景只做呈現）。
-  外觀：**純粒子，唔靠 sprite sheet**（Wan 2026-12-28 要求）。
-  五層 GPUParticles2D（Glow/Core/InnerCore/run 拖尾/hit+hitexp
-  爆發），additive blend，程序化 radial GradientTexture2D 粒子
-  貼圖，顏色白黃核心→橙→紅→透明。調參：場景 root export
-  （core_amount/core_lifetime/core_radius/trail_*/glow_amount/
-  burst_amount）或直接改 ParticleProcessMaterial。
+  外觀：**純粒子，唔靠 sprite sheet**（Wan 2026-12-28 要求），
+  按 Dhalsim Yoga Flame 參考圖重做成**橫向拉長噴射火舌**（唔係
+  圓球）：頭部窄源向後高速噴射（初速 330–580、強 damping 減速）、
+  粒子縮細冷卻白黃→橙→紅→透明令尾部收窄、上下分叉舌
+  （TongueTop/Bottom 偏移發射點、23° 外張）、HeadLick 前撲火舌、
+  灰色 Smoke 煙霧暈染（normal blend、local_coords=false 留喺
+  世界座標）。粒子貼圖係程序化拉長橢圓 GradientTexture2D
+  （160×48），零圖片資產。層次：Smoke/Glow/TongueTop/TongueBottom/
+  Core/InnerCore/HeadLick/run 拖尾/hit+hitexp 爆發。調參：場景
+  root export（core_*/jet_speed_*/tongue_*/smoke_*/trail_*/
+  glow_amount/burst_amount）或直接改 ParticleProcessMaterial。
   發射/命中音效暫用現有 fireball 聲（pitch 0.9/0.95）。
 - 測試：`test_81_firen_fireball`（fast tier）驗數據、發射、
   命中扣 12、vs DAV 相殺唔扣血。
