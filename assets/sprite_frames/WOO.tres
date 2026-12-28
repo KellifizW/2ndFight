@@ -2195,9 +2195,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wiv43")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wiv44")
 }],
 "loop": 1,
 "name": &"idle",
