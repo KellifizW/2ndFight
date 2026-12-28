@@ -3,9 +3,35 @@
 [ext_resource type="Script" uid="uid://bg340txnrtfhb" path="res://scripts/combat/projectiles/firen_fireball.gd" id="1_script"]
 [ext_resource type="AudioStream" uid="uid://c6e4qlxr1vsmb" path="res://assets/audio/fireball_spawn.mp3" id="4_spawn"]
 [ext_resource type="AudioStream" uid="uid://cu68di8c2n3ps" path="res://assets/audio/fireball_vanish.wav" id="5_hit"]
+[ext_resource type="Shader" uid="uid://7hggk22i6448" path="res://assets/shaders/firen_fire_head.gdshader" id="6_headshader"]
+[ext_resource type="Shader" uid="uid://bu4tktm5focs1" path="res://assets/shaders/firen_erode_add.gdshader" id="7_erodeadd"]
+[ext_resource type="Shader" uid="uid://c7vu8d8yy4y3" path="res://assets/shaders/firen_erode_mix.gdshader" id="8_erodemix"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
 blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_head"]
+resource_local_to_scene = true
+shader = ExtResource("6_headshader")
+shader_parameter/intensity = 0.9
+shader_parameter/scroll_speed = 1.7
+shader_parameter/noise_scale = Vector2(3.8, 2.8)
+shader_parameter/erosion = 1.0
+shader_parameter/tail_fork = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_erode_add"]
+resource_local_to_scene = true
+shader = ExtResource("7_erodeadd")
+shader_parameter/noise_scale = 3.0
+shader_parameter/erode = 0.52
+shader_parameter/scroll_speed = 0.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_erode_mix"]
+resource_local_to_scene = true
+shader = ExtResource("8_erodemix")
+shader_parameter/noise_scale = 2.2
+shader_parameter/erode = 0.38
+shader_parameter/scroll_speed = 0.35
 
 [sub_resource type="Gradient" id="Gradient_dot"]
 offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
@@ -44,15 +70,15 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
 [sub_resource type="Gradient" id="Gradient_flame"]
-offsets = PackedFloat32Array(0, 0.12, 0.34, 0.66, 1)
-colors = PackedColorArray(1, 0.95, 0.75, 0.62, 1, 0.8, 0.26, 0.72, 1, 0.4, 0.04, 0.66, 0.76, 0.13, 0.02, 0.42, 0.35, 0.03, 0.01, 0)
+offsets = PackedFloat32Array(0, 0.14, 0.36, 0.68, 1)
+colors = PackedColorArray(1, 0.96, 0.8, 0.65, 1, 0.78, 0.22, 0.72, 1, 0.42, 0.03, 0.68, 0.82, 0.16, 0.01, 0.45, 0.4, 0.03, 0, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_flame"]
 gradient = SubResource("Gradient_flame")
 
 [sub_resource type="Gradient" id="Gradient_core"]
 offsets = PackedFloat32Array(0, 0.32, 0.68, 1)
-colors = PackedColorArray(1, 1, 0.94, 0.72, 1, 0.88, 0.46, 0.7, 1, 0.5, 0.09, 0.5, 0.9, 0.25, 0.02, 0)
+colors = PackedColorArray(1, 1, 0.94, 0.55, 1, 0.88, 0.46, 0.52, 1, 0.5, 0.09, 0.38, 0.9, 0.25, 0.02, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_core"]
 gradient = SubResource("Gradient_core")
@@ -66,13 +92,28 @@ gradient = SubResource("Gradient_glow")
 
 [sub_resource type="Gradient" id="Gradient_smoke"]
 offsets = PackedFloat32Array(0, 0.25, 0.65, 1)
-colors = PackedColorArray(0.34, 0.32, 0.31, 0, 0.3, 0.28, 0.27, 0.22, 0.24, 0.23, 0.23, 0.15, 0.2, 0.2, 0.2, 0)
+colors = PackedColorArray(0.42, 0.4, 0.39, 0, 0.4, 0.38, 0.37, 0.3, 0.34, 0.33, 0.33, 0.2, 0.28, 0.28, 0.28, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_smoke"]
 gradient = SubResource("Gradient_smoke")
 
+[sub_resource type="Gradient" id="Gradient_headsmoke_back"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(0.44, 0.42, 0.41, 0, 0.5, 0.48, 0.47, 0.38, 0.44, 0.43, 0.43, 0.24, 0.32, 0.32, 0.32, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_headsmoke_back"]
+gradient = SubResource("Gradient_headsmoke_back")
+
+[sub_resource type="Gradient" id="Gradient_headsmoke_front"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(0.48, 0.46, 0.45, 0, 0.54, 0.52, 0.51, 0.22, 0.5, 0.49, 0.49, 0.15, 0.38, 0.38, 0.38, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_headsmoke_front"]
+gradient = SubResource("Gradient_headsmoke_front")
+
 [sub_resource type="Curve" id="Curve_jet"]
-_data = [Vector2(0, 0.55), 0.0, 0.0, 0, 0, Vector2(0.22, 1), 0.0, 0.0, 0, 0, Vector2(0.65, 0.62), 0.0, 0.0, 0, 0, Vector2(1, 0.08), 0.0, 0.0, 0, 0]
+max_value = 1.2
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.25, 1.1), 0.0, 0.0, 0, 0, Vector2(0.65, 0.55), 0.0, 0.0, 0, 0, Vector2(1, 0.05), 0.0, 0.0, 0, 0]
 point_count = 4
 
 [sub_resource type="CurveTexture" id="CurveTexture_jet"]
@@ -93,6 +134,7 @@ point_count = 2
 curve = SubResource("Curve_shrink")
 
 [sub_resource type="Curve" id="Curve_smoke_grow"]
+max_value = 1.5
 _data = [Vector2(0, 0.45), 0.0, 0.0, 0, 0, Vector2(0.45, 1), 0.0, 0.0, 0, 0, Vector2(1, 1.4), 0.0, 0.0, 0, 0]
 point_count = 3
 
@@ -102,162 +144,220 @@ curve = SubResource("Curve_smoke_grow")
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_smoke"]
 particle_flag_disable_z = true
 emission_shape = 1
-emission_sphere_radius = 17.0
+emission_sphere_radius = 26.0
 direction = Vector3(-1, 0, 0)
-spread = 24.0
-gravity = Vector3(0, -55, 0)
-initial_velocity_min = 28.0
-initial_velocity_max = 75.0
-angular_velocity_min = -35.0
-angular_velocity_max = 35.0
-angle_min = -40.0
-angle_max = 40.0
-damping_min = 50.0
-damping_max = 110.0
-scale_min = 0.58
-scale_max = 1.05
+spread = 26.0
+gravity = Vector3(0, -70, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 65.0
+angular_velocity_min = -30.0
+angular_velocity_max = 30.0
+angle_min = -180.0
+angle_max = 180.0
+damping_min = 40.0
+damping_max = 90.0
+scale_min = 0.8
+scale_max = 1.5
 scale_curve = SubResource("CurveTexture_smoke_grow")
 color_ramp = SubResource("GradientTexture1D_smoke")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_headsmoke_back"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(52, 36, 1)
+direction = Vector3(-1, -0.25, 0)
+spread = 42.0
+gravity = Vector3(0, -45, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 70.0
+angular_velocity_min = -28.0
+angular_velocity_max = 28.0
+angle_min = -180.0
+angle_max = 180.0
+damping_min = 50.0
+damping_max = 110.0
+scale_min = 1.1
+scale_max = 1.9
+scale_curve = SubResource("CurveTexture_smoke_grow")
+color_ramp = SubResource("GradientTexture1D_headsmoke_back")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_headsmoke_front"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(46, 32, 1)
+direction = Vector3(-1, -0.2, 0)
+spread = 46.0
+gravity = Vector3(0, -50, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 80.0
+angular_velocity_min = -24.0
+angular_velocity_max = 24.0
+angle_min = -180.0
+angle_max = 180.0
+damping_min = 55.0
+damping_max = 115.0
+scale_min = 1.3
+scale_max = 2.2
+scale_curve = SubResource("CurveTexture_smoke_grow")
+color_ramp = SubResource("GradientTexture1D_headsmoke_front")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_glow"]
 particle_flag_disable_z = true
 emission_shape = 1
-emission_sphere_radius = 15.0
+emission_sphere_radius = 20.0
 direction = Vector3(-1, 0, 0)
-spread = 16.0
+spread = 18.0
 gravity = Vector3(0, -40, 0)
-initial_velocity_min = 65.0
+initial_velocity_min = 60.0
 initial_velocity_max = 140.0
-angle_min = -10.0
-angle_max = 10.0
+angle_min = -12.0
+angle_max = 12.0
 damping_min = 220.0
 damping_max = 420.0
-scale_min = 0.48
-scale_max = 0.72
+scale_min = 0.7
+scale_max = 1.0
 scale_curve = SubResource("CurveTexture_jet")
 color_ramp = SubResource("GradientTexture1D_glow")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_core"]
 particle_flag_disable_z = true
 emission_shape = 1
-emission_sphere_radius = 17.0
+emission_sphere_radius = 24.0
 direction = Vector3(-1, 0, 0)
-spread = 12.0
-gravity = Vector3(0, -70, 0)
-initial_velocity_min = 150.0
-initial_velocity_max = 260.0
-angular_velocity_min = -130.0
-angular_velocity_max = 130.0
-angle_min = -13.0
-angle_max = 13.0
-radial_accel_min = -70.0
-radial_accel_max = 70.0
-damping_min = 300.0
-damping_max = 540.0
-scale_min = 0.26
-scale_max = 0.48
+spread = 16.0
+gravity = Vector3(0, -60, 0)
+initial_velocity_min = 170.0
+initial_velocity_max = 300.0
+angular_velocity_min = -160.0
+angular_velocity_max = 160.0
+angle_min = -16.0
+angle_max = 16.0
+radial_accel_min = -90.0
+radial_accel_max = 90.0
+damping_min = 380.0
+damping_max = 620.0
+scale_min = 0.34
+scale_max = 0.62
 scale_curve = SubResource("CurveTexture_jet")
 color_ramp = SubResource("GradientTexture1D_flame")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tongue_top"]
 particle_flag_disable_z = true
 emission_shape = 1
-emission_sphere_radius = 8.0
-direction = Vector3(-1, -0.42, 0)
-spread = 11.0
+emission_sphere_radius = 10.0
+direction = Vector3(-1, -0.49, 0)
+spread = 12.0
 gravity = Vector3(0, -95, 0)
-initial_velocity_min = 140.0
-initial_velocity_max = 250.0
-angular_velocity_min = -110.0
-angular_velocity_max = 110.0
-angle_min = -16.0
-angle_max = 16.0
-radial_accel_min = -80.0
-radial_accel_max = 80.0
-damping_min = 320.0
-damping_max = 560.0
-scale_min = 0.21
-scale_max = 0.4
+initial_velocity_min = 160.0
+initial_velocity_max = 290.0
+angular_velocity_min = -140.0
+angular_velocity_max = 140.0
+angle_min = -18.0
+angle_max = 18.0
+radial_accel_min = -90.0
+radial_accel_max = 90.0
+damping_min = 380.0
+damping_max = 620.0
+scale_min = 0.3
+scale_max = 0.55
 scale_curve = SubResource("CurveTexture_jet")
 color_ramp = SubResource("GradientTexture1D_flame")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tongue_bottom"]
 particle_flag_disable_z = true
 emission_shape = 1
-emission_sphere_radius = 8.0
-direction = Vector3(-1, 0.42, 0)
-spread = 11.0
-gravity = Vector3(0, -30, 0)
-initial_velocity_min = 140.0
-initial_velocity_max = 250.0
-angular_velocity_min = -110.0
-angular_velocity_max = 110.0
-angle_min = -16.0
-angle_max = 16.0
-radial_accel_min = -80.0
-radial_accel_max = 80.0
-damping_min = 320.0
-damping_max = 560.0
-scale_min = 0.21
-scale_max = 0.4
+emission_sphere_radius = 10.0
+direction = Vector3(-1, 0.49, 0)
+spread = 12.0
+gravity = Vector3(0, -25, 0)
+initial_velocity_min = 160.0
+initial_velocity_max = 290.0
+angular_velocity_min = -140.0
+angular_velocity_max = 140.0
+angle_min = -18.0
+angle_max = 18.0
+radial_accel_min = -90.0
+radial_accel_max = 90.0
+damping_min = 380.0
+damping_max = 620.0
+scale_min = 0.3
+scale_max = 0.55
 scale_curve = SubResource("CurveTexture_jet")
 color_ramp = SubResource("GradientTexture1D_flame")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_inner"]
 particle_flag_disable_z = true
 emission_shape = 1
-emission_sphere_radius = 8.0
+emission_sphere_radius = 7.0
 direction = Vector3(-1, 0, 0)
 spread = 10.0
-gravity = Vector3(0, -55, 0)
-initial_velocity_min = 130.0
-initial_velocity_max = 230.0
-angular_velocity_min = -70.0
-angular_velocity_max = 70.0
-angle_min = -11.0
-angle_max = 11.0
-damping_min = 280.0
-damping_max = 500.0
-scale_min = 0.19
-scale_max = 0.34
+gravity = Vector3(0, -50, 0)
+initial_velocity_min = 120.0
+initial_velocity_max = 210.0
+angular_velocity_min = -90.0
+angular_velocity_max = 90.0
+angle_min = -12.0
+angle_max = 12.0
+damping_min = 320.0
+damping_max = 540.0
+scale_min = 0.22
+scale_max = 0.4
 scale_curve = SubResource("CurveTexture_jet")
 color_ramp = SubResource("GradientTexture1D_core")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_headlick"]
 particle_flag_disable_z = true
 emission_shape = 1
-emission_sphere_radius = 20.0
+emission_sphere_radius = 22.0
 direction = Vector3(1, 0, 0)
-spread = 58.0
-gravity = Vector3(0, -80, 0)
-initial_velocity_min = 45.0
-initial_velocity_max = 130.0
-angular_velocity_min = -140.0
-angular_velocity_max = 140.0
-angle_min = -24.0
-angle_max = 24.0
-damping_min = 320.0
-damping_max = 620.0
-scale_min = 0.24
-scale_max = 0.48
+spread = 64.0
+gravity = Vector3(0, -85, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 125.0
+angular_velocity_min = -170.0
+angular_velocity_max = 170.0
+angle_min = -26.0
+angle_max = 26.0
+damping_min = 360.0
+damping_max = 660.0
+scale_min = 0.3
+scale_max = 0.55
 scale_curve = SubResource("CurveTexture_jet")
 color_ramp = SubResource("GradientTexture1D_flame")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sparks"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 18.0
+direction = Vector3(-1, 0, 0)
+spread = 55.0
+gravity = Vector3(0, 260, 0)
+initial_velocity_min = 90.0
+initial_velocity_max = 320.0
+damping_min = 120.0
+damping_max = 260.0
+scale_min = 0.06
+scale_max = 0.14
+scale_curve = SubResource("CurveTexture_shrink")
+color_ramp = SubResource("GradientTexture1D_core")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_run"]
 particle_flag_disable_z = true
 emission_shape = 1
-emission_sphere_radius = 10.0
+emission_sphere_radius = 14.0
 direction = Vector3(-1, 0, 0)
-spread = 17.0
+spread = 19.0
 gravity = Vector3(0, -85, 0)
-initial_velocity_min = 30.0
-initial_velocity_max = 150.0
-angle_min = -18.0
-angle_max = 18.0
-damping_min = 60.0
-damping_max = 140.0
-scale_min = 0.13
-scale_max = 0.3
+initial_velocity_min = 40.0
+initial_velocity_max = 170.0
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+angle_min = -20.0
+angle_max = 20.0
+damping_min = 70.0
+damping_max = 150.0
+scale_min = 0.18
+scale_max = 0.38
 scale_curve = SubResource("CurveTexture_shrink")
 color_ramp = SubResource("GradientTexture1D_flame")
 
@@ -268,34 +368,54 @@ emission_sphere_radius = 12.0
 direction = Vector3(1, 0, 0)
 spread = 180.0
 gravity = Vector3(0, 160, 0)
-initial_velocity_min = 150.0
-initial_velocity_max = 480.0
+initial_velocity_min = 180.0
+initial_velocity_max = 560.0
 damping_min = 220.0
 damping_max = 400.0
-scale_min = 0.2
-scale_max = 0.6
+scale_min = 0.15
+scale_max = 0.45
 scale_curve = SubResource("CurveTexture_shrink")
 color_ramp = SubResource("GradientTexture1D_flame")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hitexp"]
 particle_flag_disable_z = true
 emission_shape = 1
-emission_sphere_radius = 26.0
+emission_sphere_radius = 30.0
 direction = Vector3(1, 0, 0)
 spread = 180.0
 gravity = Vector3(0, -70, 0)
-initial_velocity_min = 50.0
-initial_velocity_max = 240.0
-angular_velocity_min = -160.0
-angular_velocity_max = 160.0
+initial_velocity_min = 60.0
+initial_velocity_max = 280.0
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
 angle_min = -180.0
 angle_max = 180.0
-damping_min = 70.0
-damping_max = 170.0
+damping_min = 80.0
+damping_max = 190.0
 scale_min = 0.45
-scale_max = 1.0
+scale_max = 0.95
 scale_curve = SubResource("CurveTexture_grow_shrink")
 color_ramp = SubResource("GradientTexture1D_flame")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hitsmoke"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 24.0
+direction = Vector3(1, -0.2, 0)
+spread = 180.0
+gravity = Vector3(0, -65, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 115.0
+angular_velocity_min = -30.0
+angular_velocity_max = 30.0
+angle_min = -180.0
+angle_max = 180.0
+damping_min = 60.0
+damping_max = 130.0
+scale_min = 0.9
+scale_max = 1.6
+scale_curve = SubResource("CurveTexture_smoke_grow")
+color_ramp = SubResource("GradientTexture1D_smoke")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(30, 20)
@@ -315,80 +435,137 @@ collision_mask = 0
 script = ExtResource("1_script")
 
 [node name="Smoke" type="GPUParticles2D" parent="."]
+material = SubResource("ShaderMaterial_erode_mix")
 show_behind_parent = true
+z_index = -4
 position = Vector2(14, 0)
-amount = 26
-lifetime = 0.75
+amount = 30
+lifetime = 0.85
 local_coords = false
 fixed_fps = 60
+visibility_rect = Rect2(-340, -200, 680, 400)
 texture = SubResource("GradientTexture2D_smoke")
 process_material = SubResource("ParticleProcessMaterial_smoke")
 
+[node name="HeadSmokeBack" type="GPUParticles2D" parent="."]
+material = SubResource("ShaderMaterial_erode_mix")
+show_behind_parent = true
+z_index = -3
+position = Vector2(10, 0)
+amount = 34
+lifetime = 0.55
+fixed_fps = 60
+visibility_rect = Rect2(-340, -200, 680, 400)
+texture = SubResource("GradientTexture2D_smoke")
+process_material = SubResource("ParticleProcessMaterial_headsmoke_back")
+
 [node name="Glow" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_add")
+z_index = -2
 position = Vector2(4, 0)
-amount = 30
+amount = 22
 lifetime = 0.42
 fixed_fps = 60
+visibility_rect = Rect2(-340, -200, 680, 400)
 texture = SubResource("GradientTexture2D_tongue")
 process_material = SubResource("ParticleProcessMaterial_glow")
 
 [node name="TongueTop" type="GPUParticles2D" parent="."]
-material = SubResource("CanvasItemMaterial_add")
-position = Vector2(22, -25)
-amount = 64
+material = SubResource("ShaderMaterial_erode_add")
+z_index = -1
+position = Vector2(18, -30)
+amount = 56
 lifetime = 0.28
 fixed_fps = 60
+visibility_rect = Rect2(-340, -200, 680, 400)
 texture = SubResource("GradientTexture2D_tongue")
 process_material = SubResource("ParticleProcessMaterial_tongue_top")
 
 [node name="TongueBottom" type="GPUParticles2D" parent="."]
-material = SubResource("CanvasItemMaterial_add")
-position = Vector2(22, 25)
-amount = 64
+material = SubResource("ShaderMaterial_erode_add")
+z_index = -1
+position = Vector2(18, 30)
+amount = 56
 lifetime = 0.28
 fixed_fps = 60
+visibility_rect = Rect2(-340, -200, 680, 400)
 texture = SubResource("GradientTexture2D_tongue")
 process_material = SubResource("ParticleProcessMaterial_tongue_bottom")
 
 [node name="Core" type="GPUParticles2D" parent="."]
-material = SubResource("CanvasItemMaterial_add")
+material = SubResource("ShaderMaterial_erode_add")
 position = Vector2(28, 0)
-amount = 175
-lifetime = 0.3
+amount = 110
+lifetime = 0.32
 fixed_fps = 60
+visibility_rect = Rect2(-340, -200, 680, 400)
 texture = SubResource("GradientTexture2D_tongue")
 process_material = SubResource("ParticleProcessMaterial_core")
 
+[node name="Head" type="Polygon2D" parent="."]
+material = SubResource("ShaderMaterial_head")
+z_index = 1
+polygon = PackedVector2Array(-140, -68, -112, -68, -84, -68, -54, -68, -24, -68, 6, -68, 32, -68, 54, -68, 75, -68, 75, 68, 54, 68, 32, 68, 6, 68, -24, 68, -54, 68, -84, 68, -112, 68, -140, 68)
+uv = PackedVector2Array(0.0000, 0.0, 0.1302, 0.0, 0.2605, 0.0, 0.4000, 0.0, 0.5395, 0.0, 0.6791, 0.0, 0.8000, 0.0, 0.9023, 0.0, 1.0000, 0.0, 1.0000, 1.0, 0.9023, 1.0, 0.8000, 1.0, 0.6791, 1.0, 0.5395, 1.0, 0.4000, 1.0, 0.2605, 1.0, 0.1302, 1.0, 0.0000, 1.0)
+
 [node name="InnerCore" type="GPUParticles2D" parent="."]
-material = SubResource("CanvasItemMaterial_add")
-position = Vector2(34, 0)
-amount = 36
-lifetime = 0.22
+material = SubResource("ShaderMaterial_erode_add")
+z_index = 2
+position = Vector2(38, 0)
+amount = 30
+lifetime = 0.2
 fixed_fps = 60
+visibility_rect = Rect2(-340, -200, 680, 400)
 texture = SubResource("GradientTexture2D_tongue")
 process_material = SubResource("ParticleProcessMaterial_inner")
 
 [node name="HeadLick" type="GPUParticles2D" parent="."]
-material = SubResource("CanvasItemMaterial_add")
-position = Vector2(40, 0)
-amount = 84
-lifetime = 0.18
+material = SubResource("ShaderMaterial_erode_add")
+z_index = 2
+position = Vector2(52, 0)
+amount = 60
+lifetime = 0.16
 fixed_fps = 60
+visibility_rect = Rect2(-340, -200, 680, 400)
 texture = SubResource("GradientTexture2D_tongue")
 process_material = SubResource("ParticleProcessMaterial_headlick")
+
+[node name="Sparks" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_add")
+z_index = 2
+position = Vector2(30, 0)
+amount = 36
+lifetime = 0.45
+local_coords = false
+fixed_fps = 60
+visibility_rect = Rect2(-340, -200, 680, 400)
+texture = SubResource("GradientTexture2D_dot")
+process_material = SubResource("ParticleProcessMaterial_sparks")
+
+[node name="HeadSmokeFront" type="GPUParticles2D" parent="."]
+material = SubResource("ShaderMaterial_erode_mix")
+z_index = 3
+position = Vector2(16, 0)
+amount = 14
+lifetime = 0.5
+fixed_fps = 60
+visibility_rect = Rect2(-340, -200, 680, 400)
+texture = SubResource("GradientTexture2D_smoke")
+process_material = SubResource("ParticleProcessMaterial_headsmoke_front")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-20, 0)
 shape = SubResource("RectangleShape2D_body")
 
 [node name="run" type="GPUParticles2D" parent="."]
-material = SubResource("CanvasItemMaterial_add")
+material = SubResource("ShaderMaterial_erode_add")
+z_index = -1
 position = Vector2(-16, 0)
-amount = 70
-lifetime = 0.4
+amount = 80
+lifetime = 0.42
 local_coords = false
 fixed_fps = 60
+visibility_rect = Rect2(-340, -200, 680, 400)
 texture = SubResource("GradientTexture2D_tongue")
 process_material = SubResource("ParticleProcessMaterial_run")
 
@@ -420,25 +597,42 @@ debug_color = Color(0.85, 0.45, 0.05, 0.11)
 
 [node name="hit" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_add")
+z_index = 4
 emitting = false
-amount = 70
+amount = 80
 lifetime = 0.55
 one_shot = true
 explosiveness = 0.92
 fixed_fps = 60
+visibility_rect = Rect2(-340, -200, 680, 400)
 texture = SubResource("GradientTexture2D_dot")
 process_material = SubResource("ParticleProcessMaterial_hit")
 
 [node name="hitexp" type="GPUParticles2D" parent="."]
-material = SubResource("CanvasItemMaterial_add")
+material = SubResource("ShaderMaterial_erode_add")
+z_index = 4
 emitting = false
-amount = 46
+amount = 52
 lifetime = 0.8
 one_shot = true
 explosiveness = 0.85
 fixed_fps = 60
+visibility_rect = Rect2(-340, -200, 680, 400)
 texture = SubResource("GradientTexture2D_tongue")
 process_material = SubResource("ParticleProcessMaterial_hitexp")
+
+[node name="hitsmoke" type="GPUParticles2D" parent="."]
+material = SubResource("ShaderMaterial_erode_mix")
+z_index = 3
+emitting = false
+amount = 22
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.8
+fixed_fps = 60
+visibility_rect = Rect2(-340, -200, 680, 400)
+texture = SubResource("GradientTexture2D_smoke")
+process_material = SubResource("ParticleProcessMaterial_hitsmoke")
 
 [node name="SpawnSoundPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_spawn")

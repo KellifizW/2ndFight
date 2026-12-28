@@ -63,8 +63,9 @@ func run() -> bool:
 	# Pure-particle VFX: no sprite sheet, no AnimationPlayer.
 	check(fb.sprite == null, "Firen 火球應無 Sprite2D（純粒子）")
 	check(fb.animation_player == null, "Firen 火球應無 AnimationPlayer（純粒子）")
-	for node_name in ["Smoke", "Glow", "TongueTop", "TongueBottom", "Core",
-			"InnerCore", "HeadLick", "run", "hit", "hitexp"]:
+	for node_name in ["Smoke", "HeadSmokeBack", "Glow", "TongueTop",
+			"TongueBottom", "Core", "InnerCore", "HeadLick", "Sparks",
+			"HeadSmokeFront", "run", "hit", "hitexp", "hitsmoke"]:
 		var pn = fb.get_node_or_null(node_name)
 		check(pn is GPUParticles2D, "應有 GPUParticles2D 節點 %s" % node_name)
 	var core = fb.get_node_or_null("Core")
@@ -81,6 +82,43 @@ func run() -> bool:
 	var smoke = fb.get_node_or_null("Smoke")
 	if smoke:
 		check(not smoke.local_coords, "Smoke 應留喺世界座標（local_coords=false）")
+	# Skill-retuned layers: shader-mesh head (not particles), smoke
+	# wrapping the head, world-space sparks, impact smoke one-shot.
+	var head = fb.get_node_or_null("Head")
+	check(head is Polygon2D and head.material is ShaderMaterial,
+		"Head 應為 shader mesh（Polygon2D + ShaderMaterial）")
+	var sparks = fb.get_node_or_null("Sparks")
+	if sparks:
+		check(not sparks.local_coords, "Sparks 應留喺世界座標（local_coords=false）")
+	var run_trail = fb.get_node_or_null("run")
+	if run_trail:
+		check(not run_trail.local_coords, "run 拖尾應 local_coords=false")
+	var hitsmoke = fb.get_node_or_null("hitsmoke")
+	if hitsmoke:
+		check(hitsmoke.one_shot and not hitsmoke.emitting,
+			"hitsmoke 應 one_shot 且初始 emitting=false")
+	# Silent-failure audit: generous visibility_rect on every
+	# emitter, no amount_ratio tiering, no turbulence (Web cost),
+	# colour ramps end at alpha 0, emission shape never point.
+	for child in fb.get_children():
+		if child is GPUParticles2D:
+			check(child.visibility_rect.size.x >= 600.0
+				and child.visibility_rect.size.y >= 360.0,
+				"%s visibility_rect 應夠大防 culling，實為 %s"
+				% [child.name, child.visibility_rect])
+			check(abs(child.amount_ratio - 1.0) < 0.001,
+				"%s 唔應用 amount_ratio 調效能" % child.name)
+			var pm = child.process_material as ParticleProcessMaterial
+			if pm:
+				check(pm.emission_shape != ParticleProcessMaterial.EMISSION_SHAPE_POINT,
+					"%s emission shape 唔應係 point" % child.name)
+				check(not pm.turbulence_enabled,
+					"%s 唔應開 turbulence（Web/Compatibility 成本）" % child.name)
+				var ramp = pm.color_ramp
+				if ramp and ramp.gradient:
+					var cols = ramp.gradient.colors
+					check(cols.size() > 0 and cols[cols.size() - 1].a < 0.001,
+						"%s 顏色 ramp 結尾 alpha 應為 0" % child.name)
 	var x0: float = fb.global_position.x
 	await await_frames(20)
 	if is_instance_valid(fb):
