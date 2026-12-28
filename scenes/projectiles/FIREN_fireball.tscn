@@ -16,9 +16,9 @@ resource_local_to_scene = true
 shader = ExtResource("6_headshader")
 shader_parameter/intensity = 1.55
 shader_parameter/max_alpha = 0.98
-shader_parameter/scroll_speed = 1.25
+shader_parameter/scroll_speed = 2.4
 shader_parameter/noise_scale = Vector2(2.3, 1.8)
-shader_parameter/erosion = 0.38
+shader_parameter/erosion = 0.62
 shader_parameter/tail_fork = 0.0
 shader_parameter/quad_min = Vector2(-84, -84)
 shader_parameter/quad_size = Vector2(168, 168)
@@ -27,21 +27,21 @@ shader_parameter/quad_size = Vector2(168, 168)
 resource_local_to_scene = true
 shader = ExtResource("7_erodeadd")
 shader_parameter/noise_scale = 1.8
-shader_parameter/erode = 0.34
-shader_parameter/scroll_speed = 0.45
+shader_parameter/erode = 0.48
+shader_parameter/scroll_speed = 1.1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_erode_mix"]
 resource_local_to_scene = true
 shader = ExtResource("8_erodemix")
 shader_parameter/noise_scale = 1.5
 shader_parameter/erode = 0.26
-shader_parameter/scroll_speed = 0.25
+shader_parameter/scroll_speed = 0.7
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blacktail"]
 resource_local_to_scene = true
 shader = ExtResource("9_blacktail")
 shader_parameter/opacity = 0.72
-shader_parameter/scroll_speed = 1.6
+shader_parameter/scroll_speed = 2.6
 shader_parameter/hole_amount = 1.1
 
 [sub_resource type="Gradient" id="Gradient_dot"]
@@ -342,7 +342,7 @@ emission_shape = 1
 emission_sphere_radius = 18.0
 direction = Vector3(-1, 0, 0)
 spread = 55.0
-gravity = Vector3(0, 260, 0)
+gravity = Vector3(0, -190, 0)
 initial_velocity_min = 90.0
 initial_velocity_max = 320.0
 damping_min = 120.0

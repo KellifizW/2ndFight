@@ -13,9 +13,9 @@ render_mode blend_add;
 
 uniform float intensity : hint_range(0.0, 3.0) = 1.55;
 uniform float max_alpha : hint_range(0.0, 1.0) = 0.98;
-uniform float scroll_speed : hint_range(0.0, 6.0) = 1.25;
+uniform float scroll_speed : hint_range(0.0, 6.0) = 2.4;
 uniform vec2 noise_scale = vec2(2.3, 1.8);
-uniform float erosion : hint_range(0.0, 1.5) = 0.38;
+uniform float erosion : hint_range(0.0, 1.5) = 0.62;
 uniform float tail_fork : hint_range(0.0, 1.5) = 0.0; // unused: round head, no fork
 // Head quad bounds in local px (must match the Polygon2D in
 // FIREN_fireball.tscn). UV is derived from VERTEX because a
@@ -59,7 +59,7 @@ vec3 heat_ramp(float h) {
 	vec3 c = mix(deep, red_orange, smoothstep(0.0, 0.3, h));
 	c = mix(c, orange, smoothstep(0.3, 0.55, h));
 	c = mix(c, yellow, smoothstep(0.55, 0.8, h));
-	c = mix(c, white, smoothstep(0.92, 1.18, h));
+	c = mix(c, white, smoothstep(1.08, 1.30, h));
 	return c;
 }
 
@@ -93,9 +93,18 @@ void fragment() {
 	vec2 px = quad_min + uv * quad_size;
 	float body = (76.0 - length(px - vec2(6.0, 0.0))) / 76.0;
 
+	// Burning rim (Wan 2026-12-28: lacks burning feel): flame
+	// licks churn around the whole rim — noise scrolls up and
+	// backwards, weighted to the rim band so the round solid
+	// core stays round and opaque, no forked tongues.
+	float rim = 1.0 - smoothstep(0.0, 0.45, abs(body));
+	float lick = fbm(vec2(px.x * 0.028 + t * 1.7, px.y * 0.028 - t * 2.6));
+	float lick2 = fbm(vec2(px.x * 0.055 - t * 1.1, px.y * 0.055 - t * 3.4));
 	float field = body
 			+ (n - 0.5) * erosion * 0.16
-			+ (n2 - 0.5) * erosion * 0.07;
+			+ (n2 - 0.5) * erosion * 0.07
+			+ (lick - 0.5) * 0.30 * rim
+			+ (lick2 - 0.5) * 0.16 * rim;
 	// Density alpha (Wan 2026-12-28: solid cigarette look): never
 	// saturate. Core densest, rim translucent, noise carves see-through
 	// lacy holes so the stage shows through the flame.
@@ -117,8 +126,8 @@ void fragment() {
 	// centre-left of head, orange textured rim, tongues cooling).
 	float core_dist = length(px - vec2(2.0, 0.0)) / 76.0;
 	float heat = clamp(0.52 + field * 0.55
-			+ (0.62 - core_dist) * 0.95
-			+ (n - 0.5) * 0.42 + (n2 - 0.5) * 0.18, 0.0, 1.28);
-	float flicker = 0.97 + 0.03 * sin(t * 23.0) * sin(t * 11.3);
+			+ (0.62 - core_dist) * 0.72
+			+ (n - 0.5) * 0.58 + (n2 - 0.5) * 0.26 + (lick - 0.5) * 0.30 * rim, 0.0, 1.28);
+	float flicker = 0.92 + 0.08 * sin(t * 23.0) * sin(t * 11.3) + 0.05 * sin(t * 41.0 + n * 6.28);
 	COLOR = vec4(heat_ramp(heat) * intensity * flicker * (0.75 + 0.25 * density), a);
 }

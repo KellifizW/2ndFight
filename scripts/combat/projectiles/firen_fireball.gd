@@ -62,9 +62,9 @@ extends "res://scripts/combat/projectiles/fireball.gd"
 @export_group("Firen particle tuning")
 ## Shader-mesh head brightness / noise scroll (churn speed).
 @export var head_intensity: float = 1.55
-@export var head_scroll_speed: float = 1.25
+@export var head_scroll_speed: float = 2.4
 ## Main jet particle count / lifetime / head source radius.
-@export var core_amount: int = 16
+@export var core_amount: int = 42
 @export var core_lifetime: float = 0.32
 @export var core_radius: float = 24.0
 ## Backward jet speed range (px/s); higher = longer flame.
@@ -80,17 +80,41 @@ extends "res://scripts/combat/projectiles/fireball.gd"
 ## Trail and embers left behind in world space.
 @export var trail_amount: int = 34
 @export var trail_lifetime: float = 0.42
-@export var sparks_amount: int = 36
-@export var glow_amount: int = 12
+@export var sparks_amount: int = 64
+@export var glow_amount: int = 22
 @export var burst_amount: int = 80
 ## Black tail opacity / erosion-hole strength.
 @export var black_tail_opacity: float = 0.72
 @export var black_tail_holes: float = 1.1
 
 
+var _burn_t: float = 0.0
+
+
 func _ready() -> void:
 	_apply_particle_tuning()
 	super._ready()
+
+
+func _process(delta: float) -> void:
+	# Burning flicker (Wan 2026-12-28): glow pulses, head breathes
+	# uniformly (stays round), core brightness surges. Layered
+	# sines at incommensurate rates read as flame, not a metronome.
+	_burn_t += delta
+	var f := 0.82 + 0.18 * sin(_burn_t * 23.0) * sin(_burn_t * 11.3) \
+			+ 0.10 * sin(_burn_t * 41.0)
+	var glow := get_node_or_null("Glow") as GPUParticles2D
+	if glow:
+		glow.modulate = Color(f, f, f, 1.0)
+		var gs := 1.0 + 0.10 * sin(_burn_t * 17.0) * sin(_burn_t * 7.1)
+		glow.scale = Vector2(gs, gs)
+	var head := get_node_or_null("Head") as Polygon2D
+	if head and head.visible:
+		var hs := 1.0 + 0.035 * sin(_burn_t * 19.0) + 0.02 * sin(_burn_t * 31.0)
+		head.scale = Vector2(hs, hs)
+	var inner := get_node_or_null("InnerCore") as GPUParticles2D
+	if inner:
+		inner.modulate = Color(f, f, f, 1.0)
 
 
 func _apply_particle_tuning() -> void:
