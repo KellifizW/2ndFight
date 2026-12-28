@@ -48,6 +48,7 @@ const CHARACTERS := {
 	"DAV": "res://data/json/dav.json",
 	"DEN": "res://data/json/den.json",
 	"WOO": "res://data/json/woo.json",
+	"FIREN": "res://data/json/firen.json",
 }
 
 var _editor: RefCounted

@@ -127,12 +127,12 @@ func _on_skill_pressed(slot: int) -> void:
 					move_name = "powerkk"
 				"DEN":
 					move_name = "spnk"
-				"WOO":
+				"WOO", "FIREN": # TODO(Firen): WOO placeholder specials
 					move_name = "214K"
 		2:
 			# DAV/DEN/WOO 皆有火球；generic 名由 pure 解析 variant
 			# （DAV fireballL/M/H，預設 M，與 MoveSet.start_fireball 一致）。
-			if pa.character_id in ["DAV", "DEN", "WOO"]:
+			if pa.character_id in ["DAV", "DEN", "WOO", "FIREN"]:
 				move_name = "fireball"
 		3:
 			match pa.character_id:
@@ -146,7 +146,7 @@ func _on_skill_pressed(slot: int) -> void:
 							break
 				"DEN":
 					move_name = "hdk"
-				"WOO":
+				"WOO", "FIREN": # TODO(Firen): WOO placeholder specials
 					move_name = "623K"
 		4:
 			# super 目前只有 DAV 註冊在 move_library。

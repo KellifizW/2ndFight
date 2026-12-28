@@ -1,0 +1,57 @@
+# Firen 角色模版（佔位清單）
+
+Firen 係第 4 個可選角色。呢個模版嘅目的係**先接通全部管線**
+（選角 → 入對戰 → 純核心 → AI → frame_data_editor → CI 檢查），
+招式同動畫之後逐樣換真。結構複製 WOO（最近嘅完整角色）。
+
+## 已接通
+
+| 部分 | 檔案 |
+|---|---|
+| 角色資源 | `characters/FIREN.character.tres`（display_name `Firen`、short_id `FIREN`） |
+| 角色場景 | `characters/FIREN.tscn`（複製 WOO.tscn 節點結構） |
+| 幀數據 JSON | `data/json/firen.json`（extractor 已納入 `CHARACTER_SPECS`） |
+| 普通技數據 | `data/firen_attack_data.tres`（複製 woo_attack_data.tres） |
+| SpriteFrames | `assets/sprite_frames/FIREN.tres`（動畫名/幀數同 WOO 一致） |
+| 選角畫面 | `scripts/ui/CharacterSelect.gd` 第 4 格 Btn3、游標 wrap 用 `characters.size()` |
+| 立繪/頭像 | `assets/cover/firen1.png`（全身立繪）、`assets/cover/mini_char/firen1.png`（頭像） |
+| 遊戲內 sprite | `assets/HD_Firen/firen_idle.png`（定稿圖去白底裁切，400×682） |
+| 一鍵招路由 | `PureSimCore` / `PlayerController` / `TouchControls`：SPM1→214K、SPM3→623K、SPM2→fireball（同 WOO） |
+| 投射物 | `ResourcePreloader` FIREN → 暫用 `WOO_fireball.tscn` |
+| AI | `ai/HitboxCache` KNOWN_CHARACTERS 已加 FIREN；AI 行為通用，唔使專屬邏輯 |
+| 編輯器 | `addons/frame_data_editor` 角色清單已加 FIREN（可微調 firen.json） |
+| CI | `ci/check_character_json.py`（extractor parity）、`ci/check_special_json_parity.py`（FIREN specials） |
+| 測試 | `tests/frame_tests/cases/test_80_firen_template_selectable.gd`（fast tier） |
+
+定稿圖來源：`red-fighter-idle-square-85.png`（1600×1600 白底）。
+去底方法：由邊界 flood-fill 近白色背景轉透明 + 邊緣羽化，
+再裁切全身立繪 / 頭肩頭像 / 遊戲內 sprite。冇新生成圖片。
+
+## TODO 佔位（未做真）
+
+1. **招式幀數據**：`firen.json` 嘅 animations（44 個）、boxes、
+   events、sounds、moves.specials（214K / 623K / fireball）同
+   normals/throws 全部複製 WOO，係佔位。Firen 真招式定咗之後
+   用 frame_data_editor 或直接改 JSON（JSON 係唯一真相）。
+2. **動畫 sprite**：所有動畫每一幀都係同一張定稿立繪
+   （`firen_idle.png`），角色會以靜態姿勢滑動。真 sprite sheet
+   入嚟時換 `FIREN.tres` 幀貼圖 + `firen.json` sprite_timeline。
+3. **投射物場景**：fireball 暫用 WOO 嘅場景同外觀，
+   要整 `scenes/projectiles/FIREN_fireball.tscn` 再改
+   `ResourcePreloader`。
+4. **音效**：sounds 複製 WOO（grunt/whoosh 等），未有 Firen 專屬聲。
+5. **Super**：Firen 未有 super（同 WOO/DEN 一樣未註冊 super special）。
+6. **AI 長跑名單**：`tests/ai_longrun_driver.gd` 預設
+   `CHARACTERS = [DAV, DEN, WOO]` 未加 FIREN，避免佔位招式
+   污染長跑統計；test_80 有 Firen 鏡像短跑（3600 幀）守住
+   hard failure。真招式完成後再加入預設名單跑全 matchup。
+7. **平衡/體型**：pushbox/hurtbox、行速、跳躍等全部跟 WOO，
+   未按 Firen 設定調整。
+
+## 手測要點
+
+- 選角畫面：P1/P2 游標可以移到第 4 格 Firen，頭像/立繪/名字正確，
+  兩邊確認後入對戰。
+- 對戰：Firen 行走、跳躍、普通技、SPM1/SPM2/SPM3 出到招唔 crash
+  （姿勢係靜態立繪，屬預期佔位）。
+- 鏡像 Firen vs Firen 同 Firen vs 其他角色各打一場。

@@ -41,6 +41,8 @@ CHARACTERS = {
     "DAV": ("characters/DAV.tscn", "data/json/dav.json"),
     "DEN": ("characters/DEN.tscn", "data/json/den.json"),
     "WOO": ("characters/WOO.tscn", "data/json/woo.json"),
+    # Firen template: placeholder specials cloned from WOO (TODO real moves).
+    "FIREN": ("characters/FIREN.tscn", "data/json/firen.json"),
 }
 
 EXPECTED_SPECIALS = {
@@ -51,6 +53,7 @@ EXPECTED_SPECIALS = {
     },
     "DEN": {"smd_fireball", "smd_hdk", "smd_spnk"},
     "WOO": {"smd_214K", "smd_623K", "smd_fireball"},
+    "FIREN": {"smd_214K", "smd_623K", "smd_fireball"},
 }
 
 DEPRECATED_FIELDS = {"jump_delay_frames", "jump_speed"}

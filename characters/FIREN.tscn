@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://caacd8z4n85gj"]
+
+[ext_resource type="Script" uid="uid://b6t2edbjm6oyg" path="res://scripts/core/player.gd" id="1_k12x1"]
+[ext_resource type="Script" uid="uid://biahbprhmtfti" path="res://characters/CharacterData.gd" id="2_pid0y"]
+[ext_resource type="Resource" uid="uid://caabs2zfzms6q" path="res://data/firen_attack_data.tres" id="2_pnykl"]
+[ext_resource type="SpriteFrames" uid="uid://caabvktbx50tv" path="res://assets/sprite_frames/FIREN.tres" id="3_k12x1"]
+[ext_resource type="Script" uid="uid://c4qqdmb1sci8y" path="res://data/ThrowData.gd" id="3_mpuaf"]
+[ext_resource type="Texture2D" uid="uid://cna2rcltstmdt" path="res://assets/HD_Firen/firen_idle.png" id="4_n8wgw"]
+[ext_resource type="Script" uid="uid://dk761pkdpjnrd" path="res://ai/ai_behavior.gd" id="7_nbdmm"]
+[ext_resource type="Script" uid="uid://c1uv7ba3h5bo2" path="res://scripts/input/PlayerController.gd" id="8_o64jn"]
+[ext_resource type="Script" uid="uid://cdns34piysikv" path="res://scripts/input/InputManager.gd" id="9_pid0y"]
+[ext_resource type="Script" uid="uid://bmebjawj7dimx" path="res://scripts/combat/movesets/MoveSet.gd" id="34_firen"]
+
+[sub_resource type="Resource" id="Resource_0738e"]
+script = ExtResource("2_pid0y")
+display_name = "Firen"
+short_id = "FIREN"
+metadata/_custom_type_script = "uid://biahbprhmtfti"
+
+[sub_resource type="Resource" id="Resource_n8wgw"]
+script = ExtResource("3_mpuaf")
+metadata/_custom_type_script = "uid://c4qqdmb1sci8y"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0e34t"]
+size = Vector2(90, 270)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_awblj"]
+size = Vector2(30, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rihsh"]
+size = Vector2(200, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kcguo"]
+size = Vector2(120, 270)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6flp4"]
+size = Vector2(250, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ak627"]
+size = Vector2(40, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s33xd"]
+size = Vector2(250, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyl3y"]
+size = Vector2(30, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y0uv2"]
+size = Vector2(30, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0aqdq"]
+size = Vector2(140, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3odsw"]
+size = Vector2(220, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md12c"]
+size = Vector2(80, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c5mkm"]
+size = Vector2(30, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x536s"]
+size = Vector2(135, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3pafw"]
+size = Vector2(130, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_woueq"]
+size = Vector2(130, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjfdx"]
+size = Vector2(30, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hfcs4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yev3d"]
+size = Vector2(130, 60)
+
+[node name="FIREN" type="CharacterBody2D" unique_id=809306713]
+collision_mask = 0
+script = ExtResource("1_k12x1")
+character_data = SubResource("Resource_0738e")
+attack_data = ExtResource("2_pnykl")
+throw_data = SubResource("Resource_n8wgw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=873538317]
+scale = Vector2(0.51, 0.51)
+sprite_frames = ExtResource("3_k12x1")
+animation = &"Reset"
+offset = Vector2(0, -50)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=387881833]
+visible = false
+texture = ExtResource("4_n8wgw")
+offset = Vector2(0, -3)
+
+[node name="Pushbox" type="CollisionShape2D" parent="." unique_id=198451176]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_0e34t")
+debug_color = Color(0, 0.6431373, 0.30980393, 0.08235294)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=899898313]
+
+[node name="HitShape" type="CollisionShape2D" parent="Hitbox" unique_id=1749999779]
+position = Vector2(15, -15)
+debug_color = Color(0.050980393, 0.63529414, 0.41568628, 0)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=21710873]
+collision_mask = 195
+
+[node name="HurtShape" type="CollisionShape2D" parent="Hurtbox" unique_id=312766676]
+position = Vector2(10, -5)
+shape = SubResource("RectangleShape2D_kcguo")
+debug_color = Color(0, 0.6, 0.69803923, 0.03529412)
+
+[node name="AttackHurtShape" type="CollisionShape2D" parent="Hurtbox" unique_id=897187861]
+position = Vector2(65, -70)
+disabled = true
+debug_color = Color(0.9878623, 0.092036285, 0.1464591, 0.41960785)
+
+[node name="Proximitybox" type="Area2D" parent="." unique_id=1934530394]
+collision_layer = 64
+collision_mask = 0
+
+[node name="ProxShape" type="CollisionShape2D" parent="Proximitybox" unique_id=1457268009]
+position = Vector2(50, 0)
+debug_color = Color(0.62189, 0.533606, 0, 0.42)
+
+[node name="MoveSet" type="Node" parent="." unique_id=865844842]
+script = ExtResource("34_firen")
+
+[node name="AIBehavior" type="Node" parent="." unique_id=914807502]
+script = ExtResource("7_nbdmm")
+
+[node name="PlayerController" type="Node" parent="." unique_id=506367708]
+script = ExtResource("8_o64jn")
+
+[node name="InputManager" type="Node" parent="." unique_id=202410027]
+script = ExtResource("9_pid0y")
+
+[node name="HitSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1506171807]
+
+[node name="BlockSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=259775119]
+
+[node name="HurtGruntPlayer" type="AudioStreamPlayer" parent="." unique_id=358371568]
+
+[node name="SpecialCallPlayer" type="AudioStreamPlayer" parent="." unique_id=1318737305]
+
+[node name="FireballCallPlayer" type="AudioStreamPlayer" parent="." unique_id=1458184082]
+
+[node name="HeavyHitSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=942591714]
+
+[node name="HeavyBlockSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=76667026]
+
+[node name="HeavyHurtGruntPlayer" type="AudioStreamPlayer" parent="." unique_id=13766152]
+
+[node name="DashSmokePoint" type="Marker2D" parent="." unique_id=58677902]
+position = Vector2(0, 70)
+
+[node name="DashSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1156613321]
+
+[node name="BackdashSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1188913631]
+
+[node name="LWhooshSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=52476677]
+
+[node name="MWhooshSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=557536044]
+
+[node name="HWhooshSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=134923578]

@@ -745,13 +745,13 @@ func _special_input_name(rt: FighterRuntime, inp: Dictionary) -> String:
 				return "powerkk"
 			"DEN":
 				return "spnk"
-			"WOO":
+			"WOO", "FIREN": # TODO(Firen): placeholder specials cloned from WOO
 				return "214K"
 	if bool(inp.get("spm3_pressed", false)):
 		match character_id:
 			"DEN":
 				return "hdk"
-			"WOO":
+			"WOO", "FIREN": # TODO(Firen): placeholder specials cloned from WOO
 				return "623K"
 	return ""
 

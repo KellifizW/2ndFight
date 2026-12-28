@@ -103,6 +103,7 @@ const CASES: Array = [
 	"res://tests/frame_tests/cases/test_77_ai_anomaly_rules.gd",
 	"res://tests/frame_tests/cases/test_78_mutual_throw_escape.gd",
 	"res://tests/frame_tests/cases/test_79_ai_longrun_ci_gate.gd",
+	"res://tests/frame_tests/cases/test_80_firen_template_selectable.gd",
 ]
 ## Fast tier: the cases that catch behaviour drift earliest.
 ## - Golden traces: 48 (DAV/DEN), 59 (pure core), 73 (WOO/DAV),
@@ -126,6 +127,7 @@ const FAST_CASES: Array = [
 	"res://tests/frame_tests/cases/test_74_dav_super_golden_trace.gd",
 	"res://tests/frame_tests/cases/test_75_throw_block_air_golden_trace.gd",
 	"res://tests/frame_tests/cases/test_77_ai_anomaly_rules.gd",
+	"res://tests/frame_tests/cases/test_80_firen_template_selectable.gd",
 ]
 
 var _passed: int = 0
