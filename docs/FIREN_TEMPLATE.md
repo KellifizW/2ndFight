@@ -15,7 +15,7 @@ Firen 係第 4 個可選角色。呢個模版嘅目的係**先接通全部管線
 | SpriteFrames | `assets/sprite_frames/FIREN.tres`（動畫名/幀數同 WOO 一致） |
 | 選角畫面 | `scripts/ui/CharacterSelect.gd` 第 4 格 Btn3、游標 wrap 用 `characters.size()` |
 | 立繪/頭像 | `assets/cover/firen1.png`（全身立繪）、`assets/cover/mini_char/firen1.png`（頭像） |
-| 遊戲內 sprite | `assets/HD_Firen/firen_idle.png`（定稿圖去白底裁切，400×682） |
+| 遊戲內 sprite | `assets/HD_Firen/firen_idle.png`（定稿圖去白底裁切，400×682）；idle 已換綠幕影片幀 `assets/HD_Firen/idle_firen_video.png`（682×682 格、43 顯示幀持 2 邏輯幀、86 邏輯幀循環） |
 | 一鍵招路由 | `PureSimCore` / `PlayerController` / `TouchControls`：SPM1→214K、SPM3→623K、SPM2→fireball（同 WOO） |
 | 投射物 | `scenes/projectiles/FIREN_fireball.tscn`（專屬場景，見下「火球」） |
 | AI | `ai/HitboxCache` KNOWN_CHARACTERS 已加 FIREN；AI 行為通用，唔使專屬邏輯 |
@@ -33,9 +33,12 @@ Firen 係第 4 個可選角色。呢個模版嘅目的係**先接通全部管線
    events、sounds、moves.specials（214K / 623K / fireball）同
    normals/throws 全部複製 WOO，係佔位。Firen 真招式定咗之後
    用 frame_data_editor 或直接改 JSON（JSON 係唯一真相）。
-2. **動畫 sprite**：所有動畫每一幀都係同一張定稿立繪
-   （`firen_idle.png`），角色會以靜態姿勢滑動。真 sprite sheet
-   入嚟時換 `FIREN.tres` 幀貼圖 + `firen.json` sprite_timeline。
+2. **動畫 sprite**：idle 已換綠幕影片幀（源片 960×960/24fps，
+   取 src68–110 兩個彈跳周期、43 顯示幀持 2 邏輯幀、86 邏輯幀
+   無縫循環，sheet `idle_firen_video.png` 9×5 格 682×682）。
+   其餘動畫仍係同一張定稿立繪（`firen_idle.png`）靜態滑動；
+   真 sprite sheet 入嚟時換 `FIREN.tres` 幀貼圖 +
+   `firen.json` sprite_timeline。
 3. ~~投射物場景~~：已完成（見下「火球」）。
 4. **音效**：sounds 複製 WOO（grunt/whoosh 等），未有 Firen 專屬聲。
 5. **Super**：Firen 未有 super（同 WOO/DEN 一樣未註冊 super special）。
