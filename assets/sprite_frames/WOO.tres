@@ -693,99 +693,159 @@ region = Rect2(3410, 0, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv06"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(0, 682, 682, 682)
+region = Rect2(4092, 0, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv07"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(682, 682, 682, 682)
+region = Rect2(4774, 0, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv08"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(1364, 682, 682, 682)
+region = Rect2(5456, 0, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv09"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(2046, 682, 682, 682)
+region = Rect2(0, 682, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv10"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(2728, 682, 682, 682)
+region = Rect2(682, 682, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv11"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(3410, 682, 682, 682)
+region = Rect2(1364, 682, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv12"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(0, 1364, 682, 682)
+region = Rect2(2046, 682, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv13"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(682, 1364, 682, 682)
+region = Rect2(2728, 682, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv14"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(1364, 1364, 682, 682)
+region = Rect2(3410, 682, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv15"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(2046, 1364, 682, 682)
+region = Rect2(4092, 682, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv16"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(2728, 1364, 682, 682)
+region = Rect2(4774, 682, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv17"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(3410, 1364, 682, 682)
+region = Rect2(5456, 682, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv18"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(0, 2046, 682, 682)
+region = Rect2(0, 1364, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv19"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(682, 2046, 682, 682)
+region = Rect2(682, 1364, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv20"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(1364, 2046, 682, 682)
+region = Rect2(1364, 1364, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv21"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(2046, 2046, 682, 682)
+region = Rect2(2046, 1364, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv22"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(2728, 2046, 682, 682)
+region = Rect2(2728, 1364, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv23"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(3410, 2046, 682, 682)
+region = Rect2(3410, 1364, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv24"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(0, 2728, 682, 682)
+region = Rect2(4092, 1364, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv25"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(682, 2728, 682, 682)
+region = Rect2(4774, 1364, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv26"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(1364, 2728, 682, 682)
+region = Rect2(5456, 1364, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv27"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(2046, 2728, 682, 682)
+region = Rect2(0, 2046, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv28"]
 atlas = ExtResource("14_uj0eo")
-region = Rect2(2728, 2728, 682, 682)
+region = Rect2(682, 2046, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wiv29"]
 atlas = ExtResource("14_uj0eo")
+region = Rect2(1364, 2046, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv30"]
+atlas = ExtResource("14_uj0eo")
+region = Rect2(2046, 2046, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv31"]
+atlas = ExtResource("14_uj0eo")
+region = Rect2(2728, 2046, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv32"]
+atlas = ExtResource("14_uj0eo")
+region = Rect2(3410, 2046, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv33"]
+atlas = ExtResource("14_uj0eo")
+region = Rect2(4092, 2046, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv34"]
+atlas = ExtResource("14_uj0eo")
+region = Rect2(4774, 2046, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv35"]
+atlas = ExtResource("14_uj0eo")
+region = Rect2(5456, 2046, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv36"]
+atlas = ExtResource("14_uj0eo")
+region = Rect2(0, 2728, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv37"]
+atlas = ExtResource("14_uj0eo")
+region = Rect2(682, 2728, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv38"]
+atlas = ExtResource("14_uj0eo")
+region = Rect2(1364, 2728, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv39"]
+atlas = ExtResource("14_uj0eo")
+region = Rect2(2046, 2728, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv40"]
+atlas = ExtResource("14_uj0eo")
+region = Rect2(2728, 2728, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv41"]
+atlas = ExtResource("14_uj0eo")
 region = Rect2(3410, 2728, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv42"]
+atlas = ExtResource("14_uj0eo")
+region = Rect2(4092, 2728, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv43"]
+atlas = ExtResource("14_uj0eo")
+region = Rect2(4774, 2728, 682, 682)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiv44"]
+atlas = ExtResource("14_uj0eo")
+region = Rect2(5456, 2728, 682, 682)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uhqe6"]
 atlas = ExtResource("15_kui3s")
@@ -2093,10 +2153,55 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wiv29")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv31")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv32")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv33")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv36")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv37")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv39")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv41")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv42")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv43")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiv44")
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 20.0
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 1.0,

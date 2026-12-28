@@ -8505,7 +8505,7 @@
         },
         {
           "frame_index": 1,
-          "logic_frame": 3,
+          "logic_frame": 2,
           "region": {
             "h": 682,
             "w": 682,
@@ -8514,11 +8514,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.05
+          "time_seconds": 0.033333
         },
         {
           "frame_index": 2,
-          "logic_frame": 6,
+          "logic_frame": 4,
           "region": {
             "h": 682,
             "w": 682,
@@ -8527,11 +8527,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.1
+          "time_seconds": 0.066667
         },
         {
           "frame_index": 3,
-          "logic_frame": 9,
+          "logic_frame": 6,
           "region": {
             "h": 682,
             "w": 682,
@@ -8540,11 +8540,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.15
+          "time_seconds": 0.1
         },
         {
           "frame_index": 4,
-          "logic_frame": 12,
+          "logic_frame": 8,
           "region": {
             "h": 682,
             "w": 682,
@@ -8553,11 +8553,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.2
+          "time_seconds": 0.133333
         },
         {
           "frame_index": 5,
-          "logic_frame": 15,
+          "logic_frame": 10,
           "region": {
             "h": 682,
             "w": 682,
@@ -8566,10 +8566,49 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.25
+          "time_seconds": 0.166667
         },
         {
           "frame_index": 6,
+          "logic_frame": 12,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4092,
+            "y": 0
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 0.2
+        },
+        {
+          "frame_index": 7,
+          "logic_frame": 14,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4774,
+            "y": 0
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 0.233333
+        },
+        {
+          "frame_index": 8,
+          "logic_frame": 16,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 5456,
+            "y": 0
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 0.266667
+        },
+        {
+          "frame_index": 9,
           "logic_frame": 18,
           "region": {
             "h": 682,
@@ -8582,8 +8621,8 @@
           "time_seconds": 0.3
         },
         {
-          "frame_index": 7,
-          "logic_frame": 21,
+          "frame_index": 10,
+          "logic_frame": 20,
           "region": {
             "h": 682,
             "w": 682,
@@ -8592,11 +8631,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.35
+          "time_seconds": 0.333333
         },
         {
-          "frame_index": 8,
-          "logic_frame": 24,
+          "frame_index": 11,
+          "logic_frame": 22,
           "region": {
             "h": 682,
             "w": 682,
@@ -8605,11 +8644,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.4
+          "time_seconds": 0.366667
         },
         {
-          "frame_index": 9,
-          "logic_frame": 27,
+          "frame_index": 12,
+          "logic_frame": 24,
           "region": {
             "h": 682,
             "w": 682,
@@ -8618,11 +8657,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.45
+          "time_seconds": 0.4
         },
         {
-          "frame_index": 10,
-          "logic_frame": 30,
+          "frame_index": 13,
+          "logic_frame": 26,
           "region": {
             "h": 682,
             "w": 682,
@@ -8631,11 +8670,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.5
+          "time_seconds": 0.433333
         },
         {
-          "frame_index": 11,
-          "logic_frame": 33,
+          "frame_index": 14,
+          "logic_frame": 28,
           "region": {
             "h": 682,
             "w": 682,
@@ -8644,10 +8683,49 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.55
+          "time_seconds": 0.466667
         },
         {
-          "frame_index": 12,
+          "frame_index": 15,
+          "logic_frame": 30,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4092,
+            "y": 682
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 0.5
+        },
+        {
+          "frame_index": 16,
+          "logic_frame": 32,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4774,
+            "y": 682
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 0.533333
+        },
+        {
+          "frame_index": 17,
+          "logic_frame": 34,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 5456,
+            "y": 682
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 0.566667
+        },
+        {
+          "frame_index": 18,
           "logic_frame": 36,
           "region": {
             "h": 682,
@@ -8660,8 +8738,8 @@
           "time_seconds": 0.6
         },
         {
-          "frame_index": 13,
-          "logic_frame": 39,
+          "frame_index": 19,
+          "logic_frame": 38,
           "region": {
             "h": 682,
             "w": 682,
@@ -8670,11 +8748,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.65
+          "time_seconds": 0.633333
         },
         {
-          "frame_index": 14,
-          "logic_frame": 42,
+          "frame_index": 20,
+          "logic_frame": 40,
           "region": {
             "h": 682,
             "w": 682,
@@ -8683,11 +8761,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.7
+          "time_seconds": 0.666667
         },
         {
-          "frame_index": 15,
-          "logic_frame": 45,
+          "frame_index": 21,
+          "logic_frame": 42,
           "region": {
             "h": 682,
             "w": 682,
@@ -8696,11 +8774,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.75
+          "time_seconds": 0.7
         },
         {
-          "frame_index": 16,
-          "logic_frame": 48,
+          "frame_index": 22,
+          "logic_frame": 44,
           "region": {
             "h": 682,
             "w": 682,
@@ -8709,11 +8787,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.8
+          "time_seconds": 0.733333
         },
         {
-          "frame_index": 17,
-          "logic_frame": 51,
+          "frame_index": 23,
+          "logic_frame": 46,
           "region": {
             "h": 682,
             "w": 682,
@@ -8722,10 +8800,49 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.85
+          "time_seconds": 0.766667
         },
         {
-          "frame_index": 18,
+          "frame_index": 24,
+          "logic_frame": 48,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4092,
+            "y": 1364
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 0.8
+        },
+        {
+          "frame_index": 25,
+          "logic_frame": 50,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4774,
+            "y": 1364
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 0.833333
+        },
+        {
+          "frame_index": 26,
+          "logic_frame": 52,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 5456,
+            "y": 1364
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 0.866667
+        },
+        {
+          "frame_index": 27,
           "logic_frame": 54,
           "region": {
             "h": 682,
@@ -8738,8 +8855,8 @@
           "time_seconds": 0.9
         },
         {
-          "frame_index": 19,
-          "logic_frame": 57,
+          "frame_index": 28,
+          "logic_frame": 56,
           "region": {
             "h": 682,
             "w": 682,
@@ -8748,11 +8865,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 0.95
+          "time_seconds": 0.933333
         },
         {
-          "frame_index": 20,
-          "logic_frame": 60,
+          "frame_index": 29,
+          "logic_frame": 58,
           "region": {
             "h": 682,
             "w": 682,
@@ -8761,11 +8878,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 1.0
+          "time_seconds": 0.966667
         },
         {
-          "frame_index": 21,
-          "logic_frame": 63,
+          "frame_index": 30,
+          "logic_frame": 60,
           "region": {
             "h": 682,
             "w": 682,
@@ -8774,11 +8891,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 1.05
+          "time_seconds": 1.0
         },
         {
-          "frame_index": 22,
-          "logic_frame": 66,
+          "frame_index": 31,
+          "logic_frame": 62,
           "region": {
             "h": 682,
             "w": 682,
@@ -8787,11 +8904,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 1.1
+          "time_seconds": 1.033333
         },
         {
-          "frame_index": 23,
-          "logic_frame": 69,
+          "frame_index": 32,
+          "logic_frame": 64,
           "region": {
             "h": 682,
             "w": 682,
@@ -8800,10 +8917,49 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 1.15
+          "time_seconds": 1.066667
         },
         {
-          "frame_index": 24,
+          "frame_index": 33,
+          "logic_frame": 66,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4092,
+            "y": 2046
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 1.1
+        },
+        {
+          "frame_index": 34,
+          "logic_frame": 68,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4774,
+            "y": 2046
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 1.133333
+        },
+        {
+          "frame_index": 35,
+          "logic_frame": 70,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 5456,
+            "y": 2046
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 1.166667
+        },
+        {
+          "frame_index": 36,
           "logic_frame": 72,
           "region": {
             "h": 682,
@@ -8816,8 +8972,8 @@
           "time_seconds": 1.2
         },
         {
-          "frame_index": 25,
-          "logic_frame": 75,
+          "frame_index": 37,
+          "logic_frame": 74,
           "region": {
             "h": 682,
             "w": 682,
@@ -8826,11 +8982,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 1.25
+          "time_seconds": 1.233333
         },
         {
-          "frame_index": 26,
-          "logic_frame": 78,
+          "frame_index": 38,
+          "logic_frame": 76,
           "region": {
             "h": 682,
             "w": 682,
@@ -8839,11 +8995,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 1.3
+          "time_seconds": 1.266667
         },
         {
-          "frame_index": 27,
-          "logic_frame": 81,
+          "frame_index": 39,
+          "logic_frame": 78,
           "region": {
             "h": 682,
             "w": 682,
@@ -8852,11 +9008,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 1.35
+          "time_seconds": 1.3
         },
         {
-          "frame_index": 28,
-          "logic_frame": 84,
+          "frame_index": 40,
+          "logic_frame": 80,
           "region": {
             "h": 682,
             "w": 682,
@@ -8865,11 +9021,11 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 1.4
+          "time_seconds": 1.333333
         },
         {
-          "frame_index": 29,
-          "logic_frame": 87,
+          "frame_index": 41,
+          "logic_frame": 82,
           "region": {
             "h": 682,
             "w": 682,
@@ -8878,7 +9034,46 @@
           },
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 1.45
+          "time_seconds": 1.366667
+        },
+        {
+          "frame_index": 42,
+          "logic_frame": 84,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4092,
+            "y": 2728
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 1.4
+        },
+        {
+          "frame_index": 43,
+          "logic_frame": 86,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4774,
+            "y": 2728
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 1.433333
+        },
+        {
+          "frame_index": 44,
+          "logic_frame": 88,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 5456,
+            "y": 2728
+          },
+          "sprite_anim": "idle",
+          "texture": "res://assets/HD_Woo/idle_woo_video.png",
+          "time_seconds": 1.466667
         }
       ],
       "sprite_tracks": {
@@ -8899,178 +9094,268 @@
               "value": 0
             },
             {
-              "frame": 3,
-              "time": 0.05,
+              "frame": 2,
+              "time": 0.033333,
               "update": "continuous",
               "value": 1
+            },
+            {
+              "frame": 4,
+              "time": 0.066667,
+              "update": "continuous",
+              "value": 2
             },
             {
               "frame": 6,
               "time": 0.1,
               "update": "continuous",
-              "value": 2
+              "value": 3
             },
             {
-              "frame": 9,
-              "time": 0.15,
+              "frame": 8,
+              "time": 0.133333,
               "update": "continuous",
-              "value": 3
+              "value": 4
+            },
+            {
+              "frame": 10,
+              "time": 0.166667,
+              "update": "continuous",
+              "value": 5
             },
             {
               "frame": 12,
               "time": 0.2,
               "update": "continuous",
-              "value": 4
+              "value": 6
             },
             {
-              "frame": 15,
-              "time": 0.25,
+              "frame": 14,
+              "time": 0.233333,
               "update": "continuous",
-              "value": 5
+              "value": 7
+            },
+            {
+              "frame": 16,
+              "time": 0.266667,
+              "update": "continuous",
+              "value": 8
             },
             {
               "frame": 18,
               "time": 0.3,
               "update": "continuous",
-              "value": 6
+              "value": 9
             },
             {
-              "frame": 21,
-              "time": 0.35,
+              "frame": 20,
+              "time": 0.333333,
               "update": "continuous",
-              "value": 7
+              "value": 10
+            },
+            {
+              "frame": 22,
+              "time": 0.366667,
+              "update": "continuous",
+              "value": 11
             },
             {
               "frame": 24,
               "time": 0.4,
               "update": "continuous",
-              "value": 8
+              "value": 12
             },
             {
-              "frame": 27,
-              "time": 0.45,
+              "frame": 26,
+              "time": 0.433333,
               "update": "continuous",
-              "value": 9
+              "value": 13
+            },
+            {
+              "frame": 28,
+              "time": 0.466667,
+              "update": "continuous",
+              "value": 14
             },
             {
               "frame": 30,
               "time": 0.5,
               "update": "continuous",
-              "value": 10
+              "value": 15
             },
             {
-              "frame": 33,
-              "time": 0.55,
+              "frame": 32,
+              "time": 0.533333,
               "update": "continuous",
-              "value": 11
+              "value": 16
+            },
+            {
+              "frame": 34,
+              "time": 0.566667,
+              "update": "continuous",
+              "value": 17
             },
             {
               "frame": 36,
               "time": 0.6,
               "update": "continuous",
-              "value": 12
+              "value": 18
             },
             {
-              "frame": 39,
-              "time": 0.65,
+              "frame": 38,
+              "time": 0.633333,
               "update": "continuous",
-              "value": 13
+              "value": 19
+            },
+            {
+              "frame": 40,
+              "time": 0.666667,
+              "update": "continuous",
+              "value": 20
             },
             {
               "frame": 42,
               "time": 0.7,
               "update": "continuous",
-              "value": 14
+              "value": 21
             },
             {
-              "frame": 45,
-              "time": 0.75,
+              "frame": 44,
+              "time": 0.733333,
               "update": "continuous",
-              "value": 15
+              "value": 22
+            },
+            {
+              "frame": 46,
+              "time": 0.766667,
+              "update": "continuous",
+              "value": 23
             },
             {
               "frame": 48,
               "time": 0.8,
               "update": "continuous",
-              "value": 16
+              "value": 24
             },
             {
-              "frame": 51,
-              "time": 0.85,
+              "frame": 50,
+              "time": 0.833333,
               "update": "continuous",
-              "value": 17
+              "value": 25
+            },
+            {
+              "frame": 52,
+              "time": 0.866667,
+              "update": "continuous",
+              "value": 26
             },
             {
               "frame": 54,
               "time": 0.9,
               "update": "continuous",
-              "value": 18
+              "value": 27
             },
             {
-              "frame": 57,
-              "time": 0.95,
+              "frame": 56,
+              "time": 0.933333,
               "update": "continuous",
-              "value": 19
+              "value": 28
+            },
+            {
+              "frame": 58,
+              "time": 0.966667,
+              "update": "continuous",
+              "value": 29
             },
             {
               "frame": 60,
               "time": 1.0,
               "update": "continuous",
-              "value": 20
+              "value": 30
             },
             {
-              "frame": 63,
-              "time": 1.05,
+              "frame": 62,
+              "time": 1.033333,
               "update": "continuous",
-              "value": 21
+              "value": 31
+            },
+            {
+              "frame": 64,
+              "time": 1.066667,
+              "update": "continuous",
+              "value": 32
             },
             {
               "frame": 66,
               "time": 1.1,
               "update": "continuous",
-              "value": 22
+              "value": 33
             },
             {
-              "frame": 69,
-              "time": 1.15,
+              "frame": 68,
+              "time": 1.133333,
               "update": "continuous",
-              "value": 23
+              "value": 34
+            },
+            {
+              "frame": 70,
+              "time": 1.166667,
+              "update": "continuous",
+              "value": 35
             },
             {
               "frame": 72,
               "time": 1.2,
               "update": "continuous",
-              "value": 24
+              "value": 36
             },
             {
-              "frame": 75,
-              "time": 1.25,
+              "frame": 74,
+              "time": 1.233333,
               "update": "continuous",
-              "value": 25
+              "value": 37
+            },
+            {
+              "frame": 76,
+              "time": 1.266667,
+              "update": "continuous",
+              "value": 38
             },
             {
               "frame": 78,
               "time": 1.3,
               "update": "continuous",
-              "value": 26
+              "value": 39
             },
             {
-              "frame": 81,
-              "time": 1.35,
+              "frame": 80,
+              "time": 1.333333,
               "update": "continuous",
-              "value": 27
+              "value": 40
+            },
+            {
+              "frame": 82,
+              "time": 1.366667,
+              "update": "continuous",
+              "value": 41
             },
             {
               "frame": 84,
               "time": 1.4,
               "update": "continuous",
-              "value": 28
+              "value": 42
             },
             {
-              "frame": 87,
-              "time": 1.45,
+              "frame": 86,
+              "time": 1.433333,
               "update": "continuous",
-              "value": 29
+              "value": 43
+            },
+            {
+              "frame": 88,
+              "time": 1.466667,
+              "update": "continuous",
+              "value": 44
             }
           ],
           "offset": [
@@ -20131,7 +20416,7 @@
       "speed_fps": 14.0
     },
     "idle": {
-      "frame_count": 30,
+      "frame_count": 45,
       "frames": [
         {
           "duration": 1.0,
@@ -20198,6 +20483,36 @@
           "region": {
             "h": 682,
             "w": 682,
+            "x": 4092,
+            "y": 0
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4774,
+            "y": 0
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 5456,
+            "y": 0
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
             "x": 0,
             "y": 682
           },
@@ -20258,6 +20573,36 @@
           "region": {
             "h": 682,
             "w": 682,
+            "x": 4092,
+            "y": 682
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4774,
+            "y": 682
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 5456,
+            "y": 682
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
             "x": 0,
             "y": 1364
           },
@@ -20318,6 +20663,36 @@
           "region": {
             "h": 682,
             "w": 682,
+            "x": 4092,
+            "y": 1364
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4774,
+            "y": 1364
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 5456,
+            "y": 1364
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
             "x": 0,
             "y": 2046
           },
@@ -20378,6 +20753,36 @@
           "region": {
             "h": 682,
             "w": 682,
+            "x": 4092,
+            "y": 2046
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4774,
+            "y": 2046
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 5456,
+            "y": 2046
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
             "x": 0,
             "y": 2728
           },
@@ -20429,13 +20834,43 @@
             "h": 682,
             "w": 682,
             "x": 3410,
+            "y": 2728
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4092,
+            "y": 2728
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 4774,
+            "y": 2728
+          },
+          "texture": "res://assets/HD_Woo/idle_woo_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 5456,
             "y": 2728
           },
           "texture": "res://assets/HD_Woo/idle_woo_video.png"
         }
       ],
       "loop": true,
-      "speed_fps": 20.0
+      "speed_fps": 30.0
     },
     "jumpB": {
       "frame_count": 9,
