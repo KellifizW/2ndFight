@@ -8484,10 +8484,10 @@
       "boxes": {},
       "events": [],
       "frame_summary": {
-        "total_frames": 88
+        "total_frames": 86
       },
-      "length_logic_frames": 88,
-      "length_seconds": 1.466667,
+      "length_logic_frames": 86,
+      "length_seconds": 1.433333,
       "loop_mode": "linear",
       "sprite_timeline": [
         {
@@ -9048,19 +9048,6 @@
           "sprite_anim": "idle",
           "texture": "res://assets/HD_Woo/idle_woo_video.png",
           "time_seconds": 1.4
-        },
-        {
-          "frame_index": 43,
-          "logic_frame": 86,
-          "region": {
-            "h": 682,
-            "w": 682,
-            "x": 4774,
-            "y": 2728
-          },
-          "sprite_anim": "idle",
-          "texture": "res://assets/HD_Woo/idle_woo_video.png",
-          "time_seconds": 1.433333
         }
       ],
       "sprite_tracks": {
@@ -20397,7 +20384,7 @@
       "speed_fps": 14.0
     },
     "idle": {
-      "frame_count": 44,
+      "frame_count": 43,
       "frames": [
         {
           "duration": 1.0,
@@ -20825,16 +20812,6 @@
             "h": 682,
             "w": 682,
             "x": 4092,
-            "y": 2728
-          },
-          "texture": "res://assets/HD_Woo/idle_woo_video.png"
-        },
-        {
-          "duration": 1.0,
-          "region": {
-            "h": 682,
-            "w": 682,
-            "x": 4774,
             "y": 2728
           },
           "texture": "res://assets/HD_Woo/idle_woo_video.png"
