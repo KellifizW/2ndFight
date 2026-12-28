@@ -81,10 +81,15 @@ void fragment() {
 	float n2 = fbm(np * 2.9 - vec2(t * scroll_speed * 0.8, t * 0.35));
 
 	float d = abs(uv.y - 0.5) * 2.0;
-	// Silhouette: tall round head, tapering tail, rounded nose tip.
-	float profile = 0.15 + 0.72 * smoothstep(0.02, 0.48, uv.x);
-	profile *= 1.0 - smoothstep(0.84, 1.0, uv.x) * 0.8;
-	float body = profile - d;
+	// Silhouette (Wan 2026-12-28 upload): round near-spherical
+	// head with a semicircular nose, flame tongues licking back
+	// into the black tail. Ellipse head + tapered tongue field.
+	vec2 ep = (uv - vec2(0.7, 0.5)) * vec2(1.5, 2.05);
+	float round_head = 0.54 - length(ep);
+	float profile = 0.1 + 0.62 * smoothstep(0.0, 0.55, uv.x);
+	profile *= 1.0 - smoothstep(0.86, 1.0, uv.x) * 0.55;
+	float tongues = profile - d;
+	float body = max(round_head, tongues * 0.82);
 
 	float field = body * 1.2
 			+ (n - 0.5) * erosion
@@ -100,7 +105,11 @@ void fragment() {
 	// orange-red at the forked tail and the silhouette edge.
 	// Strong noise modulation: lacy white strands with orange/red
 	// holes, not a solid white blob.
-	float heat = clamp(field * 0.78 + uv.x * 0.3
+	// White-hot core sits inside the round head (reference: white
+	// centre-left of head, orange textured rim, tongues cooling).
+	float core_dist = length((uv - vec2(0.66, 0.5)) * vec2(2.3, 1.55));
+	float heat = clamp(field * 0.62 + uv.x * 0.22
+			+ (0.42 - core_dist) * 1.15
 			+ (n - 0.5) * 0.95 + (n2 - 0.5) * 0.45, 0.0, 1.3);
 	float flicker = 0.94 + 0.06 * sin(t * 39.0) * sin(t * 17.3);
 	COLOR = vec4(heat_ramp(heat) * intensity * flicker, a);

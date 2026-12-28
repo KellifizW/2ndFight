@@ -87,6 +87,9 @@ func run() -> bool:
 	var head = fb.get_node_or_null("Head")
 	check(head is Polygon2D and head.material is ShaderMaterial,
 		"Head 應為 shader mesh（Polygon2D + ShaderMaterial）")
+	var black_tail = fb.get_node_or_null("BlackTail")
+	check(black_tail is Polygon2D and black_tail.material is ShaderMaterial,
+		"BlackTail 應為 shader mesh（黑煙尾 + erosion 孔洞）")
 	var sparks = fb.get_node_or_null("Sparks")
 	if sparks:
 		check(not sparks.local_coords, "Sparks 應留喺世界座標（local_coords=false）")

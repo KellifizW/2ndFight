@@ -1,7 +1,11 @@
 extends "res://scripts/combat/projectiles/fireball.gd"
 ## Firen fireball — pure particle + shader VFX, no sprite sheet.
 ##
-## Yoga-Flame-style horizontal jet (Wan 2026-12-28 reference),
+## Round head + black smoke tail (Wan 2026-12-28 uploaded
+## reference: white-yellow spherical head, orange textured rim,
+## solid near-black tapered tail with erosion holes + embers,
+## orange glow halo; reference faces left, root scale.x flips
+## the whole effect for facing),
 ## retuned with the godot_particles + scenario_godot_vfx skills:
 ## an effect is layers of small systems and the head is NOT
 ## particles — Head is a Polygon2D shader mesh
@@ -19,7 +23,8 @@ extends "res://scripts/combat/projectiles/fireball.gd"
 ## particle trails (unsupported in Compatibility).
 ##
 ## Layers:
-##   Smoke            world-space smoke trail (alpha, eroded)
+##   BlackTail        shader-mesh black tail, holed (alpha)
+##   Smoke            world-space black smoke trail (alpha)
 ##   HeadSmokeBack    big grey puffs wrapping the head, behind
 ##   Glow             soft elongated halo (additive)
 ##   TongueTop/Bottom forked flame tongues (additive, eroded)
@@ -51,10 +56,10 @@ extends "res://scripts/combat/projectiles/fireball.gd"
 
 @export_group("Firen particle tuning")
 ## Shader-mesh head brightness / noise scroll (churn speed).
-@export var head_intensity: float = 0.9
+@export var head_intensity: float = 1.15
 @export var head_scroll_speed: float = 1.7
 ## Main jet particle count / lifetime / head source radius.
-@export var core_amount: int = 110
+@export var core_amount: int = 48
 @export var core_lifetime: float = 0.32
 @export var core_radius: float = 24.0
 ## Backward jet speed range (px/s); higher = longer flame.
@@ -62,7 +67,7 @@ extends "res://scripts/combat/projectiles/fireball.gd"
 @export var jet_speed_max: float = 300.0
 ## Forked tongue angle away from the jet axis, degrees.
 @export var tongue_angle_deg: float = 26.0
-@export var tongue_amount: int = 56
+@export var tongue_amount: int = 22
 ## Grey smoke: world trail count / lifetime, head-wrap count.
 @export var smoke_amount: int = 30
 @export var smoke_lifetime: float = 0.85
@@ -71,8 +76,11 @@ extends "res://scripts/combat/projectiles/fireball.gd"
 @export var trail_amount: int = 80
 @export var trail_lifetime: float = 0.42
 @export var sparks_amount: int = 36
-@export var glow_amount: int = 22
+@export var glow_amount: int = 42
 @export var burst_amount: int = 80
+## Black tail opacity / erosion-hole strength.
+@export var black_tail_opacity: float = 0.96
+@export var black_tail_holes: float = 1.3
 
 
 func _ready() -> void:
@@ -86,6 +94,11 @@ func _apply_particle_tuning() -> void:
 		var hmat := head.material as ShaderMaterial
 		hmat.set_shader_parameter("intensity", head_intensity)
 		hmat.set_shader_parameter("scroll_speed", head_scroll_speed)
+	var tail := get_node_or_null("BlackTail") as Polygon2D
+	if tail and tail.material is ShaderMaterial:
+		var tmat := tail.material as ShaderMaterial
+		tmat.set_shader_parameter("opacity", black_tail_opacity)
+		tmat.set_shader_parameter("hole_amount", black_tail_holes)
 	var core := get_node_or_null("Core") as GPUParticles2D
 	if core:
 		core.amount = core_amount
@@ -142,6 +155,9 @@ func _play_impact() -> void:
 	var head := get_node_or_null("Head") as Polygon2D
 	if head:
 		head.visible = false
+	var tail := get_node_or_null("BlackTail") as Polygon2D
+	if tail:
+		tail.visible = false
 	for node_name in ["TongueTop", "TongueBottom", "HeadLick", "Sparks",
 			"HeadSmokeBack", "HeadSmokeFront", "Smoke"]:
 		var p := get_node_or_null(node_name) as GPUParticles2D

@@ -60,22 +60,28 @@ Firen 係第 4 個可選角色。呢個模版嘅目的係**先接通全部管線
 - 投射物：`FIREN_fireball.tscn`，行為跟現有系統（pure core
   結算命中/防禦/相殺，相殺無強度分級；live 場景只做呈現）。
   外觀：**純粒子 + shader，唔靠 sprite sheet**（Wan 2026-12-28
-  要求），按 Dhalsim Yoga Flame 參考圖做橫向噴射火舌，其後用
-  godot_particles + scenario_godot_vfx 兩個 skill 重調：火頭唔係
+  要求）。Dhalsim Yoga Flame 版還原唔理想，改跟 Wan
+  2026-12-28 上傳參考圖（圓潤白黃火頭 + 橙色紋理 + 黑色煙尾
+  帶 erosion 孔洞 + 橙色 glow；上傳檔實際係單幀 JPEG，唔係
+  GIF，無逐幀資料），用 godot_particles + scenario_godot_vfx
+  兩個 skill 重調：火頭唔係
   粒子，係 `Head` Polygon2D shader mesh
   （`assets/shaders/firen_fire_head.gdshader`，scrolling FBM noise
-  erosion + 白黃核心→橙→深紅 heat ramp，頭部圓潤高聳、尾部分叉）；
-  粒子層用 `firen_erode_add/mix.gdshader` 做湍流侵蝕邊緣，灰煙
+  erosion + 白黃核心→橙→深紅 heat ramp，圓頭半圓鼻、火舌向後）；
+  `BlackTail` Polygon2D shader mesh
+  （`assets/shaders/firen_black_tail.gdshader`，alpha blend 近黑
+  漸尖煙尾、向尾部增強嘅 erosion 孔洞、橙色 ember 斑點）；
+  粒子層用 `firen_erode_add/mix.gdshader` 做湍流侵蝕邊緣，黑煙
   HeadSmokeBack/Front 包住火頭（alpha blend，火層 additive），
   Smoke/run/Sparks `local_coords=false` 留世界座標。唔開
   turbulence（Web/GL Compatibility 成本）、唔用 sub-emitter/trails
   （Compatibility 不支援）。粒子貼圖係程序化 GradientTexture2D，
-  零圖片資產。層次：Smoke/HeadSmokeBack/Glow/TongueTop/
+  零圖片資產。層次：Smoke/HeadSmokeBack/BlackTail/Glow/TongueTop/
   TongueBottom/Core/Head/InnerCore/HeadLick/Sparks/
   HeadSmokeFront/run 拖尾/hit+hitexp+hitsmoke 爆發。調參：場景
   root export（head_*/core_*/jet_speed_*/tongue_*/smoke_*/
   headsmoke_amount/trail_*/sparks_amount/glow_amount/
-  burst_amount）、Head shader 參數，或直接改
+  burst_amount/black_tail_*）、Head/BlackTail shader 參數，或直接改
   ParticleProcessMaterial。
   發射/命中音效暫用現有 fireball 聲（pitch 0.9/0.95）。
 - 測試：`test_81_firen_fireball`（fast tier）驗數據、發射、
