@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://dagx5jyu3a0hn" path="res://assets/HD_Woo/woo_cr_hk4.png" id="13_fl15v"]
 [ext_resource type="Texture2D" uid="uid://2j41d073tev0" path="res://assets/HD_Woo/idle2.png" id="14_4tpku"]
 [ext_resource type="Texture2D" uid="uid://cldsu5eqaxl2e" path="res://assets/HD_Woo/woo_cr_HK2.png" id="14_fl15v"]
-[ext_resource type="Texture2D" uid="uid://cwoo1dlev1deo" path="res://assets/HD_Woo/idle_woo_video.png" id="14_uj0eo"]
+[ext_resource type="Texture2D" uid="uid://cwoo1dlev1deo" path="res://assets/HD_Woo/idle_woo_video.webp" id="14_uj0eo"]
 [ext_resource type="Texture2D" uid="uid://bxepbgr4bg3qv" path="res://assets/HD_Woo/woo_jumpB.png" id="15_kui3s"]
 [ext_resource type="Texture2D" uid="uid://b1nabv277b6y4" path="res://assets/HD_Woo/woo_cr_blk1.png" id="17_3tyl6"]
 [ext_resource type="Texture2D" uid="uid://dtajq5cgmnhyi" path="res://assets/HD_Woo/woo_jumpMK.png" id="17_c1hw2"]

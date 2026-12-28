@@ -1,8 +1,8 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://caabvktbx50tv"]
 
 [ext_resource type="Texture2D" uid="uid://cna2rcltstmdt" path="res://assets/HD_Firen/firen_idle.png" id="1_firen"]
-[ext_resource type="Texture2D" uid="uid://fmt6p1wdscle" path="res://assets/HD_Firen/idle_firen_video.png" id="2_fiv"]
-[ext_resource type="Texture2D" uid="uid://cen1vcy1hkwlk" path="res://assets/HD_Firen/walk_b_firen_video.png" id="3_wbv"]
+[ext_resource type="Texture2D" uid="uid://fmt6p1wdscle" path="res://assets/HD_Firen/idle_firen_video.webp" id="2_fiv"]
+[ext_resource type="Texture2D" uid="uid://cen1vcy1hkwlk" path="res://assets/HD_Firen/walk_b_firen_video.webp" id="3_wbv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_firen"]
 atlas = ExtResource("1_firen")
