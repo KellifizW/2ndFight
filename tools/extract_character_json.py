@@ -56,6 +56,15 @@ CHARACTER_SPECS = [
         "scene": "characters/WOO.tscn",
         "output": "data/json/woo.json",
     },
+    {
+        # Firen template: animations/specials/sounds are JSON truth
+        # preserved from firen.json (placeholder data cloned from WOO,
+        # see docs/FIREN_TEMPLATE.md); defaults/sprites/normals/throws
+        # extract from FIREN.tscn + FIREN.tres + firen_attack_data.tres.
+        "id": "FIREN",
+        "scene": "characters/FIREN.tscn",
+        "output": "data/json/firen.json",
+    },
 ]
 
 # Canonical engine-agnostic box names -> Godot NodePath prefixes

@@ -41,7 +41,7 @@ var characters_to_cache: Array[String] = []
 var cache_progress: int = 0
 var players_to_scan: Array = []
 
-const KNOWN_CHARACTERS: Array[String] = ["DAV", "DEN", "WOO"]
+const KNOWN_CHARACTERS: Array[String] = ["DAV", "DEN", "WOO", "FIREN"]
 const ATTACK_ANIMATIONS: Array[String] = [
 	"st_lp", "st_mp", "st_hp", "st_lk", "st_mk", "st_hk",
 	"cr_lp", "cr_mp", "cr_hp", "cr_lk", "cr_mk", "cr_hk",

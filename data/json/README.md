@@ -8,6 +8,7 @@ sources by [`tools/extract_character_json.py`](../../tools/extract_character_jso
 - `dav.json` — DAV (49 animations, 44 sprite animations, 23 sounds, 10 specials)
 - `den.json` — DEN (44 animations, 48 sprite animations, 22 sounds, 3 specials)
 - `woo.json` — WOO (44 animations, 38 sprite animations, 13 sounds, 3 specials)
+- `firen.json` — FIREN template (44 animations, 38 sprite animations, 13 sounds, 3 specials; placeholder data cloned from WOO, see `docs/FIREN_TEMPLATE.md`)
 
 ## Commands
 
@@ -27,7 +28,7 @@ Each `<char>.json` file is completely self-contained (includes GDScript
 | Key | Description |
 |---|---|
 | `schema_version` | Integer schema version (`1`) |
-| `character_id` | `"DAV"`, `"DEN"`, or `"WOO"` |
+| `character_id` | `"DAV"`, `"DEN"`, `"WOO"`, or `"FIREN"` |
 | `fps_basis` | `{ "logic_fps": 60, "physics_fps": 120 }` |
 | `source_scene` | Original Godot `.tscn` path (traceability) |
 | `source_sprite_frames` | Original Godot `SpriteFrames` `.tres` path |

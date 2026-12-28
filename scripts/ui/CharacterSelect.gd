@@ -4,6 +4,8 @@ extends Control
 @export var dav_resource: CharacterData = preload("res://characters/DAV.character.tres")
 @export var woo_resource: CharacterData = preload("res://characters/WOO.character.tres")
 @export var den_resource: CharacterData = preload("res://characters/DEN.character.tres")
+# TODO(Firen template): placeholder moves/sprites cloned from WOO; see docs/FIREN_TEMPLATE.md
+@export var firen_resource: CharacterData = preload("res://characters/FIREN.character.tres")
 
 var characters: Array[CharacterData] = []
 var p1_selected: int = 0
@@ -22,14 +24,15 @@ var grid_buttons: Array[TextureButton] = []
 func _ready() -> void:
 	Debug.log("=== CharacterSelect _ready() 開始執行 ===")
 	
-	characters = [dav_resource, woo_resource, den_resource]
+	characters = [dav_resource, woo_resource, den_resource, firen_resource]
 	
 	# 抓取並設定格子
 	var grid_container = $MainMargin/MainHBox/CenterSection/GridContainer
 	grid_buttons = [
 		grid_container.get_node("Btn0") as TextureButton,
 		grid_container.get_node("Btn1") as TextureButton,
-		grid_container.get_node("Btn2") as TextureButton
+		grid_container.get_node("Btn2") as TextureButton,
+		grid_container.get_node("Btn3") as TextureButton
 	]
 	
 	# 設定小頭像
@@ -52,21 +55,21 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	# P1 左右移動游標
 	if Input.is_action_just_pressed("move_left"):
-		p1_selected = (p1_selected - 1 + 3) % 3
+		p1_selected = (p1_selected - 1 + characters.size()) % characters.size()
 		SelectedCharacters.p1_character = characters[p1_selected]
 		_update_ui()
 	if Input.is_action_just_pressed("move_right"):
-		p1_selected = (p1_selected + 1) % 3
+		p1_selected = (p1_selected + 1) % characters.size()
 		SelectedCharacters.p1_character = characters[p1_selected]
 		_update_ui()
 	
 	# P2 左右移動游標
 	if Input.is_action_just_pressed("move_left_p2"):
-		p2_selected = (p2_selected - 1 + 3) % 3
+		p2_selected = (p2_selected - 1 + characters.size()) % characters.size()
 		SelectedCharacters.p2_character = characters[p2_selected]
 		_update_ui()
 	if Input.is_action_just_pressed("move_right_p2"):
-		p2_selected = (p2_selected + 1) % 3
+		p2_selected = (p2_selected + 1) % characters.size()
 		SelectedCharacters.p2_character = characters[p2_selected]
 		_update_ui()
 	

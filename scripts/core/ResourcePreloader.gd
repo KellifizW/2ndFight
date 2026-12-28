@@ -183,7 +183,7 @@ func get_vfx_scene(vfx_type: String) -> PackedScene:
 func get_fireball_scene(character_id: String) -> PackedScene:
 	"""
 	獲取 Fireball 投射物場景 (已預載和預熱)
-	@param character_id: "DAV" / "DEN" / "WOO"
+	@param character_id: "DAV" / "DEN" / "WOO" / "FIREN"
 	@return: 預載的 PackedScene
 	"""
 	if character_id == "DAV":
@@ -191,6 +191,9 @@ func get_fireball_scene(character_id: String) -> PackedScene:
 	elif character_id == "DEN":
 		return FIREBALL_DEN
 	elif character_id == "WOO":
+		return FIREBALL_WOO
+	elif character_id == "FIREN":
+		# TODO(Firen): own projectile scene; placeholder reuses WOO's.
 		return FIREBALL_WOO
 	else:
 		push_error("[ResourcePreloadManager] 未知的角色 ID: %s" % character_id)
@@ -202,4 +205,4 @@ func has_vfx(vfx_type: String) -> bool:
 
 func has_fireball(character_id: String) -> bool:
 	"""檢查 Fireball 資源是否已載入"""
-	return character_id in ["DAV", "DEN", "WOO"]
+	return character_id in ["DAV", "DEN", "WOO", "FIREN"]

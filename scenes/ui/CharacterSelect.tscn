@@ -64,7 +64,7 @@ text = "角色選擇"
 [node name="GridContainer" type="GridContainer" parent="MainMargin/MainHBox/CenterSection" unique_id=41185251]
 layout_mode = 2
 size_flags_vertical = 4
-columns = 3
+columns = 4
 
 [node name="Btn0" type="TextureButton" parent="MainMargin/MainHBox/CenterSection/GridContainer" unique_id=2105293089]
 custom_minimum_size = Vector2(120, 120)
@@ -77,6 +77,11 @@ layout_mode = 2
 stretch_mode = 5
 
 [node name="Btn2" type="TextureButton" parent="MainMargin/MainHBox/CenterSection/GridContainer" unique_id=118549392]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="Btn3" type="TextureButton" parent="MainMargin/MainHBox/CenterSection/GridContainer" unique_id=118549393]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 stretch_mode = 5
