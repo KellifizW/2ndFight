@@ -20,11 +20,11 @@ This check fails when any of that regresses:
   * every ext_resource UID pointing at a script matches that script's
     .gd.uid sidecar.
 
-Imported-asset UIDs (textures, audio, fonts) live in .import files,
-which this repo gitignores, so they are deliberately out of scope here:
-a fresh import re-mints them and Godot falls back to the text path.
-Committing .import files (with their import settings) is a separate
-decision for the project owner.
+Imported-asset UIDs (textures, audio, fonts) live in .import files.
+Owner approved committing them on 2026-12-28 (UIDs aligned to the
+ext_resource references), so this check also fails when a .import file
+is orphaned, when an ext_resource UID disagrees with the target's
+.import UID, or when .gitignore starts ignoring .import files again.
 
 Pure Python standard library; no Godot binary required.
 """
@@ -76,6 +76,24 @@ def main() -> int:
         else:
             seen[uid] = script
 
+    import_uids: dict[str, str] = {}
+    for imp in iter_files(".import"):
+        asset = imp.relative_to(ROOT).as_posix()[: -len(".import")]
+        if not (ROOT / asset).exists():
+            errors.append(f"orphan .import file: {asset}.import (no {asset})")
+            continue
+        m = re.search(r'^uid="(uid://[^"]+)"', imp.read_text(errors="ignore"), re.M)
+        if m:
+            if m.group(1) in import_uids.values():
+                errors.append(f"duplicate imported-asset UID {m.group(1)}: {asset}.import")
+            import_uids[asset] = m.group(1)
+
+    gitignore = ROOT / ".gitignore"
+    if gitignore.exists() and re.search(
+        r"^\*\*/\*\.import$", gitignore.read_text(), re.M
+    ):
+        errors.append(".gitignore ignores **/*.import; .import files must stay committed")
+
     ref_count = 0
     for suffix in (".tscn", ".tres"):
         for path in iter_files(suffix):
@@ -94,10 +112,15 @@ def main() -> int:
                     errors.append(
                         f"{rel}: ext_resource UID {uid} != {target}.uid {sidecars[target]}"
                     )
+                if uid and target in import_uids and import_uids[target] != uid:
+                    errors.append(
+                        f"{rel}: ext_resource UID {uid} != {target}.import "
+                        f"{import_uids[target]}"
+                    )
 
     print(
         f"UID consistency: {len(scripts)} scripts, {len(sidecars)} sidecars, "
-        f"{ref_count} ext_resource refs"
+        f"{ref_count} ext_resource refs, {len(import_uids)} imported assets"
     )
     if errors:
         print(f"\nERRORS ({len(errors)}):")
@@ -105,7 +128,7 @@ def main() -> int:
             print(f"  - {error}")
         return 1
     print("OK: every script has a unique UID sidecar; all ext_resource paths "
-          "exist and script UIDs match")
+          "exist and script/imported-asset UIDs match")
     return 0
 
 
