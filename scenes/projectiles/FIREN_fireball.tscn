@@ -1,327 +1,44 @@
 [gd_scene format=3 uid="uid://c1nur61er3p7x"]
 
-[ext_resource type="Script" uid="uid://2srsoq8uppfe" path="res://scripts/combat/projectiles/fireball.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://bb7mpp0yp72a5" path="res://assets/vfx/firen_fireball_sheet.png" id="2_sheet"]
-[ext_resource type="Texture2D" uid="uid://cxwb5rmfbxwm4" path="res://assets/vfx/firen_ember.png" id="3_ember"]
+[ext_resource type="Script" uid="uid://bg340txnrtfhb" path="res://scripts/combat/projectiles/firen_fireball.gd" id="1_script"]
 [ext_resource type="AudioStream" uid="uid://c6e4qlxr1vsmb" path="res://assets/audio/fireball_spawn.mp3" id="4_spawn"]
 [ext_resource type="AudioStream" uid="uid://cu68di8c2n3ps" path="res://assets/audio/fireball_vanish.wav" id="5_hit"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
 blend_mode = 1
 
-[sub_resource type="Animation" id="Animation_reset"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2i(0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Glow:frame_coords")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2i(0, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D:offset")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(-140, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Glow:offset")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(-140, 0)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Sprite2D:scale")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0.42, 0.42)]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Sprite2D:modulate")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Glow:scale")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0.496, 0.496)]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Glow:modulate")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 0.55, 0.2, 0.5)]
-}
+[sub_resource type="Gradient" id="Gradient_dot"]
+offsets = PackedFloat32Array(0, 0.35, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.85, 1, 1, 1, 0.25, 1, 1, 1, 0)
 
-[sub_resource type="Animation" id="Animation_idle"]
-resource_name = "ball_idle"
-length = 0.32
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.08, 0.16, 0.24),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Glow:frame_coords")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.08, 0.16, 0.24),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D:offset")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(-140, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Glow:offset")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(-140, 0)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Sprite2D:scale")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.08, 0.16, 0.24, 0.32),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0.42, 0.42), Vector2(0.445, 0.4), Vector2(0.415, 0.44), Vector2(0.44, 0.41), Vector2(0.42, 0.42)]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Sprite2D:modulate")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Color(1, 1, 1, 1)]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Glow:scale")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.08, 0.16, 0.24, 0.32),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0.496, 0.496), Vector2(0.525, 0.472), Vector2(0.49, 0.519), Vector2(0.519, 0.484), Vector2(0.496, 0.496)]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Glow:modulate")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Color(1, 0.55, 0.2, 0.5)]
-}
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dot"]
+gradient = SubResource("Gradient_dot")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
-[sub_resource type="Animation" id="Animation_impact"]
-resource_name = "ball_impact"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame_coords")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.07, 0.14, 0.21),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Glow:frame_coords")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.07, 0.14, 0.21),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Sprite2D:offset")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(0, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Glow:offset")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [Vector2(0, 0)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Sprite2D:scale")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.14, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(0.34, 0.34), Vector2(0.46, 0.46), Vector2(0.52, 0.52)]
-}
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Sprite2D:modulate")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Glow:scale")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.14, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(0.4, 0.4), Vector2(0.543, 0.543), Vector2(0.614, 0.614)]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("Glow:modulate")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
-"times": PackedFloat32Array(0, 0.18, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 0.55, 0.2, 0.5), Color(1, 0.55, 0.2, 0.5), Color(1, 0.55, 0.2, 0)]
-}
+[sub_resource type="Gradient" id="Gradient_flame"]
+offsets = PackedFloat32Array(0, 0.25, 0.55, 0.85, 1)
+colors = PackedColorArray(1, 0.98, 0.85, 1, 1, 0.8, 0.25, 1, 1, 0.42, 0.05, 0.95, 0.75, 0.12, 0.02, 0.55, 0.4, 0.03, 0.01, 0)
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_fireball"]
-_data = {
-&"RESET": SubResource("Animation_reset"),
-&"ball_idle": SubResource("Animation_idle"),
-&"ball_impact": SubResource("Animation_impact")
-}
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_flame"]
+gradient = SubResource("Gradient_flame")
 
-[sub_resource type="Gradient" id="Gradient_trail"]
-offsets = PackedFloat32Array(0, 0.45, 1)
-colors = PackedColorArray(1, 0.85, 0.35, 1, 1, 0.32, 0.05, 0.85, 0.55, 0.05, 0.02, 0)
+[sub_resource type="Gradient" id="Gradient_glow"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.55, 0.15, 0.35, 1, 0.3, 0.05, 0.18, 0.6, 0.08, 0.02, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_trail"]
-gradient = SubResource("Gradient_trail")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_glow"]
+gradient = SubResource("Gradient_glow")
+
+[sub_resource type="Curve" id="Curve_grow_shrink"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.25, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_grow_shrink"]
+curve = SubResource("Curve_grow_shrink")
 
 [sub_resource type="Curve" id="Curve_shrink"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -330,28 +47,69 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_shrink"]
 curve = SubResource("Curve_shrink")
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_glow"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 14.0
+direction = Vector3(-1, 0, 0)
+spread = 35.0
+gravity = Vector3(0, -30, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 45.0
+damping_min = 20.0
+damping_max = 60.0
+scale_min = 1.6
+scale_max = 2.6
+scale_curve = SubResource("CurveTexture_grow_shrink")
+color_ramp = SubResource("GradientTexture1D_glow")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_core"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 20.0
+direction = Vector3(-1, 0, 0)
+spread = 42.0
+gravity = Vector3(0, -90, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 110.0
+damping_min = 40.0
+damping_max = 110.0
+scale_min = 0.55
+scale_max = 1.15
+scale_curve = SubResource("CurveTexture_grow_shrink")
+color_ramp = SubResource("GradientTexture1D_flame")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_inner"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 9.0
+direction = Vector3(-1, 0, 0)
+spread = 30.0
+gravity = Vector3(0, -50, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 55.0
+damping_min = 30.0
+damping_max = 80.0
+scale_min = 0.35
+scale_max = 0.7
+scale_curve = SubResource("CurveTexture_grow_shrink")
+color_ramp = SubResource("GradientTexture1D_flame")
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_run"]
 particle_flag_disable_z = true
 emission_shape = 1
-emission_sphere_radius = 16.0
+emission_sphere_radius = 15.0
 direction = Vector3(-1, 0, 0)
-spread = 16.0
-gravity = Vector3(0, -60, 0)
-initial_velocity_min = 50.0
-initial_velocity_max = 150.0
-damping_min = 60.0
+spread = 20.0
+gravity = Vector3(0, -70, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 160.0
+damping_min = 50.0
 damping_max = 120.0
-scale_min = 0.25
-scale_max = 0.7
+scale_min = 0.3
+scale_max = 0.85
 scale_curve = SubResource("CurveTexture_shrink")
-color_ramp = SubResource("GradientTexture1D_trail")
-
-[sub_resource type="Gradient" id="Gradient_burst"]
-offsets = PackedFloat32Array(0, 0.4, 1)
-colors = PackedColorArray(1, 0.95, 0.6, 1, 1, 0.4, 0.05, 1, 0.6, 0.06, 0.02, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_burst"]
-gradient = SubResource("Gradient_burst")
+color_ramp = SubResource("GradientTexture1D_flame")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hit"]
 particle_flag_disable_z = true
@@ -359,31 +117,31 @@ emission_shape = 1
 emission_sphere_radius = 10.0
 direction = Vector3(1, 0, 0)
 spread = 180.0
-gravity = Vector3(0, 140, 0)
-initial_velocity_min = 120.0
-initial_velocity_max = 420.0
-damping_min = 200.0
-damping_max = 380.0
+gravity = Vector3(0, 160, 0)
+initial_velocity_min = 140.0
+initial_velocity_max = 460.0
+damping_min = 220.0
+damping_max = 400.0
 scale_min = 0.3
 scale_max = 0.9
 scale_curve = SubResource("CurveTexture_shrink")
-color_ramp = SubResource("GradientTexture1D_burst")
+color_ramp = SubResource("GradientTexture1D_flame")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hitexp"]
 particle_flag_disable_z = true
 emission_shape = 1
-emission_sphere_radius = 26.0
+emission_sphere_radius = 24.0
 direction = Vector3(1, 0, 0)
 spread = 180.0
-gravity = Vector3(0, -40, 0)
+gravity = Vector3(0, -60, 0)
 initial_velocity_min = 40.0
-initial_velocity_max = 180.0
+initial_velocity_max = 200.0
 damping_min = 60.0
-damping_max = 140.0
-scale_min = 0.7
-scale_max = 1.6
-scale_curve = SubResource("CurveTexture_shrink")
-color_ramp = SubResource("GradientTexture1D_burst")
+damping_max = 150.0
+scale_min = 0.8
+scale_max = 1.8
+scale_curve = SubResource("CurveTexture_grow_shrink")
+color_ramp = SubResource("GradientTexture1D_flame")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(30, 20)
@@ -402,24 +160,29 @@ collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_script")
 
-[node name="Glow" type="Sprite2D" parent="."]
-modulate = Color(1, 0.55, 0.2, 0.5)
+[node name="Glow" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_add")
-scale = Vector2(0.496, 0.496)
-texture = ExtResource("2_sheet")
-offset = Vector2(-140, 0)
-hframes = 4
-vframes = 2
+amount = 36
+lifetime = 0.45
+fixed_fps = 60
+texture = SubResource("GradientTexture2D_dot")
+process_material = SubResource("ParticleProcessMaterial_glow")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.42, 0.42)
-texture = ExtResource("2_sheet")
-offset = Vector2(-140, 0)
-hframes = 4
-vframes = 2
+[node name="Core" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_add")
+amount = 110
+lifetime = 0.38
+fixed_fps = 60
+texture = SubResource("GradientTexture2D_dot")
+process_material = SubResource("ParticleProcessMaterial_core")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries/fireball = SubResource("AnimationLibrary_fireball")
+[node name="InnerCore" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_add")
+amount = 60
+lifetime = 0.3
+fixed_fps = 60
+texture = SubResource("GradientTexture2D_dot")
+process_material = SubResource("ParticleProcessMaterial_inner")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-20, 0)
@@ -428,11 +191,11 @@ shape = SubResource("RectangleShape2D_body")
 [node name="run" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_add")
 position = Vector2(-14, 0)
-amount = 30
-lifetime = 0.45
+amount = 140
+lifetime = 0.55
 local_coords = false
 fixed_fps = 60
-texture = ExtResource("3_ember")
+texture = SubResource("GradientTexture2D_dot")
 process_material = SubResource("ParticleProcessMaterial_run")
 
 [node name="Hitbox" type="Area2D" parent="."]
@@ -464,23 +227,23 @@ debug_color = Color(0.85, 0.45, 0.05, 0.11)
 [node name="hit" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_add")
 emitting = false
-amount = 46
+amount = 70
 lifetime = 0.55
 one_shot = true
 explosiveness = 0.92
 fixed_fps = 60
-texture = ExtResource("3_ember")
+texture = SubResource("GradientTexture2D_dot")
 process_material = SubResource("ParticleProcessMaterial_hit")
 
 [node name="hitexp" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_add")
 emitting = false
-amount = 26
+amount = 40
 lifetime = 0.8
 one_shot = true
 explosiveness = 0.85
 fixed_fps = 60
-texture = ExtResource("3_ember")
+texture = SubResource("GradientTexture2D_dot")
 process_material = SubResource("ParticleProcessMaterial_hitexp")
 
 [node name="SpawnSoundPlayer" type="AudioStreamPlayer" parent="."]

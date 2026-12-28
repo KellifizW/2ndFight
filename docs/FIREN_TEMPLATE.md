@@ -59,9 +59,12 @@ Firen 係第 4 個可選角色。呢個模版嘅目的係**先接通全部管線
   `firen.json` sprite_timeline。
 - 投射物：`FIREN_fireball.tscn`，行為跟現有系統（pure core
   結算命中/防禦/相殺，相殺無強度分級；live 場景只做呈現）。
-  外觀：生成圖（白黃核心 + 紅橙拖尾，4 幀飛行 + 4 幀命中爆發，
-  `assets/vfx/firen_fireball_sheet.png`）+ additive glow +
-  ember 粒子拖尾/爆發（`assets/vfx/firen_ember.png`）；
+  外觀：**純粒子，唔靠 sprite sheet**（Wan 2026-12-28 要求）。
+  五層 GPUParticles2D（Glow/Core/InnerCore/run 拖尾/hit+hitexp
+  爆發），additive blend，程序化 radial GradientTexture2D 粒子
+  貼圖，顏色白黃核心→橙→紅→透明。調參：場景 root export
+  （core_amount/core_lifetime/core_radius/trail_*/glow_amount/
+  burst_amount）或直接改 ParticleProcessMaterial。
   發射/命中音效暫用現有 fireball 聲（pitch 0.9/0.95）。
 - 測試：`test_81_firen_fireball`（fast tier）驗數據、發射、
   命中扣 12、vs DAV 相殺唔扣血。

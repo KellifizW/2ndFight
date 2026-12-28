@@ -60,14 +60,17 @@ func run() -> bool:
 	check(fb.owner_character_id == "FIREN",
 		"投射物 owner_character_id 應為 FIREN，實為 %s" % fb.owner_character_id)
 	check(abs(fb.speed - 700.0) < 0.001, "投射物速度應為 700，實為 %s" % fb.speed)
-	check(fb.sprite != null and fb.sprite.visible,
-		"Firen 火球 sprite 應可見（唔係 WOO 隱藏 sprite 佔位）")
-	if fb.sprite != null and fb.sprite.texture != null:
-		check(str(fb.sprite.texture.resource_path).ends_with("firen_fireball_sheet.png"),
-			"火球貼圖應為 firen_fireball_sheet.png，實為 %s"
-			% fb.sprite.texture.resource_path)
-	check(fb.animation_player.current_animation == "fireball/ball_idle",
-		"飛行應播 ball_idle，實為 %s" % fb.animation_player.current_animation)
+	# Pure-particle VFX: no sprite sheet, no AnimationPlayer.
+	check(fb.sprite == null, "Firen 火球應無 Sprite2D（純粒子）")
+	check(fb.animation_player == null, "Firen 火球應無 AnimationPlayer（純粒子）")
+	for node_name in ["Glow", "Core", "InnerCore", "run", "hit", "hitexp"]:
+		var pn = fb.get_node_or_null(node_name)
+		check(pn is GPUParticles2D, "應有 GPUParticles2D 節點 %s" % node_name)
+	var core = fb.get_node_or_null("Core")
+	if core:
+		check(core.emitting, "Core 粒子飛行中應 emitting")
+		check(core.texture is GradientTexture2D,
+			"粒子貼圖應為程序化 GradientTexture2D，唔係圖片資產")
 	var x0: float = fb.global_position.x
 	await await_frames(20)
 	if is_instance_valid(fb):
