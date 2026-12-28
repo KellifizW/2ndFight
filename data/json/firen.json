@@ -11900,10 +11900,10 @@
       "boxes": {},
       "events": [],
       "frame_summary": {
-        "total_frames": 90
+        "total_frames": 88
       },
-      "length_logic_frames": 90,
-      "length_seconds": 1.5,
+      "length_logic_frames": 88,
+      "length_seconds": 1.466667,
       "loop_mode": "linear",
       "sprite_timeline": [
         {
@@ -11911,51 +11911,51 @@
           "logic_frame": 0,
           "region": {
             "h": 682,
-            "w": 400,
+            "w": 682,
             "x": 0,
             "y": 0
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
           "time_seconds": 0.0
         },
         {
           "frame_index": 1,
-          "logic_frame": 2,
+          "logic_frame": 4,
           "region": {
             "h": 682,
-            "w": 400,
-            "x": 0,
+            "w": 682,
+            "x": 682,
             "y": 0
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
-          "time_seconds": 0.033333
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 0.066667
         },
         {
           "frame_index": 2,
-          "logic_frame": 6,
+          "logic_frame": 8,
           "region": {
             "h": 682,
-            "w": 400,
-            "x": 0,
+            "w": 682,
+            "x": 1364,
             "y": 0
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
-          "time_seconds": 0.1
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 0.133333
         },
         {
           "frame_index": 3,
           "logic_frame": 12,
           "region": {
             "h": 682,
-            "w": 400,
-            "x": 0,
+            "w": 682,
+            "x": 2046,
             "y": 0
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
           "time_seconds": 0.2
         },
         {
@@ -11963,12 +11963,12 @@
           "logic_frame": 16,
           "region": {
             "h": 682,
-            "w": 400,
-            "x": 0,
+            "w": 682,
+            "x": 2728,
             "y": 0
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
           "time_seconds": 0.266667
         },
         {
@@ -11976,38 +11976,38 @@
           "logic_frame": 20,
           "region": {
             "h": 682,
-            "w": 400,
-            "x": 0,
+            "w": 682,
+            "x": 3410,
             "y": 0
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
           "time_seconds": 0.333333
         },
         {
           "frame_index": 6,
-          "logic_frame": 26,
+          "logic_frame": 24,
           "region": {
             "h": 682,
-            "w": 400,
+            "w": 682,
             "x": 0,
-            "y": 0
+            "y": 682
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
-          "time_seconds": 0.433333
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 0.4
         },
         {
           "frame_index": 7,
           "logic_frame": 28,
           "region": {
             "h": 682,
-            "w": 400,
-            "x": 0,
-            "y": 0
+            "w": 682,
+            "x": 682,
+            "y": 682
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
           "time_seconds": 0.466667
         },
         {
@@ -12015,13 +12015,182 @@
           "logic_frame": 32,
           "region": {
             "h": 682,
-            "w": 400,
-            "x": 0,
-            "y": 0
+            "w": 682,
+            "x": 1364,
+            "y": 682
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
           "time_seconds": 0.533333
+        },
+        {
+          "frame_index": 9,
+          "logic_frame": 36,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 2046,
+            "y": 682
+          },
+          "sprite_anim": "walkB",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 0.6
+        },
+        {
+          "frame_index": 10,
+          "logic_frame": 40,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 2728,
+            "y": 682
+          },
+          "sprite_anim": "walkB",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 0.666667
+        },
+        {
+          "frame_index": 11,
+          "logic_frame": 44,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 3410,
+            "y": 682
+          },
+          "sprite_anim": "walkB",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 0.733333
+        },
+        {
+          "frame_index": 12,
+          "logic_frame": 48,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 0,
+            "y": 1364
+          },
+          "sprite_anim": "walkB",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 0.8
+        },
+        {
+          "frame_index": 13,
+          "logic_frame": 52,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 682,
+            "y": 1364
+          },
+          "sprite_anim": "walkB",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 0.866667
+        },
+        {
+          "frame_index": 14,
+          "logic_frame": 56,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 1364,
+            "y": 1364
+          },
+          "sprite_anim": "walkB",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 0.933333
+        },
+        {
+          "frame_index": 15,
+          "logic_frame": 60,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 2046,
+            "y": 1364
+          },
+          "sprite_anim": "walkB",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 1.0
+        },
+        {
+          "frame_index": 16,
+          "logic_frame": 64,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 2728,
+            "y": 1364
+          },
+          "sprite_anim": "walkB",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 1.066667
+        },
+        {
+          "frame_index": 17,
+          "logic_frame": 68,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 3410,
+            "y": 1364
+          },
+          "sprite_anim": "walkB",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 1.133333
+        },
+        {
+          "frame_index": 18,
+          "logic_frame": 72,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 0,
+            "y": 2046
+          },
+          "sprite_anim": "walkB",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 1.2
+        },
+        {
+          "frame_index": 19,
+          "logic_frame": 76,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 682,
+            "y": 2046
+          },
+          "sprite_anim": "walkB",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 1.266667
+        },
+        {
+          "frame_index": 20,
+          "logic_frame": 80,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 1364,
+            "y": 2046
+          },
+          "sprite_anim": "walkB",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 1.333333
+        },
+        {
+          "frame_index": 21,
+          "logic_frame": 84,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 2046,
+            "y": 2046
+          },
+          "sprite_anim": "walkB",
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png",
+          "time_seconds": 1.4
         }
       ],
       "sprite_tracks": {
@@ -12042,14 +12211,14 @@
               "value": 0
             },
             {
-              "frame": 2,
-              "time": 0.033333,
+              "frame": 4,
+              "time": 0.066667,
               "update": "continuous",
               "value": 1
             },
             {
-              "frame": 6,
-              "time": 0.1,
+              "frame": 8,
+              "time": 0.133333,
               "update": "continuous",
               "value": 2
             },
@@ -12072,8 +12241,8 @@
               "value": 5
             },
             {
-              "frame": 26,
-              "time": 0.433333,
+              "frame": 24,
+              "time": 0.4,
               "update": "continuous",
               "value": 6
             },
@@ -12088,6 +12257,84 @@
               "time": 0.533333,
               "update": "continuous",
               "value": 8
+            },
+            {
+              "frame": 36,
+              "time": 0.6,
+              "update": "continuous",
+              "value": 9
+            },
+            {
+              "frame": 40,
+              "time": 0.666667,
+              "update": "continuous",
+              "value": 10
+            },
+            {
+              "frame": 44,
+              "time": 0.733333,
+              "update": "continuous",
+              "value": 11
+            },
+            {
+              "frame": 48,
+              "time": 0.8,
+              "update": "continuous",
+              "value": 12
+            },
+            {
+              "frame": 52,
+              "time": 0.866667,
+              "update": "continuous",
+              "value": 13
+            },
+            {
+              "frame": 56,
+              "time": 0.933333,
+              "update": "continuous",
+              "value": 14
+            },
+            {
+              "frame": 60,
+              "time": 1.0,
+              "update": "continuous",
+              "value": 15
+            },
+            {
+              "frame": 64,
+              "time": 1.066667,
+              "update": "continuous",
+              "value": 16
+            },
+            {
+              "frame": 68,
+              "time": 1.133333,
+              "update": "continuous",
+              "value": 17
+            },
+            {
+              "frame": 72,
+              "time": 1.2,
+              "update": "continuous",
+              "value": 18
+            },
+            {
+              "frame": 76,
+              "time": 1.266667,
+              "update": "continuous",
+              "value": 19
+            },
+            {
+              "frame": 80,
+              "time": 1.333333,
+              "update": "continuous",
+              "value": 20
+            },
+            {
+              "frame": 84,
+              "time": 1.4,
+              "update": "continuous",
+              "value": 21
             }
           ],
           "offset": [
@@ -12115,7 +12362,7 @@
         },
         "sprite2d": {}
       },
-      "step_seconds": 0.0333
+      "step_seconds": 0.0667
     },
     "move_f": {
       "boxes": {},
@@ -20840,101 +21087,231 @@
       "speed_fps": 16.0
     },
     "walkB": {
-      "frame_count": 9,
+      "frame_count": 22,
       "frames": [
         {
           "duration": 1.0,
           "region": {
             "h": 682,
-            "w": 400,
+            "w": 682,
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
         },
         {
           "duration": 1.0,
           "region": {
             "h": 682,
-            "w": 400,
-            "x": 0,
+            "w": 682,
+            "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
         },
         {
           "duration": 1.0,
           "region": {
             "h": 682,
-            "w": 400,
-            "x": 0,
+            "w": 682,
+            "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
         },
         {
           "duration": 1.0,
           "region": {
             "h": 682,
-            "w": 400,
-            "x": 0,
+            "w": 682,
+            "x": 2046,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
         },
         {
           "duration": 1.0,
           "region": {
             "h": 682,
-            "w": 400,
-            "x": 0,
+            "w": 682,
+            "x": 2728,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
         },
         {
           "duration": 1.0,
           "region": {
             "h": 682,
-            "w": 400,
-            "x": 0,
+            "w": 682,
+            "x": 3410,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
         },
         {
           "duration": 1.0,
           "region": {
             "h": 682,
-            "w": 400,
+            "w": 682,
             "x": 0,
-            "y": 0
+            "y": 682
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
         },
         {
           "duration": 1.0,
           "region": {
             "h": 682,
-            "w": 400,
-            "x": 0,
-            "y": 0
+            "w": 682,
+            "x": 682,
+            "y": 682
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
         },
         {
           "duration": 1.0,
           "region": {
             "h": 682,
-            "w": 400,
-            "x": 0,
-            "y": 0
+            "w": 682,
+            "x": 1364,
+            "y": 682
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 2046,
+            "y": 682
+          },
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 2728,
+            "y": 682
+          },
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 3410,
+            "y": 682
+          },
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 0,
+            "y": 1364
+          },
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 682,
+            "y": 1364
+          },
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 1364,
+            "y": 1364
+          },
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 2046,
+            "y": 1364
+          },
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 2728,
+            "y": 1364
+          },
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 3410,
+            "y": 1364
+          },
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 0,
+            "y": 2046
+          },
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 682,
+            "y": 2046
+          },
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 1364,
+            "y": 2046
+          },
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
+        },
+        {
+          "duration": 1.0,
+          "region": {
+            "h": 682,
+            "w": 682,
+            "x": 2046,
+            "y": 2046
+          },
+          "texture": "res://assets/HD_Firen/walk_b_firen_video.png"
         }
       ],
       "loop": true,
-      "speed_fps": 10.0
+      "speed_fps": 15.0
     },
     "walkF": {
       "frame_count": 18,
