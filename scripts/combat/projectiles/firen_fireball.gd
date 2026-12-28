@@ -22,8 +22,13 @@ extends "res://scripts/combat/projectiles/fireball.gd"
 ## radial accel, damping and shader scroll. No sub-emitters or
 ## particle trails (unsupported in Compatibility).
 ##
+## Z-order (Wan 2026-12-28: black tail invisible in game): the
+## stage background TextureRect in world.tscn is z_index = -1, so
+## every flight layer here is z_index >= 1 (Smoke 1 .. hit 9);
+## negative z put Smoke/BlackTail/Glow behind the stage art.
+##
 ## Layers:
-##   BlackTail        shader-mesh black tail, holed (alpha)
+##   BlackTail        shader-mesh charcoal tail, orange rim (alpha)
 ##   Smoke            world-space black smoke trail (alpha)
 ##   HeadSmokeBack    big grey puffs wrapping the head, behind
 ##   Glow             soft elongated halo (additive)
@@ -56,10 +61,10 @@ extends "res://scripts/combat/projectiles/fireball.gd"
 
 @export_group("Firen particle tuning")
 ## Shader-mesh head brightness / noise scroll (churn speed).
-@export var head_intensity: float = 1.15
-@export var head_scroll_speed: float = 1.7
+@export var head_intensity: float = 1.12
+@export var head_scroll_speed: float = 1.25
 ## Main jet particle count / lifetime / head source radius.
-@export var core_amount: int = 48
+@export var core_amount: int = 34
 @export var core_lifetime: float = 0.32
 @export var core_radius: float = 24.0
 ## Backward jet speed range (px/s); higher = longer flame.
@@ -73,14 +78,14 @@ extends "res://scripts/combat/projectiles/fireball.gd"
 @export var smoke_lifetime: float = 0.85
 @export var headsmoke_amount: int = 34
 ## Trail and embers left behind in world space.
-@export var trail_amount: int = 80
+@export var trail_amount: int = 34
 @export var trail_lifetime: float = 0.42
 @export var sparks_amount: int = 36
-@export var glow_amount: int = 42
+@export var glow_amount: int = 26
 @export var burst_amount: int = 80
 ## Black tail opacity / erosion-hole strength.
-@export var black_tail_opacity: float = 0.96
-@export var black_tail_holes: float = 1.3
+@export var black_tail_opacity: float = 0.98
+@export var black_tail_holes: float = 0.8
 
 
 func _ready() -> void:

@@ -90,6 +90,16 @@ func run() -> bool:
 	var black_tail = fb.get_node_or_null("BlackTail")
 	check(black_tail is Polygon2D and black_tail.material is ShaderMaterial,
 		"BlackTail 應為 shader mesh（黑煙尾 + erosion 孔洞）")
+	# Wan 2026-12-28: black tail invisible in game — stage bg
+	# TextureRect is z_index=-1, so no VFX layer may sit at/below it.
+	for child in fb.get_children():
+		if child is CanvasItem:
+			check(child.z_index > -1,
+				"%s z_index 應高過舞台背景 (-1)，實為 %d" % [child.name, child.z_index])
+	if head and black_tail:
+		check(black_tail.z_index < head.z_index, "BlackTail 應喺 Head 後面")
+		check(head.scale.x >= 1.0 and head.scale.y >= 1.4,
+			"Head 應放大接近參考圖比例，實為 %s" % head.scale)
 	var sparks = fb.get_node_or_null("Sparks")
 	if sparks:
 		check(not sparks.local_coords, "Sparks 應留喺世界座標（local_coords=false）")
