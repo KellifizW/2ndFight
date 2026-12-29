@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgr0juvbyei44"
-path="res://.godot/imported/backdash.png-8e3a8a672df607a4a82c45980ea3516f.ctex"
+uid="uid://bcp1tsd8urrod"
+path="res://.godot/imported/new_idle.webp-e0a25e2ff27bc113934e63984556421a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Den/backdash.png"
-dest_files=["res://.godot/imported/backdash.png-8e3a8a672df607a4a82c45980ea3516f.ctex"]
+source_file="res://assets/HD_Den/new_idle.webp"
+dest_files=["res://.godot/imported/new_idle.webp-e0a25e2ff27bc113934e63984556421a.ctex"]
 
 [params]
 

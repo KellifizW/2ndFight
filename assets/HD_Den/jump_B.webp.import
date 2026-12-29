@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brtv4dnishubg"
-path="res://.godot/imported/stlk.png-e43e08ad3e2e5fd53618c8cee4d6669b.ctex"
+uid="uid://dpqolsoafaeew"
+path="res://.godot/imported/jump_B.webp-bcfba4b85e0d135af91f83d54c0d3906.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Den/stlk.png"
-dest_files=["res://.godot/imported/stlk.png-e43e08ad3e2e5fd53618c8cee4d6669b.ctex"]
+source_file="res://assets/HD_Den/jump_B.webp"
+dest_files=["res://.godot/imported/jump_B.webp-bcfba4b85e0d135af91f83d54c0d3906.ctex"]
 
 [params]
 

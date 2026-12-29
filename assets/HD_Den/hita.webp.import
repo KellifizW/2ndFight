@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dq5tgqaulwte"
-path="res://.godot/imported/hita.png-f2363bfdf168231677786b5749fbe704.ctex"
+path="res://.godot/imported/hita.webp-1bce4144815d49ac3dcae408e3d8a0cb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Den/hita.png"
-dest_files=["res://.godot/imported/hita.png-f2363bfdf168231677786b5749fbe704.ctex"]
+source_file="res://assets/HD_Den/hita.webp"
+dest_files=["res://.godot/imported/hita.webp-1bce4144815d49ac3dcae408e3d8a0cb.ctex"]
 
 [params]
 

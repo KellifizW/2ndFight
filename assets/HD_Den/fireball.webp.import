@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://l4jebslxrhpd"
-path="res://.godot/imported/jump_mp.png-80d93a947e75fba93f30e4275de510d4.ctex"
+uid="uid://dwe17340fa8qj"
+path="res://.godot/imported/fireball.webp-827be9427c5e2b0853a3e9742a1f9b6d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Den/jump_mp.png"
-dest_files=["res://.godot/imported/jump_mp.png-80d93a947e75fba93f30e4275de510d4.ctex"]
+source_file="res://assets/HD_Den/fireball.webp"
+dest_files=["res://.godot/imported/fireball.webp-827be9427c5e2b0853a3e9742a1f9b6d.ctex"]
 
 [params]
 
