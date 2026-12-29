@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8tbt4ku1msm0"
-path="res://.godot/imported/wakeup.png-01199beba5288d8902055d1010b46f35.ctex"
+uid="uid://crt8nggbbfvsq"
+path="res://.godot/imported/jumpV.webp-754be439963c719ed6e79231cf3c15f8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_dav/wakeup.png"
-dest_files=["res://.godot/imported/wakeup.png-01199beba5288d8902055d1010b46f35.ctex"]
+source_file="res://assets/HD_dav/jumpV.webp"
+dest_files=["res://.godot/imported/jumpV.webp-754be439963c719ed6e79231cf3c15f8.ctex"]
 
 [params]
 

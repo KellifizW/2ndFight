@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://q7vwugxnjpb8"
-path="res://.godot/imported/knockfly.png-19e5bc421c690bebf6184cca7e8705d6.ctex"
+path="res://.godot/imported/knockfly.webp-4d26c538c4cd4764605f32fe950eec92.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_dav/knockfly.png"
-dest_files=["res://.godot/imported/knockfly.png-19e5bc421c690bebf6184cca7e8705d6.ctex"]
+source_file="res://assets/HD_dav/knockfly.webp"
+dest_files=["res://.godot/imported/knockfly.webp-4d26c538c4cd4764605f32fe950eec92.ctex"]
 
 [params]
 
