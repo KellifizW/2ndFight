@@ -348,7 +348,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -361,7 +361,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -374,7 +374,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.166667
         },
         {
@@ -387,7 +387,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.233333
         },
         {
@@ -400,7 +400,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.3
         },
         {
@@ -413,7 +413,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.366667
         },
         {
@@ -426,7 +426,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.433333
         },
         {
@@ -439,7 +439,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.466667
         },
         {
@@ -452,7 +452,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.533333
         },
         {
@@ -465,7 +465,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.6
         },
         {
@@ -478,7 +478,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.7
         },
         {
@@ -491,7 +491,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.8
         },
         {
@@ -504,7 +504,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.866667
         },
         {
@@ -517,7 +517,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.933333
         },
         {
@@ -530,7 +530,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 1.0
         },
         {
@@ -543,7 +543,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 1.066667
         },
         {
@@ -556,7 +556,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 1.133333
         }
       ],
@@ -949,7 +949,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -962,7 +962,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.05
         },
         {
@@ -975,7 +975,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -988,7 +988,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         },
         {
@@ -1001,7 +1001,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.166667
         },
         {
@@ -1014,7 +1014,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         },
         {
@@ -1027,7 +1027,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.233333
         },
         {
@@ -1040,7 +1040,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.266667
         },
         {
@@ -1053,7 +1053,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.3
         },
         {
@@ -1066,7 +1066,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.333333
         },
         {
@@ -1079,7 +1079,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.383333
         },
         {
@@ -1092,7 +1092,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.433333
         },
         {
@@ -1105,7 +1105,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.483333
         },
         {
@@ -1118,7 +1118,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.533333
         },
         {
@@ -1131,7 +1131,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.566667
         },
         {
@@ -1144,7 +1144,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.583333
         },
         {
@@ -1157,7 +1157,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.616667
         },
         {
@@ -1170,7 +1170,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.633333
         },
         {
@@ -1183,7 +1183,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.666667
         },
         {
@@ -1196,7 +1196,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.683333
         }
       ],
@@ -1757,7 +1757,7 @@
             "y": 0
           },
           "sprite_anim": "Reset",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         }
       ],
@@ -1841,7 +1841,7 @@
             "y": 0
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -1854,7 +1854,7 @@
             "y": 0
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -1867,7 +1867,7 @@
             "y": 0
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         },
         {
@@ -1880,7 +1880,7 @@
             "y": 0
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.183333
         },
         {
@@ -1893,7 +1893,7 @@
             "y": 0
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.233333
         },
         {
@@ -1906,7 +1906,7 @@
             "y": 0
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.283333
         },
         {
@@ -1919,7 +1919,7 @@
             "y": 0
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.333333
         },
         {
@@ -1932,7 +1932,7 @@
             "y": 0
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.4
         },
         {
@@ -1945,7 +1945,7 @@
             "y": 0
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.45
         },
         {
@@ -1958,7 +1958,7 @@
             "y": 0
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.5
         }
       ],
@@ -2083,7 +2083,7 @@
             "y": 0
           },
           "sprite_anim": "backdash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -2096,7 +2096,7 @@
             "y": 0
           },
           "sprite_anim": "backdash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.033333
         },
         {
@@ -2109,7 +2109,7 @@
             "y": 0
           },
           "sprite_anim": "backdash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -2122,7 +2122,7 @@
             "y": 0
           },
           "sprite_anim": "backdash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         },
         {
@@ -2135,7 +2135,7 @@
             "y": 0
           },
           "sprite_anim": "backdash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.3
         },
         {
@@ -2148,7 +2148,7 @@
             "y": 0
           },
           "sprite_anim": "backdash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.333333
         },
         {
@@ -2161,7 +2161,7 @@
             "y": 0
           },
           "sprite_anim": "backdash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.366667
         }
       ],
@@ -2266,7 +2266,7 @@
             "y": 0
           },
           "sprite_anim": "block",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -2279,7 +2279,7 @@
             "y": 0
           },
           "sprite_anim": "block",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.016667
         },
         {
@@ -2292,7 +2292,7 @@
             "y": 0
           },
           "sprite_anim": "block",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.033333
         },
         {
@@ -2305,7 +2305,7 @@
             "y": 0
           },
           "sprite_anim": "block",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.05
         },
         {
@@ -2318,7 +2318,7 @@
             "y": 0
           },
           "sprite_anim": "block",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -2331,7 +2331,7 @@
             "y": 0
           },
           "sprite_anim": "block",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.166667
         },
         {
@@ -2344,7 +2344,7 @@
             "y": 0
           },
           "sprite_anim": "block",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.183333
         }
       ],
@@ -2575,7 +2575,7 @@
             "y": 0
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -2588,7 +2588,7 @@
             "y": 0
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.016667
         },
         {
@@ -2601,7 +2601,7 @@
             "y": 0
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.033333
         },
         {
@@ -2614,7 +2614,7 @@
             "y": 0
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.05
         },
         {
@@ -2627,7 +2627,7 @@
             "y": 0
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.116667
         },
         {
@@ -2640,7 +2640,7 @@
             "y": 0
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.166667
         }
       ],
@@ -2859,7 +2859,7 @@
             "y": 0
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -2872,7 +2872,7 @@
             "y": 0
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.016667
         },
         {
@@ -2885,7 +2885,7 @@
             "y": 0
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.033333
         },
         {
@@ -2898,7 +2898,7 @@
             "y": 0
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.05
         },
         {
@@ -2911,7 +2911,7 @@
             "y": 0
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -2924,7 +2924,7 @@
             "y": 0
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.083333
         },
         {
@@ -2937,7 +2937,7 @@
             "y": 0
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -2950,7 +2950,7 @@
             "y": 0
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.116667
         }
       ],
@@ -3540,7 +3540,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -3553,7 +3553,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.016667
         },
         {
@@ -3566,7 +3566,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.05
         },
         {
@@ -3579,7 +3579,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.083333
         },
         {
@@ -3592,7 +3592,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.116667
         },
         {
@@ -3605,7 +3605,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.15
         },
         {
@@ -3618,7 +3618,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.216667
         },
         {
@@ -3631,7 +3631,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.283333
         },
         {
@@ -3644,7 +3644,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.316667
         },
         {
@@ -3657,7 +3657,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.366667
         },
         {
@@ -3670,7 +3670,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.383333
         },
         {
@@ -3683,7 +3683,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.416667
         },
         {
@@ -3696,7 +3696,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.45
         }
       ],
@@ -4077,7 +4077,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -4090,7 +4090,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.033333
         },
         {
@@ -4103,7 +4103,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -4116,7 +4116,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -4129,7 +4129,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         },
         {
@@ -4142,7 +4142,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.25
         },
         {
@@ -4155,7 +4155,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.333333
         },
         {
@@ -4168,7 +4168,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.4
         },
         {
@@ -4181,7 +4181,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.5
         }
       ],
@@ -4460,7 +4460,7 @@
             "y": 0
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -4473,7 +4473,7 @@
             "y": 0
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.366667
         },
         {
@@ -4486,7 +4486,7 @@
             "y": 0
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.433333
         },
         {
@@ -4499,7 +4499,7 @@
             "y": 0
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.8
         }
       ],
@@ -5515,7 +5515,7 @@
             "y": 0
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -5528,7 +5528,7 @@
             "y": 0
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.033333
         },
         {
@@ -5541,7 +5541,7 @@
             "y": 0
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.083333
         },
         {
@@ -5554,7 +5554,7 @@
             "y": 0
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         },
         {
@@ -5567,7 +5567,7 @@
             "y": 0
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.183333
         },
         {
@@ -5580,7 +5580,7 @@
             "y": 0
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.216667
         },
         {
@@ -5593,7 +5593,7 @@
             "y": 0
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.266667
         }
       ],
@@ -6161,7 +6161,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -6174,7 +6174,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -6187,7 +6187,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -6200,7 +6200,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         }
       ],
@@ -6662,7 +6662,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -6675,7 +6675,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.016667
         },
         {
@@ -6688,7 +6688,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.05
         },
         {
@@ -6701,7 +6701,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.083333
         },
         {
@@ -6714,7 +6714,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.166667
         },
         {
@@ -6727,7 +6727,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.25
         },
         {
@@ -6740,7 +6740,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.333333
         }
       ],
@@ -6881,7 +6881,7 @@
             "y": 0
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -6894,7 +6894,7 @@
             "y": 0
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.033333
         },
         {
@@ -6907,7 +6907,7 @@
             "y": 0
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -6920,7 +6920,7 @@
             "y": 0
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -6933,7 +6933,7 @@
             "y": 0
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.166667
         },
         {
@@ -6946,7 +6946,7 @@
             "y": 0
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         },
         {
@@ -6959,7 +6959,7 @@
             "y": 0
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.233333
         },
         {
@@ -6972,7 +6972,7 @@
             "y": 0
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.266667
         },
         {
@@ -6985,7 +6985,7 @@
             "y": 0
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.333333
         }
       ],
@@ -7333,7 +7333,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -7346,7 +7346,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.083333
         },
         {
@@ -7359,7 +7359,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         },
         {
@@ -7372,7 +7372,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.233333
         },
         {
@@ -7385,7 +7385,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.35
         },
         {
@@ -7398,7 +7398,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.433333
         },
         {
@@ -7411,7 +7411,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.5
         },
         {
@@ -7424,7 +7424,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.566667
         },
         {
@@ -7437,7 +7437,7 @@
             "y": 0
           },
           "sprite_anim": "landing",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.683333
         },
         {
@@ -7450,7 +7450,7 @@
             "y": 0
           },
           "sprite_anim": "landing",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.75
         },
         {
@@ -7463,7 +7463,7 @@
             "y": 0
           },
           "sprite_anim": "landing",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.833333
         }
       ],
@@ -7604,7 +7604,7 @@
             "y": 0
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -7617,7 +7617,7 @@
             "y": 0
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -7630,7 +7630,7 @@
             "y": 0
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.166667
         },
         {
@@ -7643,7 +7643,7 @@
             "y": 0
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         },
         {
@@ -7656,7 +7656,7 @@
             "y": 0
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.266667
         },
         {
@@ -7669,7 +7669,7 @@
             "y": 0
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.333333
         },
         {
@@ -7682,7 +7682,7 @@
             "y": 0
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.466667
         },
         {
@@ -7695,7 +7695,7 @@
             "y": 0
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.633333
         }
       ],
@@ -7784,7 +7784,7 @@
             "y": 0
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -7797,7 +7797,7 @@
             "y": 0
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.033333
         },
         {
@@ -7810,7 +7810,7 @@
             "y": 0
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -7823,7 +7823,7 @@
             "y": 0
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -7836,7 +7836,7 @@
             "y": 0
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         },
         {
@@ -7849,7 +7849,7 @@
             "y": 0
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.166667
         },
         {
@@ -7862,7 +7862,7 @@
             "y": 0
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         },
         {
@@ -7875,7 +7875,7 @@
             "y": 0
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.233333
         }
       ],
@@ -8851,7 +8851,7 @@
             "y": 0
           },
           "sprite_anim": "jumpB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -8864,7 +8864,7 @@
             "y": 0
           },
           "sprite_anim": "jumpB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.033333
         },
         {
@@ -8877,7 +8877,7 @@
             "y": 0
           },
           "sprite_anim": "jumpB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -8890,7 +8890,7 @@
             "y": 0
           },
           "sprite_anim": "jumpB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         },
         {
@@ -8903,7 +8903,7 @@
             "y": 0
           },
           "sprite_anim": "jumpB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         },
         {
@@ -8916,7 +8916,7 @@
             "y": 0
           },
           "sprite_anim": "jumpB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.3
         },
         {
@@ -8929,7 +8929,7 @@
             "y": 0
           },
           "sprite_anim": "jumpB",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.4
         }
       ],
@@ -9162,7 +9162,7 @@
             "y": 0
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -9175,7 +9175,7 @@
             "y": 0
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.033333
         },
         {
@@ -9188,7 +9188,7 @@
             "y": 0
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -9201,7 +9201,7 @@
             "y": 0
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -9214,7 +9214,7 @@
             "y": 0
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.233333
         },
         {
@@ -9227,7 +9227,7 @@
             "y": 0
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.5
         },
         {
@@ -9240,7 +9240,7 @@
             "y": 0
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.7
         },
         {
@@ -9253,7 +9253,7 @@
             "y": 0
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.766667
         },
         {
@@ -9266,7 +9266,7 @@
             "y": 0
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.833333
         }
       ],
@@ -10680,7 +10680,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -10693,7 +10693,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -10706,7 +10706,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         },
         {
@@ -10719,7 +10719,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         },
         {
@@ -10732,7 +10732,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.3
         }
       ],
@@ -11099,7 +11099,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -11112,7 +11112,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -11125,7 +11125,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -11138,7 +11138,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         }
       ],
@@ -11203,7 +11203,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -11216,7 +11216,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -11229,7 +11229,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         },
         {
@@ -11242,7 +11242,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         },
         {
@@ -11255,7 +11255,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.5
         },
         {
@@ -11268,7 +11268,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.566667
         },
         {
@@ -11281,7 +11281,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.633333
         },
         {
@@ -11294,7 +11294,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.7
         }
       ],
@@ -11438,7 +11438,7 @@
             "y": 0
           },
           "sprite_anim": "knockfly",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -11451,7 +11451,7 @@
             "y": 0
           },
           "sprite_anim": "knockfly",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.05
         },
         {
@@ -11464,7 +11464,7 @@
             "y": 0
           },
           "sprite_anim": "knockfly",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         },
         {
@@ -11477,7 +11477,7 @@
             "y": 0
           },
           "sprite_anim": "knockfly",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.216667
         },
         {
@@ -11490,7 +11490,7 @@
             "y": 0
           },
           "sprite_anim": "knockfly",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.283333
         }
       ],
@@ -11562,7 +11562,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -11575,7 +11575,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -11588,7 +11588,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         }
       ],
@@ -11688,7 +11688,7 @@
             "y": 0
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -11701,7 +11701,7 @@
             "y": 0
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.033333
         },
         {
@@ -11714,7 +11714,7 @@
             "y": 0
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -11727,7 +11727,7 @@
             "y": 0
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -11740,7 +11740,7 @@
             "y": 0
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.116667
         },
         {
@@ -11753,7 +11753,7 @@
             "y": 0
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         },
         {
@@ -11766,7 +11766,7 @@
             "y": 0
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.15
         },
         {
@@ -11779,7 +11779,7 @@
             "y": 0
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.166667
         },
         {
@@ -11792,7 +11792,7 @@
             "y": 0
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.183333
         }
       ],
@@ -12384,7 +12384,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -12397,7 +12397,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -12410,7 +12410,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         },
         {
@@ -12423,7 +12423,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.3
         },
         {
@@ -12436,7 +12436,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.4
         },
         {
@@ -12449,7 +12449,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.5
         },
         {
@@ -12462,7 +12462,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.6
         },
         {
@@ -12475,7 +12475,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.7
         },
         {
@@ -12488,7 +12488,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.8
         },
         {
@@ -12501,7 +12501,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.9
         },
         {
@@ -12514,7 +12514,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 1.0
         },
         {
@@ -12527,7 +12527,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 1.1
         },
         {
@@ -12540,7 +12540,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 1.2
         },
         {
@@ -12553,7 +12553,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 1.3
         }
       ],
@@ -12976,7 +12976,7 @@
             "y": 0
           },
           "sprite_anim": "powerkk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -12989,7 +12989,7 @@
             "y": 0
           },
           "sprite_anim": "powerkk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -13002,7 +13002,7 @@
             "y": 0
           },
           "sprite_anim": "powerkk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         },
         {
@@ -13015,7 +13015,7 @@
             "y": 0
           },
           "sprite_anim": "powerkk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.3
         },
         {
@@ -13028,7 +13028,7 @@
             "y": 0
           },
           "sprite_anim": "powerkk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.733333
         },
         {
@@ -13041,7 +13041,7 @@
             "y": 0
           },
           "sprite_anim": "powerkk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.8
         },
         {
@@ -13054,7 +13054,7 @@
             "y": 0
           },
           "sprite_anim": "powerkk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.866667
         }
       ],
@@ -13464,7 +13464,7 @@
             "y": 0
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -13477,7 +13477,7 @@
             "y": 0
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -13490,7 +13490,7 @@
             "y": 0
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -13503,7 +13503,7 @@
             "y": 0
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.15
         },
         {
@@ -13516,7 +13516,7 @@
             "y": 0
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.25
         },
         {
@@ -13529,7 +13529,7 @@
             "y": 0
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.366667
         },
         {
@@ -13542,7 +13542,7 @@
             "y": 0
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.433333
         },
         {
@@ -13555,7 +13555,7 @@
             "y": 0
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.5
         },
         {
@@ -13568,7 +13568,7 @@
             "y": 0
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.566667
         }
       ],
@@ -13947,7 +13947,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -13960,7 +13960,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.016667
         },
         {
@@ -13973,7 +13973,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.033333
         },
         {
@@ -13986,7 +13986,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.05
         },
         {
@@ -13999,7 +13999,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -14012,7 +14012,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -14025,7 +14025,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.166667
         },
         {
@@ -14038,7 +14038,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.25
         },
         {
@@ -14051,7 +14051,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.316667
         },
         {
@@ -14064,7 +14064,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.4
         },
         {
@@ -14077,7 +14077,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.5
         },
         {
@@ -14090,7 +14090,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.566667
         }
       ],
@@ -14510,7 +14510,7 @@
             "y": 0
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -14523,7 +14523,7 @@
             "y": 0
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.016667
         },
         {
@@ -14536,7 +14536,7 @@
             "y": 0
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.05
         },
         {
@@ -14549,7 +14549,7 @@
             "y": 0
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -14562,7 +14562,7 @@
             "y": 0
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.183333
         },
         {
@@ -14575,7 +14575,7 @@
             "y": 0
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         },
         {
@@ -14588,7 +14588,7 @@
             "y": 0
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.233333
         },
         {
@@ -14601,7 +14601,7 @@
             "y": 0
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.266667
         }
       ],
@@ -15014,7 +15014,7 @@
             "y": 0
           },
           "sprite_anim": "st_lp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -15027,7 +15027,7 @@
             "y": 0
           },
           "sprite_anim": "st_lp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.033333
         },
         {
@@ -15040,7 +15040,7 @@
             "y": 0
           },
           "sprite_anim": "st_lp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -15053,7 +15053,7 @@
             "y": 0
           },
           "sprite_anim": "st_lp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -15066,7 +15066,7 @@
             "y": 0
           },
           "sprite_anim": "st_lp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.15
         },
         {
@@ -15079,7 +15079,7 @@
             "y": 0
           },
           "sprite_anim": "st_lp",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         }
       ],
@@ -15507,7 +15507,7 @@
             "y": 0
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -15520,7 +15520,7 @@
             "y": 0
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -15533,7 +15533,7 @@
             "y": 0
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         },
         {
@@ -15546,7 +15546,7 @@
             "y": 0
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         },
         {
@@ -15559,7 +15559,7 @@
             "y": 0
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.266667
         },
         {
@@ -15572,7 +15572,7 @@
             "y": 0
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.433333
         },
         {
@@ -15585,7 +15585,7 @@
             "y": 0
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.5
         },
         {
@@ -15598,7 +15598,7 @@
             "y": 0
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.566667
         }
       ],
@@ -15951,7 +15951,7 @@
             "y": 0
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -15964,7 +15964,7 @@
             "y": 0
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.033333
         },
         {
@@ -15977,7 +15977,7 @@
             "y": 0
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.066667
         },
         {
@@ -15990,7 +15990,7 @@
             "y": 0
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         },
         {
@@ -16003,7 +16003,7 @@
             "y": 0
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.166667
         },
         {
@@ -16016,7 +16016,7 @@
             "y": 0
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.2
         },
         {
@@ -16029,7 +16029,7 @@
             "y": 0
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.233333
         },
         {
@@ -16042,7 +16042,7 @@
             "y": 0
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.3
         },
         {
@@ -16055,7 +16055,7 @@
             "y": 0
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.366667
         }
       ],
@@ -16794,7 +16794,7 @@
             "y": 0
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -16807,7 +16807,7 @@
             "y": 0
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.05
         },
         {
@@ -16820,7 +16820,7 @@
             "y": 0
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.133333
         },
         {
@@ -16833,7 +16833,7 @@
             "y": 0
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.216667
         },
         {
@@ -16846,7 +16846,7 @@
             "y": 0
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.283333
         },
         {
@@ -16859,7 +16859,7 @@
             "y": 0
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.35
         },
         {
@@ -16872,7 +16872,7 @@
             "y": 0
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.4
         },
         {
@@ -16885,7 +16885,7 @@
             "y": 0
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Firen/firen_idle.png",
+          "texture": "res://assets/HD_Firen/firen_idle.webp",
           "time_seconds": 0.45
         }
       ],
@@ -17074,7 +17074,7 @@
         1.0,
         1.0
       ],
-      "texture": "res://assets/HD_Firen/firen_idle.png",
+      "texture": "res://assets/HD_Firen/firen_idle.webp",
       "vframes": 1,
       "visible": false
     }
@@ -17455,7 +17455,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17465,7 +17465,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17475,7 +17475,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17485,7 +17485,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17495,7 +17495,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17505,7 +17505,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17515,7 +17515,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17525,7 +17525,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17535,7 +17535,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17545,7 +17545,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17555,7 +17555,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17565,7 +17565,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17575,7 +17575,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17585,7 +17585,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17595,7 +17595,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17605,7 +17605,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17615,7 +17615,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17625,7 +17625,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17635,7 +17635,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -17652,7 +17652,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17662,7 +17662,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17672,7 +17672,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17682,7 +17682,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17692,7 +17692,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17702,7 +17702,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17712,7 +17712,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17722,7 +17722,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17732,7 +17732,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17742,7 +17742,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17752,7 +17752,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17762,7 +17762,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17772,7 +17772,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17782,7 +17782,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17792,7 +17792,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17802,7 +17802,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17812,7 +17812,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17822,7 +17822,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17832,7 +17832,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17842,7 +17842,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -17859,7 +17859,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -17876,7 +17876,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17886,7 +17886,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17896,7 +17896,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17906,7 +17906,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17916,7 +17916,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17926,7 +17926,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17936,7 +17936,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17946,7 +17946,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -17963,7 +17963,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17973,7 +17973,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17983,7 +17983,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -17993,7 +17993,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18003,7 +18003,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18013,7 +18013,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18023,7 +18023,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18033,7 +18033,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -18050,7 +18050,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18060,7 +18060,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18070,7 +18070,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18080,7 +18080,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18090,7 +18090,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18100,7 +18100,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18110,7 +18110,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18120,7 +18120,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18130,7 +18130,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": false,
@@ -18147,7 +18147,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18157,7 +18157,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18167,7 +18167,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18177,7 +18177,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18187,7 +18187,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18197,7 +18197,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18207,7 +18207,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18217,7 +18217,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18227,7 +18227,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18237,7 +18237,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -18254,7 +18254,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18264,7 +18264,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18274,7 +18274,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18284,7 +18284,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18294,7 +18294,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18304,7 +18304,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18314,7 +18314,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18324,7 +18324,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18334,7 +18334,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18344,7 +18344,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18354,7 +18354,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18364,7 +18364,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18374,7 +18374,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -18391,7 +18391,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18401,7 +18401,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18411,7 +18411,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18421,7 +18421,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18431,7 +18431,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18441,7 +18441,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18451,7 +18451,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18461,7 +18461,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -18478,7 +18478,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18488,7 +18488,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18498,7 +18498,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18508,7 +18508,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18518,7 +18518,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18528,7 +18528,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18538,7 +18538,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18548,7 +18548,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -18565,7 +18565,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18575,7 +18575,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18585,7 +18585,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -18602,7 +18602,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18612,7 +18612,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18622,7 +18622,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18632,7 +18632,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18642,7 +18642,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18652,7 +18652,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18662,7 +18662,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -18679,7 +18679,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18689,7 +18689,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18699,7 +18699,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18709,7 +18709,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18719,7 +18719,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -18736,7 +18736,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18746,7 +18746,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18756,7 +18756,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18766,7 +18766,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18776,7 +18776,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18786,7 +18786,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18796,7 +18796,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -18813,7 +18813,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18823,7 +18823,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18833,7 +18833,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18843,7 +18843,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18853,7 +18853,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18863,7 +18863,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18873,7 +18873,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18883,7 +18883,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18893,7 +18893,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -18910,7 +18910,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18920,7 +18920,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18930,7 +18930,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18940,7 +18940,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18950,7 +18950,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18960,7 +18960,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18970,7 +18970,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -18980,7 +18980,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -18997,7 +18997,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19007,7 +19007,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19017,7 +19017,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19027,7 +19027,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19037,7 +19037,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19047,7 +19047,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19057,7 +19057,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19067,7 +19067,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -19084,7 +19084,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19094,7 +19094,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19104,7 +19104,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19114,7 +19114,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19124,7 +19124,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19134,7 +19134,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19144,7 +19144,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19154,7 +19154,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -19608,7 +19608,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19618,7 +19618,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19628,7 +19628,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19638,7 +19638,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19648,7 +19648,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19658,7 +19658,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19668,7 +19668,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19678,7 +19678,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19688,7 +19688,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -19705,7 +19705,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19715,7 +19715,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19725,7 +19725,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19735,7 +19735,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19745,7 +19745,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19755,7 +19755,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19765,7 +19765,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -19782,7 +19782,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19792,7 +19792,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19802,7 +19802,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19812,7 +19812,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19822,7 +19822,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -19839,7 +19839,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19849,7 +19849,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19859,7 +19859,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19869,7 +19869,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -19886,7 +19886,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19896,7 +19896,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19906,7 +19906,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19916,7 +19916,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19926,7 +19926,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19936,7 +19936,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19946,7 +19946,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19956,7 +19956,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19966,7 +19966,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -19976,7 +19976,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -19993,7 +19993,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20003,7 +20003,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20013,7 +20013,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20023,7 +20023,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20033,7 +20033,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20043,7 +20043,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20053,7 +20053,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20063,7 +20063,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20073,7 +20073,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": false,
@@ -20090,7 +20090,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20100,7 +20100,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20110,7 +20110,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20120,7 +20120,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20130,7 +20130,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20140,7 +20140,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20150,7 +20150,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20160,7 +20160,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": false,
@@ -20177,7 +20177,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20187,7 +20187,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20197,7 +20197,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20207,7 +20207,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20217,7 +20217,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20227,7 +20227,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20237,7 +20237,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20247,7 +20247,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20257,7 +20257,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": false,
@@ -20274,7 +20274,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20284,7 +20284,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20294,7 +20294,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20304,7 +20304,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20314,7 +20314,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20324,7 +20324,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20334,7 +20334,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20344,7 +20344,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20354,7 +20354,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -20371,7 +20371,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20381,7 +20381,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20391,7 +20391,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20401,7 +20401,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20411,7 +20411,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20421,7 +20421,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20431,7 +20431,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -20448,7 +20448,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20458,7 +20458,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20468,7 +20468,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20478,7 +20478,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20488,7 +20488,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20498,7 +20498,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20508,7 +20508,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20518,7 +20518,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -20535,7 +20535,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20545,7 +20545,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20555,7 +20555,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20565,7 +20565,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20575,7 +20575,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20585,7 +20585,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20595,7 +20595,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20605,7 +20605,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -20622,7 +20622,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20632,7 +20632,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20642,7 +20642,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20652,7 +20652,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20662,7 +20662,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20672,7 +20672,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20682,7 +20682,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20692,7 +20692,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20702,7 +20702,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -20719,7 +20719,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20729,7 +20729,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20739,7 +20739,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20749,7 +20749,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20759,7 +20759,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20769,7 +20769,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20779,7 +20779,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20789,7 +20789,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20799,7 +20799,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20809,7 +20809,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20819,7 +20819,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -20836,7 +20836,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20846,7 +20846,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20856,7 +20856,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20866,7 +20866,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20876,7 +20876,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20886,7 +20886,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20896,7 +20896,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20906,7 +20906,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20916,7 +20916,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -20933,7 +20933,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20943,7 +20943,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20953,7 +20953,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20963,7 +20963,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20973,7 +20973,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20983,7 +20983,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -20993,7 +20993,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,
@@ -21010,7 +21010,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21020,7 +21020,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21030,7 +21030,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21040,7 +21040,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21050,7 +21050,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21060,7 +21060,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21070,7 +21070,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21080,7 +21080,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": false,
@@ -21324,7 +21324,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21334,7 +21334,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21344,7 +21344,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21354,7 +21354,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21364,7 +21364,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21374,7 +21374,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21384,7 +21384,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21394,7 +21394,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21404,7 +21404,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21414,7 +21414,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21424,7 +21424,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21434,7 +21434,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21444,7 +21444,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21454,7 +21454,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21464,7 +21464,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21474,7 +21474,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21484,7 +21484,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         },
         {
           "duration": 1.0,
@@ -21494,7 +21494,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Firen/firen_idle.png"
+          "texture": "res://assets/HD_Firen/firen_idle.webp"
         }
       ],
       "loop": true,

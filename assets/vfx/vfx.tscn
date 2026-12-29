@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://claqmk01wwasq"]
 
-[ext_resource type="Texture2D" uid="uid://d538g3kt01bf" path="res://assets/vfx/smoke.png" id="1_733y2"]
+[ext_resource type="Texture2D" uid="uid://d538g3kt01bf" path="res://assets/vfx/smoke.webp" id="1_733y2"]
 [ext_resource type="Script" uid="uid://biumq773aciwc" path="res://scripts/vfx/vfx_smoke.gd" id="1_xy50v"]
-[ext_resource type="Texture2D" uid="uid://crfn3ye057ey2" path="res://assets/vfx/bsmoke2.png" id="2_jl35r"]
-[ext_resource type="Texture2D" uid="uid://cn2xqvxgk4e4i" path="res://assets/vfx/landsmoke.png" id="3_c4k2s"]
-[ext_resource type="Texture2D" uid="uid://hsvyxlyvdxte" path="res://assets/vfx/spark1.png" id="3_kwg84"]
-[ext_resource type="Texture2D" uid="uid://brfn2myv6huen" path="res://assets/vfx/jumpsmoke.png" id="4_nmp0m"]
-[ext_resource type="Texture2D" uid="uid://b1bxap3ldjydg" path="res://assets/vfx/spark3.png" id="7_nmp0m"]
-[ext_resource type="Texture2D" uid="uid://cdoqvma8y77wm" path="res://assets/vfx/spark2.png" id="7_sdfti"]
+[ext_resource type="Texture2D" uid="uid://crfn3ye057ey2" path="res://assets/vfx/bsmoke2.webp" id="2_jl35r"]
+[ext_resource type="Texture2D" uid="uid://cn2xqvxgk4e4i" path="res://assets/vfx/landsmoke.webp" id="3_c4k2s"]
+[ext_resource type="Texture2D" uid="uid://hsvyxlyvdxte" path="res://assets/vfx/spark1.webp" id="3_kwg84"]
+[ext_resource type="Texture2D" uid="uid://brfn2myv6huen" path="res://assets/vfx/jumpsmoke.webp" id="4_nmp0m"]
+[ext_resource type="Texture2D" uid="uid://b1bxap3ldjydg" path="res://assets/vfx/spark3.webp" id="7_nmp0m"]
+[ext_resource type="Texture2D" uid="uid://cdoqvma8y77wm" path="res://assets/vfx/spark2.webp" id="7_sdfti"]
 
 [sub_resource type="Environment" id="Environment_odbw2"]
 background_mode = 3

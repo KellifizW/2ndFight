@@ -348,7 +348,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214start.png",
+          "texture": "res://assets/HD_Woo/214start.webp",
           "time_seconds": 0.0
         },
         {
@@ -361,7 +361,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214K2.png",
+          "texture": "res://assets/HD_Woo/214K2.webp",
           "time_seconds": 0.066667
         },
         {
@@ -374,7 +374,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214K2.png",
+          "texture": "res://assets/HD_Woo/214K2.webp",
           "time_seconds": 0.166667
         },
         {
@@ -387,7 +387,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214_mid.png",
+          "texture": "res://assets/HD_Woo/214_mid.webp",
           "time_seconds": 0.233333
         },
         {
@@ -400,7 +400,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214start.png",
+          "texture": "res://assets/HD_Woo/214start.webp",
           "time_seconds": 0.3
         },
         {
@@ -413,7 +413,7 @@
             "y": 0
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214K2.png",
+          "texture": "res://assets/HD_Woo/214K2.webp",
           "time_seconds": 0.366667
         },
         {
@@ -426,7 +426,7 @@
             "y": 682
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214K2.png",
+          "texture": "res://assets/HD_Woo/214K2.webp",
           "time_seconds": 0.433333
         },
         {
@@ -439,7 +439,7 @@
             "y": 682
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214K2.png",
+          "texture": "res://assets/HD_Woo/214K2.webp",
           "time_seconds": 0.466667
         },
         {
@@ -452,7 +452,7 @@
             "y": 682
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214K2.png",
+          "texture": "res://assets/HD_Woo/214K2.webp",
           "time_seconds": 0.533333
         },
         {
@@ -465,7 +465,7 @@
             "y": 1364
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214K2.png",
+          "texture": "res://assets/HD_Woo/214K2.webp",
           "time_seconds": 0.6
         },
         {
@@ -478,7 +478,7 @@
             "y": 1364
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214_mid.png",
+          "texture": "res://assets/HD_Woo/214_mid.webp",
           "time_seconds": 0.7
         },
         {
@@ -491,7 +491,7 @@
             "y": 1364
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214K2.png",
+          "texture": "res://assets/HD_Woo/214K2.webp",
           "time_seconds": 0.8
         },
         {
@@ -504,7 +504,7 @@
             "y": 1364
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214K2.png",
+          "texture": "res://assets/HD_Woo/214K2.webp",
           "time_seconds": 0.866667
         },
         {
@@ -517,7 +517,7 @@
             "y": 1364
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214_land.png",
+          "texture": "res://assets/HD_Woo/214_land.webp",
           "time_seconds": 0.933333
         },
         {
@@ -530,7 +530,7 @@
             "y": 682
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214_land.png",
+          "texture": "res://assets/HD_Woo/214_land.webp",
           "time_seconds": 1.0
         },
         {
@@ -543,7 +543,7 @@
             "y": 1364
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/214_land.png",
+          "texture": "res://assets/HD_Woo/214_land.webp",
           "time_seconds": 1.066667
         },
         {
@@ -556,7 +556,7 @@
             "y": 1364
           },
           "sprite_anim": "214K",
-          "texture": "res://assets/HD_Woo/woo_land.png",
+          "texture": "res://assets/HD_Woo/woo_land.webp",
           "time_seconds": 1.133333
         }
       ],
@@ -949,7 +949,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.0
         },
         {
@@ -962,7 +962,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.05
         },
         {
@@ -975,7 +975,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.1
         },
         {
@@ -988,7 +988,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.133333
         },
         {
@@ -1001,7 +1001,7 @@
             "y": 0
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.166667
         },
         {
@@ -1014,7 +1014,7 @@
             "y": 682
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.2
         },
         {
@@ -1027,7 +1027,7 @@
             "y": 682
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.233333
         },
         {
@@ -1040,7 +1040,7 @@
             "y": 682
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.266667
         },
         {
@@ -1053,7 +1053,7 @@
             "y": 682
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.3
         },
         {
@@ -1066,7 +1066,7 @@
             "y": 682
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.333333
         },
         {
@@ -1079,7 +1079,7 @@
             "y": 1364
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.383333
         },
         {
@@ -1092,7 +1092,7 @@
             "y": 1364
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.433333
         },
         {
@@ -1105,7 +1105,7 @@
             "y": 1364
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.483333
         },
         {
@@ -1118,7 +1118,7 @@
             "y": 1364
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.533333
         },
         {
@@ -1131,7 +1131,7 @@
             "y": 1364
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.566667
         },
         {
@@ -1144,7 +1144,7 @@
             "y": 2046
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.583333
         },
         {
@@ -1157,7 +1157,7 @@
             "y": 2046
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.616667
         },
         {
@@ -1170,7 +1170,7 @@
             "y": 2046
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.633333
         },
         {
@@ -1183,7 +1183,7 @@
             "y": 2046
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.666667
         },
         {
@@ -1196,7 +1196,7 @@
             "y": 2046
           },
           "sprite_anim": "623K",
-          "texture": "res://assets/HD_Woo/woo_623k.png",
+          "texture": "res://assets/HD_Woo/woo_623k.webp",
           "time_seconds": 0.683333
         }
       ],
@@ -1757,7 +1757,7 @@
             "y": 0
           },
           "sprite_anim": "Reset",
-          "texture": "res://assets/HD_Woo/idle2.png",
+          "texture": "res://assets/HD_Woo/idle2.webp",
           "time_seconds": 0.0
         }
       ],
@@ -1884,7 +1884,7 @@
             "y": 0
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Woo/woo_air_reset.png",
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp",
           "time_seconds": 0.0
         },
         {
@@ -1897,7 +1897,7 @@
             "y": 0
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Woo/woo_air_reset.png",
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp",
           "time_seconds": 0.066667
         },
         {
@@ -1910,7 +1910,7 @@
             "y": 0
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Woo/woo_air_reset.png",
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp",
           "time_seconds": 0.133333
         },
         {
@@ -1923,7 +1923,7 @@
             "y": 682
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Woo/woo_air_reset.png",
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp",
           "time_seconds": 0.183333
         },
         {
@@ -1936,7 +1936,7 @@
             "y": 682
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Woo/woo_air_reset.png",
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp",
           "time_seconds": 0.233333
         },
         {
@@ -1949,7 +1949,7 @@
             "y": 682
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Woo/woo_air_reset.png",
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp",
           "time_seconds": 0.283333
         },
         {
@@ -1962,7 +1962,7 @@
             "y": 682
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Woo/woo_air_reset.png",
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp",
           "time_seconds": 0.333333
         },
         {
@@ -1975,7 +1975,7 @@
             "y": 682
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Woo/woo_air_reset.png",
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp",
           "time_seconds": 0.4
         },
         {
@@ -1988,7 +1988,7 @@
             "y": 1364
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Woo/woo_air_reset.png",
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp",
           "time_seconds": 0.45
         },
         {
@@ -2001,7 +2001,7 @@
             "y": 1364
           },
           "sprite_anim": "air_reset",
-          "texture": "res://assets/HD_Woo/woo_air_reset.png",
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp",
           "time_seconds": 0.5
         }
       ],
@@ -2126,7 +2126,7 @@
             "y": 0
           },
           "sprite_anim": "backdash",
-          "texture": "res://assets/HD_Woo/woo_bdash.png",
+          "texture": "res://assets/HD_Woo/woo_bdash.webp",
           "time_seconds": 0.0
         },
         {
@@ -2139,7 +2139,7 @@
             "y": 0
           },
           "sprite_anim": "backdash",
-          "texture": "res://assets/HD_Woo/woo_bdash.png",
+          "texture": "res://assets/HD_Woo/woo_bdash.webp",
           "time_seconds": 0.033333
         },
         {
@@ -2152,7 +2152,7 @@
             "y": 682
           },
           "sprite_anim": "backdash",
-          "texture": "res://assets/HD_Woo/woo_bdash.png",
+          "texture": "res://assets/HD_Woo/woo_bdash.webp",
           "time_seconds": 0.1
         },
         {
@@ -2165,7 +2165,7 @@
             "y": 682
           },
           "sprite_anim": "backdash",
-          "texture": "res://assets/HD_Woo/woo_bdash.png",
+          "texture": "res://assets/HD_Woo/woo_bdash.webp",
           "time_seconds": 0.2
         },
         {
@@ -2178,7 +2178,7 @@
             "y": 682
           },
           "sprite_anim": "backdash",
-          "texture": "res://assets/HD_Woo/woo_bdash.png",
+          "texture": "res://assets/HD_Woo/woo_bdash.webp",
           "time_seconds": 0.3
         },
         {
@@ -2191,7 +2191,7 @@
             "y": 1364
           },
           "sprite_anim": "backdash",
-          "texture": "res://assets/HD_Woo/woo_bdash.png",
+          "texture": "res://assets/HD_Woo/woo_bdash.webp",
           "time_seconds": 0.333333
         },
         {
@@ -2204,7 +2204,7 @@
             "y": 1364
           },
           "sprite_anim": "backdash",
-          "texture": "res://assets/HD_Woo/woo_bdash.png",
+          "texture": "res://assets/HD_Woo/woo_bdash.webp",
           "time_seconds": 0.366667
         }
       ],
@@ -2344,7 +2344,7 @@
             "y": 0
           },
           "sprite_anim": "block",
-          "texture": "res://assets/HD_Woo/woo_block.png",
+          "texture": "res://assets/HD_Woo/woo_block.webp",
           "time_seconds": 0.0
         },
         {
@@ -2357,7 +2357,7 @@
             "y": 0
           },
           "sprite_anim": "block",
-          "texture": "res://assets/HD_Woo/woo_block.png",
+          "texture": "res://assets/HD_Woo/woo_block.webp",
           "time_seconds": 0.016667
         },
         {
@@ -2370,7 +2370,7 @@
             "y": 682
           },
           "sprite_anim": "block",
-          "texture": "res://assets/HD_Woo/woo_block.png",
+          "texture": "res://assets/HD_Woo/woo_block.webp",
           "time_seconds": 0.033333
         },
         {
@@ -2383,7 +2383,7 @@
             "y": 682
           },
           "sprite_anim": "block",
-          "texture": "res://assets/HD_Woo/woo_block.png",
+          "texture": "res://assets/HD_Woo/woo_block.webp",
           "time_seconds": 0.05
         },
         {
@@ -2396,7 +2396,7 @@
             "y": 682
           },
           "sprite_anim": "block",
-          "texture": "res://assets/HD_Woo/woo_block.png",
+          "texture": "res://assets/HD_Woo/woo_block.webp",
           "time_seconds": 0.1
         },
         {
@@ -2409,7 +2409,7 @@
             "y": 1364
           },
           "sprite_anim": "block",
-          "texture": "res://assets/HD_Woo/woo_block.png",
+          "texture": "res://assets/HD_Woo/woo_block.webp",
           "time_seconds": 0.166667
         },
         {
@@ -2422,7 +2422,7 @@
             "y": 1364
           },
           "sprite_anim": "block",
-          "texture": "res://assets/HD_Woo/woo_block.png",
+          "texture": "res://assets/HD_Woo/woo_block.webp",
           "time_seconds": 0.183333
         }
       ],
@@ -2682,7 +2682,7 @@
             "y": 0
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_Woo/woo_cr_blk1.png",
+          "texture": "res://assets/HD_Woo/woo_cr_blk1.webp",
           "time_seconds": 0.0
         },
         {
@@ -2695,7 +2695,7 @@
             "y": 0
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_Woo/woo_cr_blk1.png",
+          "texture": "res://assets/HD_Woo/woo_cr_blk1.webp",
           "time_seconds": 0.016667
         },
         {
@@ -2708,7 +2708,7 @@
             "y": 682
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_Woo/woo_cr_blk1.png",
+          "texture": "res://assets/HD_Woo/woo_cr_blk1.webp",
           "time_seconds": 0.033333
         },
         {
@@ -2721,7 +2721,7 @@
             "y": 682
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_Woo/woo_cr_blk2.png",
+          "texture": "res://assets/HD_Woo/woo_cr_blk2.webp",
           "time_seconds": 0.05
         },
         {
@@ -2734,7 +2734,7 @@
             "y": 682
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_Woo/woo_cr_blk2.png",
+          "texture": "res://assets/HD_Woo/woo_cr_blk2.webp",
           "time_seconds": 0.116667
         },
         {
@@ -2747,7 +2747,7 @@
             "y": 682
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_Woo/woo_cr_blk2.png",
+          "texture": "res://assets/HD_Woo/woo_cr_blk2.webp",
           "time_seconds": 0.166667
         }
       ],
@@ -2977,7 +2977,7 @@
             "y": 0
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.0
         },
         {
@@ -2990,7 +2990,7 @@
             "y": 0
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.016667
         },
         {
@@ -3003,7 +3003,7 @@
             "y": 682
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.033333
         },
         {
@@ -3016,7 +3016,7 @@
             "y": 682
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.05
         },
         {
@@ -3029,7 +3029,7 @@
             "y": 682
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.066667
         },
         {
@@ -3042,7 +3042,7 @@
             "y": 1364
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.083333
         },
         {
@@ -3055,7 +3055,7 @@
             "y": 1364
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.1
         },
         {
@@ -3068,7 +3068,7 @@
             "y": 1364
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.116667
         }
       ],
@@ -3733,7 +3733,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Woo/woo_cr_HK3.png",
+          "texture": "res://assets/HD_Woo/woo_cr_HK3.webp",
           "time_seconds": 0.0
         },
         {
@@ -3746,7 +3746,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Woo/woo_cr_hk4.png",
+          "texture": "res://assets/HD_Woo/woo_cr_hk4.webp",
           "time_seconds": 0.016667
         },
         {
@@ -3759,7 +3759,7 @@
             "y": 682
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Woo/woo_cr_HK1.png",
+          "texture": "res://assets/HD_Woo/woo_cr_HK1.webp",
           "time_seconds": 0.05
         },
         {
@@ -3772,7 +3772,7 @@
             "y": 682
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Woo/woo_cr_HK1.png",
+          "texture": "res://assets/HD_Woo/woo_cr_HK1.webp",
           "time_seconds": 0.083333
         },
         {
@@ -3785,7 +3785,7 @@
             "y": 682
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Woo/woo_cr_HK2.png",
+          "texture": "res://assets/HD_Woo/woo_cr_HK2.webp",
           "time_seconds": 0.116667
         },
         {
@@ -3798,7 +3798,7 @@
             "y": 682
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Woo/woo_cr_hk4.png",
+          "texture": "res://assets/HD_Woo/woo_cr_hk4.webp",
           "time_seconds": 0.15
         },
         {
@@ -3811,7 +3811,7 @@
             "y": 682
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Woo/woo_cr_hk4.png",
+          "texture": "res://assets/HD_Woo/woo_cr_hk4.webp",
           "time_seconds": 0.216667
         },
         {
@@ -3824,7 +3824,7 @@
             "y": 682
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Woo/woo_cr_hk4.png",
+          "texture": "res://assets/HD_Woo/woo_cr_hk4.webp",
           "time_seconds": 0.283333
         },
         {
@@ -3837,7 +3837,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Woo/woo_cr_hk4.png",
+          "texture": "res://assets/HD_Woo/woo_cr_hk4.webp",
           "time_seconds": 0.316667
         },
         {
@@ -3850,7 +3850,7 @@
             "y": 682
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Woo/woo_cr_HK1.png",
+          "texture": "res://assets/HD_Woo/woo_cr_HK1.webp",
           "time_seconds": 0.366667
         },
         {
@@ -3863,7 +3863,7 @@
             "y": 682
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Woo/woo_cr_HK2.png",
+          "texture": "res://assets/HD_Woo/woo_cr_HK2.webp",
           "time_seconds": 0.383333
         },
         {
@@ -3876,7 +3876,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Woo/woo_cr_HK1.png",
+          "texture": "res://assets/HD_Woo/woo_cr_HK1.webp",
           "time_seconds": 0.416667
         },
         {
@@ -3889,7 +3889,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_HK",
-          "texture": "res://assets/HD_Woo/woo_cr_HK1.png",
+          "texture": "res://assets/HD_Woo/woo_cr_HK1.webp",
           "time_seconds": 0.45
         }
       ],
@@ -4270,7 +4270,7 @@
             "y": 682
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.0
         },
         {
@@ -4283,7 +4283,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.033333
         },
         {
@@ -4296,7 +4296,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Woo/cr_HP.png",
+          "texture": "res://assets/HD_Woo/cr_HP.webp",
           "time_seconds": 0.066667
         },
         {
@@ -4309,7 +4309,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Woo/cr_HP.png",
+          "texture": "res://assets/HD_Woo/cr_HP.webp",
           "time_seconds": 0.1
         },
         {
@@ -4322,7 +4322,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.133333
         },
         {
@@ -4335,7 +4335,7 @@
             "y": 682
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Woo/cr_HP.png",
+          "texture": "res://assets/HD_Woo/cr_HP.webp",
           "time_seconds": 0.25
         },
         {
@@ -4348,7 +4348,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Woo/cr_HP.png",
+          "texture": "res://assets/HD_Woo/cr_HP.webp",
           "time_seconds": 0.333333
         },
         {
@@ -4361,7 +4361,7 @@
             "y": 0
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.4
         },
         {
@@ -4374,7 +4374,7 @@
             "y": 682
           },
           "sprite_anim": "cr_HP",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.5
         }
       ],
@@ -4653,7 +4653,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.0
         },
         {
@@ -4666,7 +4666,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.366667
         },
         {
@@ -4679,7 +4679,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.433333
         },
         {
@@ -4692,7 +4692,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_Woo/woo_cr.png",
+          "texture": "res://assets/HD_Woo/woo_cr.webp",
           "time_seconds": 0.8
         }
       ],
@@ -5708,7 +5708,7 @@
             "y": 0
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_Woo/woo_cr_lp.png",
+          "texture": "res://assets/HD_Woo/woo_cr_lp.webp",
           "time_seconds": 0.0
         },
         {
@@ -5721,7 +5721,7 @@
             "y": 0
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_Woo/woo_cr_lp.png",
+          "texture": "res://assets/HD_Woo/woo_cr_lp.webp",
           "time_seconds": 0.033333
         },
         {
@@ -5734,7 +5734,7 @@
             "y": 682
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_Woo/woo_cr_lp.png",
+          "texture": "res://assets/HD_Woo/woo_cr_lp.webp",
           "time_seconds": 0.083333
         },
         {
@@ -5747,7 +5747,7 @@
             "y": 682
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_Woo/woo_cr_lp.png",
+          "texture": "res://assets/HD_Woo/woo_cr_lp.webp",
           "time_seconds": 0.133333
         },
         {
@@ -5760,7 +5760,7 @@
             "y": 682
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_Woo/woo_cr_lp.png",
+          "texture": "res://assets/HD_Woo/woo_cr_lp.webp",
           "time_seconds": 0.183333
         },
         {
@@ -5773,7 +5773,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_Woo/woo_cr_lp.png",
+          "texture": "res://assets/HD_Woo/woo_cr_lp.webp",
           "time_seconds": 0.216667
         },
         {
@@ -5786,7 +5786,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_Woo/woo_cr_lp.png",
+          "texture": "res://assets/HD_Woo/woo_cr_lp.webp",
           "time_seconds": 0.266667
         }
       ],
@@ -6354,7 +6354,7 @@
             "y": 682
           },
           "sprite_anim": "cr_mk",
-          "texture": "res://assets/HD_Woo/woo_cr_mk.png",
+          "texture": "res://assets/HD_Woo/woo_cr_mk.webp",
           "time_seconds": 0.0
         },
         {
@@ -6367,7 +6367,7 @@
             "y": 682
           },
           "sprite_anim": "cr_mk",
-          "texture": "res://assets/HD_Woo/woo_cr_mk.png",
+          "texture": "res://assets/HD_Woo/woo_cr_mk.webp",
           "time_seconds": 0.066667
         },
         {
@@ -6380,7 +6380,7 @@
             "y": 682
           },
           "sprite_anim": "cr_mk",
-          "texture": "res://assets/HD_Woo/woo_cr_mk.png",
+          "texture": "res://assets/HD_Woo/woo_cr_mk.webp",
           "time_seconds": 0.1
         },
         {
@@ -6393,7 +6393,7 @@
             "y": 682
           },
           "sprite_anim": "cr_mk",
-          "texture": "res://assets/HD_Woo/woo_cr_mk.png",
+          "texture": "res://assets/HD_Woo/woo_cr_mk.webp",
           "time_seconds": 0.2
         }
       ],
@@ -6917,7 +6917,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_Woo/cr_mp2.png",
+          "texture": "res://assets/HD_Woo/cr_mp2.webp",
           "time_seconds": 0.0
         },
         {
@@ -6930,7 +6930,7 @@
             "y": 682
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_Woo/cr_mp2.png",
+          "texture": "res://assets/HD_Woo/cr_mp2.webp",
           "time_seconds": 0.016667
         },
         {
@@ -6943,7 +6943,7 @@
             "y": 682
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_Woo/cr_mp2.png",
+          "texture": "res://assets/HD_Woo/cr_mp2.webp",
           "time_seconds": 0.05
         },
         {
@@ -6956,7 +6956,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_Woo/cr_mp2.png",
+          "texture": "res://assets/HD_Woo/cr_mp2.webp",
           "time_seconds": 0.083333
         },
         {
@@ -6969,7 +6969,7 @@
             "y": 682
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_Woo/cr_mp2.png",
+          "texture": "res://assets/HD_Woo/cr_mp2.webp",
           "time_seconds": 0.166667
         },
         {
@@ -6982,7 +6982,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_Woo/cr_mp2.png",
+          "texture": "res://assets/HD_Woo/cr_mp2.webp",
           "time_seconds": 0.25
         },
         {
@@ -6995,7 +6995,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_Woo/cr_mp2.png",
+          "texture": "res://assets/HD_Woo/cr_mp2.webp",
           "time_seconds": 0.333333
         }
       ],
@@ -7136,7 +7136,7 @@
             "y": 0
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Woo/woo_dash.png",
+          "texture": "res://assets/HD_Woo/woo_dash.webp",
           "time_seconds": 0.0
         },
         {
@@ -7149,7 +7149,7 @@
             "y": 0
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Woo/woo_dash.png",
+          "texture": "res://assets/HD_Woo/woo_dash.webp",
           "time_seconds": 0.033333
         },
         {
@@ -7162,7 +7162,7 @@
             "y": 0
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Woo/woo_dash.png",
+          "texture": "res://assets/HD_Woo/woo_dash.webp",
           "time_seconds": 0.066667
         },
         {
@@ -7175,7 +7175,7 @@
             "y": 682
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Woo/woo_dash.png",
+          "texture": "res://assets/HD_Woo/woo_dash.webp",
           "time_seconds": 0.1
         },
         {
@@ -7188,7 +7188,7 @@
             "y": 682
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Woo/woo_dash.png",
+          "texture": "res://assets/HD_Woo/woo_dash.webp",
           "time_seconds": 0.166667
         },
         {
@@ -7201,7 +7201,7 @@
             "y": 682
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Woo/woo_dash.png",
+          "texture": "res://assets/HD_Woo/woo_dash.webp",
           "time_seconds": 0.2
         },
         {
@@ -7214,7 +7214,7 @@
             "y": 1364
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Woo/woo_dash.png",
+          "texture": "res://assets/HD_Woo/woo_dash.webp",
           "time_seconds": 0.233333
         },
         {
@@ -7227,7 +7227,7 @@
             "y": 1364
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Woo/woo_dash.png",
+          "texture": "res://assets/HD_Woo/woo_dash.webp",
           "time_seconds": 0.266667
         },
         {
@@ -7240,7 +7240,7 @@
             "y": 1364
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_Woo/woo_dash.png",
+          "texture": "res://assets/HD_Woo/woo_dash.webp",
           "time_seconds": 0.333333
         }
       ],
@@ -7649,7 +7649,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Woo/woo_dp.png",
+          "texture": "res://assets/HD_Woo/woo_dp.webp",
           "time_seconds": 0.0
         },
         {
@@ -7662,7 +7662,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Woo/woo_dp.png",
+          "texture": "res://assets/HD_Woo/woo_dp.webp",
           "time_seconds": 0.083333
         },
         {
@@ -7675,7 +7675,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Woo/woo_dp.png",
+          "texture": "res://assets/HD_Woo/woo_dp.webp",
           "time_seconds": 0.133333
         },
         {
@@ -7688,7 +7688,7 @@
             "y": 1138
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Woo/woo_dp.png",
+          "texture": "res://assets/HD_Woo/woo_dp.webp",
           "time_seconds": 0.233333
         },
         {
@@ -7701,7 +7701,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Woo/woo_dp.png",
+          "texture": "res://assets/HD_Woo/woo_dp.webp",
           "time_seconds": 0.35
         },
         {
@@ -7714,7 +7714,7 @@
             "y": 1138
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Woo/woo_dp.png",
+          "texture": "res://assets/HD_Woo/woo_dp.webp",
           "time_seconds": 0.433333
         },
         {
@@ -7727,7 +7727,7 @@
             "y": 1138
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Woo/woo_dp.png",
+          "texture": "res://assets/HD_Woo/woo_dp.webp",
           "time_seconds": 0.5
         },
         {
@@ -7740,7 +7740,7 @@
             "y": 1138
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_Woo/woo_dp.png",
+          "texture": "res://assets/HD_Woo/woo_dp.webp",
           "time_seconds": 0.566667
         },
         {
@@ -7753,7 +7753,7 @@
             "y": 0
           },
           "sprite_anim": "landing",
-          "texture": "res://assets/HD_Woo/woo_land.png",
+          "texture": "res://assets/HD_Woo/woo_land.webp",
           "time_seconds": 0.683333
         },
         {
@@ -7766,7 +7766,7 @@
             "y": 0
           },
           "sprite_anim": "landing",
-          "texture": "res://assets/HD_Woo/woo_land.png",
+          "texture": "res://assets/HD_Woo/woo_land.webp",
           "time_seconds": 0.75
         },
         {
@@ -7779,7 +7779,7 @@
             "y": 682
           },
           "sprite_anim": "landing",
-          "texture": "res://assets/HD_Woo/woo_land.png",
+          "texture": "res://assets/HD_Woo/woo_land.webp",
           "time_seconds": 0.833333
         }
       ],
@@ -8003,7 +8003,7 @@
             "y": 0
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Woo/woo_fireball.png",
+          "texture": "res://assets/HD_Woo/woo_fireball.webp",
           "time_seconds": 0.0
         },
         {
@@ -8016,7 +8016,7 @@
             "y": 0
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Woo/woo_fireball.png",
+          "texture": "res://assets/HD_Woo/woo_fireball.webp",
           "time_seconds": 0.1
         },
         {
@@ -8029,7 +8029,7 @@
             "y": 0
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Woo/woo_fireball.png",
+          "texture": "res://assets/HD_Woo/woo_fireball.webp",
           "time_seconds": 0.166667
         },
         {
@@ -8042,7 +8042,7 @@
             "y": 682
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Woo/woo_fireball.png",
+          "texture": "res://assets/HD_Woo/woo_fireball.webp",
           "time_seconds": 0.2
         },
         {
@@ -8055,7 +8055,7 @@
             "y": 682
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Woo/woo_fireball.png",
+          "texture": "res://assets/HD_Woo/woo_fireball.webp",
           "time_seconds": 0.266667
         },
         {
@@ -8068,7 +8068,7 @@
             "y": 682
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Woo/woo_fireball.png",
+          "texture": "res://assets/HD_Woo/woo_fireball.webp",
           "time_seconds": 0.333333
         },
         {
@@ -8081,7 +8081,7 @@
             "y": 1364
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Woo/woo_fireball.png",
+          "texture": "res://assets/HD_Woo/woo_fireball.webp",
           "time_seconds": 0.466667
         },
         {
@@ -8094,7 +8094,7 @@
             "y": 1364
           },
           "sprite_anim": "fireball",
-          "texture": "res://assets/HD_Woo/woo_fireball.png",
+          "texture": "res://assets/HD_Woo/woo_fireball.webp",
           "time_seconds": 0.633333
         }
       ],
@@ -8268,7 +8268,7 @@
             "y": 0
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Woo/woo_hit.png",
+          "texture": "res://assets/HD_Woo/woo_hit.webp",
           "time_seconds": 0.0
         },
         {
@@ -8281,7 +8281,7 @@
             "y": 0
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Woo/woo_hit.png",
+          "texture": "res://assets/HD_Woo/woo_hit.webp",
           "time_seconds": 0.033333
         },
         {
@@ -8294,7 +8294,7 @@
             "y": 682
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Woo/woo_hit.png",
+          "texture": "res://assets/HD_Woo/woo_hit.webp",
           "time_seconds": 0.066667
         },
         {
@@ -8307,7 +8307,7 @@
             "y": 682
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Woo/woo_hit.png",
+          "texture": "res://assets/HD_Woo/woo_hit.webp",
           "time_seconds": 0.1
         },
         {
@@ -8320,7 +8320,7 @@
             "y": 682
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Woo/woo_hit.png",
+          "texture": "res://assets/HD_Woo/woo_hit.webp",
           "time_seconds": 0.133333
         },
         {
@@ -8333,7 +8333,7 @@
             "y": 1364
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Woo/woo_hit.png",
+          "texture": "res://assets/HD_Woo/woo_hit.webp",
           "time_seconds": 0.166667
         },
         {
@@ -8346,7 +8346,7 @@
             "y": 1364
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Woo/woo_hit.png",
+          "texture": "res://assets/HD_Woo/woo_hit.webp",
           "time_seconds": 0.2
         },
         {
@@ -8359,7 +8359,7 @@
             "y": 1364
           },
           "sprite_anim": "hit",
-          "texture": "res://assets/HD_Woo/woo_hit.png",
+          "texture": "res://assets/HD_Woo/woo_hit.webp",
           "time_seconds": 0.233333
         }
       ],
@@ -9375,7 +9375,7 @@
             "y": 0
           },
           "sprite_anim": "jumpB",
-          "texture": "res://assets/HD_Woo/woo_jumpB.png",
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp",
           "time_seconds": 0.0
         },
         {
@@ -9388,7 +9388,7 @@
             "y": 0
           },
           "sprite_anim": "jumpB",
-          "texture": "res://assets/HD_Woo/woo_jumpB.png",
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp",
           "time_seconds": 0.033333
         },
         {
@@ -9401,7 +9401,7 @@
             "y": 0
           },
           "sprite_anim": "jumpB",
-          "texture": "res://assets/HD_Woo/woo_jumpB.png",
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp",
           "time_seconds": 0.066667
         },
         {
@@ -9414,7 +9414,7 @@
             "y": 682
           },
           "sprite_anim": "jumpB",
-          "texture": "res://assets/HD_Woo/woo_jumpB.png",
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp",
           "time_seconds": 0.133333
         },
         {
@@ -9427,7 +9427,7 @@
             "y": 682
           },
           "sprite_anim": "jumpB",
-          "texture": "res://assets/HD_Woo/woo_jumpB.png",
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp",
           "time_seconds": 0.2
         },
         {
@@ -9440,7 +9440,7 @@
             "y": 682
           },
           "sprite_anim": "jumpB",
-          "texture": "res://assets/HD_Woo/woo_jumpB.png",
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp",
           "time_seconds": 0.3
         },
         {
@@ -9453,7 +9453,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpB",
-          "texture": "res://assets/HD_Woo/woo_jumpB.png",
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp",
           "time_seconds": 0.4
         }
       ],
@@ -9771,7 +9771,7 @@
             "y": 0
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Woo/woo_jumpf.png",
+          "texture": "res://assets/HD_Woo/woo_jumpf.webp",
           "time_seconds": 0.0
         },
         {
@@ -9784,7 +9784,7 @@
             "y": 0
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Woo/woo_jumpf.png",
+          "texture": "res://assets/HD_Woo/woo_jumpf.webp",
           "time_seconds": 0.033333
         },
         {
@@ -9797,7 +9797,7 @@
             "y": 682
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Woo/woo_jumpf.png",
+          "texture": "res://assets/HD_Woo/woo_jumpf.webp",
           "time_seconds": 0.066667
         },
         {
@@ -9810,7 +9810,7 @@
             "y": 682
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Woo/woo_jumpf.png",
+          "texture": "res://assets/HD_Woo/woo_jumpf.webp",
           "time_seconds": 0.1
         },
         {
@@ -9823,7 +9823,7 @@
             "y": 682
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Woo/woo_jumpf.png",
+          "texture": "res://assets/HD_Woo/woo_jumpf.webp",
           "time_seconds": 0.233333
         },
         {
@@ -9836,7 +9836,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Woo/woo_jumpf.png",
+          "texture": "res://assets/HD_Woo/woo_jumpf.webp",
           "time_seconds": 0.5
         },
         {
@@ -9849,7 +9849,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_Woo/woo_jumpf.png",
+          "texture": "res://assets/HD_Woo/woo_jumpf.webp",
           "time_seconds": 0.7
         },
         {
@@ -11352,7 +11352,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_Woo/woo_jumpMK.png",
+          "texture": "res://assets/HD_Woo/woo_jumpMK.webp",
           "time_seconds": 0.0
         },
         {
@@ -11365,7 +11365,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_Woo/woo_jumpMK.png",
+          "texture": "res://assets/HD_Woo/woo_jumpMK.webp",
           "time_seconds": 0.066667
         },
         {
@@ -11378,7 +11378,7 @@
             "y": 682
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_Woo/woo_jumpMK.png",
+          "texture": "res://assets/HD_Woo/woo_jumpMK.webp",
           "time_seconds": 0.133333
         },
         {
@@ -11391,7 +11391,7 @@
             "y": 682
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_Woo/woo_jumpMK.png",
+          "texture": "res://assets/HD_Woo/woo_jumpMK.webp",
           "time_seconds": 0.2
         },
         {
@@ -11404,7 +11404,7 @@
             "y": 682
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_Woo/woo_jumpMK.png",
+          "texture": "res://assets/HD_Woo/woo_jumpMK.webp",
           "time_seconds": 0.3
         }
       ],
@@ -11822,7 +11822,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMP",
-          "texture": "res://assets/HD_Woo/woo_jumpMP.png",
+          "texture": "res://assets/HD_Woo/woo_jumpMP.webp",
           "time_seconds": 0.0
         },
         {
@@ -11835,7 +11835,7 @@
             "y": 682
           },
           "sprite_anim": "jumpMP",
-          "texture": "res://assets/HD_Woo/woo_jumpMP.png",
+          "texture": "res://assets/HD_Woo/woo_jumpMP.webp",
           "time_seconds": 0.066667
         },
         {
@@ -11848,7 +11848,7 @@
             "y": 682
           },
           "sprite_anim": "jumpMP",
-          "texture": "res://assets/HD_Woo/woo_jumpMP.png",
+          "texture": "res://assets/HD_Woo/woo_jumpMP.webp",
           "time_seconds": 0.1
         },
         {
@@ -11861,7 +11861,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpMP",
-          "texture": "res://assets/HD_Woo/woo_jumpMP.png",
+          "texture": "res://assets/HD_Woo/woo_jumpMP.webp",
           "time_seconds": 0.133333
         }
       ],
@@ -11961,7 +11961,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Woo/jumpv.png",
+          "texture": "res://assets/HD_Woo/jumpv.webp",
           "time_seconds": 0.0
         },
         {
@@ -11974,7 +11974,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Woo/jumpv.png",
+          "texture": "res://assets/HD_Woo/jumpv.webp",
           "time_seconds": 0.066667
         },
         {
@@ -11987,7 +11987,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Woo/jumpv.png",
+          "texture": "res://assets/HD_Woo/jumpv.webp",
           "time_seconds": 0.133333
         },
         {
@@ -12000,7 +12000,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Woo/jumpv.png",
+          "texture": "res://assets/HD_Woo/jumpv.webp",
           "time_seconds": 0.2
         },
         {
@@ -12013,7 +12013,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Woo/jumpv.png",
+          "texture": "res://assets/HD_Woo/jumpv.webp",
           "time_seconds": 0.5
         },
         {
@@ -12026,7 +12026,7 @@
             "y": 682
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Woo/jumpv.png",
+          "texture": "res://assets/HD_Woo/jumpv.webp",
           "time_seconds": 0.566667
         },
         {
@@ -12039,7 +12039,7 @@
             "y": 682
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Woo/jumpv.png",
+          "texture": "res://assets/HD_Woo/jumpv.webp",
           "time_seconds": 0.633333
         },
         {
@@ -12052,7 +12052,7 @@
             "y": 682
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Woo/jumpv.png",
+          "texture": "res://assets/HD_Woo/jumpv.webp",
           "time_seconds": 0.7
         }
       ],
@@ -12297,7 +12297,7 @@
             "y": 0
           },
           "sprite_anim": "knockfly",
-          "texture": "res://assets/HD_Woo/woo_knockfly.png",
+          "texture": "res://assets/HD_Woo/woo_knockfly.webp",
           "time_seconds": 0.0
         },
         {
@@ -12310,7 +12310,7 @@
             "y": 0
           },
           "sprite_anim": "knockfly",
-          "texture": "res://assets/HD_Woo/woo_knockfly.png",
+          "texture": "res://assets/HD_Woo/woo_knockfly.webp",
           "time_seconds": 0.05
         },
         {
@@ -12323,7 +12323,7 @@
             "y": 0
           },
           "sprite_anim": "knockfly",
-          "texture": "res://assets/HD_Woo/woo_knockfly.png",
+          "texture": "res://assets/HD_Woo/woo_knockfly.webp",
           "time_seconds": 0.133333
         },
         {
@@ -12336,7 +12336,7 @@
             "y": 682
           },
           "sprite_anim": "knockfly",
-          "texture": "res://assets/HD_Woo/woo_knockfly.png",
+          "texture": "res://assets/HD_Woo/woo_knockfly.webp",
           "time_seconds": 0.216667
         },
         {
@@ -12349,7 +12349,7 @@
             "y": 682
           },
           "sprite_anim": "knockfly",
-          "texture": "res://assets/HD_Woo/woo_knockfly.png",
+          "texture": "res://assets/HD_Woo/woo_knockfly.webp",
           "time_seconds": 0.283333
         }
       ],
@@ -12466,7 +12466,7 @@
             "y": 0
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Woo/jumpv.png",
+          "texture": "res://assets/HD_Woo/jumpv.webp",
           "time_seconds": 0.0
         },
         {
@@ -12479,7 +12479,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Woo/jumpv.png",
+          "texture": "res://assets/HD_Woo/jumpv.webp",
           "time_seconds": 0.066667
         },
         {
@@ -12492,7 +12492,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpV",
-          "texture": "res://assets/HD_Woo/jumpv.png",
+          "texture": "res://assets/HD_Woo/jumpv.webp",
           "time_seconds": 0.133333
         }
       ],
@@ -12619,7 +12619,7 @@
             "y": 0
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Woo/woo_layground.png",
+          "texture": "res://assets/HD_Woo/woo_layground.webp",
           "time_seconds": 0.0
         },
         {
@@ -12632,7 +12632,7 @@
             "y": 0
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Woo/woo_layground.png",
+          "texture": "res://assets/HD_Woo/woo_layground.webp",
           "time_seconds": 0.033333
         },
         {
@@ -12645,7 +12645,7 @@
             "y": 0
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Woo/woo_layground.png",
+          "texture": "res://assets/HD_Woo/woo_layground.webp",
           "time_seconds": 0.066667
         },
         {
@@ -12658,7 +12658,7 @@
             "y": 682
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Woo/woo_layground.png",
+          "texture": "res://assets/HD_Woo/woo_layground.webp",
           "time_seconds": 0.1
         },
         {
@@ -12671,7 +12671,7 @@
             "y": 682
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Woo/woo_layground.png",
+          "texture": "res://assets/HD_Woo/woo_layground.webp",
           "time_seconds": 0.116667
         },
         {
@@ -12684,7 +12684,7 @@
             "y": 682
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Woo/woo_layground.png",
+          "texture": "res://assets/HD_Woo/woo_layground.webp",
           "time_seconds": 0.133333
         },
         {
@@ -12697,7 +12697,7 @@
             "y": 1364
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Woo/woo_layground.png",
+          "texture": "res://assets/HD_Woo/woo_layground.webp",
           "time_seconds": 0.15
         },
         {
@@ -12710,7 +12710,7 @@
             "y": 1364
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Woo/woo_layground.png",
+          "texture": "res://assets/HD_Woo/woo_layground.webp",
           "time_seconds": 0.166667
         },
         {
@@ -12723,7 +12723,7 @@
             "y": 1364
           },
           "sprite_anim": "layground",
-          "texture": "res://assets/HD_Woo/woo_layground.png",
+          "texture": "res://assets/HD_Woo/woo_layground.webp",
           "time_seconds": 0.183333
         }
       ],
@@ -12886,7 +12886,7 @@
             "y": 0
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Woo/b_walk2.png",
+          "texture": "res://assets/HD_Woo/b_walk2.webp",
           "time_seconds": 0.0
         },
         {
@@ -12899,7 +12899,7 @@
             "y": 0
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Woo/b_walk2.png",
+          "texture": "res://assets/HD_Woo/b_walk2.webp",
           "time_seconds": 0.033333
         },
         {
@@ -12912,7 +12912,7 @@
             "y": 682
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Woo/b_walk2.png",
+          "texture": "res://assets/HD_Woo/b_walk2.webp",
           "time_seconds": 0.1
         },
         {
@@ -12925,7 +12925,7 @@
             "y": 682
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Woo/b_walk2.png",
+          "texture": "res://assets/HD_Woo/b_walk2.webp",
           "time_seconds": 0.2
         },
         {
@@ -12938,7 +12938,7 @@
             "y": 1364
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Woo/b_walk2.png",
+          "texture": "res://assets/HD_Woo/b_walk2.webp",
           "time_seconds": 0.266667
         },
         {
@@ -12951,7 +12951,7 @@
             "y": 1364
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Woo/b_walk2.png",
+          "texture": "res://assets/HD_Woo/b_walk2.webp",
           "time_seconds": 0.333333
         },
         {
@@ -12964,7 +12964,7 @@
             "y": 0
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Woo/b_walk2.png",
+          "texture": "res://assets/HD_Woo/b_walk2.webp",
           "time_seconds": 0.433333
         },
         {
@@ -12977,7 +12977,7 @@
             "y": 682
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Woo/b_walk2.png",
+          "texture": "res://assets/HD_Woo/b_walk2.webp",
           "time_seconds": 0.466667
         },
         {
@@ -12990,7 +12990,7 @@
             "y": 1364
           },
           "sprite_anim": "walkB",
-          "texture": "res://assets/HD_Woo/b_walk2.png",
+          "texture": "res://assets/HD_Woo/b_walk2.webp",
           "time_seconds": 0.533333
         }
       ],
@@ -13155,7 +13155,7 @@
             "y": 682
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Woo/woowalk1.png",
+          "texture": "res://assets/HD_Woo/woowalk1.webp",
           "time_seconds": 0.0
         },
         {
@@ -13168,7 +13168,7 @@
             "y": 682
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Woo/woowalk1.png",
+          "texture": "res://assets/HD_Woo/woowalk1.webp",
           "time_seconds": 0.1
         },
         {
@@ -13181,7 +13181,7 @@
             "y": 682
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Woo/woowalk1.png",
+          "texture": "res://assets/HD_Woo/woowalk1.webp",
           "time_seconds": 0.2
         },
         {
@@ -13194,7 +13194,7 @@
             "y": 1364
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Woo/woowalk1.png",
+          "texture": "res://assets/HD_Woo/woowalk1.webp",
           "time_seconds": 0.3
         },
         {
@@ -13207,7 +13207,7 @@
             "y": 1364
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Woo/woowalk1.png",
+          "texture": "res://assets/HD_Woo/woowalk1.webp",
           "time_seconds": 0.4
         },
         {
@@ -13220,7 +13220,7 @@
             "y": 1364
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Woo/woowalk1.png",
+          "texture": "res://assets/HD_Woo/woowalk1.webp",
           "time_seconds": 0.5
         },
         {
@@ -13233,7 +13233,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Woo/woowalk2.png",
+          "texture": "res://assets/HD_Woo/woowalk2.webp",
           "time_seconds": 0.6
         },
         {
@@ -13246,7 +13246,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Woo/woowalk2.png",
+          "texture": "res://assets/HD_Woo/woowalk2.webp",
           "time_seconds": 0.7
         },
         {
@@ -13259,7 +13259,7 @@
             "y": 0
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Woo/woowalk2.png",
+          "texture": "res://assets/HD_Woo/woowalk2.webp",
           "time_seconds": 0.8
         },
         {
@@ -13272,7 +13272,7 @@
             "y": 682
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Woo/woowalk2.png",
+          "texture": "res://assets/HD_Woo/woowalk2.webp",
           "time_seconds": 0.9
         },
         {
@@ -13285,7 +13285,7 @@
             "y": 682
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Woo/woowalk2.png",
+          "texture": "res://assets/HD_Woo/woowalk2.webp",
           "time_seconds": 1.0
         },
         {
@@ -13298,7 +13298,7 @@
             "y": 682
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Woo/woowalk2.png",
+          "texture": "res://assets/HD_Woo/woowalk2.webp",
           "time_seconds": 1.1
         },
         {
@@ -13311,7 +13311,7 @@
             "y": 1364
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Woo/woowalk2.png",
+          "texture": "res://assets/HD_Woo/woowalk2.webp",
           "time_seconds": 1.2
         },
         {
@@ -13324,7 +13324,7 @@
             "y": 1364
           },
           "sprite_anim": "walkF",
-          "texture": "res://assets/HD_Woo/woowalk2.png",
+          "texture": "res://assets/HD_Woo/woowalk2.webp",
           "time_seconds": 1.3
         }
       ],
@@ -13778,7 +13778,7 @@
             "y": 0
           },
           "sprite_anim": "powerkk",
-          "texture": "res://assets/HD_Woo/woo_powerkk.png",
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp",
           "time_seconds": 0.0
         },
         {
@@ -13791,7 +13791,7 @@
             "y": 682
           },
           "sprite_anim": "powerkk",
-          "texture": "res://assets/HD_Woo/woo_powerkk.png",
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp",
           "time_seconds": 0.1
         },
         {
@@ -13804,7 +13804,7 @@
             "y": 0
           },
           "sprite_anim": "powerkk",
-          "texture": "res://assets/HD_Woo/woo_powerkk.png",
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp",
           "time_seconds": 0.2
         },
         {
@@ -13817,7 +13817,7 @@
             "y": 682
           },
           "sprite_anim": "powerkk",
-          "texture": "res://assets/HD_Woo/woo_powerkk.png",
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp",
           "time_seconds": 0.3
         },
         {
@@ -13830,7 +13830,7 @@
             "y": 682
           },
           "sprite_anim": "powerkk",
-          "texture": "res://assets/HD_Woo/woo_powerkk.png",
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp",
           "time_seconds": 0.733333
         },
         {
@@ -13843,7 +13843,7 @@
             "y": 1364
           },
           "sprite_anim": "powerkk",
-          "texture": "res://assets/HD_Woo/woo_powerkk.png",
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp",
           "time_seconds": 0.8
         },
         {
@@ -13856,7 +13856,7 @@
             "y": 1364
           },
           "sprite_anim": "powerkk",
-          "texture": "res://assets/HD_Woo/woo_powerkk.png",
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp",
           "time_seconds": 0.866667
         }
       ],
@@ -14378,7 +14378,7 @@
             "y": 0
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Woo/woo_st_hk.png",
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp",
           "time_seconds": 0.0
         },
         {
@@ -14391,7 +14391,7 @@
             "y": 0
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Woo/woo_st_hk.png",
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp",
           "time_seconds": 0.066667
         },
         {
@@ -14404,7 +14404,7 @@
             "y": 0
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Woo/woo_st_hk.png",
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp",
           "time_seconds": 0.1
         },
         {
@@ -14417,7 +14417,7 @@
             "y": 682
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Woo/woo_st_hk.png",
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp",
           "time_seconds": 0.15
         },
         {
@@ -14430,7 +14430,7 @@
             "y": 682
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Woo/woo_st_hk.png",
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp",
           "time_seconds": 0.25
         },
         {
@@ -14443,7 +14443,7 @@
             "y": 682
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Woo/woo_st_hk.png",
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp",
           "time_seconds": 0.366667
         },
         {
@@ -14456,7 +14456,7 @@
             "y": 1364
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Woo/woo_st_hk.png",
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp",
           "time_seconds": 0.433333
         },
         {
@@ -14469,7 +14469,7 @@
             "y": 1364
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Woo/woo_st_hk.png",
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp",
           "time_seconds": 0.5
         },
         {
@@ -14482,7 +14482,7 @@
             "y": 1364
           },
           "sprite_anim": "st_hk",
-          "texture": "res://assets/HD_Woo/woo_st_hk.png",
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp",
           "time_seconds": 0.566667
         }
       ],
@@ -14861,7 +14861,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Woo/st_hp1.png",
+          "texture": "res://assets/HD_Woo/st_hp1.webp",
           "time_seconds": 0.0
         },
         {
@@ -14874,7 +14874,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Woo/st_hp2.png",
+          "texture": "res://assets/HD_Woo/st_hp2.webp",
           "time_seconds": 0.016667
         },
         {
@@ -14887,7 +14887,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Woo/st_hp1.png",
+          "texture": "res://assets/HD_Woo/st_hp1.webp",
           "time_seconds": 0.033333
         },
         {
@@ -14900,7 +14900,7 @@
             "y": 1364
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Woo/st_hp1.png",
+          "texture": "res://assets/HD_Woo/st_hp1.webp",
           "time_seconds": 0.05
         },
         {
@@ -14913,7 +14913,7 @@
             "y": 1364
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Woo/st_hp1.png",
+          "texture": "res://assets/HD_Woo/st_hp1.webp",
           "time_seconds": 0.066667
         },
         {
@@ -14926,7 +14926,7 @@
             "y": 0
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Woo/st_hp2.png",
+          "texture": "res://assets/HD_Woo/st_hp2.webp",
           "time_seconds": 0.1
         },
         {
@@ -14939,7 +14939,7 @@
             "y": 682
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Woo/st_hp2.png",
+          "texture": "res://assets/HD_Woo/st_hp2.webp",
           "time_seconds": 0.166667
         },
         {
@@ -14952,7 +14952,7 @@
             "y": 1364
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Woo/st_hp1.png",
+          "texture": "res://assets/HD_Woo/st_hp1.webp",
           "time_seconds": 0.25
         },
         {
@@ -14965,7 +14965,7 @@
             "y": 1364
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Woo/st_hp1.png",
+          "texture": "res://assets/HD_Woo/st_hp1.webp",
           "time_seconds": 0.316667
         },
         {
@@ -14978,7 +14978,7 @@
             "y": 1364
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Woo/st_hp1.png",
+          "texture": "res://assets/HD_Woo/st_hp1.webp",
           "time_seconds": 0.4
         },
         {
@@ -14991,7 +14991,7 @@
             "y": 1364
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Woo/st_hp2.png",
+          "texture": "res://assets/HD_Woo/st_hp2.webp",
           "time_seconds": 0.5
         },
         {
@@ -15004,7 +15004,7 @@
             "y": 1364
           },
           "sprite_anim": "st_hp",
-          "texture": "res://assets/HD_Woo/st_hp2.png",
+          "texture": "res://assets/HD_Woo/st_hp2.webp",
           "time_seconds": 0.566667
         }
       ],
@@ -15424,7 +15424,7 @@
             "y": 0
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Woo/woo_lk.png",
+          "texture": "res://assets/HD_Woo/woo_lk.webp",
           "time_seconds": 0.0
         },
         {
@@ -15437,7 +15437,7 @@
             "y": 0
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Woo/woo_lk.png",
+          "texture": "res://assets/HD_Woo/woo_lk.webp",
           "time_seconds": 0.016667
         },
         {
@@ -15450,7 +15450,7 @@
             "y": 682
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Woo/woo_lk.png",
+          "texture": "res://assets/HD_Woo/woo_lk.webp",
           "time_seconds": 0.05
         },
         {
@@ -15463,7 +15463,7 @@
             "y": 682
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Woo/woo_lk.png",
+          "texture": "res://assets/HD_Woo/woo_lk.webp",
           "time_seconds": 0.1
         },
         {
@@ -15476,7 +15476,7 @@
             "y": 682
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Woo/woo_lk.png",
+          "texture": "res://assets/HD_Woo/woo_lk.webp",
           "time_seconds": 0.183333
         },
         {
@@ -15489,7 +15489,7 @@
             "y": 1364
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Woo/woo_lk.png",
+          "texture": "res://assets/HD_Woo/woo_lk.webp",
           "time_seconds": 0.2
         },
         {
@@ -15502,7 +15502,7 @@
             "y": 1364
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Woo/woo_lk.png",
+          "texture": "res://assets/HD_Woo/woo_lk.webp",
           "time_seconds": 0.233333
         },
         {
@@ -15515,7 +15515,7 @@
             "y": 1364
           },
           "sprite_anim": "st_lk",
-          "texture": "res://assets/HD_Woo/woo_lk.png",
+          "texture": "res://assets/HD_Woo/woo_lk.webp",
           "time_seconds": 0.266667
         }
       ],
@@ -15928,7 +15928,7 @@
             "y": 0
           },
           "sprite_anim": "st_lp",
-          "texture": "res://assets/HD_Woo/woo_lp.png",
+          "texture": "res://assets/HD_Woo/woo_lp.webp",
           "time_seconds": 0.0
         },
         {
@@ -15941,7 +15941,7 @@
             "y": 682
           },
           "sprite_anim": "st_lp",
-          "texture": "res://assets/HD_Woo/woo_lp.png",
+          "texture": "res://assets/HD_Woo/woo_lp.webp",
           "time_seconds": 0.033333
         },
         {
@@ -15954,7 +15954,7 @@
             "y": 682
           },
           "sprite_anim": "st_lp",
-          "texture": "res://assets/HD_Woo/woo_lp.png",
+          "texture": "res://assets/HD_Woo/woo_lp.webp",
           "time_seconds": 0.066667
         },
         {
@@ -15967,7 +15967,7 @@
             "y": 682
           },
           "sprite_anim": "st_lp",
-          "texture": "res://assets/HD_Woo/woo_lp.png",
+          "texture": "res://assets/HD_Woo/woo_lp.webp",
           "time_seconds": 0.1
         },
         {
@@ -15980,7 +15980,7 @@
             "y": 1364
           },
           "sprite_anim": "st_lp",
-          "texture": "res://assets/HD_Woo/woo_lp.png",
+          "texture": "res://assets/HD_Woo/woo_lp.webp",
           "time_seconds": 0.15
         },
         {
@@ -15993,7 +15993,7 @@
             "y": 1364
           },
           "sprite_anim": "st_lp",
-          "texture": "res://assets/HD_Woo/woo_lp.png",
+          "texture": "res://assets/HD_Woo/woo_lp.webp",
           "time_seconds": 0.2
         }
       ],
@@ -16474,7 +16474,7 @@
             "y": 1364
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Woo/woo_stMK.png",
+          "texture": "res://assets/HD_Woo/woo_stMK.webp",
           "time_seconds": 0.0
         },
         {
@@ -16487,7 +16487,7 @@
             "y": 1364
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Woo/woo_stMK.png",
+          "texture": "res://assets/HD_Woo/woo_stMK.webp",
           "time_seconds": 0.1
         },
         {
@@ -16500,7 +16500,7 @@
             "y": 0
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Woo/woo_stMK.png",
+          "texture": "res://assets/HD_Woo/woo_stMK.webp",
           "time_seconds": 0.133333
         },
         {
@@ -16513,7 +16513,7 @@
             "y": 682
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Woo/woo_stMK.png",
+          "texture": "res://assets/HD_Woo/woo_stMK.webp",
           "time_seconds": 0.2
         },
         {
@@ -16526,7 +16526,7 @@
             "y": 682
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Woo/woo_stMK.png",
+          "texture": "res://assets/HD_Woo/woo_stMK.webp",
           "time_seconds": 0.266667
         },
         {
@@ -16539,7 +16539,7 @@
             "y": 682
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Woo/woo_stMK.png",
+          "texture": "res://assets/HD_Woo/woo_stMK.webp",
           "time_seconds": 0.433333
         },
         {
@@ -16552,7 +16552,7 @@
             "y": 1364
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Woo/woo_stMK.png",
+          "texture": "res://assets/HD_Woo/woo_stMK.webp",
           "time_seconds": 0.5
         },
         {
@@ -16565,7 +16565,7 @@
             "y": 1364
           },
           "sprite_anim": "stMK",
-          "texture": "res://assets/HD_Woo/woo_stMK.png",
+          "texture": "res://assets/HD_Woo/woo_stMK.webp",
           "time_seconds": 0.566667
         }
       ],
@@ -16918,7 +16918,7 @@
             "y": 0
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Woo/woo_mp.png",
+          "texture": "res://assets/HD_Woo/woo_mp.webp",
           "time_seconds": 0.0
         },
         {
@@ -16931,7 +16931,7 @@
             "y": 1364
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Woo/woo_mp.png",
+          "texture": "res://assets/HD_Woo/woo_mp.webp",
           "time_seconds": 0.033333
         },
         {
@@ -16944,7 +16944,7 @@
             "y": 0
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Woo/woo_mp.png",
+          "texture": "res://assets/HD_Woo/woo_mp.webp",
           "time_seconds": 0.066667
         },
         {
@@ -16957,7 +16957,7 @@
             "y": 682
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Woo/woo_mp.png",
+          "texture": "res://assets/HD_Woo/woo_mp.webp",
           "time_seconds": 0.133333
         },
         {
@@ -16970,7 +16970,7 @@
             "y": 682
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Woo/woo_mp.png",
+          "texture": "res://assets/HD_Woo/woo_mp.webp",
           "time_seconds": 0.166667
         },
         {
@@ -16983,7 +16983,7 @@
             "y": 682
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Woo/woo_mp.png",
+          "texture": "res://assets/HD_Woo/woo_mp.webp",
           "time_seconds": 0.2
         },
         {
@@ -16996,7 +16996,7 @@
             "y": 1364
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Woo/woo_mp.png",
+          "texture": "res://assets/HD_Woo/woo_mp.webp",
           "time_seconds": 0.233333
         },
         {
@@ -17009,7 +17009,7 @@
             "y": 1364
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Woo/woo_mp.png",
+          "texture": "res://assets/HD_Woo/woo_mp.webp",
           "time_seconds": 0.3
         },
         {
@@ -17022,7 +17022,7 @@
             "y": 1364
           },
           "sprite_anim": "stMP",
-          "texture": "res://assets/HD_Woo/woo_mp.png",
+          "texture": "res://assets/HD_Woo/woo_mp.webp",
           "time_seconds": 0.366667
         }
       ],
@@ -17948,7 +17948,7 @@
             "y": 0
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Woo/woo_wakeup.png",
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp",
           "time_seconds": 0.0
         },
         {
@@ -17961,7 +17961,7 @@
             "y": 0
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Woo/woo_wakeup.png",
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp",
           "time_seconds": 0.05
         },
         {
@@ -17974,7 +17974,7 @@
             "y": 0
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Woo/woo_wakeup.png",
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp",
           "time_seconds": 0.133333
         },
         {
@@ -17987,7 +17987,7 @@
             "y": 682
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Woo/woo_wakeup.png",
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp",
           "time_seconds": 0.216667
         },
         {
@@ -18000,7 +18000,7 @@
             "y": 682
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Woo/woo_wakeup.png",
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp",
           "time_seconds": 0.283333
         },
         {
@@ -18013,7 +18013,7 @@
             "y": 682
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Woo/woo_wakeup.png",
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp",
           "time_seconds": 0.35
         },
         {
@@ -18026,7 +18026,7 @@
             "y": 1364
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Woo/woo_wakeup.png",
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp",
           "time_seconds": 0.4
         },
         {
@@ -18039,7 +18039,7 @@
             "y": 1364
           },
           "sprite_anim": "wakeup",
-          "texture": "res://assets/HD_Woo/woo_wakeup.png",
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp",
           "time_seconds": 0.45
         }
       ],
@@ -18297,7 +18297,7 @@
         1.0,
         1.0
       ],
-      "texture": "res://assets/Davis2.png",
+      "texture": "res://assets/Davis2.webp",
       "vframes": 19,
       "visible": false
     }
@@ -18678,7 +18678,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/214start.png"
+          "texture": "res://assets/HD_Woo/214start.webp"
         },
         {
           "duration": 1.0,
@@ -18688,7 +18688,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/214K2.png"
+          "texture": "res://assets/HD_Woo/214K2.webp"
         },
         {
           "duration": 1.0,
@@ -18698,7 +18698,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/214K2.png"
+          "texture": "res://assets/HD_Woo/214K2.webp"
         },
         {
           "duration": 1.0,
@@ -18708,7 +18708,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/214_mid.png"
+          "texture": "res://assets/HD_Woo/214_mid.webp"
         },
         {
           "duration": 1.0,
@@ -18718,7 +18718,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/214start.png"
+          "texture": "res://assets/HD_Woo/214start.webp"
         },
         {
           "duration": 1.0,
@@ -18728,7 +18728,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/214K2.png"
+          "texture": "res://assets/HD_Woo/214K2.webp"
         },
         {
           "duration": 1.0,
@@ -18738,7 +18738,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/214K2.png"
+          "texture": "res://assets/HD_Woo/214K2.webp"
         },
         {
           "duration": 1.0,
@@ -18748,7 +18748,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/214K2.png"
+          "texture": "res://assets/HD_Woo/214K2.webp"
         },
         {
           "duration": 1.0,
@@ -18758,7 +18758,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/214K2.png"
+          "texture": "res://assets/HD_Woo/214K2.webp"
         },
         {
           "duration": 1.0,
@@ -18768,7 +18768,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/214K2.png"
+          "texture": "res://assets/HD_Woo/214K2.webp"
         },
         {
           "duration": 1.0,
@@ -18778,7 +18778,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/214_mid.png"
+          "texture": "res://assets/HD_Woo/214_mid.webp"
         },
         {
           "duration": 1.0,
@@ -18788,7 +18788,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/214K2.png"
+          "texture": "res://assets/HD_Woo/214K2.webp"
         },
         {
           "duration": 1.0,
@@ -18798,7 +18798,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/214K2.png"
+          "texture": "res://assets/HD_Woo/214K2.webp"
         },
         {
           "duration": 1.0,
@@ -18808,7 +18808,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/214_land.png"
+          "texture": "res://assets/HD_Woo/214_land.webp"
         },
         {
           "duration": 1.0,
@@ -18818,7 +18818,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/214_land.png"
+          "texture": "res://assets/HD_Woo/214_land.webp"
         },
         {
           "duration": 1.0,
@@ -18828,7 +18828,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/214_land.png"
+          "texture": "res://assets/HD_Woo/214_land.webp"
         },
         {
           "duration": 1.0,
@@ -18838,7 +18838,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_land.png"
+          "texture": "res://assets/HD_Woo/woo_land.webp"
         },
         {
           "duration": 1.0,
@@ -18848,7 +18848,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_land.png"
+          "texture": "res://assets/HD_Woo/woo_land.webp"
         },
         {
           "duration": 1.0,
@@ -18858,7 +18858,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_land.png"
+          "texture": "res://assets/HD_Woo/woo_land.webp"
         }
       ],
       "loop": true,
@@ -18875,7 +18875,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -18885,7 +18885,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -18895,7 +18895,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -18905,7 +18905,7 @@
             "x": 2046,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -18915,7 +18915,7 @@
             "x": 2728,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -18925,7 +18925,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -18935,7 +18935,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -18945,7 +18945,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -18955,7 +18955,7 @@
             "x": 2046,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -18965,7 +18965,7 @@
             "x": 2728,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -18975,7 +18975,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -18985,7 +18985,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -18995,7 +18995,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -19005,7 +19005,7 @@
             "x": 2046,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -19015,7 +19015,7 @@
             "x": 2728,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -19025,7 +19025,7 @@
             "x": 0,
             "y": 2046
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -19035,7 +19035,7 @@
             "x": 682,
             "y": 2046
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -19045,7 +19045,7 @@
             "x": 1364,
             "y": 2046
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -19055,7 +19055,7 @@
             "x": 2046,
             "y": 2046
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         },
         {
           "duration": 1.0,
@@ -19065,7 +19065,7 @@
             "x": 2728,
             "y": 2046
           },
-          "texture": "res://assets/HD_Woo/woo_623k.png"
+          "texture": "res://assets/HD_Woo/woo_623k.webp"
         }
       ],
       "loop": true,
@@ -19082,7 +19082,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/idle2.png"
+          "texture": "res://assets/HD_Woo/idle2.webp"
         }
       ],
       "loop": true,
@@ -19099,7 +19099,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_air_reset.png"
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp"
         },
         {
           "duration": 1.0,
@@ -19109,7 +19109,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_air_reset.png"
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp"
         },
         {
           "duration": 1.0,
@@ -19119,7 +19119,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_air_reset.png"
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp"
         },
         {
           "duration": 1.0,
@@ -19129,7 +19129,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_air_reset.png"
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp"
         },
         {
           "duration": 1.0,
@@ -19139,7 +19139,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_air_reset.png"
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp"
         },
         {
           "duration": 1.0,
@@ -19149,7 +19149,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_air_reset.png"
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp"
         },
         {
           "duration": 1.0,
@@ -19159,7 +19159,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_air_reset.png"
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp"
         },
         {
           "duration": 1.0,
@@ -19169,7 +19169,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_air_reset.png"
+          "texture": "res://assets/HD_Woo/woo_air_reset.webp"
         }
       ],
       "loop": true,
@@ -19186,7 +19186,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_bdash.png"
+          "texture": "res://assets/HD_Woo/woo_bdash.webp"
         },
         {
           "duration": 1.0,
@@ -19196,7 +19196,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_bdash.png"
+          "texture": "res://assets/HD_Woo/woo_bdash.webp"
         },
         {
           "duration": 1.0,
@@ -19206,7 +19206,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_bdash.png"
+          "texture": "res://assets/HD_Woo/woo_bdash.webp"
         },
         {
           "duration": 1.0,
@@ -19216,7 +19216,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_bdash.png"
+          "texture": "res://assets/HD_Woo/woo_bdash.webp"
         },
         {
           "duration": 1.0,
@@ -19226,7 +19226,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_bdash.png"
+          "texture": "res://assets/HD_Woo/woo_bdash.webp"
         },
         {
           "duration": 1.0,
@@ -19236,7 +19236,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_bdash.png"
+          "texture": "res://assets/HD_Woo/woo_bdash.webp"
         },
         {
           "duration": 1.0,
@@ -19246,7 +19246,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_bdash.png"
+          "texture": "res://assets/HD_Woo/woo_bdash.webp"
         },
         {
           "duration": 1.0,
@@ -19256,7 +19256,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_bdash.png"
+          "texture": "res://assets/HD_Woo/woo_bdash.webp"
         }
       ],
       "loop": true,
@@ -19273,7 +19273,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_block.png"
+          "texture": "res://assets/HD_Woo/woo_block.webp"
         },
         {
           "duration": 1.0,
@@ -19283,7 +19283,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_block.png"
+          "texture": "res://assets/HD_Woo/woo_block.webp"
         },
         {
           "duration": 1.0,
@@ -19293,7 +19293,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_block.png"
+          "texture": "res://assets/HD_Woo/woo_block.webp"
         },
         {
           "duration": 1.0,
@@ -19303,7 +19303,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_block.png"
+          "texture": "res://assets/HD_Woo/woo_block.webp"
         },
         {
           "duration": 1.0,
@@ -19313,7 +19313,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_block.png"
+          "texture": "res://assets/HD_Woo/woo_block.webp"
         },
         {
           "duration": 1.0,
@@ -19323,7 +19323,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_block.png"
+          "texture": "res://assets/HD_Woo/woo_block.webp"
         },
         {
           "duration": 1.0,
@@ -19333,7 +19333,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_block.png"
+          "texture": "res://assets/HD_Woo/woo_block.webp"
         },
         {
           "duration": 1.0,
@@ -19343,7 +19343,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_block.png"
+          "texture": "res://assets/HD_Woo/woo_block.webp"
         },
         {
           "duration": 1.0,
@@ -19353,7 +19353,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_block.png"
+          "texture": "res://assets/HD_Woo/woo_block.webp"
         }
       ],
       "loop": false,
@@ -19370,7 +19370,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_cr.png"
+          "texture": "res://assets/HD_Woo/woo_cr.webp"
         },
         {
           "duration": 1.0,
@@ -19380,7 +19380,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_cr.png"
+          "texture": "res://assets/HD_Woo/woo_cr.webp"
         },
         {
           "duration": 1.0,
@@ -19390,7 +19390,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_cr.png"
+          "texture": "res://assets/HD_Woo/woo_cr.webp"
         },
         {
           "duration": 1.0,
@@ -19400,7 +19400,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr.png"
+          "texture": "res://assets/HD_Woo/woo_cr.webp"
         },
         {
           "duration": 1.0,
@@ -19410,7 +19410,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr.png"
+          "texture": "res://assets/HD_Woo/woo_cr.webp"
         },
         {
           "duration": 1.0,
@@ -19420,7 +19420,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr.png"
+          "texture": "res://assets/HD_Woo/woo_cr.webp"
         },
         {
           "duration": 1.0,
@@ -19430,7 +19430,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_cr.png"
+          "texture": "res://assets/HD_Woo/woo_cr.webp"
         },
         {
           "duration": 1.0,
@@ -19440,7 +19440,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_cr.png"
+          "texture": "res://assets/HD_Woo/woo_cr.webp"
         },
         {
           "duration": 1.0,
@@ -19450,7 +19450,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_cr.png"
+          "texture": "res://assets/HD_Woo/woo_cr.webp"
         },
         {
           "duration": 1.0,
@@ -19460,7 +19460,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/214start.png"
+          "texture": "res://assets/HD_Woo/214start.webp"
         }
       ],
       "loop": true,
@@ -19477,7 +19477,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_cr_HK3.png"
+          "texture": "res://assets/HD_Woo/woo_cr_HK3.webp"
         },
         {
           "duration": 1.0,
@@ -19487,7 +19487,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_cr_hk4.png"
+          "texture": "res://assets/HD_Woo/woo_cr_hk4.webp"
         },
         {
           "duration": 1.0,
@@ -19497,7 +19497,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_HK1.png"
+          "texture": "res://assets/HD_Woo/woo_cr_HK1.webp"
         },
         {
           "duration": 1.0,
@@ -19507,7 +19507,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_HK1.png"
+          "texture": "res://assets/HD_Woo/woo_cr_HK1.webp"
         },
         {
           "duration": 1.0,
@@ -19517,7 +19517,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_HK2.png"
+          "texture": "res://assets/HD_Woo/woo_cr_HK2.webp"
         },
         {
           "duration": 1.0,
@@ -19527,7 +19527,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_hk4.png"
+          "texture": "res://assets/HD_Woo/woo_cr_hk4.webp"
         },
         {
           "duration": 1.0,
@@ -19537,7 +19537,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_hk4.png"
+          "texture": "res://assets/HD_Woo/woo_cr_hk4.webp"
         },
         {
           "duration": 1.0,
@@ -19547,7 +19547,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_hk4.png"
+          "texture": "res://assets/HD_Woo/woo_cr_hk4.webp"
         },
         {
           "duration": 1.0,
@@ -19557,7 +19557,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_cr_hk4.png"
+          "texture": "res://assets/HD_Woo/woo_cr_hk4.webp"
         },
         {
           "duration": 1.0,
@@ -19567,7 +19567,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_HK1.png"
+          "texture": "res://assets/HD_Woo/woo_cr_HK1.webp"
         },
         {
           "duration": 1.0,
@@ -19577,7 +19577,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_HK2.png"
+          "texture": "res://assets/HD_Woo/woo_cr_HK2.webp"
         },
         {
           "duration": 1.0,
@@ -19587,7 +19587,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_cr_HK1.png"
+          "texture": "res://assets/HD_Woo/woo_cr_HK1.webp"
         },
         {
           "duration": 1.0,
@@ -19597,7 +19597,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_cr_HK1.png"
+          "texture": "res://assets/HD_Woo/woo_cr_HK1.webp"
         }
       ],
       "loop": true,
@@ -19614,7 +19614,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr.png"
+          "texture": "res://assets/HD_Woo/woo_cr.webp"
         },
         {
           "duration": 1.0,
@@ -19624,7 +19624,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_cr.png"
+          "texture": "res://assets/HD_Woo/woo_cr.webp"
         },
         {
           "duration": 1.0,
@@ -19634,7 +19634,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/cr_HP.png"
+          "texture": "res://assets/HD_Woo/cr_HP.webp"
         },
         {
           "duration": 1.0,
@@ -19644,7 +19644,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/cr_HP.png"
+          "texture": "res://assets/HD_Woo/cr_HP.webp"
         },
         {
           "duration": 1.0,
@@ -19654,7 +19654,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/cr_HP.png"
+          "texture": "res://assets/HD_Woo/cr_HP.webp"
         },
         {
           "duration": 1.0,
@@ -19664,7 +19664,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/cr_HP.png"
+          "texture": "res://assets/HD_Woo/cr_HP.webp"
         },
         {
           "duration": 1.0,
@@ -19674,7 +19674,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/cr_HP.png"
+          "texture": "res://assets/HD_Woo/cr_HP.webp"
         },
         {
           "duration": 1.0,
@@ -19684,7 +19684,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/cr_HP.png"
+          "texture": "res://assets/HD_Woo/cr_HP.webp"
         }
       ],
       "loop": true,
@@ -19701,7 +19701,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_cr_blk1.png"
+          "texture": "res://assets/HD_Woo/woo_cr_blk1.webp"
         },
         {
           "duration": 1.0,
@@ -19711,7 +19711,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_cr_blk1.png"
+          "texture": "res://assets/HD_Woo/woo_cr_blk1.webp"
         },
         {
           "duration": 1.0,
@@ -19721,7 +19721,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_cr_blk1.png"
+          "texture": "res://assets/HD_Woo/woo_cr_blk1.webp"
         },
         {
           "duration": 1.0,
@@ -19731,7 +19731,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_blk1.png"
+          "texture": "res://assets/HD_Woo/woo_cr_blk1.webp"
         },
         {
           "duration": 1.0,
@@ -19741,7 +19741,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_blk2.png"
+          "texture": "res://assets/HD_Woo/woo_cr_blk2.webp"
         },
         {
           "duration": 1.0,
@@ -19751,7 +19751,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_blk2.png"
+          "texture": "res://assets/HD_Woo/woo_cr_blk2.webp"
         },
         {
           "duration": 1.0,
@@ -19761,7 +19761,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_blk2.png"
+          "texture": "res://assets/HD_Woo/woo_cr_blk2.webp"
         },
         {
           "duration": 1.0,
@@ -19771,7 +19771,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_cr_blk2.png"
+          "texture": "res://assets/HD_Woo/woo_cr_blk2.webp"
         }
       ],
       "loop": true,
@@ -19788,7 +19788,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_cr.png"
+          "texture": "res://assets/HD_Woo/woo_cr.webp"
         },
         {
           "duration": 1.0,
@@ -19798,7 +19798,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_cr.png"
+          "texture": "res://assets/HD_Woo/woo_cr.webp"
         },
         {
           "duration": 1.0,
@@ -19808,7 +19808,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_cr.png"
+          "texture": "res://assets/HD_Woo/woo_cr.webp"
         }
       ],
       "loop": true,
@@ -19825,7 +19825,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_cr_lp.png"
+          "texture": "res://assets/HD_Woo/woo_cr_lp.webp"
         },
         {
           "duration": 1.0,
@@ -19835,7 +19835,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_cr_lp.png"
+          "texture": "res://assets/HD_Woo/woo_cr_lp.webp"
         },
         {
           "duration": 1.0,
@@ -19845,7 +19845,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_lp.png"
+          "texture": "res://assets/HD_Woo/woo_cr_lp.webp"
         },
         {
           "duration": 1.0,
@@ -19855,7 +19855,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_lp.png"
+          "texture": "res://assets/HD_Woo/woo_cr_lp.webp"
         },
         {
           "duration": 1.0,
@@ -19865,7 +19865,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_lp.png"
+          "texture": "res://assets/HD_Woo/woo_cr_lp.webp"
         },
         {
           "duration": 1.0,
@@ -19875,7 +19875,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_cr_lp.png"
+          "texture": "res://assets/HD_Woo/woo_cr_lp.webp"
         },
         {
           "duration": 1.0,
@@ -19885,7 +19885,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_cr_lp.png"
+          "texture": "res://assets/HD_Woo/woo_cr_lp.webp"
         }
       ],
       "loop": true,
@@ -19902,7 +19902,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_mk.png"
+          "texture": "res://assets/HD_Woo/woo_cr_mk.webp"
         },
         {
           "duration": 1.0,
@@ -19912,7 +19912,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_mk.png"
+          "texture": "res://assets/HD_Woo/woo_cr_mk.webp"
         },
         {
           "duration": 1.0,
@@ -19922,7 +19922,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_mk.png"
+          "texture": "res://assets/HD_Woo/woo_cr_mk.webp"
         },
         {
           "duration": 1.0,
@@ -19932,7 +19932,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_cr_mk.png"
+          "texture": "res://assets/HD_Woo/woo_cr_mk.webp"
         },
         {
           "duration": 1.0,
@@ -19942,7 +19942,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_cr_mk.png"
+          "texture": "res://assets/HD_Woo/woo_cr_mk.webp"
         }
       ],
       "loop": true,
@@ -19959,7 +19959,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/cr_mp2.png"
+          "texture": "res://assets/HD_Woo/cr_mp2.webp"
         },
         {
           "duration": 1.0,
@@ -19969,7 +19969,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/cr_mp2.png"
+          "texture": "res://assets/HD_Woo/cr_mp2.webp"
         },
         {
           "duration": 1.0,
@@ -19979,7 +19979,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/cr_mp2.png"
+          "texture": "res://assets/HD_Woo/cr_mp2.webp"
         },
         {
           "duration": 1.0,
@@ -19989,7 +19989,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/cr_mp2.png"
+          "texture": "res://assets/HD_Woo/cr_mp2.webp"
         },
         {
           "duration": 1.0,
@@ -19999,7 +19999,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/cr_mp2.png"
+          "texture": "res://assets/HD_Woo/cr_mp2.webp"
         },
         {
           "duration": 1.0,
@@ -20009,7 +20009,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/cr_mp2.png"
+          "texture": "res://assets/HD_Woo/cr_mp2.webp"
         },
         {
           "duration": 1.0,
@@ -20019,7 +20019,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/cr_mp2.png"
+          "texture": "res://assets/HD_Woo/cr_mp2.webp"
         }
       ],
       "loop": true,
@@ -20036,7 +20036,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_dash.png"
+          "texture": "res://assets/HD_Woo/woo_dash.webp"
         },
         {
           "duration": 1.0,
@@ -20046,7 +20046,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_dash.png"
+          "texture": "res://assets/HD_Woo/woo_dash.webp"
         },
         {
           "duration": 1.0,
@@ -20056,7 +20056,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_dash.png"
+          "texture": "res://assets/HD_Woo/woo_dash.webp"
         },
         {
           "duration": 1.0,
@@ -20066,7 +20066,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_dash.png"
+          "texture": "res://assets/HD_Woo/woo_dash.webp"
         },
         {
           "duration": 1.0,
@@ -20076,7 +20076,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_dash.png"
+          "texture": "res://assets/HD_Woo/woo_dash.webp"
         },
         {
           "duration": 1.0,
@@ -20086,7 +20086,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_dash.png"
+          "texture": "res://assets/HD_Woo/woo_dash.webp"
         },
         {
           "duration": 1.0,
@@ -20096,7 +20096,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_dash.png"
+          "texture": "res://assets/HD_Woo/woo_dash.webp"
         },
         {
           "duration": 1.0,
@@ -20106,7 +20106,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_dash.png"
+          "texture": "res://assets/HD_Woo/woo_dash.webp"
         },
         {
           "duration": 1.0,
@@ -20116,7 +20116,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_dash.png"
+          "texture": "res://assets/HD_Woo/woo_dash.webp"
         }
       ],
       "loop": true,
@@ -20133,7 +20133,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_dp.png"
+          "texture": "res://assets/HD_Woo/woo_dp.webp"
         },
         {
           "duration": 1.0,
@@ -20143,7 +20143,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_dp.png"
+          "texture": "res://assets/HD_Woo/woo_dp.webp"
         },
         {
           "duration": 1.0,
@@ -20153,7 +20153,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_dp.png"
+          "texture": "res://assets/HD_Woo/woo_dp.webp"
         },
         {
           "duration": 1.0,
@@ -20163,7 +20163,7 @@
             "x": 0,
             "y": 1138
           },
-          "texture": "res://assets/HD_Woo/woo_dp.png"
+          "texture": "res://assets/HD_Woo/woo_dp.webp"
         },
         {
           "duration": 1.0,
@@ -20173,7 +20173,7 @@
             "x": 2046,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_dp.png"
+          "texture": "res://assets/HD_Woo/woo_dp.webp"
         },
         {
           "duration": 1.0,
@@ -20183,7 +20183,7 @@
             "x": 2046,
             "y": 1138
           },
-          "texture": "res://assets/HD_Woo/woo_dp.png"
+          "texture": "res://assets/HD_Woo/woo_dp.webp"
         },
         {
           "duration": 1.0,
@@ -20193,7 +20193,7 @@
             "x": 682,
             "y": 1138
           },
-          "texture": "res://assets/HD_Woo/woo_dp.png"
+          "texture": "res://assets/HD_Woo/woo_dp.webp"
         },
         {
           "duration": 1.0,
@@ -20203,7 +20203,7 @@
             "x": 1364,
             "y": 1138
           },
-          "texture": "res://assets/HD_Woo/woo_dp.png"
+          "texture": "res://assets/HD_Woo/woo_dp.webp"
         }
       ],
       "loop": true,
@@ -20220,7 +20220,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_fireball.png"
+          "texture": "res://assets/HD_Woo/woo_fireball.webp"
         },
         {
           "duration": 1.0,
@@ -20230,7 +20230,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_fireball.png"
+          "texture": "res://assets/HD_Woo/woo_fireball.webp"
         },
         {
           "duration": 1.0,
@@ -20240,7 +20240,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_fireball.png"
+          "texture": "res://assets/HD_Woo/woo_fireball.webp"
         },
         {
           "duration": 1.0,
@@ -20250,7 +20250,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_fireball.png"
+          "texture": "res://assets/HD_Woo/woo_fireball.webp"
         },
         {
           "duration": 1.0,
@@ -20260,7 +20260,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_fireball.png"
+          "texture": "res://assets/HD_Woo/woo_fireball.webp"
         },
         {
           "duration": 1.0,
@@ -20270,7 +20270,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_fireball.png"
+          "texture": "res://assets/HD_Woo/woo_fireball.webp"
         },
         {
           "duration": 1.0,
@@ -20280,7 +20280,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_fireball.png"
+          "texture": "res://assets/HD_Woo/woo_fireball.webp"
         },
         {
           "duration": 1.0,
@@ -20290,7 +20290,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_fireball.png"
+          "texture": "res://assets/HD_Woo/woo_fireball.webp"
         }
       ],
       "loop": true,
@@ -20307,7 +20307,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_hit.png"
+          "texture": "res://assets/HD_Woo/woo_hit.webp"
         },
         {
           "duration": 1.0,
@@ -20317,7 +20317,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_hit.png"
+          "texture": "res://assets/HD_Woo/woo_hit.webp"
         },
         {
           "duration": 1.0,
@@ -20327,7 +20327,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_hit.png"
+          "texture": "res://assets/HD_Woo/woo_hit.webp"
         },
         {
           "duration": 1.0,
@@ -20337,7 +20337,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_hit.png"
+          "texture": "res://assets/HD_Woo/woo_hit.webp"
         },
         {
           "duration": 1.0,
@@ -20347,7 +20347,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_hit.png"
+          "texture": "res://assets/HD_Woo/woo_hit.webp"
         },
         {
           "duration": 1.0,
@@ -20357,7 +20357,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_hit.png"
+          "texture": "res://assets/HD_Woo/woo_hit.webp"
         },
         {
           "duration": 1.0,
@@ -20367,7 +20367,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_hit.png"
+          "texture": "res://assets/HD_Woo/woo_hit.webp"
         },
         {
           "duration": 1.0,
@@ -20377,7 +20377,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_hit.png"
+          "texture": "res://assets/HD_Woo/woo_hit.webp"
         }
       ],
       "loop": true,
@@ -20831,7 +20831,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_jumpB.png"
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp"
         },
         {
           "duration": 1.0,
@@ -20841,7 +20841,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_jumpB.png"
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp"
         },
         {
           "duration": 1.0,
@@ -20851,7 +20851,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_jumpB.png"
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp"
         },
         {
           "duration": 1.0,
@@ -20861,7 +20861,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_jumpB.png"
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp"
         },
         {
           "duration": 1.0,
@@ -20871,7 +20871,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_jumpB.png"
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp"
         },
         {
           "duration": 1.0,
@@ -20881,7 +20881,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_jumpB.png"
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp"
         },
         {
           "duration": 1.0,
@@ -20891,7 +20891,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_jumpB.png"
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp"
         },
         {
           "duration": 1.0,
@@ -20901,7 +20901,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_jumpB.png"
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp"
         },
         {
           "duration": 1.0,
@@ -20911,7 +20911,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_jumpB.png"
+          "texture": "res://assets/HD_Woo/woo_jumpB.webp"
         }
       ],
       "loop": true,
@@ -20928,7 +20928,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_jumpf.png"
+          "texture": "res://assets/HD_Woo/woo_jumpf.webp"
         },
         {
           "duration": 1.0,
@@ -20938,7 +20938,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_jumpf.png"
+          "texture": "res://assets/HD_Woo/woo_jumpf.webp"
         },
         {
           "duration": 1.0,
@@ -20948,7 +20948,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_jumpf.png"
+          "texture": "res://assets/HD_Woo/woo_jumpf.webp"
         },
         {
           "duration": 1.0,
@@ -20958,7 +20958,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_jumpf.png"
+          "texture": "res://assets/HD_Woo/woo_jumpf.webp"
         },
         {
           "duration": 1.0,
@@ -20968,7 +20968,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_jumpf.png"
+          "texture": "res://assets/HD_Woo/woo_jumpf.webp"
         },
         {
           "duration": 1.0,
@@ -20978,7 +20978,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_jumpf.png"
+          "texture": "res://assets/HD_Woo/woo_jumpf.webp"
         },
         {
           "duration": 1.0,
@@ -20988,7 +20988,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_jumpf.png"
+          "texture": "res://assets/HD_Woo/woo_jumpf.webp"
         }
       ],
       "loop": true,
@@ -21005,7 +21005,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_jumpMK.png"
+          "texture": "res://assets/HD_Woo/woo_jumpMK.webp"
         },
         {
           "duration": 1.0,
@@ -21015,7 +21015,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_jumpMK.png"
+          "texture": "res://assets/HD_Woo/woo_jumpMK.webp"
         },
         {
           "duration": 1.0,
@@ -21025,7 +21025,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_jumpMK.png"
+          "texture": "res://assets/HD_Woo/woo_jumpMK.webp"
         },
         {
           "duration": 1.0,
@@ -21035,7 +21035,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_jumpMK.png"
+          "texture": "res://assets/HD_Woo/woo_jumpMK.webp"
         },
         {
           "duration": 1.0,
@@ -21045,7 +21045,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_jumpMK.png"
+          "texture": "res://assets/HD_Woo/woo_jumpMK.webp"
         }
       ],
       "loop": true,
@@ -21062,7 +21062,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_jumpMP.png"
+          "texture": "res://assets/HD_Woo/woo_jumpMP.webp"
         },
         {
           "duration": 1.0,
@@ -21072,7 +21072,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_jumpMP.png"
+          "texture": "res://assets/HD_Woo/woo_jumpMP.webp"
         },
         {
           "duration": 1.0,
@@ -21082,7 +21082,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_jumpMP.png"
+          "texture": "res://assets/HD_Woo/woo_jumpMP.webp"
         },
         {
           "duration": 1.0,
@@ -21092,7 +21092,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_jumpMP.png"
+          "texture": "res://assets/HD_Woo/woo_jumpMP.webp"
         }
       ],
       "loop": true,
@@ -21109,7 +21109,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/jumpv.png"
+          "texture": "res://assets/HD_Woo/jumpv.webp"
         },
         {
           "duration": 1.0,
@@ -21119,7 +21119,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/jumpv.png"
+          "texture": "res://assets/HD_Woo/jumpv.webp"
         },
         {
           "duration": 1.0,
@@ -21129,7 +21129,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/jumpv.png"
+          "texture": "res://assets/HD_Woo/jumpv.webp"
         },
         {
           "duration": 1.0,
@@ -21139,7 +21139,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/jumpv.png"
+          "texture": "res://assets/HD_Woo/jumpv.webp"
         },
         {
           "duration": 1.0,
@@ -21149,7 +21149,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/jumpv.png"
+          "texture": "res://assets/HD_Woo/jumpv.webp"
         },
         {
           "duration": 1.0,
@@ -21159,7 +21159,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/jumpv.png"
+          "texture": "res://assets/HD_Woo/jumpv.webp"
         },
         {
           "duration": 1.0,
@@ -21169,7 +21169,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/jumpv.png"
+          "texture": "res://assets/HD_Woo/jumpv.webp"
         },
         {
           "duration": 1.0,
@@ -21179,7 +21179,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/jumpv.png"
+          "texture": "res://assets/HD_Woo/jumpv.webp"
         },
         {
           "duration": 1.0,
@@ -21189,7 +21189,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/jumpv.png"
+          "texture": "res://assets/HD_Woo/jumpv.webp"
         },
         {
           "duration": 1.0,
@@ -21199,7 +21199,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/jumpv.png"
+          "texture": "res://assets/HD_Woo/jumpv.webp"
         }
       ],
       "loop": true,
@@ -21216,7 +21216,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_knockfly.png"
+          "texture": "res://assets/HD_Woo/woo_knockfly.webp"
         },
         {
           "duration": 1.0,
@@ -21226,7 +21226,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_knockfly.png"
+          "texture": "res://assets/HD_Woo/woo_knockfly.webp"
         },
         {
           "duration": 1.0,
@@ -21236,7 +21236,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_knockfly.png"
+          "texture": "res://assets/HD_Woo/woo_knockfly.webp"
         },
         {
           "duration": 1.0,
@@ -21246,7 +21246,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_knockfly.png"
+          "texture": "res://assets/HD_Woo/woo_knockfly.webp"
         },
         {
           "duration": 1.0,
@@ -21256,7 +21256,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_knockfly.png"
+          "texture": "res://assets/HD_Woo/woo_knockfly.webp"
         },
         {
           "duration": 1.0,
@@ -21266,7 +21266,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_knockfly.png"
+          "texture": "res://assets/HD_Woo/woo_knockfly.webp"
         },
         {
           "duration": 1.0,
@@ -21276,7 +21276,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_knockfly.png"
+          "texture": "res://assets/HD_Woo/woo_knockfly.webp"
         },
         {
           "duration": 1.0,
@@ -21286,7 +21286,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_knockfly.png"
+          "texture": "res://assets/HD_Woo/woo_knockfly.webp"
         },
         {
           "duration": 1.0,
@@ -21296,7 +21296,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_knockfly.png"
+          "texture": "res://assets/HD_Woo/woo_knockfly.webp"
         }
       ],
       "loop": false,
@@ -21313,7 +21313,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_land.png"
+          "texture": "res://assets/HD_Woo/woo_land.webp"
         },
         {
           "duration": 1.0,
@@ -21323,7 +21323,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_land.png"
+          "texture": "res://assets/HD_Woo/woo_land.webp"
         },
         {
           "duration": 1.0,
@@ -21333,7 +21333,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_land.png"
+          "texture": "res://assets/HD_Woo/woo_land.webp"
         },
         {
           "duration": 1.0,
@@ -21343,7 +21343,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_land.png"
+          "texture": "res://assets/HD_Woo/woo_land.webp"
         },
         {
           "duration": 1.0,
@@ -21353,7 +21353,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_land.png"
+          "texture": "res://assets/HD_Woo/woo_land.webp"
         },
         {
           "duration": 1.0,
@@ -21363,7 +21363,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_land.png"
+          "texture": "res://assets/HD_Woo/woo_land.webp"
         },
         {
           "duration": 1.0,
@@ -21373,7 +21373,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_land.png"
+          "texture": "res://assets/HD_Woo/woo_land.webp"
         },
         {
           "duration": 1.0,
@@ -21383,7 +21383,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_land.png"
+          "texture": "res://assets/HD_Woo/woo_land.webp"
         }
       ],
       "loop": false,
@@ -21400,7 +21400,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_layground.png"
+          "texture": "res://assets/HD_Woo/woo_layground.webp"
         },
         {
           "duration": 1.0,
@@ -21410,7 +21410,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_layground.png"
+          "texture": "res://assets/HD_Woo/woo_layground.webp"
         },
         {
           "duration": 1.0,
@@ -21420,7 +21420,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_layground.png"
+          "texture": "res://assets/HD_Woo/woo_layground.webp"
         },
         {
           "duration": 1.0,
@@ -21430,7 +21430,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_layground.png"
+          "texture": "res://assets/HD_Woo/woo_layground.webp"
         },
         {
           "duration": 1.0,
@@ -21440,7 +21440,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_layground.png"
+          "texture": "res://assets/HD_Woo/woo_layground.webp"
         },
         {
           "duration": 1.0,
@@ -21450,7 +21450,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_layground.png"
+          "texture": "res://assets/HD_Woo/woo_layground.webp"
         },
         {
           "duration": 1.0,
@@ -21460,7 +21460,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_layground.png"
+          "texture": "res://assets/HD_Woo/woo_layground.webp"
         },
         {
           "duration": 1.0,
@@ -21470,7 +21470,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_layground.png"
+          "texture": "res://assets/HD_Woo/woo_layground.webp"
         },
         {
           "duration": 1.0,
@@ -21480,7 +21480,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_layground.png"
+          "texture": "res://assets/HD_Woo/woo_layground.webp"
         }
       ],
       "loop": false,
@@ -21497,7 +21497,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_powerkk.png"
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp"
         },
         {
           "duration": 1.0,
@@ -21507,7 +21507,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_powerkk.png"
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp"
         },
         {
           "duration": 1.0,
@@ -21517,7 +21517,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_powerkk.png"
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp"
         },
         {
           "duration": 1.0,
@@ -21527,7 +21527,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_powerkk.png"
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp"
         },
         {
           "duration": 1.0,
@@ -21537,7 +21537,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_powerkk.png"
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp"
         },
         {
           "duration": 1.0,
@@ -21547,7 +21547,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_powerkk.png"
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp"
         },
         {
           "duration": 1.0,
@@ -21557,7 +21557,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_powerkk.png"
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp"
         },
         {
           "duration": 1.0,
@@ -21567,7 +21567,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_powerkk.png"
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp"
         },
         {
           "duration": 1.0,
@@ -21577,7 +21577,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_powerkk.png"
+          "texture": "res://assets/HD_Woo/woo_powerkk.webp"
         }
       ],
       "loop": true,
@@ -21594,7 +21594,7 @@
             "x": 378,
             "y": 0
           },
-          "texture": "res://assets/vfx/smoke.png"
+          "texture": "res://assets/vfx/smoke.webp"
         },
         {
           "duration": 1.0,
@@ -21604,7 +21604,7 @@
             "x": 0,
             "y": 309
           },
-          "texture": "res://assets/vfx/smoke.png"
+          "texture": "res://assets/vfx/smoke.webp"
         },
         {
           "duration": 1.0,
@@ -21614,7 +21614,7 @@
             "x": 378,
             "y": 309
           },
-          "texture": "res://assets/vfx/smoke.png"
+          "texture": "res://assets/vfx/smoke.webp"
         },
         {
           "duration": 1.0,
@@ -21624,7 +21624,7 @@
             "x": 756,
             "y": 309
           },
-          "texture": "res://assets/vfx/smoke.png"
+          "texture": "res://assets/vfx/smoke.webp"
         },
         {
           "duration": 1.0,
@@ -21634,7 +21634,7 @@
             "x": 0,
             "y": 618
           },
-          "texture": "res://assets/vfx/smoke.png"
+          "texture": "res://assets/vfx/smoke.webp"
         },
         {
           "duration": 1.0,
@@ -21644,7 +21644,7 @@
             "x": 378,
             "y": 618
           },
-          "texture": "res://assets/vfx/smoke.png"
+          "texture": "res://assets/vfx/smoke.webp"
         },
         {
           "duration": 1.0,
@@ -21654,7 +21654,7 @@
             "x": 756,
             "y": 618
           },
-          "texture": "res://assets/vfx/smoke.png"
+          "texture": "res://assets/vfx/smoke.webp"
         }
       ],
       "loop": true,
@@ -21671,7 +21671,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_stMK.png"
+          "texture": "res://assets/HD_Woo/woo_stMK.webp"
         },
         {
           "duration": 1.0,
@@ -21681,7 +21681,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_stMK.png"
+          "texture": "res://assets/HD_Woo/woo_stMK.webp"
         },
         {
           "duration": 1.0,
@@ -21691,7 +21691,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_stMK.png"
+          "texture": "res://assets/HD_Woo/woo_stMK.webp"
         },
         {
           "duration": 1.0,
@@ -21701,7 +21701,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_stMK.png"
+          "texture": "res://assets/HD_Woo/woo_stMK.webp"
         },
         {
           "duration": 1.0,
@@ -21711,7 +21711,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_stMK.png"
+          "texture": "res://assets/HD_Woo/woo_stMK.webp"
         },
         {
           "duration": 1.0,
@@ -21721,7 +21721,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_stMK.png"
+          "texture": "res://assets/HD_Woo/woo_stMK.webp"
         },
         {
           "duration": 1.0,
@@ -21731,7 +21731,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_stMK.png"
+          "texture": "res://assets/HD_Woo/woo_stMK.webp"
         },
         {
           "duration": 1.0,
@@ -21741,7 +21741,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_stMK.png"
+          "texture": "res://assets/HD_Woo/woo_stMK.webp"
         }
       ],
       "loop": true,
@@ -21758,7 +21758,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_mp.png"
+          "texture": "res://assets/HD_Woo/woo_mp.webp"
         },
         {
           "duration": 1.0,
@@ -21768,7 +21768,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_mp.png"
+          "texture": "res://assets/HD_Woo/woo_mp.webp"
         },
         {
           "duration": 1.0,
@@ -21778,7 +21778,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_mp.png"
+          "texture": "res://assets/HD_Woo/woo_mp.webp"
         },
         {
           "duration": 1.0,
@@ -21788,7 +21788,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_mp.png"
+          "texture": "res://assets/HD_Woo/woo_mp.webp"
         },
         {
           "duration": 1.0,
@@ -21798,7 +21798,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_mp.png"
+          "texture": "res://assets/HD_Woo/woo_mp.webp"
         },
         {
           "duration": 1.0,
@@ -21808,7 +21808,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_mp.png"
+          "texture": "res://assets/HD_Woo/woo_mp.webp"
         },
         {
           "duration": 1.0,
@@ -21818,7 +21818,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_mp.png"
+          "texture": "res://assets/HD_Woo/woo_mp.webp"
         },
         {
           "duration": 1.0,
@@ -21828,7 +21828,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_mp.png"
+          "texture": "res://assets/HD_Woo/woo_mp.webp"
         }
       ],
       "loop": true,
@@ -21845,7 +21845,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_st_hk.png"
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp"
         },
         {
           "duration": 1.0,
@@ -21855,7 +21855,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_st_hk.png"
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp"
         },
         {
           "duration": 1.0,
@@ -21865,7 +21865,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_st_hk.png"
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp"
         },
         {
           "duration": 1.0,
@@ -21875,7 +21875,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_st_hk.png"
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp"
         },
         {
           "duration": 1.0,
@@ -21885,7 +21885,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_st_hk.png"
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp"
         },
         {
           "duration": 1.0,
@@ -21895,7 +21895,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_st_hk.png"
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp"
         },
         {
           "duration": 1.0,
@@ -21905,7 +21905,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_st_hk.png"
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp"
         },
         {
           "duration": 1.0,
@@ -21915,7 +21915,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_st_hk.png"
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp"
         },
         {
           "duration": 1.0,
@@ -21925,7 +21925,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_st_hk.png"
+          "texture": "res://assets/HD_Woo/woo_st_hk.webp"
         }
       ],
       "loop": true,
@@ -21942,7 +21942,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/st_hp1.png"
+          "texture": "res://assets/HD_Woo/st_hp1.webp"
         },
         {
           "duration": 1.0,
@@ -21952,7 +21952,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/st_hp2.png"
+          "texture": "res://assets/HD_Woo/st_hp2.webp"
         },
         {
           "duration": 1.0,
@@ -21962,7 +21962,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/st_hp1.png"
+          "texture": "res://assets/HD_Woo/st_hp1.webp"
         },
         {
           "duration": 1.0,
@@ -21972,7 +21972,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/st_hp1.png"
+          "texture": "res://assets/HD_Woo/st_hp1.webp"
         },
         {
           "duration": 1.0,
@@ -21982,7 +21982,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/st_hp2.png"
+          "texture": "res://assets/HD_Woo/st_hp2.webp"
         },
         {
           "duration": 1.0,
@@ -21992,7 +21992,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/st_hp2.png"
+          "texture": "res://assets/HD_Woo/st_hp2.webp"
         },
         {
           "duration": 1.0,
@@ -22002,7 +22002,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/st_hp2.png"
+          "texture": "res://assets/HD_Woo/st_hp2.webp"
         },
         {
           "duration": 1.0,
@@ -22012,7 +22012,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/st_hp1.png"
+          "texture": "res://assets/HD_Woo/st_hp1.webp"
         },
         {
           "duration": 1.0,
@@ -22022,7 +22022,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/st_hp1.png"
+          "texture": "res://assets/HD_Woo/st_hp1.webp"
         },
         {
           "duration": 1.0,
@@ -22032,7 +22032,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/st_hp2.png"
+          "texture": "res://assets/HD_Woo/st_hp2.webp"
         },
         {
           "duration": 1.0,
@@ -22042,7 +22042,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/st_hp2.png"
+          "texture": "res://assets/HD_Woo/st_hp2.webp"
         }
       ],
       "loop": true,
@@ -22059,7 +22059,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_lk.png"
+          "texture": "res://assets/HD_Woo/woo_lk.webp"
         },
         {
           "duration": 1.0,
@@ -22069,7 +22069,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_lk.png"
+          "texture": "res://assets/HD_Woo/woo_lk.webp"
         },
         {
           "duration": 1.0,
@@ -22079,7 +22079,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_lk.png"
+          "texture": "res://assets/HD_Woo/woo_lk.webp"
         },
         {
           "duration": 1.0,
@@ -22089,7 +22089,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_lk.png"
+          "texture": "res://assets/HD_Woo/woo_lk.webp"
         },
         {
           "duration": 1.0,
@@ -22099,7 +22099,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_lk.png"
+          "texture": "res://assets/HD_Woo/woo_lk.webp"
         },
         {
           "duration": 1.0,
@@ -22109,7 +22109,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_lk.png"
+          "texture": "res://assets/HD_Woo/woo_lk.webp"
         },
         {
           "duration": 1.0,
@@ -22119,7 +22119,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_lk.png"
+          "texture": "res://assets/HD_Woo/woo_lk.webp"
         },
         {
           "duration": 1.0,
@@ -22129,7 +22129,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_lk.png"
+          "texture": "res://assets/HD_Woo/woo_lk.webp"
         },
         {
           "duration": 1.0,
@@ -22139,7 +22139,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_lk.png"
+          "texture": "res://assets/HD_Woo/woo_lk.webp"
         }
       ],
       "loop": true,
@@ -22156,7 +22156,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_lp.png"
+          "texture": "res://assets/HD_Woo/woo_lp.webp"
         },
         {
           "duration": 1.0,
@@ -22166,7 +22166,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_lp.png"
+          "texture": "res://assets/HD_Woo/woo_lp.webp"
         },
         {
           "duration": 1.0,
@@ -22176,7 +22176,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_lp.png"
+          "texture": "res://assets/HD_Woo/woo_lp.webp"
         },
         {
           "duration": 1.0,
@@ -22186,7 +22186,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_lp.png"
+          "texture": "res://assets/HD_Woo/woo_lp.webp"
         },
         {
           "duration": 1.0,
@@ -22196,7 +22196,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_lp.png"
+          "texture": "res://assets/HD_Woo/woo_lp.webp"
         },
         {
           "duration": 1.0,
@@ -22206,7 +22206,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_lp.png"
+          "texture": "res://assets/HD_Woo/woo_lp.webp"
         },
         {
           "duration": 1.0,
@@ -22216,7 +22216,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_lp.png"
+          "texture": "res://assets/HD_Woo/woo_lp.webp"
         }
       ],
       "loop": true,
@@ -22233,7 +22233,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_wakeup.png"
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp"
         },
         {
           "duration": 1.0,
@@ -22243,7 +22243,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_wakeup.png"
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp"
         },
         {
           "duration": 1.0,
@@ -22253,7 +22253,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woo_wakeup.png"
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp"
         },
         {
           "duration": 1.0,
@@ -22263,7 +22263,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_wakeup.png"
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp"
         },
         {
           "duration": 1.0,
@@ -22273,7 +22273,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_wakeup.png"
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp"
         },
         {
           "duration": 1.0,
@@ -22283,7 +22283,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woo_wakeup.png"
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp"
         },
         {
           "duration": 1.0,
@@ -22293,7 +22293,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_wakeup.png"
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp"
         },
         {
           "duration": 1.0,
@@ -22303,7 +22303,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woo_wakeup.png"
+          "texture": "res://assets/HD_Woo/woo_wakeup.webp"
         }
       ],
       "loop": false,
@@ -22320,7 +22320,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/b_walk2.png"
+          "texture": "res://assets/HD_Woo/b_walk2.webp"
         },
         {
           "duration": 1.0,
@@ -22330,7 +22330,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/b_walk2.png"
+          "texture": "res://assets/HD_Woo/b_walk2.webp"
         },
         {
           "duration": 1.0,
@@ -22340,7 +22340,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/b_walk2.png"
+          "texture": "res://assets/HD_Woo/b_walk2.webp"
         },
         {
           "duration": 1.0,
@@ -22350,7 +22350,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/b_walk2.png"
+          "texture": "res://assets/HD_Woo/b_walk2.webp"
         },
         {
           "duration": 1.0,
@@ -22360,7 +22360,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/b_walk2.png"
+          "texture": "res://assets/HD_Woo/b_walk2.webp"
         },
         {
           "duration": 1.0,
@@ -22370,7 +22370,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/b_walk2.png"
+          "texture": "res://assets/HD_Woo/b_walk2.webp"
         },
         {
           "duration": 1.0,
@@ -22380,7 +22380,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/b_walk2.png"
+          "texture": "res://assets/HD_Woo/b_walk2.webp"
         },
         {
           "duration": 1.0,
@@ -22390,7 +22390,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/b_walk2.png"
+          "texture": "res://assets/HD_Woo/b_walk2.webp"
         },
         {
           "duration": 1.0,
@@ -22400,7 +22400,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/b_walk2.png"
+          "texture": "res://assets/HD_Woo/b_walk2.webp"
         }
       ],
       "loop": true,
@@ -22417,7 +22417,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woowalk1.png"
+          "texture": "res://assets/HD_Woo/woowalk1.webp"
         },
         {
           "duration": 1.0,
@@ -22427,7 +22427,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woowalk1.png"
+          "texture": "res://assets/HD_Woo/woowalk1.webp"
         },
         {
           "duration": 1.0,
@@ -22437,7 +22437,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woowalk1.png"
+          "texture": "res://assets/HD_Woo/woowalk1.webp"
         },
         {
           "duration": 1.0,
@@ -22447,7 +22447,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woowalk1.png"
+          "texture": "res://assets/HD_Woo/woowalk1.webp"
         },
         {
           "duration": 1.0,
@@ -22457,7 +22457,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woowalk1.png"
+          "texture": "res://assets/HD_Woo/woowalk1.webp"
         },
         {
           "duration": 1.0,
@@ -22467,7 +22467,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woowalk1.png"
+          "texture": "res://assets/HD_Woo/woowalk1.webp"
         },
         {
           "duration": 1.0,
@@ -22477,7 +22477,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woowalk1.png"
+          "texture": "res://assets/HD_Woo/woowalk1.webp"
         },
         {
           "duration": 1.0,
@@ -22487,7 +22487,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woowalk1.png"
+          "texture": "res://assets/HD_Woo/woowalk1.webp"
         },
         {
           "duration": 1.0,
@@ -22497,7 +22497,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woowalk1.png"
+          "texture": "res://assets/HD_Woo/woowalk1.webp"
         },
         {
           "duration": 1.0,
@@ -22507,7 +22507,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woowalk2.png"
+          "texture": "res://assets/HD_Woo/woowalk2.webp"
         },
         {
           "duration": 1.0,
@@ -22517,7 +22517,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woowalk2.png"
+          "texture": "res://assets/HD_Woo/woowalk2.webp"
         },
         {
           "duration": 1.0,
@@ -22527,7 +22527,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_Woo/woowalk2.png"
+          "texture": "res://assets/HD_Woo/woowalk2.webp"
         },
         {
           "duration": 1.0,
@@ -22537,7 +22537,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woowalk2.png"
+          "texture": "res://assets/HD_Woo/woowalk2.webp"
         },
         {
           "duration": 1.0,
@@ -22547,7 +22547,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woowalk2.png"
+          "texture": "res://assets/HD_Woo/woowalk2.webp"
         },
         {
           "duration": 1.0,
@@ -22557,7 +22557,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_Woo/woowalk2.png"
+          "texture": "res://assets/HD_Woo/woowalk2.webp"
         },
         {
           "duration": 1.0,
@@ -22567,7 +22567,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woowalk2.png"
+          "texture": "res://assets/HD_Woo/woowalk2.webp"
         },
         {
           "duration": 1.0,
@@ -22577,7 +22577,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woowalk2.png"
+          "texture": "res://assets/HD_Woo/woowalk2.webp"
         },
         {
           "duration": 1.0,
@@ -22587,7 +22587,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_Woo/woowalk2.png"
+          "texture": "res://assets/HD_Woo/woowalk2.webp"
         }
       ],
       "loop": true,

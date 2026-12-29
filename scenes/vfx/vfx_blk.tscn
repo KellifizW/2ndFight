@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b3fnkau3l2ucr"]
 
 [ext_resource type="Script" uid="uid://dowb57vy1aew4" path="res://scripts/vfx/vfx_impact.gd" id="1_xm6gv"]
-[ext_resource type="Texture2D" uid="uid://dm52t6xjph1us" path="res://assets/texture/21.png" id="2_ivt7l"]
-[ext_resource type="Texture2D" uid="uid://bmho01pc4e7ci" path="res://assets/T_VFX_simple_ss.png" id="3_ivt7l"]
+[ext_resource type="Texture2D" uid="uid://dm52t6xjph1us" path="res://assets/texture/21.webp" id="2_ivt7l"]
+[ext_resource type="Texture2D" uid="uid://bmho01pc4e7ci" path="res://assets/T_VFX_simple_ss.webp" id="3_ivt7l"]
 [ext_resource type="Material" uid="uid://dt1my7vcgxo5d" path="res://assets/vfx/vfx_blk_smallspit.tres" id="4_ivt7l"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yhyjq"]

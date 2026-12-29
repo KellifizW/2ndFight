@@ -9,10 +9,10 @@ extends VBoxContainer
 @export_enum("Player A", "Player B") var track_player: String = "Player A"
 
 # 圖標資源路徑
-const ARROW_PATH = "res://assets/ui/cmdbttn/arrow.png"
-const CIRCLE_PATH = "res://assets/ui/cmdbttn/circle.png"
-const PUNCH_PATH = "res://assets/ui/cmdbttn/punch.png"
-const KICK_PATH = "res://assets/ui/cmdbttn/kick.png"
+const ARROW_PATH = "res://assets/ui/cmdbttn/arrow.webp"
+const CIRCLE_PATH = "res://assets/ui/cmdbttn/circle.webp"
+const PUNCH_PATH = "res://assets/ui/cmdbttn/punch.webp"
+const KICK_PATH = "res://assets/ui/cmdbttn/kick.webp"
 
 var history_elements: Array[InputHistoryElement] = []
 var input_manager: InputManager = null

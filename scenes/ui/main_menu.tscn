@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://l4dd7cip8wrw"]
 
-[ext_resource type="Texture2D" uid="uid://dc0ehlli278vk" path="res://assets/ui/Main_menu.png" id="1_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://dc0ehlli278vk" path="res://assets/ui/Main_menu.webp" id="1_7vrkn"]
 [ext_resource type="Script" uid="uid://bq71olo3lg5dd" path="res://scripts/ui/MainMenu.gd" id="1_fu7sn"]
 [ext_resource type="FontFile" uid="uid://doprqju6a18sf" path="res://assets/fonts/Roundex.otf" id="2_7vrkn"]
 

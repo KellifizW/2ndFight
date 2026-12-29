@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c6auncdpwmjdd"]
 
-[ext_resource type="Texture2D" uid="uid://mnpm6slbrlep" path="res://assets/fireball/T_fire2.png" id="1_wav1j"]
+[ext_resource type="Texture2D" uid="uid://mnpm6slbrlep" path="res://assets/fireball/T_fire2.webp" id="1_wav1j"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lrxcw"]
 

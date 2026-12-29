@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://2srsoq8uppfe" path="res://scripts/combat/projectiles/fireball.gd" id="1_nknkd"]
 [ext_resource type="Shader" uid="uid://deog7x82ywb8r" path="res://assets/shaders/P2_fireball_A_shader.tres" id="2_s8xu1"]
-[ext_resource type="Texture2D" uid="uid://dn4shxg7jnp16" path="res://assets/fireball/T_VFX_Noise_2.PNG" id="3_17xic"]
-[ext_resource type="Texture2D" uid="uid://dqkqiysvf8ghs" path="res://assets/fireball/T_VFX_PerlinNoise_Tiled.png" id="4_qit32"]
-[ext_resource type="Texture2D" uid="uid://cfhk8vpx6utag" path="res://assets/fireball/circle_05.png" id="5_avoqh"]
-[ext_resource type="Texture2D" uid="uid://b6poq4uxqguy5" path="res://assets/Davis2.png" id="6_14d0s"]
+[ext_resource type="Texture2D" uid="uid://dn4shxg7jnp16" path="res://assets/fireball/T_VFX_Noise_2.webp" id="3_17xic"]
+[ext_resource type="Texture2D" uid="uid://dqkqiysvf8ghs" path="res://assets/fireball/T_VFX_PerlinNoise_Tiled.webp" id="4_qit32"]
+[ext_resource type="Texture2D" uid="uid://cfhk8vpx6utag" path="res://assets/fireball/circle_05.webp" id="5_avoqh"]
+[ext_resource type="Texture2D" uid="uid://b6poq4uxqguy5" path="res://assets/Davis2.webp" id="6_14d0s"]
 [ext_resource type="AudioStream" uid="uid://c6e4qlxr1vsmb" path="res://assets/audio/fireball_spawn.mp3" id="7_5fhu6"]
-[ext_resource type="Texture2D" uid="uid://d343qdtuisdy4" path="res://assets/fireball/T_VFX_Glo31.png" id="8_17xic"]
+[ext_resource type="Texture2D" uid="uid://d343qdtuisdy4" path="res://assets/fireball/T_VFX_Glo31.webp" id="8_17xic"]
 [ext_resource type="AudioStream" uid="uid://cu68di8c2n3ps" path="res://assets/audio/fireball_vanish.wav" id="8_lgd32"]
-[ext_resource type="Texture2D" uid="uid://mnpm6slbrlep" path="res://assets/fireball/T_fire2.png" id="9_s8xu1"]
+[ext_resource type="Texture2D" uid="uid://mnpm6slbrlep" path="res://assets/fireball/T_fire2.webp" id="9_s8xu1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vsxo4"]
 shader = ExtResource("2_s8xu1")

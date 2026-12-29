@@ -5,10 +5,10 @@
 ### 步驟 1: 驗證圖標資源 ✅
 
 確認以下檔案存在：
-- `assets/ui/cmdbttn/arrow.png` - 向右箭頭
-- `assets/ui/cmdbttn/circle.png` - 圓圈圖標（無方向輸入）⭐ 新增
-- `assets/ui/cmdbttn/punch.png` - 拳頭圖標（黃色）
-- `assets/ui/cmdbttn/kick.png` - 腳圖標（黃色）
+- `assets/ui/cmdbttn/arrow.webp` - 向右箭頭
+- `assets/ui/cmdbttn/circle.webp` - 圓圈圖標（無方向輸入）⭐ 新增
+- `assets/ui/cmdbttn/punch.webp` - 拳頭圖標（黃色）
+- `assets/ui/cmdbttn/kick.webp` - 腳圖標（黃色）
 
 > **重要**：punch.png 和 kick.png 應該是黃色的（不需要 modulate）。系統會自動調整為藍色（輕）和紅色（重）。
 
@@ -174,7 +174,7 @@
 **已修復**：✅ 現在使用 `pivot_offset = Vector2(16, 16)` 讓箭頭圍繞中心旋轉，所有方向都對齊在同一行。
 
 ### ❌ 圓圈圖標不顯示
-**檢查**：確認 `assets/ui/cmdbttn/circle.png` 存在
+**檢查**：確認 `assets/ui/cmdbttn/circle.webp` 存在
 
 **解決**：
 1. 檢查圖標路徑是否正確
