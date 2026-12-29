@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cen1vcy1hkwlk"
-path="res://.godot/imported/walk_b_firen_video.png-64ea23bde2634a03854422eea493b4c4.ctex"
+uid="uid://cwoo1dlev1deo"
+path="res://.godot/imported/idle_woo_video.webp-f7106fa7df757b2c897268e14f1273fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Firen/walk_b_firen_video.png"
-dest_files=["res://.godot/imported/walk_b_firen_video.png-64ea23bde2634a03854422eea493b4c4.ctex"]
+source_file="res://assets/HD_Woo/idle_woo_video.webp"
+dest_files=["res://.godot/imported/idle_woo_video.webp-f7106fa7df757b2c897268e14f1273fe.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://fmt6p1wdscle"
-path="res://.godot/imported/idle_firen_video.png-6f804136429edd92ac43964a366e47dd.ctex"
+path="res://.godot/imported/idle_firen_video.webp-cf74b9df4286009edcb0c5f2f25c7ec7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Firen/idle_firen_video.png"
-dest_files=["res://.godot/imported/idle_firen_video.png-6f804136429edd92ac43964a366e47dd.ctex"]
+source_file="res://assets/HD_Firen/idle_firen_video.webp"
+dest_files=["res://.godot/imported/idle_firen_video.webp-cf74b9df4286009edcb0c5f2f25c7ec7.ctex"]
 
 [params]
 
