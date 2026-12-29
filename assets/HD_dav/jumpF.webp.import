@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwdacfifwe33t"
-path="res://.godot/imported/cr_mk.png-dd432827596771823f18b99b02e391ee.ctex"
+uid="uid://ber4vsj8mu3a5"
+path="res://.godot/imported/jumpF.webp-1a88ab96559fbfbbd2a43e15cf2fefc2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_dav/cr_mk.png"
-dest_files=["res://.godot/imported/cr_mk.png-dd432827596771823f18b99b02e391ee.ctex"]
+source_file="res://assets/HD_dav/jumpF.webp"
+dest_files=["res://.godot/imported/jumpF.webp-1a88ab96559fbfbbd2a43e15cf2fefc2.ctex"]
 
 [params]
 
