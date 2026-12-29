@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b07dlj30hhwmw"
-path="res://.godot/imported/throw2.png-56381e93d356264b917caccaa16d1802.ctex"
+uid="uid://das3w5301s6li"
+path="res://.godot/imported/stmp.webp-75be926db2c55e5a7126dba137c01b85.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Den/throw2.png"
-dest_files=["res://.godot/imported/throw2.png-56381e93d356264b917caccaa16d1802.ctex"]
+source_file="res://assets/HD_Den/stmp.webp"
+dest_files=["res://.godot/imported/stmp.webp-75be926db2c55e5a7126dba137c01b85.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cv27t2ytqdyy"
-path="res://.godot/imported/cr_down.png-234e7118678b0a1ed2783cf136653cdb.ctex"
+uid="uid://cow1ovelvrl0g"
+path="res://.godot/imported/newidle2.webp-50c1a8e035adbaacb87d8e1ce288649a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Den/cr_down.png"
-dest_files=["res://.godot/imported/cr_down.png-234e7118678b0a1ed2783cf136653cdb.ctex"]
+source_file="res://assets/HD_Den/newidle2.webp"
+dest_files=["res://.godot/imported/newidle2.webp-50c1a8e035adbaacb87d8e1ce288649a.ctex"]
 
 [params]
 

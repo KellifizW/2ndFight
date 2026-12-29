@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy5ci1dqtm1bm"
-path="res://.godot/imported/cr_hp.png-3f6352828f9a615836a2d6899b0e041d.ctex"
+uid="uid://c2xbk7mv533c"
+path="res://.godot/imported/walkden1.webp-7dd30a212d97f237d254140401ad6f9c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Den/cr_hp.png"
-dest_files=["res://.godot/imported/cr_hp.png-3f6352828f9a615836a2d6899b0e041d.ctex"]
+source_file="res://assets/HD_Den/walkden1.webp"
+dest_files=["res://.godot/imported/walkden1.webp-7dd30a212d97f237d254140401ad6f9c.ctex"]
 
 [params]
 
