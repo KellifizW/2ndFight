@@ -2173,7 +2173,7 @@
             "y": 0
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_dav/cr_blk.png",
+          "texture": "res://assets/HD_dav/cr_blk.webp",
           "time_seconds": 0.0
         },
         {
@@ -2186,7 +2186,7 @@
             "y": 682
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_dav/cr_blk.png",
+          "texture": "res://assets/HD_dav/cr_blk.webp",
           "time_seconds": 0.033333
         },
         {
@@ -2199,7 +2199,7 @@
             "y": 682
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_dav/cr_blk.png",
+          "texture": "res://assets/HD_dav/cr_blk.webp",
           "time_seconds": 0.066667
         },
         {
@@ -2212,7 +2212,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_dav/cr_blk.png",
+          "texture": "res://assets/HD_dav/cr_blk.webp",
           "time_seconds": 0.116667
         },
         {
@@ -2225,7 +2225,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_dav/cr_blk.png",
+          "texture": "res://assets/HD_dav/cr_blk.webp",
           "time_seconds": 0.166667
         },
         {
@@ -2238,7 +2238,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_blk",
-          "texture": "res://assets/HD_dav/cr_blk.png",
+          "texture": "res://assets/HD_dav/cr_blk.webp",
           "time_seconds": 0.216667
         }
       ],
@@ -2467,7 +2467,7 @@
             "y": 0
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_dav/cr.png",
+          "texture": "res://assets/HD_dav/cr.webp",
           "time_seconds": 0.0
         },
         {
@@ -2480,7 +2480,7 @@
             "y": 0
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_dav/cr.png",
+          "texture": "res://assets/HD_dav/cr.webp",
           "time_seconds": 0.016667
         },
         {
@@ -2493,7 +2493,7 @@
             "y": 0
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_dav/cr.png",
+          "texture": "res://assets/HD_dav/cr.webp",
           "time_seconds": 0.033333
         },
         {
@@ -2506,7 +2506,7 @@
             "y": 682
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_dav/cr.png",
+          "texture": "res://assets/HD_dav/cr.webp",
           "time_seconds": 0.05
         },
         {
@@ -2519,7 +2519,7 @@
             "y": 682
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_dav/cr.png",
+          "texture": "res://assets/HD_dav/cr.webp",
           "time_seconds": 0.066667
         },
         {
@@ -2532,7 +2532,7 @@
             "y": 682
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_dav/cr.png",
+          "texture": "res://assets/HD_dav/cr.webp",
           "time_seconds": 0.083333
         },
         {
@@ -2545,7 +2545,7 @@
             "y": 1364
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_dav/cr.png",
+          "texture": "res://assets/HD_dav/cr.webp",
           "time_seconds": 0.1
         },
         {
@@ -2558,7 +2558,7 @@
             "y": 1364
           },
           "sprite_anim": "cr",
-          "texture": "res://assets/HD_dav/cr.png",
+          "texture": "res://assets/HD_dav/cr.webp",
           "time_seconds": 0.116667
         }
       ],
@@ -2886,7 +2886,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_hit",
-          "texture": "res://assets/HD_dav/cr_hit.png",
+          "texture": "res://assets/HD_dav/cr_hit.webp",
           "time_seconds": 0.0
         },
         {
@@ -2899,7 +2899,7 @@
             "y": 0
           },
           "sprite_anim": "cr_hit",
-          "texture": "res://assets/HD_dav/cr_hit.png",
+          "texture": "res://assets/HD_dav/cr_hit.webp",
           "time_seconds": 0.033333
         },
         {
@@ -2912,7 +2912,7 @@
             "y": 0
           },
           "sprite_anim": "cr_hit",
-          "texture": "res://assets/HD_dav/cr_hit.png",
+          "texture": "res://assets/HD_dav/cr_hit.webp",
           "time_seconds": 0.083333
         },
         {
@@ -2925,7 +2925,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_hit",
-          "texture": "res://assets/HD_dav/cr_hit.png",
+          "texture": "res://assets/HD_dav/cr_hit.webp",
           "time_seconds": 0.133333
         },
         {
@@ -2938,7 +2938,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_hit",
-          "texture": "res://assets/HD_dav/cr_hit.png",
+          "texture": "res://assets/HD_dav/cr_hit.webp",
           "time_seconds": 0.183333
         },
         {
@@ -2951,7 +2951,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_hit",
-          "texture": "res://assets/HD_dav/cr_hit.png",
+          "texture": "res://assets/HD_dav/cr_hit.webp",
           "time_seconds": 0.233333
         },
         {
@@ -2964,7 +2964,7 @@
             "y": 682
           },
           "sprite_anim": "cr_hit",
-          "texture": "res://assets/HD_dav/cr_hit.png",
+          "texture": "res://assets/HD_dav/cr_hit.webp",
           "time_seconds": 0.25
         },
         {
@@ -2977,7 +2977,7 @@
             "y": 682
           },
           "sprite_anim": "cr_hit",
-          "texture": "res://assets/HD_dav/cr_hit.png",
+          "texture": "res://assets/HD_dav/cr_hit.webp",
           "time_seconds": 0.266667
         }
       ],
@@ -3603,7 +3603,7 @@
             "y": 0
           },
           "sprite_anim": "cr_hk",
-          "texture": "res://assets/HD_dav/cr_hk.png",
+          "texture": "res://assets/HD_dav/cr_hk.webp",
           "time_seconds": 0.0
         },
         {
@@ -3616,7 +3616,7 @@
             "y": 693
           },
           "sprite_anim": "cr_hk",
-          "texture": "res://assets/HD_dav/cr_hk.png",
+          "texture": "res://assets/HD_dav/cr_hk.webp",
           "time_seconds": 0.033333
         },
         {
@@ -3629,7 +3629,7 @@
             "y": 1386
           },
           "sprite_anim": "cr_hk",
-          "texture": "res://assets/HD_dav/cr_hk.png",
+          "texture": "res://assets/HD_dav/cr_hk.webp",
           "time_seconds": 0.066667
         },
         {
@@ -3642,7 +3642,7 @@
             "y": 693
           },
           "sprite_anim": "cr_hk",
-          "texture": "res://assets/HD_dav/cr_hk.png",
+          "texture": "res://assets/HD_dav/cr_hk.webp",
           "time_seconds": 0.1
         },
         {
@@ -3655,7 +3655,7 @@
             "y": 693
           },
           "sprite_anim": "cr_hk",
-          "texture": "res://assets/HD_dav/cr_hk.png",
+          "texture": "res://assets/HD_dav/cr_hk.webp",
           "time_seconds": 0.133333
         },
         {
@@ -3668,7 +3668,7 @@
             "y": 1386
           },
           "sprite_anim": "cr_hk",
-          "texture": "res://assets/HD_dav/cr_hk.png",
+          "texture": "res://assets/HD_dav/cr_hk.webp",
           "time_seconds": 0.166667
         },
         {
@@ -3681,7 +3681,7 @@
             "y": 693
           },
           "sprite_anim": "cr_hk",
-          "texture": "res://assets/HD_dav/cr_hk.png",
+          "texture": "res://assets/HD_dav/cr_hk.webp",
           "time_seconds": 0.233333
         },
         {
@@ -3694,7 +3694,7 @@
             "y": 1386
           },
           "sprite_anim": "cr_hk",
-          "texture": "res://assets/HD_dav/cr_hk.png",
+          "texture": "res://assets/HD_dav/cr_hk.webp",
           "time_seconds": 0.3
         },
         {
@@ -3707,7 +3707,7 @@
             "y": 693
           },
           "sprite_anim": "cr_hk",
-          "texture": "res://assets/HD_dav/cr_hk.png",
+          "texture": "res://assets/HD_dav/cr_hk.webp",
           "time_seconds": 0.366667
         },
         {
@@ -3720,7 +3720,7 @@
             "y": 0
           },
           "sprite_anim": "cr_hk",
-          "texture": "res://assets/HD_dav/cr_hk.png",
+          "texture": "res://assets/HD_dav/cr_hk.webp",
           "time_seconds": 0.433333
         }
       ],
@@ -4140,7 +4140,7 @@
             "y": 0
           },
           "sprite_anim": "cr_hp",
-          "texture": "res://assets/HD_dav/cr_hp1.png",
+          "texture": "res://assets/HD_dav/cr_hp1.webp",
           "time_seconds": 0.0
         },
         {
@@ -4153,7 +4153,7 @@
             "y": 0
           },
           "sprite_anim": "cr_hp",
-          "texture": "res://assets/HD_dav/cr_hp1.png",
+          "texture": "res://assets/HD_dav/cr_hp1.webp",
           "time_seconds": 0.033333
         },
         {
@@ -4166,7 +4166,7 @@
             "y": 682
           },
           "sprite_anim": "cr_hp",
-          "texture": "res://assets/HD_dav/cr_hp1.png",
+          "texture": "res://assets/HD_dav/cr_hp1.webp",
           "time_seconds": 0.066667
         },
         {
@@ -4179,7 +4179,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_hp",
-          "texture": "res://assets/HD_dav/cr_hp1.png",
+          "texture": "res://assets/HD_dav/cr_hp1.webp",
           "time_seconds": 0.1
         },
         {
@@ -4192,7 +4192,7 @@
             "y": 682
           },
           "sprite_anim": "cr_hp",
-          "texture": "res://assets/HD_dav/cr_hp1.png",
+          "texture": "res://assets/HD_dav/cr_hp1.webp",
           "time_seconds": 0.133333
         },
         {
@@ -4205,7 +4205,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_hp",
-          "texture": "res://assets/HD_dav/cr_hp1.png",
+          "texture": "res://assets/HD_dav/cr_hp1.webp",
           "time_seconds": 0.15
         },
         {
@@ -4218,7 +4218,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_hp",
-          "texture": "res://assets/HD_dav/cr_hp1.png",
+          "texture": "res://assets/HD_dav/cr_hp1.webp",
           "time_seconds": 0.183333
         },
         {
@@ -4231,7 +4231,7 @@
             "y": 682
           },
           "sprite_anim": "cr_hp",
-          "texture": "res://assets/HD_dav/cr_hp1.png",
+          "texture": "res://assets/HD_dav/cr_hp1.webp",
           "time_seconds": 0.2
         },
         {
@@ -4244,7 +4244,7 @@
             "y": 0
           },
           "sprite_anim": "cr_hp",
-          "texture": "res://assets/HD_dav/cr_hp1.png",
+          "texture": "res://assets/HD_dav/cr_hp1.webp",
           "time_seconds": 0.266667
         },
         {
@@ -4257,7 +4257,7 @@
             "y": 0
           },
           "sprite_anim": "cr_hp",
-          "texture": "res://assets/HD_dav/cr_hp1.png",
+          "texture": "res://assets/HD_dav/cr_hp1.webp",
           "time_seconds": 0.333333
         }
       ],
@@ -4506,7 +4506,7 @@
             "y": 0
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_dav/cr_idle.png",
+          "texture": "res://assets/HD_dav/cr_idle.webp",
           "time_seconds": 0.0
         },
         {
@@ -4519,7 +4519,7 @@
             "y": 0
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_dav/cr_idle.png",
+          "texture": "res://assets/HD_dav/cr_idle.webp",
           "time_seconds": 0.1
         },
         {
@@ -4532,7 +4532,7 @@
             "y": 0
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_dav/cr_idle.png",
+          "texture": "res://assets/HD_dav/cr_idle.webp",
           "time_seconds": 0.2
         },
         {
@@ -4545,7 +4545,7 @@
             "y": 0
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_dav/cr_idle.png",
+          "texture": "res://assets/HD_dav/cr_idle.webp",
           "time_seconds": 0.3
         },
         {
@@ -4558,7 +4558,7 @@
             "y": 0
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_dav/cr_idle.png",
+          "texture": "res://assets/HD_dav/cr_idle.webp",
           "time_seconds": 0.4
         },
         {
@@ -4571,7 +4571,7 @@
             "y": 0
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_dav/cr_idle.png",
+          "texture": "res://assets/HD_dav/cr_idle.webp",
           "time_seconds": 0.5
         },
         {
@@ -4584,7 +4584,7 @@
             "y": 0
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_dav/cr_idle.png",
+          "texture": "res://assets/HD_dav/cr_idle.webp",
           "time_seconds": 0.6
         },
         {
@@ -4597,7 +4597,7 @@
             "y": 0
           },
           "sprite_anim": "cr_idle",
-          "texture": "res://assets/HD_dav/cr_idle.png",
+          "texture": "res://assets/HD_dav/cr_idle.webp",
           "time_seconds": 0.7
         }
       ],
@@ -5162,7 +5162,7 @@
             "y": 682
           },
           "sprite_anim": "cr_lk",
-          "texture": "res://assets/HD_dav/cr_mk.png",
+          "texture": "res://assets/HD_dav/cr_mk.webp",
           "time_seconds": 0.0
         },
         {
@@ -5175,7 +5175,7 @@
             "y": 682
           },
           "sprite_anim": "cr_lk",
-          "texture": "res://assets/HD_dav/cr_mk.png",
+          "texture": "res://assets/HD_dav/cr_mk.webp",
           "time_seconds": 0.066667
         },
         {
@@ -5188,7 +5188,7 @@
             "y": 682
           },
           "sprite_anim": "cr_lk",
-          "texture": "res://assets/HD_dav/cr_mk.png",
+          "texture": "res://assets/HD_dav/cr_mk.webp",
           "time_seconds": 0.1
         },
         {
@@ -5201,7 +5201,7 @@
             "y": 682
           },
           "sprite_anim": "cr_lk",
-          "texture": "res://assets/HD_dav/cr_mk.png",
+          "texture": "res://assets/HD_dav/cr_mk.webp",
           "time_seconds": 0.166667
         }
       ],
@@ -5834,7 +5834,7 @@
             "y": 0
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_dav/2lp.png",
+          "texture": "res://assets/HD_dav/2lp.webp",
           "time_seconds": 0.0
         },
         {
@@ -5847,7 +5847,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_dav/2lp.png",
+          "texture": "res://assets/HD_dav/2lp.webp",
           "time_seconds": 0.016667
         },
         {
@@ -5860,7 +5860,7 @@
             "y": 682
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_dav/2lp.png",
+          "texture": "res://assets/HD_dav/2lp.webp",
           "time_seconds": 0.05
         },
         {
@@ -5873,7 +5873,7 @@
             "y": 682
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_dav/2lp.png",
+          "texture": "res://assets/HD_dav/2lp.webp",
           "time_seconds": 0.1
         },
         {
@@ -5886,7 +5886,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_dav/2lp.png",
+          "texture": "res://assets/HD_dav/2lp.webp",
           "time_seconds": 0.133333
         },
         {
@@ -5899,7 +5899,7 @@
             "y": 0
           },
           "sprite_anim": "cr_lp",
-          "texture": "res://assets/HD_dav/2lp.png",
+          "texture": "res://assets/HD_dav/2lp.webp",
           "time_seconds": 0.166667
         }
       ],
@@ -7195,7 +7195,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_dav/2mp.png",
+          "texture": "res://assets/HD_dav/2mp.webp",
           "time_seconds": 0.0
         },
         {
@@ -7208,7 +7208,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_dav/2mp.png",
+          "texture": "res://assets/HD_dav/2mp.webp",
           "time_seconds": 0.033333
         },
         {
@@ -7221,7 +7221,7 @@
             "y": 0
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_dav/2mp.png",
+          "texture": "res://assets/HD_dav/2mp.webp",
           "time_seconds": 0.083333
         },
         {
@@ -7234,7 +7234,7 @@
             "y": 682
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_dav/2mp.png",
+          "texture": "res://assets/HD_dav/2mp.webp",
           "time_seconds": 0.133333
         },
         {
@@ -7247,7 +7247,7 @@
             "y": 682
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_dav/2mp.png",
+          "texture": "res://assets/HD_dav/2mp.webp",
           "time_seconds": 0.166667
         },
         {
@@ -7260,7 +7260,7 @@
             "y": 682
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_dav/2mp.png",
+          "texture": "res://assets/HD_dav/2mp.webp",
           "time_seconds": 0.2
         },
         {
@@ -7273,7 +7273,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_dav/2mp.png",
+          "texture": "res://assets/HD_dav/2mp.webp",
           "time_seconds": 0.266667
         },
         {
@@ -7286,7 +7286,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_dav/2mp.png",
+          "texture": "res://assets/HD_dav/2mp.webp",
           "time_seconds": 0.316667
         },
         {
@@ -7299,7 +7299,7 @@
             "y": 1364
           },
           "sprite_anim": "cr_mp",
-          "texture": "res://assets/HD_dav/2mp.png",
+          "texture": "res://assets/HD_dav/2mp.webp",
           "time_seconds": 0.35
         }
       ],
@@ -7404,7 +7404,7 @@
             "y": 1364
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_dav/dash.png",
+          "texture": "res://assets/HD_dav/dash.webp",
           "time_seconds": 0.0
         },
         {
@@ -7417,7 +7417,7 @@
             "y": 0
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_dav/dash.png",
+          "texture": "res://assets/HD_dav/dash.webp",
           "time_seconds": 0.033333
         },
         {
@@ -7430,7 +7430,7 @@
             "y": 0
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_dav/dash.png",
+          "texture": "res://assets/HD_dav/dash.webp",
           "time_seconds": 0.066667
         },
         {
@@ -7443,7 +7443,7 @@
             "y": 682
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_dav/dash.png",
+          "texture": "res://assets/HD_dav/dash.webp",
           "time_seconds": 0.1
         },
         {
@@ -7456,7 +7456,7 @@
             "y": 682
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_dav/dash.png",
+          "texture": "res://assets/HD_dav/dash.webp",
           "time_seconds": 0.183333
         },
         {
@@ -7469,7 +7469,7 @@
             "y": 682
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_dav/dash.png",
+          "texture": "res://assets/HD_dav/dash.webp",
           "time_seconds": 0.233333
         },
         {
@@ -7482,7 +7482,7 @@
             "y": 1364
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_dav/dash.png",
+          "texture": "res://assets/HD_dav/dash.webp",
           "time_seconds": 0.283333
         },
         {
@@ -7495,7 +7495,7 @@
             "y": 1364
           },
           "sprite_anim": "dash",
-          "texture": "res://assets/HD_dav/dash.png",
+          "texture": "res://assets/HD_dav/dash.webp",
           "time_seconds": 0.316667
         }
       ],
@@ -7910,7 +7910,7 @@
             "y": 1364
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.0
         },
         {
@@ -7923,7 +7923,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.016667
         },
         {
@@ -7936,7 +7936,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.033333
         },
         {
@@ -7949,7 +7949,7 @@
             "y": 682
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.05
         },
         {
@@ -7962,7 +7962,7 @@
             "y": 682
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.066667
         },
         {
@@ -8528,7 +8528,7 @@
             "y": 1364
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.0
         },
         {
@@ -8541,7 +8541,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.016667
         },
         {
@@ -8554,7 +8554,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.033333
         },
         {
@@ -8567,7 +8567,7 @@
             "y": 682
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.05
         },
         {
@@ -8580,7 +8580,7 @@
             "y": 682
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.066667
         },
         {
@@ -9195,7 +9195,7 @@
             "y": 1364
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.0
         },
         {
@@ -9208,7 +9208,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.016667
         },
         {
@@ -9221,7 +9221,7 @@
             "y": 0
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.033333
         },
         {
@@ -9234,7 +9234,7 @@
             "y": 682
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.05
         },
         {
@@ -9247,7 +9247,7 @@
             "y": 682
           },
           "sprite_anim": "dp",
-          "texture": "res://assets/HD_dav/dpx.png",
+          "texture": "res://assets/HD_dav/dpx.webp",
           "time_seconds": 0.066667
         },
         {
@@ -11230,7 +11230,7 @@
             "y": 0
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_dav/jumpF.png",
+          "texture": "res://assets/HD_dav/jumpF.webp",
           "time_seconds": 0.0
         },
         {
@@ -11243,7 +11243,7 @@
             "y": 0
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_dav/jumpF.png",
+          "texture": "res://assets/HD_dav/jumpF.webp",
           "time_seconds": 0.033333
         },
         {
@@ -11256,7 +11256,7 @@
             "y": 0
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_dav/jumpF.png",
+          "texture": "res://assets/HD_dav/jumpF.webp",
           "time_seconds": 0.066667
         },
         {
@@ -11269,7 +11269,7 @@
             "y": 682
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_dav/jumpF.png",
+          "texture": "res://assets/HD_dav/jumpF.webp",
           "time_seconds": 0.1
         },
         {
@@ -11282,7 +11282,7 @@
             "y": 682
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_dav/jumpF.png",
+          "texture": "res://assets/HD_dav/jumpF.webp",
           "time_seconds": 0.233333
         },
         {
@@ -11295,7 +11295,7 @@
             "y": 682
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_dav/jumpF.png",
+          "texture": "res://assets/HD_dav/jumpF.webp",
           "time_seconds": 0.5
         },
         {
@@ -11308,7 +11308,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_dav/jumpF.png",
+          "texture": "res://assets/HD_dav/jumpF.webp",
           "time_seconds": 0.7
         },
         {
@@ -11321,7 +11321,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_dav/jumpF.png",
+          "texture": "res://assets/HD_dav/jumpF.webp",
           "time_seconds": 0.766667
         },
         {
@@ -11334,7 +11334,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpF",
-          "texture": "res://assets/HD_dav/jumpF.png",
+          "texture": "res://assets/HD_dav/jumpF.webp",
           "time_seconds": 0.833333
         }
       ],
@@ -11731,7 +11731,7 @@
             "y": 682
           },
           "sprite_anim": "jump_hk",
-          "texture": "res://assets/HD_dav/JHK.png",
+          "texture": "res://assets/HD_dav/JHK.webp",
           "time_seconds": 0.0
         },
         {
@@ -11744,7 +11744,7 @@
             "y": 682
           },
           "sprite_anim": "jump_hk",
-          "texture": "res://assets/HD_dav/JHK.png",
+          "texture": "res://assets/HD_dav/JHK.webp",
           "time_seconds": 0.033333
         },
         {
@@ -11757,7 +11757,7 @@
             "y": 0
           },
           "sprite_anim": "jump_hk",
-          "texture": "res://assets/HD_dav/JHK.png",
+          "texture": "res://assets/HD_dav/JHK.webp",
           "time_seconds": 0.066667
         },
         {
@@ -11770,7 +11770,7 @@
             "y": 0
           },
           "sprite_anim": "jump_hk",
-          "texture": "res://assets/HD_dav/JHK.png",
+          "texture": "res://assets/HD_dav/JHK.webp",
           "time_seconds": 0.1
         },
         {
@@ -11783,7 +11783,7 @@
             "y": 0
           },
           "sprite_anim": "jump_hk",
-          "texture": "res://assets/HD_dav/JHK.png",
+          "texture": "res://assets/HD_dav/JHK.webp",
           "time_seconds": 0.2
         },
         {
@@ -11796,7 +11796,7 @@
             "y": 682
           },
           "sprite_anim": "jump_hk",
-          "texture": "res://assets/HD_dav/JHK.png",
+          "texture": "res://assets/HD_dav/JHK.webp",
           "time_seconds": 0.35
         },
         {
@@ -11809,7 +11809,7 @@
             "y": 1364
           },
           "sprite_anim": "jump_hk",
-          "texture": "res://assets/HD_dav/JHK.png",
+          "texture": "res://assets/HD_dav/JHK.webp",
           "time_seconds": 0.433333
         }
       ],
@@ -12633,7 +12633,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.0
         },
         {
@@ -12646,7 +12646,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.016667
         },
         {
@@ -12659,7 +12659,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.033333
         },
         {
@@ -12672,7 +12672,7 @@
             "y": 682
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.066667
         },
         {
@@ -12685,7 +12685,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.133333
         },
         {
@@ -12698,7 +12698,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.183333
         }
       ],
@@ -13448,7 +13448,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.0
         },
         {
@@ -13461,7 +13461,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.016667
         },
         {
@@ -13474,7 +13474,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.033333
         },
         {
@@ -13487,7 +13487,7 @@
             "y": 682
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.05
         },
         {
@@ -13500,7 +13500,7 @@
             "y": 682
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.066667
         },
         {
@@ -13513,7 +13513,7 @@
             "y": 682
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.083333
         },
         {
@@ -13526,7 +13526,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.1
         },
         {
@@ -13539,7 +13539,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.15
         },
         {
@@ -13552,7 +13552,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.2
         },
         {
@@ -13565,7 +13565,7 @@
             "y": 1364
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.266667
         },
         {
@@ -13578,7 +13578,7 @@
             "y": 682
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.316667
         },
         {
@@ -13591,7 +13591,7 @@
             "y": 0
           },
           "sprite_anim": "jumpMK",
-          "texture": "res://assets/HD_dav/jump_mk.png",
+          "texture": "res://assets/HD_dav/jump_mk.webp",
           "time_seconds": 0.383333
         }
       ],
@@ -20295,7 +20295,7 @@
             "y": 0
           },
           "sprite_anim": "throw_enter",
-          "texture": "res://assets/HD_dav/throwp.png",
+          "texture": "res://assets/HD_dav/throwp.webp",
           "time_seconds": 0.0
         },
         {
@@ -20308,7 +20308,7 @@
             "y": 0
           },
           "sprite_anim": "throw_enter",
-          "texture": "res://assets/HD_dav/throwp.png",
+          "texture": "res://assets/HD_dav/throwp.webp",
           "time_seconds": 0.066667
         },
         {
@@ -20321,7 +20321,7 @@
             "y": 682
           },
           "sprite_anim": "throw_enter",
-          "texture": "res://assets/HD_dav/throwp.png",
+          "texture": "res://assets/HD_dav/throwp.webp",
           "time_seconds": 0.2
         }
       ],
@@ -22330,7 +22330,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr.png"
+          "texture": "res://assets/HD_dav/cr.webp"
         },
         {
           "duration": 1.0,
@@ -22340,7 +22340,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr.png"
+          "texture": "res://assets/HD_dav/cr.webp"
         },
         {
           "duration": 1.0,
@@ -22350,7 +22350,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr.png"
+          "texture": "res://assets/HD_dav/cr.webp"
         },
         {
           "duration": 1.0,
@@ -22360,7 +22360,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/cr.png"
+          "texture": "res://assets/HD_dav/cr.webp"
         },
         {
           "duration": 1.0,
@@ -22370,7 +22370,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/cr.png"
+          "texture": "res://assets/HD_dav/cr.webp"
         },
         {
           "duration": 1.0,
@@ -22380,7 +22380,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/cr.png"
+          "texture": "res://assets/HD_dav/cr.webp"
         },
         {
           "duration": 1.0,
@@ -22390,7 +22390,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/cr.png"
+          "texture": "res://assets/HD_dav/cr.webp"
         },
         {
           "duration": 1.0,
@@ -22400,7 +22400,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/cr.png"
+          "texture": "res://assets/HD_dav/cr.webp"
         },
         {
           "duration": 1.0,
@@ -22410,7 +22410,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/cr.png"
+          "texture": "res://assets/HD_dav/cr.webp"
         }
       ],
       "loop": true,
@@ -22504,7 +22504,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr_blk.png"
+          "texture": "res://assets/HD_dav/cr_blk.webp"
         },
         {
           "duration": 1.0,
@@ -22514,7 +22514,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/cr_blk.png"
+          "texture": "res://assets/HD_dav/cr_blk.webp"
         },
         {
           "duration": 1.0,
@@ -22524,7 +22524,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/cr_blk.png"
+          "texture": "res://assets/HD_dav/cr_blk.webp"
         },
         {
           "duration": 1.0,
@@ -22534,7 +22534,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/cr_blk.png"
+          "texture": "res://assets/HD_dav/cr_blk.webp"
         },
         {
           "duration": 1.0,
@@ -22544,7 +22544,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/cr_blk.png"
+          "texture": "res://assets/HD_dav/cr_blk.webp"
         },
         {
           "duration": 1.0,
@@ -22554,7 +22554,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/cr_blk.png"
+          "texture": "res://assets/HD_dav/cr_blk.webp"
         }
       ],
       "loop": true,
@@ -22571,7 +22571,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/cr_hit.png"
+          "texture": "res://assets/HD_dav/cr_hit.webp"
         },
         {
           "duration": 1.0,
@@ -22581,7 +22581,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr_hit.png"
+          "texture": "res://assets/HD_dav/cr_hit.webp"
         },
         {
           "duration": 1.0,
@@ -22591,7 +22591,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr_hit.png"
+          "texture": "res://assets/HD_dav/cr_hit.webp"
         },
         {
           "duration": 1.0,
@@ -22601,7 +22601,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/cr_hit.png"
+          "texture": "res://assets/HD_dav/cr_hit.webp"
         },
         {
           "duration": 1.0,
@@ -22611,7 +22611,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/cr_hit.png"
+          "texture": "res://assets/HD_dav/cr_hit.webp"
         },
         {
           "duration": 1.0,
@@ -22621,7 +22621,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/cr_hit.png"
+          "texture": "res://assets/HD_dav/cr_hit.webp"
         },
         {
           "duration": 1.0,
@@ -22631,7 +22631,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/cr_hit.png"
+          "texture": "res://assets/HD_dav/cr_hit.webp"
         },
         {
           "duration": 1.0,
@@ -22641,7 +22641,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/cr_hit.png"
+          "texture": "res://assets/HD_dav/cr_hit.webp"
         }
       ],
       "loop": true,
@@ -22658,7 +22658,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr_hk.png"
+          "texture": "res://assets/HD_dav/cr_hk.webp"
         },
         {
           "duration": 1.0,
@@ -22668,7 +22668,7 @@
             "x": 0,
             "y": 693
           },
-          "texture": "res://assets/HD_dav/cr_hk.png"
+          "texture": "res://assets/HD_dav/cr_hk.webp"
         },
         {
           "duration": 1.0,
@@ -22678,7 +22678,7 @@
             "x": 0,
             "y": 1386
           },
-          "texture": "res://assets/HD_dav/cr_hk.png"
+          "texture": "res://assets/HD_dav/cr_hk.webp"
         },
         {
           "duration": 1.0,
@@ -22688,7 +22688,7 @@
             "x": 682,
             "y": 693
           },
-          "texture": "res://assets/HD_dav/cr_hk.png"
+          "texture": "res://assets/HD_dav/cr_hk.webp"
         },
         {
           "duration": 1.0,
@@ -22698,7 +22698,7 @@
             "x": 1364,
             "y": 693
           },
-          "texture": "res://assets/HD_dav/cr_hk.png"
+          "texture": "res://assets/HD_dav/cr_hk.webp"
         },
         {
           "duration": 1.0,
@@ -22708,7 +22708,7 @@
             "x": 682,
             "y": 1386
           },
-          "texture": "res://assets/HD_dav/cr_hk.png"
+          "texture": "res://assets/HD_dav/cr_hk.webp"
         },
         {
           "duration": 1.0,
@@ -22718,7 +22718,7 @@
             "x": 1364,
             "y": 1386
           },
-          "texture": "res://assets/HD_dav/cr_hk.png"
+          "texture": "res://assets/HD_dav/cr_hk.webp"
         }
       ],
       "loop": true,
@@ -22735,7 +22735,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr_hp1.png"
+          "texture": "res://assets/HD_dav/cr_hp1.webp"
         },
         {
           "duration": 1.0,
@@ -22745,7 +22745,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr_hp1.png"
+          "texture": "res://assets/HD_dav/cr_hp1.webp"
         },
         {
           "duration": 1.0,
@@ -22755,7 +22755,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/cr_hp1.png"
+          "texture": "res://assets/HD_dav/cr_hp1.webp"
         },
         {
           "duration": 1.0,
@@ -22765,7 +22765,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/cr_hp1.png"
+          "texture": "res://assets/HD_dav/cr_hp1.webp"
         },
         {
           "duration": 1.0,
@@ -22775,7 +22775,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/cr_hp1.png"
+          "texture": "res://assets/HD_dav/cr_hp1.webp"
         },
         {
           "duration": 1.0,
@@ -22785,7 +22785,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/cr_hp1.png"
+          "texture": "res://assets/HD_dav/cr_hp1.webp"
         },
         {
           "duration": 1.0,
@@ -22795,7 +22795,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/cr_hp1.png"
+          "texture": "res://assets/HD_dav/cr_hp1.webp"
         }
       ],
       "loop": true,
@@ -22812,7 +22812,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr_idle.png"
+          "texture": "res://assets/HD_dav/cr_idle.webp"
         },
         {
           "duration": 1.0,
@@ -22822,7 +22822,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr_idle.png"
+          "texture": "res://assets/HD_dav/cr_idle.webp"
         },
         {
           "duration": 1.0,
@@ -22832,7 +22832,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr_idle.png"
+          "texture": "res://assets/HD_dav/cr_idle.webp"
         },
         {
           "duration": 1.0,
@@ -22842,7 +22842,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr_idle.png"
+          "texture": "res://assets/HD_dav/cr_idle.webp"
         },
         {
           "duration": 1.0,
@@ -22852,7 +22852,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr_idle.png"
+          "texture": "res://assets/HD_dav/cr_idle.webp"
         },
         {
           "duration": 1.0,
@@ -22862,7 +22862,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr_idle.png"
+          "texture": "res://assets/HD_dav/cr_idle.webp"
         },
         {
           "duration": 1.0,
@@ -22872,7 +22872,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr_idle.png"
+          "texture": "res://assets/HD_dav/cr_idle.webp"
         },
         {
           "duration": 1.0,
@@ -22882,7 +22882,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/cr_idle.png"
+          "texture": "res://assets/HD_dav/cr_idle.webp"
         }
       ],
       "loop": true,
@@ -22899,7 +22899,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/cr_mk.png"
+          "texture": "res://assets/HD_dav/cr_mk.webp"
         },
         {
           "duration": 1.0,
@@ -22909,7 +22909,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/cr_mk.png"
+          "texture": "res://assets/HD_dav/cr_mk.webp"
         },
         {
           "duration": 1.0,
@@ -22919,7 +22919,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/cr_mk.png"
+          "texture": "res://assets/HD_dav/cr_mk.webp"
         },
         {
           "duration": 1.0,
@@ -22929,7 +22929,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/cr_mk.png"
+          "texture": "res://assets/HD_dav/cr_mk.webp"
         },
         {
           "duration": 1.0,
@@ -22939,7 +22939,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/cr_mk.png"
+          "texture": "res://assets/HD_dav/cr_mk.webp"
         }
       ],
       "loop": true,
@@ -22956,7 +22956,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/2lp.png"
+          "texture": "res://assets/HD_dav/2lp.webp"
         },
         {
           "duration": 1.0,
@@ -22966,7 +22966,7 @@
             "x": 693,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/2lp.png"
+          "texture": "res://assets/HD_dav/2lp.webp"
         },
         {
           "duration": 1.0,
@@ -22976,7 +22976,7 @@
             "x": 693,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/2lp.png"
+          "texture": "res://assets/HD_dav/2lp.webp"
         },
         {
           "duration": 1.0,
@@ -22986,7 +22986,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/2lp.png"
+          "texture": "res://assets/HD_dav/2lp.webp"
         },
         {
           "duration": 1.0,
@@ -22996,7 +22996,7 @@
             "x": 1386,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/2lp.png"
+          "texture": "res://assets/HD_dav/2lp.webp"
         },
         {
           "duration": 1.0,
@@ -23006,7 +23006,7 @@
             "x": 693,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/2lp.png"
+          "texture": "res://assets/HD_dav/2lp.webp"
         },
         {
           "duration": 1.0,
@@ -23016,7 +23016,7 @@
             "x": 693,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/2lp.png"
+          "texture": "res://assets/HD_dav/2lp.webp"
         }
       ],
       "loop": true,
@@ -23100,7 +23100,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/2mp.png"
+          "texture": "res://assets/HD_dav/2mp.webp"
         },
         {
           "duration": 1.0,
@@ -23110,7 +23110,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/2mp.png"
+          "texture": "res://assets/HD_dav/2mp.webp"
         },
         {
           "duration": 1.0,
@@ -23120,7 +23120,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/2mp.png"
+          "texture": "res://assets/HD_dav/2mp.webp"
         },
         {
           "duration": 1.0,
@@ -23130,7 +23130,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/2mp.png"
+          "texture": "res://assets/HD_dav/2mp.webp"
         },
         {
           "duration": 1.0,
@@ -23140,7 +23140,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/2mp.png"
+          "texture": "res://assets/HD_dav/2mp.webp"
         },
         {
           "duration": 1.0,
@@ -23150,7 +23150,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/2mp.png"
+          "texture": "res://assets/HD_dav/2mp.webp"
         },
         {
           "duration": 1.0,
@@ -23160,7 +23160,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/2mp.png"
+          "texture": "res://assets/HD_dav/2mp.webp"
         },
         {
           "duration": 1.0,
@@ -23170,7 +23170,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/2mp.png"
+          "texture": "res://assets/HD_dav/2mp.webp"
         },
         {
           "duration": 1.0,
@@ -23180,7 +23180,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/2mp.png"
+          "texture": "res://assets/HD_dav/2mp.webp"
         }
       ],
       "loop": true,
@@ -23197,7 +23197,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/dash.png"
+          "texture": "res://assets/HD_dav/dash.webp"
         },
         {
           "duration": 1.0,
@@ -23207,7 +23207,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/dash.png"
+          "texture": "res://assets/HD_dav/dash.webp"
         },
         {
           "duration": 1.0,
@@ -23217,7 +23217,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/dash.png"
+          "texture": "res://assets/HD_dav/dash.webp"
         },
         {
           "duration": 1.0,
@@ -23227,7 +23227,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/dash.png"
+          "texture": "res://assets/HD_dav/dash.webp"
         },
         {
           "duration": 1.0,
@@ -23237,7 +23237,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/dash.png"
+          "texture": "res://assets/HD_dav/dash.webp"
         },
         {
           "duration": 1.0,
@@ -23247,7 +23247,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/dash.png"
+          "texture": "res://assets/HD_dav/dash.webp"
         },
         {
           "duration": 1.0,
@@ -23257,7 +23257,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/dash.png"
+          "texture": "res://assets/HD_dav/dash.webp"
         },
         {
           "duration": 1.0,
@@ -23267,7 +23267,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/dash.png"
+          "texture": "res://assets/HD_dav/dash.webp"
         }
       ],
       "loop": false,
@@ -23284,7 +23284,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/dpx.png"
+          "texture": "res://assets/HD_dav/dpx.webp"
         },
         {
           "duration": 1.0,
@@ -23294,7 +23294,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/dpx.png"
+          "texture": "res://assets/HD_dav/dpx.webp"
         },
         {
           "duration": 1.0,
@@ -23304,7 +23304,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/dpx.png"
+          "texture": "res://assets/HD_dav/dpx.webp"
         },
         {
           "duration": 1.0,
@@ -23314,7 +23314,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/dpx.png"
+          "texture": "res://assets/HD_dav/dpx.webp"
         },
         {
           "duration": 1.0,
@@ -23324,7 +23324,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/dpx.png"
+          "texture": "res://assets/HD_dav/dpx.webp"
         },
         {
           "duration": 1.0,
@@ -23334,7 +23334,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/dpx.png"
+          "texture": "res://assets/HD_dav/dpx.webp"
         },
         {
           "duration": 1.0,
@@ -23829,7 +23829,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/jumpF.png"
+          "texture": "res://assets/HD_dav/jumpF.webp"
         },
         {
           "duration": 1.0,
@@ -23839,7 +23839,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/jumpF.png"
+          "texture": "res://assets/HD_dav/jumpF.webp"
         },
         {
           "duration": 1.0,
@@ -23849,7 +23849,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/jumpF.png"
+          "texture": "res://assets/HD_dav/jumpF.webp"
         },
         {
           "duration": 1.0,
@@ -23859,7 +23859,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/jumpF.png"
+          "texture": "res://assets/HD_dav/jumpF.webp"
         },
         {
           "duration": 1.0,
@@ -23869,7 +23869,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/jumpF.png"
+          "texture": "res://assets/HD_dav/jumpF.webp"
         },
         {
           "duration": 1.0,
@@ -23879,7 +23879,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/jumpF.png"
+          "texture": "res://assets/HD_dav/jumpF.webp"
         },
         {
           "duration": 1.0,
@@ -23889,7 +23889,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/jumpF.png"
+          "texture": "res://assets/HD_dav/jumpF.webp"
         },
         {
           "duration": 1.0,
@@ -23899,7 +23899,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/jumpF.png"
+          "texture": "res://assets/HD_dav/jumpF.webp"
         },
         {
           "duration": 1.0,
@@ -23909,7 +23909,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/jumpF.png"
+          "texture": "res://assets/HD_dav/jumpF.webp"
         }
       ],
       "loop": true,
@@ -23926,7 +23926,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/jump_mk.png"
+          "texture": "res://assets/HD_dav/jump_mk.webp"
         },
         {
           "duration": 1.0,
@@ -23936,7 +23936,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/jump_mk.png"
+          "texture": "res://assets/HD_dav/jump_mk.webp"
         },
         {
           "duration": 1.0,
@@ -23946,7 +23946,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/jump_mk.png"
+          "texture": "res://assets/HD_dav/jump_mk.webp"
         },
         {
           "duration": 1.0,
@@ -23956,7 +23956,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/jump_mk.png"
+          "texture": "res://assets/HD_dav/jump_mk.webp"
         },
         {
           "duration": 1.0,
@@ -23966,7 +23966,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/jump_mk.png"
+          "texture": "res://assets/HD_dav/jump_mk.webp"
         },
         {
           "duration": 1.0,
@@ -23976,7 +23976,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/jump_mk.png"
+          "texture": "res://assets/HD_dav/jump_mk.webp"
         },
         {
           "duration": 1.0,
@@ -23986,7 +23986,7 @@
             "x": 0,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/jump_mk.png"
+          "texture": "res://assets/HD_dav/jump_mk.webp"
         },
         {
           "duration": 1.0,
@@ -23996,7 +23996,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/jump_mk.png"
+          "texture": "res://assets/HD_dav/jump_mk.webp"
         },
         {
           "duration": 1.0,
@@ -24006,7 +24006,7 @@
             "x": 1364,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/jump_mk.png"
+          "texture": "res://assets/HD_dav/jump_mk.webp"
         }
       ],
       "loop": true,
@@ -24147,7 +24147,7 @@
             "x": 682,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/JHK.png"
+          "texture": "res://assets/HD_dav/JHK.webp"
         },
         {
           "duration": 1.0,
@@ -24157,7 +24157,7 @@
             "x": 1364,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/JHK.png"
+          "texture": "res://assets/HD_dav/JHK.webp"
         },
         {
           "duration": 1.0,
@@ -24167,7 +24167,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/JHK.png"
+          "texture": "res://assets/HD_dav/JHK.webp"
         },
         {
           "duration": 1.0,
@@ -24177,7 +24177,7 @@
             "x": 1364,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/JHK.png"
+          "texture": "res://assets/HD_dav/JHK.webp"
         },
         {
           "duration": 1.0,
@@ -24187,7 +24187,7 @@
             "x": 682,
             "y": 1364
           },
-          "texture": "res://assets/HD_dav/JHK.png"
+          "texture": "res://assets/HD_dav/JHK.webp"
         }
       ],
       "loop": true,
@@ -25228,7 +25228,7 @@
             "x": 0,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/throwp.png"
+          "texture": "res://assets/HD_dav/throwp.webp"
         },
         {
           "duration": 1.0,
@@ -25238,7 +25238,7 @@
             "x": 682,
             "y": 0
           },
-          "texture": "res://assets/HD_dav/throwp.png"
+          "texture": "res://assets/HD_dav/throwp.webp"
         },
         {
           "duration": 1.0,
@@ -25248,7 +25248,7 @@
             "x": 0,
             "y": 682
           },
-          "texture": "res://assets/HD_dav/throwp.png"
+          "texture": "res://assets/HD_dav/throwp.webp"
         }
       ],
       "loop": true,
