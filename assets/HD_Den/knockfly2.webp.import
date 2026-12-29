@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nnxtu1myoh7a"
-path="res://.godot/imported/stlpmp.png-52de3609f0f949ac6a9aea71d5ef7e5f.ctex"
+uid="uid://bedaltw1v5jo8"
+path="res://.godot/imported/knockfly2.webp-fe41e3311ce3a5d70035a150df138f87.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Den/stlpmp.png"
-dest_files=["res://.godot/imported/stlpmp.png-52de3609f0f949ac6a9aea71d5ef7e5f.ctex"]
+source_file="res://assets/HD_Den/knockfly2.webp"
+dest_files=["res://.godot/imported/knockfly2.webp-fe41e3311ce3a5d70035a150df138f87.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bedaltw1v5jo8"
-path="res://.godot/imported/knockfly2.png-8a538091187d7e86870e1f5d968b7179.ctex"
+uid="uid://cku5qlveahqoj"
+path="res://.godot/imported/jump_F.webp-c8572e68646fb0534c19ff00ace6c3e9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Den/knockfly2.png"
-dest_files=["res://.godot/imported/knockfly2.png-8a538091187d7e86870e1f5d968b7179.ctex"]
+source_file="res://assets/HD_Den/jump_F.webp"
+dest_files=["res://.godot/imported/jump_F.webp-c8572e68646fb0534c19ff00ace6c3e9.ctex"]
 
 [params]
 

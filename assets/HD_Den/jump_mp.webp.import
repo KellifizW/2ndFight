@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bn8gi6bhwh8ox"
-path="res://.godot/imported/spinkick.png-3b82fd2b38863498ed33c957f9fd6b7f.ctex"
+uid="uid://l4jebslxrhpd"
+path="res://.godot/imported/jump_mp.webp-cc02906f7377fefc951346f27e517ce2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Den/spinkick.png"
-dest_files=["res://.godot/imported/spinkick.png-3b82fd2b38863498ed33c957f9fd6b7f.ctex"]
+source_file="res://assets/HD_Den/jump_mp.webp"
+dest_files=["res://.godot/imported/jump_mp.webp-cc02906f7377fefc951346f27e517ce2.ctex"]
 
 [params]
 

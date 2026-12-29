@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3chalnn6lvh"
-path="res://.godot/imported/layground.png-5e8b3979b7a5a9c910adeb8231f4da33.ctex"
+uid="uid://bn8gi6bhwh8ox"
+path="res://.godot/imported/spinkick.webp-3f30f106917771c12d47d926fc7303dc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Den/layground.png"
-dest_files=["res://.godot/imported/layground.png-5e8b3979b7a5a9c910adeb8231f4da33.ctex"]
+source_file="res://assets/HD_Den/spinkick.webp"
+dest_files=["res://.godot/imported/spinkick.webp-3f30f106917771c12d47d926fc7303dc.ctex"]
 
 [params]
 

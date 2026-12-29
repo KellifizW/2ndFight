@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5uigwbp4rb1c"
-path="res://.godot/imported/sthk3.png-01c712ebea2dfb8fa4346ca4dbd4acbf.ctex"
+uid="uid://dhblqfb5blmgi"
+path="res://.godot/imported/hitb.webp-95482bdfec5b205f01e5b74d59d52c96.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Den/sthk3.png"
-dest_files=["res://.godot/imported/sthk3.png-01c712ebea2dfb8fa4346ca4dbd4acbf.ctex"]
+source_file="res://assets/HD_Den/hitb.webp"
+dest_files=["res://.godot/imported/hitb.webp-95482bdfec5b205f01e5b74d59d52c96.ctex"]
 
 [params]
 
