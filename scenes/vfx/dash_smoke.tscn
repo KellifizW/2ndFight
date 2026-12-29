@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://sytgkjr8vt0l"]
 
-[ext_resource type="Texture2D" uid="uid://dtrspm0lofn8v" path="res://assets/texture/smoke/smoke_01.png" id="1_14adt"]
+[ext_resource type="Texture2D" uid="uid://dtrspm0lofn8v" path="res://assets/texture/smoke/smoke_01.webp" id="1_14adt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8h35s"]
 

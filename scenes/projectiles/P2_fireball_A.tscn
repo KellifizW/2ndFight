@@ -1,9 +1,9 @@
 [gd_scene load_steps=11 format=3 uid="uid://34au6qq508qn"]
 
 [ext_resource type="Shader" uid="uid://deog7x82ywb8r" path="res://assets/shaders/P2_fireball_A_shader.tres" id="1_38krw"]
-[ext_resource type="Texture2D" uid="uid://0jpg57h3b6gi" path="res://assets/fireball/fire_01.png" id="1_yi8tt"]
-[ext_resource type="Texture2D" uid="uid://dn4shxg7jnp16" path="res://assets/fireball/T_VFX_Noise_2.PNG" id="2_wiyjx"]
-[ext_resource type="Texture2D" uid="uid://dqkqiysvf8ghs" path="res://assets/fireball/T_VFX_PerlinNoise_Tiled.png" id="3_sbrpx"]
+[ext_resource type="Texture2D" uid="uid://0jpg57h3b6gi" path="res://assets/fireball/fire_01.webp" id="1_yi8tt"]
+[ext_resource type="Texture2D" uid="uid://dn4shxg7jnp16" path="res://assets/fireball/T_VFX_Noise_2.webp" id="2_wiyjx"]
+[ext_resource type="Texture2D" uid="uid://dqkqiysvf8ghs" path="res://assets/fireball/T_VFX_PerlinNoise_Tiled.webp" id="3_sbrpx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lqpd0"]
 shader = ExtResource("1_38krw")

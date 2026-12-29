@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dttoxyilvki3"]
 
 [ext_resource type="Script" uid="uid://2srsoq8uppfe" path="res://scripts/combat/projectiles/fireball.gd" id="1_7yp26"]
-[ext_resource type="Texture2D" uid="uid://bmho01pc4e7ci" path="res://assets/T_VFX_simple_ss.png" id="3_71okl"]
+[ext_resource type="Texture2D" uid="uid://bmho01pc4e7ci" path="res://assets/T_VFX_simple_ss.webp" id="3_71okl"]
 [ext_resource type="Material" uid="uid://b0icseqbxuht5" path="res://assets/vfx/vfx_hit.tres" id="4_gn3ry"]
-[ext_resource type="Texture2D" uid="uid://bmg0ytsusin8c" path="res://assets/Dennis2.png" id="7_hb4qv"]
+[ext_resource type="Texture2D" uid="uid://bmg0ytsusin8c" path="res://assets/Dennis2.webp" id="7_hb4qv"]
 [ext_resource type="AudioStream" uid="uid://c6e4qlxr1vsmb" path="res://assets/audio/fireball_spawn.mp3" id="8_blntk"]
-[ext_resource type="Texture2D" uid="uid://mnpm6slbrlep" path="res://assets/fireball/T_fire2.png" id="8_gn3ry"]
+[ext_resource type="Texture2D" uid="uid://mnpm6slbrlep" path="res://assets/fireball/T_fire2.webp" id="8_gn3ry"]
 [ext_resource type="AudioStream" uid="uid://cu68di8c2n3ps" path="res://assets/audio/fireball_vanish.wav" id="9_qlxt4"]
-[ext_resource type="Texture2D" uid="uid://cb12lqtylixiy" path="res://assets/fireball/T_fire1.png" id="10_8ls2c"]
+[ext_resource type="Texture2D" uid="uid://cb12lqtylixiy" path="res://assets/fireball/T_fire1.webp" id="10_8ls2c"]
 
 [sub_resource type="Animation" id="Animation_pr2rl"]
 length = 0.001

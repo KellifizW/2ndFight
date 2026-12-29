@@ -5,7 +5,7 @@
 [ext_resource type="Resource" uid="uid://bu5g8ih8g342b" path="res://data/woo_attack_data.tres" id="2_pnykl"]
 [ext_resource type="SpriteFrames" uid="uid://d4nr7ttwrmfi8" path="res://assets/sprite_frames/WOO.tres" id="3_k12x1"]
 [ext_resource type="Script" uid="uid://c4qqdmb1sci8y" path="res://data/ThrowData.gd" id="3_mpuaf"]
-[ext_resource type="Texture2D" uid="uid://b6poq4uxqguy5" path="res://assets/Davis2.png" id="4_n8wgw"]
+[ext_resource type="Texture2D" uid="uid://b6poq4uxqguy5" path="res://assets/Davis2.webp" id="4_n8wgw"]
 [ext_resource type="Script" uid="uid://dk761pkdpjnrd" path="res://ai/ai_behavior.gd" id="7_nbdmm"]
 [ext_resource type="Script" uid="uid://c1uv7ba3h5bo2" path="res://scripts/input/PlayerController.gd" id="8_o64jn"]
 [ext_resource type="Script" uid="uid://cdns34piysikv" path="res://scripts/input/InputManager.gd" id="9_pid0y"]

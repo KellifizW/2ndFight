@@ -14,8 +14,8 @@ Firen 係第 4 個可選角色。呢個模版嘅目的係**先接通全部管線
 | 普通技數據 | `data/firen_attack_data.tres`（複製 woo_attack_data.tres） |
 | SpriteFrames | `assets/sprite_frames/FIREN.tres`（動畫名/幀數同 WOO 一致） |
 | 選角畫面 | `scripts/ui/CharacterSelect.gd` 第 4 格 Btn3、游標 wrap 用 `characters.size()` |
-| 立繪/頭像 | `assets/cover/firen1.png`（全身立繪）、`assets/cover/mini_char/firen1.png`（頭像） |
-| 遊戲內 sprite | `assets/HD_Firen/firen_idle.png`（定稿圖去白底裁切，400×682）；idle 已換綠幕影片幀 `assets/HD_Firen/idle_firen_video.webp`（682×682 格、43 顯示幀持 2 邏輯幀、86 邏輯幀循環）；back walk（`walkB`/`move_b`）已換綠幕影片幀 `assets/HD_Firen/walk_b_firen_video.webp`（682×682 格、22 顯示幀持 4 邏輯幀、88 邏輯幀循環） |
+| 立繪/頭像 | `assets/cover/firen1.webp`（全身立繪）、`assets/cover/mini_char/firen1.webp`（頭像） |
+| 遊戲內 sprite | `assets/HD_Firen/firen_idle.webp`（定稿圖去白底裁切，400×682）；idle 已換綠幕影片幀 `assets/HD_Firen/idle_firen_video.webp`（682×682 格、43 顯示幀持 2 邏輯幀、86 邏輯幀循環）；back walk（`walkB`/`move_b`）已換綠幕影片幀 `assets/HD_Firen/walk_b_firen_video.webp`（682×682 格、22 顯示幀持 4 邏輯幀、88 邏輯幀循環） |
 | 一鍵招路由 | `PureSimCore` / `PlayerController` / `TouchControls`：SPM1→214K、SPM3→623K、SPM2→fireball（同 WOO） |
 | 投射物 | `scenes/projectiles/FIREN_fireball.tscn`（專屬場景，見下「火球」） |
 | AI | `ai/HitboxCache` KNOWN_CHARACTERS 已加 FIREN；AI 行為通用，唔使專屬邏輯 |
