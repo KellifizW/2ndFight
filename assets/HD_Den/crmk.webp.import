@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cow1ovelvrl0g"
-path="res://.godot/imported/newidle2.png-e45550104dec2b886c25993ed9ee1c3b.ctex"
+uid="uid://gvgc131jv1ub"
+path="res://.godot/imported/crmk.webp-7dfaccadec5d9d7e739bc562bfffd730.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/HD_Den/newidle2.png"
-dest_files=["res://.godot/imported/newidle2.png-e45550104dec2b886c25993ed9ee1c3b.ctex"]
+source_file="res://assets/HD_Den/crmk.webp"
+dest_files=["res://.godot/imported/crmk.webp-7dfaccadec5d9d7e739bc562bfffd730.ctex"]
 
 [params]
 
